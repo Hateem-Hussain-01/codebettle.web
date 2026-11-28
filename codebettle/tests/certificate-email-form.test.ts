@@ -1,14 +1,17 @@
 // Temporary certificate form (Eman, 28 Nov 2026): Batch 08 students
-// download their certificates with the email they enrolled with — no
-// login, no password — from the one public link /certificates.
+// submit their first name, last name and the email they enrolled with.
+// There is NO download on the form — as soon as they submit, they are
+// told to login after a few minutes and download the certificate from
+// their student dashboard.
 //
 // These tests pin the three pieces: the lookup route answers only for
 // a matching email (same generic not_found whether the email is
 // unknown or has no certificate), the download route serves a
 // certificate to its verification token with no session (and the same
-// 404 for a wrong token, STU-02), and the page is a public email form
-// that never asks for a login. The PDF render itself is unchanged and
-// covered by the existing student download path.
+// 404 for a wrong token, STU-02), and the page is a public submit
+// form (first name + last name + email, "Submit Your Email" button,
+// login-after-a-few-minutes message, Login button) that never asks
+// for a login and never downloads directly.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -151,13 +154,17 @@ test('lookup route never touches the auth-only getUserByEmail (hash) — it uses
   assert.ok(usersSrc.includes('export async function getSafeUserByEmail'), 'the safe lookup must exist');
 });
 
-test('download route serves a certificate to its verification token, and the page is a public email form', () => {
+test('download route serves a certificate to its verification token, and the page is a submit form (no direct download)', () => {
   const downloadSrc = read('app/api/certificates/[id]/download/route.ts');
   assert.ok(downloadSrc.includes("searchParams.get('token')"), 'the download must accept ?token=');
   assert.ok(downloadSrc.includes('token !== certificate.verificationToken'), 'a wrong token must fail the same way as no access');
   const pageSrc = read('app/certificates/page.tsx');
+  assert.ok(pageSrc.includes('Submit Your Email'), 'the button must say Submit Your Email — never Find My Certificate');
+  assert.ok(!pageSrc.includes('Find My Certificate'), 'the old button text must be gone');
+  assert.ok(pageSrc.includes('First name') && pageSrc.includes('Last name'), 'the form must take first name and last name');
   assert.ok(pageSrc.includes('type="email"'), 'the form must ask for the email');
-  assert.ok(pageSrc.includes('/api/certificates/lookup'), 'the form must post to the lookup route');
-  assert.ok(pageSrc.includes('/api/certificates/${cert.id}/download?token='), 'the download must carry the token');
+  assert.ok(pageSrc.includes('Please login after a few minutes to download your certificate.'), 'after submitting, the student must be told to login after a few minutes');
+  assert.ok(pageSrc.includes('href="/auth/login"'), 'the success message must link to the login page');
+  assert.ok(!pageSrc.includes('/download?token='), 'the form must not download directly — the download happens after login');
   assert.ok(!pageSrc.includes('getRequestSession'), 'the public form must never require a login');
 });
