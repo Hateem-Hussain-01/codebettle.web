@@ -6,10 +6,10 @@ import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 import Modal from '@/components/ui/Modal';
 import FadeIn from '@/components/ui/FadeIn';
-import { Award, Link2, Plus } from 'lucide-react';
+import { Award, Check, Link2, Plus, X } from 'lucide-react';
 import { formatDate, formatDateShort } from '@/lib/utils';
 import toast from 'react-hot-toast';
-import type { Certificate, Course, Enrollment, SafeUser } from '@/lib/db/types';
+import type { Certificate, CertificateRequest, Course, Enrollment, SafeUser } from '@/lib/db/types';
 
 interface CertificatesClientProps {
   students: SafeUser[];
@@ -38,6 +38,36 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
   const [confirmRevokeId, setConfirmRevokeId] = useState<string | null>(null);
   const [eligibleEnrollments, setEligibleEnrollments] = useState(initialEligible);
   const [issueForm, setIssueForm] = useState({ studentId: '', courseId: '', enrollmentId: '', certificateNumber: '', batch: '' });
+
+  // Temporary certificate requests (Eman, 28 Nov 2026): Batch 08
+  // students submit name + email at /certificates/request; the admin
+  // Allows each one here — Allow ISSUES the real certificate right
+  // away (same gates as the Issue form). The student then claims it at
+  // the shared link /certificates/claim with the same name + email.
+  const [requests, setRequests] = useState<CertificateRequest[]>([]);
+  const [requestsLoading, setRequestsLoading] = useState(true);
+  const [requestsError, setRequestsError] = useState('');
+  const [requestsTableReady, setRequestsTableReady] = useState(true);
+  const [decidingId, setDecidingId] = useState<string | null>(null);
+  const [confirmRejectId, setConfirmRejectId] = useState<string | null>(null);
+
+  const loadRequests = useCallback(async () => {
+    setRequestsLoading(true);
+    setRequestsError('');
+    try {
+      const res = await fetch('/api/admin/certificate-requests?status=pending&limit=50');
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to load certificate requests');
+      setRequests(data.requests);
+      setRequestsTableReady(data.tableReady !== false);
+    } catch (err) {
+      setRequestsError(err instanceof Error ? err.message : 'Failed to load certificate requests');
+    } finally {
+      setRequestsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { loadRequests(); }, [loadRequests]);
 
   const studentMap = useMemo(() => Object.fromEntries(students.map(s => [s.id, s])), [students]);
   const courseMap = useMemo(() => Object.fromEntries(courses.map(c => [c.id, c])), [courses]);
@@ -139,6 +169,40 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
     }
   };
 
+  // Temporary approval (Eman, 28 Nov 2026): Allow issues the real
+  // certificate immediately; Reject leaves the student free to submit
+  // a fresh request. A gate failure (no account / no enrollment / not
+  // completed / payment not verified) keeps the request pending with
+  // the reason in the toast — fix it, then Allow again.
+  const approveRequest = async (id: string) => {
+    setDecidingId(id);
+    try {
+      const res = await fetch(`/api/admin/certificate-requests/${id}/approve`, { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) { toast.error(data.error || 'Could not approve request'); return; }
+      setRequests(rs => rs.filter(r => r.id !== id));
+      setCertificates(cs => [data.certificate as Certificate, ...cs]);
+      setTotal(t => t + 1);
+      toast.success(`Certificate issued: ${(data.certificate as Certificate).certificateNumber}`);
+    } finally {
+      setDecidingId(null);
+    }
+  };
+
+  const rejectRequest = async (id: string) => {
+    setDecidingId(id);
+    try {
+      const res = await fetch(`/api/admin/certificate-requests/${id}/reject`, { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) { toast.error(data.error || 'Could not reject request'); return; }
+      setRequests(rs => rs.filter(r => r.id !== id));
+      setConfirmRejectId(null);
+      toast.success('Request rejected');
+    } finally {
+      setDecidingId(null);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <FadeIn className="flex items-center justify-between">
@@ -155,6 +219,66 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
           {loadError} <button onClick={() => loadCertificates(page, limit)} className="underline cursor-pointer ml-2">Retry</button>
         </div>
       )}
+
+      {/* Temporary certificate requests (Eman, 28 Nov 2026) */}
+      <FadeIn delay={0.04} className="bg-dark-card border border-dark-border rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-dark-border flex items-center justify-between">
+          <div>
+            <h2 className="text-foreground font-bold text-sm">Certificate Requests — Temporary</h2>
+            <p className="text-muted text-xs mt-0.5">Batch 08 students request at /certificates/request. Allow issues the certificate at once; the student then claims it at /certificates/claim.</p>
+          </div>
+          <Badge variant="info">{requests.length} pending</Badge>
+        </div>
+        {requestsLoading && <p className="text-muted text-sm px-4 py-4">Loading requests…</p>}
+        {requestsError && (
+          <div className="px-4 py-4 text-sm text-red-400">
+            {requestsError} <button onClick={loadRequests} className="underline cursor-pointer ml-2">Retry</button>
+          </div>
+        )}
+        {!requestsLoading && !requestsError && !requestsTableReady && (
+          <p className="text-muted text-sm px-4 py-4">
+            The CertificateRequest table is not set up yet — run <span className="font-mono">npx prisma migrate deploy</span> (migration 20261128T1922_add_certificate_requests) first.
+          </p>
+        )}
+        {!requestsLoading && !requestsError && requestsTableReady && requests.length === 0 && (
+          <p className="text-muted text-sm px-4 py-4">No pending requests.</p>
+        )}
+        {!requestsLoading && !requestsError && requestsTableReady && requests.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-dark-border bg-dark-border/20">
+                  {['Student', 'Email', 'Requested', 'Actions'].map(h => (
+                    <th key={h} className="text-left text-muted text-xs py-3 px-4 font-medium">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {requests.map(req => (
+                  <tr key={req.id} className="border-b border-dark-border/40 last:border-0 hover:bg-dark-border/10">
+                    <td className="py-3 px-4 text-foreground text-xs font-semibold">{req.studentName}</td>
+                    <td className="py-3 px-4 text-muted text-xs">{req.email}</td>
+                    <td className="py-3 px-4 text-muted text-xs">{formatDate(req.requestedAt)}</td>
+                    <td className="py-3 px-4">
+                      {confirmRejectId === req.id ? (
+                        <span className="flex items-center gap-2">
+                          <Button size="sm" variant="danger" loading={decidingId === req.id} onClick={() => rejectRequest(req.id)}>Confirm reject</Button>
+                          <Button size="sm" variant="secondary" onClick={() => setConfirmRejectId(null)}>Cancel</Button>
+                        </span>
+                      ) : (
+                        <span className="flex items-center gap-2">
+                          <Button size="sm" loading={decidingId === req.id} onClick={() => approveRequest(req.id)}><Check className="w-3.5 h-3.5" />Allow</Button>
+                          <Button size="sm" variant="secondary" onClick={() => setConfirmRejectId(req.id)}><X className="w-3.5 h-3.5" />Reject</Button>
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </FadeIn>
 
       {!loading && !loadError && (
         <>

@@ -327,6 +327,29 @@ export interface Certificate {
   revokedAt?: string | null;
 }
 
+// Temporary certificate request (Eman, 28 Nov 2026) — Batch 08 students
+// fill a public form (name + email); the admin Allows each one in
+// Admin -> Certificates, which issues the real certificate immediately.
+// The request row is the approval queue; the issued Certificate row is
+// the permanent, verifiable record. certificateId is set at approve
+// time; decidedBy is the admin's user id.
+export type CertificateRequestStatus = 'pending' | 'approved' | 'rejected';
+
+export interface CertificateRequest {
+  id: string;
+  studentName: string;
+  email: string;
+  courseId: string;
+  batch?: string | null;
+  status: CertificateRequestStatus;
+  certificateId?: string | null;
+  requestedAt: string;
+  decidedAt?: string | null;
+  decidedBy?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Coupon {
   id: string;
   code: string;
@@ -1229,6 +1252,11 @@ export type LessonProgressRow = Pick<
 export type CertificateRow = Pick<
   Models.public_Certificate,
   'id' | 'studentId' | 'courseId' | 'enrollmentId' | 'certificateNumber' | 'verificationToken' | 'issuedAt' | 'batch' | 'revokedAt'
+>;
+
+export type CertificateRequestRow = Pick<
+  Models.public_CertificateRequest,
+  'id' | 'studentName' | 'email' | 'courseId' | 'batch' | 'status' | 'certificateId' | 'requestedAt' | 'decidedAt' | 'decidedBy' | 'createdAt' | 'updatedAt'
 >;
 
 /**

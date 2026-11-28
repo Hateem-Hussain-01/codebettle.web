@@ -23,9 +23,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'f49bc76c869052d79ae6a1222fe7c34eef4eb777c321e3385c8859f54e436a54'>;
+  StorageHashBase<'8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4'>;
 export type ExecutionHash =
-  ExecutionHashBase<'918412864651e70049934e3c7e3eda36c2b97a8e53c7ff775e56677a10f2b8d4'>;
+  ExecutionHashBase<'46c6a2226d68884856e48d19ef8dc77c14ee344ea27cd2951b0ab048cfa48170'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -330,6 +330,12 @@ type FieldTypeOverrides = {
           readonly input: 'new' | 'contacted' | 'done';
         };
       };
+      readonly CertificateRequest: {
+        readonly status: {
+          readonly output: 'pending' | 'approved' | 'rejected';
+          readonly input: 'pending' | 'approved' | 'rejected';
+        };
+      };
       readonly Coupon: {
         readonly type: {
           readonly output: 'percentage' | 'fixed';
@@ -547,6 +553,12 @@ type ColumnTypeOverrides = {
       readonly status: {
         readonly output: 'new' | 'contacted' | 'done';
         readonly input: 'new' | 'contacted' | 'done';
+      };
+    };
+    readonly CertificateRequest: {
+      readonly status: {
+        readonly output: 'pending' | 'approved' | 'rejected';
+        readonly input: 'pending' | 'approved' | 'rejected';
       };
     };
     readonly Coupon: {
@@ -937,6 +949,21 @@ export namespace Models {
     enrollment: public_Enrollment;
     student: public_User;
     readonly [RelationKeys]?: 'course' | 'enrollment' | 'student';
+  };
+  export type public_CertificateRequest = {
+    batch: FieldOutputTypes['public']['CertificateRequest']['batch'];
+    certificateId: FieldOutputTypes['public']['CertificateRequest']['certificateId'];
+    courseId: FieldOutputTypes['public']['CertificateRequest']['courseId'];
+    createdAt: FieldOutputTypes['public']['CertificateRequest']['createdAt'];
+    decidedAt: FieldOutputTypes['public']['CertificateRequest']['decidedAt'];
+    decidedBy: FieldOutputTypes['public']['CertificateRequest']['decidedBy'];
+    email: FieldOutputTypes['public']['CertificateRequest']['email'];
+    id: FieldOutputTypes['public']['CertificateRequest']['id'];
+    requestedAt: FieldOutputTypes['public']['CertificateRequest']['requestedAt'];
+    status: FieldOutputTypes['public']['CertificateRequest']['status'];
+    studentName: FieldOutputTypes['public']['CertificateRequest']['studentName'];
+    updatedAt: FieldOutputTypes['public']['CertificateRequest']['updatedAt'];
+    readonly [RelationKeys]?: never;
   };
   export type public_ContactMessage = {
     createdAt: FieldOutputTypes['public']['ContactMessage']['createdAt'];
@@ -1815,6 +1842,7 @@ export declare const models: {
     BlogPost: Models.public_BlogPost;
     BookACall: Models.public_BookACall;
     Certificate: Models.public_Certificate;
+    CertificateRequest: Models.public_CertificateRequest;
     ContactMessage: Models.public_ContactMessage;
     Coupon: Models.public_Coupon;
     CouponRedemption: Models.public_CouponRedemption;
@@ -3488,6 +3516,109 @@ type ContractBase = Omit<
                   };
                 },
               ];
+            };
+            readonly CertificateRequest: {
+              columns: {
+                readonly batch: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly certificateId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly courseId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly decidedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly decidedBy: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly requestedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'pending'>;
+                  };
+                  readonly many: false;
+                };
+                readonly studentName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'CertificateRequest_email_status_idx_503176b9';
+                  readonly prefix: 'CertificateRequest_email_status_idx';
+                  readonly columns: readonly ['email', 'status'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'CertificateRequest_status_requestedAt_idx_27ce3e29';
+                  readonly prefix: 'CertificateRequest_status_requestedAt_idx';
+                  readonly columns: readonly ['status', 'requestedAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [];
             };
             readonly ContactMessage: {
               columns: {
@@ -8765,6 +8896,10 @@ type ContractBase = Omit<
               readonly kind: 'valueSet';
               readonly values: readonly ['new', 'contacted', 'done'];
             };
+            readonly CertificateRequestStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['pending', 'approved', 'rejected'];
+            };
             readonly CouponType: {
               readonly kind: 'valueSet';
               readonly values: readonly ['percentage', 'fixed'];
@@ -8928,6 +9063,10 @@ type ContractBase = Omit<
     readonly Certificate: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Certificate';
+    };
+    readonly CertificateRequest: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'CertificateRequest';
     };
     readonly ContactMessage: {
       readonly namespace: 'public' & NamespaceId;
@@ -10454,6 +10593,93 @@ type ContractBase = Omit<
                 readonly revokedAt: { readonly column: 'revokedAt' };
                 readonly studentId: { readonly column: 'studentId' };
                 readonly verificationToken: { readonly column: 'verificationToken' };
+              };
+            };
+          };
+          readonly CertificateRequest: {
+            readonly fields: {
+              readonly batch: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly certificateId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly courseId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly decidedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly decidedBy: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly requestedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly studentName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'CertificateRequest';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly batch: { readonly column: 'batch' };
+                readonly certificateId: { readonly column: 'certificateId' };
+                readonly courseId: { readonly column: 'courseId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly decidedAt: { readonly column: 'decidedAt' };
+                readonly decidedBy: { readonly column: 'decidedBy' };
+                readonly email: { readonly column: 'email' };
+                readonly id: { readonly column: 'id' };
+                readonly requestedAt: { readonly column: 'requestedAt' };
+                readonly status: { readonly column: 'status' };
+                readonly studentName: { readonly column: 'studentName' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
               };
             };
           };
@@ -15472,6 +15698,14 @@ type ContractBase = Omit<
               { readonly name: 'done'; readonly value: 'done' },
             ];
           };
+          readonly CertificateRequestStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'pending'; readonly value: 'pending' },
+              { readonly name: 'approved'; readonly value: 'approved' },
+              { readonly name: 'rejected'; readonly value: 'rejected' },
+            ];
+          };
           readonly CouponType: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -15692,6 +15926,11 @@ type ContractBase = Omit<
             { readonly name: 'new'; readonly value: 'new' },
             { readonly name: 'contacted'; readonly value: 'contacted' },
             { readonly name: 'done'; readonly value: 'done' },
+          ];
+          readonly CertificateRequestStatus: readonly [
+            { readonly name: 'pending'; readonly value: 'pending' },
+            { readonly name: 'approved'; readonly value: 'approved' },
+            { readonly name: 'rejected'; readonly value: 'rejected' },
           ];
           readonly CouponType: readonly [
             { readonly name: 'percentage'; readonly value: 'percentage' },
@@ -16344,6 +16583,55 @@ type ContractBase = Omit<
           readonly ref: {
             readonly entry: 'Certificate';
             readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'CertificateRequest';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'CertificateRequest';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'CertificateRequest';
+            readonly field: 'requestedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'CertificateRequest';
+            readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
         },
