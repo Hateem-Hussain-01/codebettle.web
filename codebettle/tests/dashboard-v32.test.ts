@@ -332,6 +332,29 @@ const V32_ALLOWLIST = [
   'codebettle/migrations/snapshots/f49bc76c869052d79ae6a1222fe7c34eef4eb777c321e3385c8859f54e436a54/contract.d.ts',
   'codebettle/migrations/snapshots/f49bc76c869052d79ae6a1222fe7c34eef4eb777c321e3385c8859f54e436a54/contract.json',
   'codebettle/tests/ambassador-redemption.test.ts',
+  // Temporary certificate request + approve + claim (Eman, 28 Nov
+  // 2026): Batch 08 students request at /certificates/request, the
+  // admin Allows each one in Admin -> Certificates (which issues the
+  // certificate at once), and students claim it at the shared link
+  // /certificates/claim. This branch touches lib/db/types.ts +
+  // mappers.ts + the contract (allowlisted files), so every file it
+  // changes is listed here, same pattern as PR #79/#81.
+  'codebettle/app/admin/certificates/certificates-client.tsx',
+  'codebettle/app/api/admin/certificate-requests/[id]/approve/route.ts',
+  'codebettle/app/api/admin/certificate-requests/[id]/reject/route.ts',
+  'codebettle/app/api/admin/certificate-requests/route.ts',
+  'codebettle/app/api/certificates/claim/route.ts',
+  'codebettle/app/api/certificates/requests/route.ts',
+  'codebettle/app/certificates/claim/page.tsx',
+  'codebettle/app/certificates/request/page.tsx',
+  'codebettle/lib/db/certificate-requests.ts',
+  'codebettle/migrations/app/20261128T1922_add_certificate_requests/migration.json',
+  'codebettle/migrations/app/20261128T1922_add_certificate_requests/migration.ts',
+  'codebettle/migrations/app/20261128T1922_add_certificate_requests/ops.json',
+  'codebettle/migrations/snapshots/8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4/contract.d.ts',
+  'codebettle/migrations/snapshots/8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4/contract.json',
+  'codebettle/tests/certificate-request-approve-claim.test.ts',
+  'codebettle/tests/fake-db.ts',
 ];
 
 function changedFiles(): string[] {

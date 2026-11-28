@@ -77,6 +77,7 @@ const NULLABLE_FIELDS: Record<string, string[]> = {
   Enrollment: ['completedAt', 'couponUsed', 'deletedAt', 'batchId'],
   Batch: ['startDate', 'endDate', 'capacity', 'instructorId'],
   Certificate: ['batch', 'revokedAt'],
+  CertificateRequest: ['batch', 'certificateId', 'decidedAt', 'decidedBy'],
   Review: ['title'],
   Announcement: ['courseId'],
   ContactMessage: ['subject'],

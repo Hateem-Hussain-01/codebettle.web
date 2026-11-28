@@ -597,6 +597,42 @@ model Certificate {
   revokedAt         DateTime?
 }
 
+enum CertificateRequestStatus {
+  pending
+  approved
+  rejected
+}
+
+// Temporary certificate requests (Eman, 28 Nov 2026): Batch 08 students
+// fill a public form (name + email) instead of the admin picking each
+// student from dropdowns. The admin sees the names in Admin ->
+// Certificates and Allows each one — Allow ISSUES the real certificate
+// (same service as the Issue form, same enrollment gates: completed +
+// paid/free). The student then opens ONE shared claim link, types the
+// same name + email, and gets the Download page. The issued
+// Certificate row is PERMANENT (verifiable via /verify forever); only
+// the request form, the claim link and the admin approval section are
+// temporary — they are deleted when Eman says so. No relation to User
+// or Certificate: a request can exist before the student has an
+// account, and the link is made at approve time (certificateId).
+model CertificateRequest {
+  id            String                  @id @onCreate(cuid(2))
+  studentName   String
+  email         String
+  courseId      String
+  batch         String?
+  status        CertificateRequestStatus @default(pending)
+  certificateId String?
+  requestedAt   DateTime                @default(now()) @onCreate(now())
+  decidedAt     DateTime?
+  decidedBy     String?
+  createdAt     DateTime                @default(now()) @onCreate(now())
+  updatedAt     temporal.UpdatedAt
+
+  @@index([email, status])
+  @@index([status, requestedAt])
+}
+
 // Quiz models (Phase 5, text import in Phase 4 Module 8): a teacher
 // creates a quiz for their own course, pastes AI-generated quiz text
 // (or adds questions manually), and publishes it directly to students
