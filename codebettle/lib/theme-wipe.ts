@@ -43,8 +43,8 @@
  * is asserted there too.
  */
 
-/** How long the wipe runs (must match the animation in theme-ink-wipe.css). */
-export const THEME_WIPE_DURATION_MS = 2000;
+/** How long the wipe runs (must match the animation in theme-ink-wipe.css). Slowed to 4s on Eman's order, 28 Nov 2026. */
+export const THEME_WIPE_DURATION_MS = 4000;
 
 /** The wipe's ease (must match the keyframes in theme-ink-wipe.css).
  * Near-linear with a soft landing — the video's blob spreads

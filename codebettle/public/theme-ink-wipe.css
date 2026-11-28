@@ -69,7 +69,7 @@
 }
 ::view-transition-new(root) {
   z-index: 2147483646;
-  animation: theme-ink-wipe 2s cubic-bezier(0.33, 0.66, 0.66, 1) both;
+  animation: theme-ink-wipe 4s cubic-bezier(0.33, 0.66, 0.66, 1) both; /* 4s on Eman's order, 28 Nov 2026 */
   /* The blob mask (data-URI SVG): a white circle, displaced by
      fractal noise (baseFrequency 0.02, 4 octaves) into lobes,
      tendrils and droplets (scale 120 on a 400-unit box, circle
