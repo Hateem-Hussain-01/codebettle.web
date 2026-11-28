@@ -6,7 +6,7 @@ import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 import Modal from '@/components/ui/Modal';
 import FadeIn from '@/components/ui/FadeIn';
-import { Award, Plus } from 'lucide-react';
+import { Award, Link2, Plus } from 'lucide-react';
 import { formatDate, formatDateShort } from '@/lib/utils';
 import toast from 'react-hot-toast';
 import type { Certificate, Course, Enrollment, SafeUser } from '@/lib/db/types';
@@ -105,6 +105,22 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
     }
   };
 
+  // Personal certificate link (temporary, Eman, 28 Nov 2026): one
+  // link per student — /certificates/<verificationToken> — which the
+  // admin sends them directly. The name on the certificate comes from
+  // the database, never from the link, so forwarding it cannot change
+  // the name. Only valid certificates get a link; revoked ones show
+  // as revoked on the link page with no download.
+  const copyPersonalLink = async (cert: Certificate) => {
+    const url = `${window.location.origin}/certificates/${cert.verificationToken}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success('Personal certificate link copied');
+    } catch {
+      toast.error('Could not copy the link');
+    }
+  };
+
   // Revoke (Phase 2): two-step confirm — the first click arms the
   // button, the second calls POST /api/admin/certificates/[id]/revoke.
   // Revoking is permanent (no un-revoke); the verify page then shows
@@ -191,7 +207,10 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
                               <Button size="sm" variant="secondary" onClick={() => setConfirmRevokeId(null)}>Cancel</Button>
                             </span>
                           ) : (
-                            <Button size="sm" variant="secondary" onClick={() => setConfirmRevokeId(cert.id)}>Revoke</Button>
+                            <span className="flex items-center gap-2">
+                              <Button size="sm" variant="secondary" onClick={() => copyPersonalLink(cert)}><Link2 className="w-3.5 h-3.5" />Copy link</Button>
+                              <Button size="sm" variant="secondary" onClick={() => setConfirmRevokeId(cert.id)}>Revoke</Button>
+                            </span>
                           )}
                         </td>
                       </tr>
