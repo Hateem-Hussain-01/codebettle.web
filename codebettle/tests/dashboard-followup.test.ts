@@ -448,6 +448,12 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/migrations/snapshots/8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4/contract.json',
   'codebettle/tests/certificate-request-approve-claim.test.ts',
   'codebettle/tests/fake-db.ts',
+  // Auth slider shape + animation (Eman, 29 Nov 2026): the sliding
+  // panel copies the reference video exactly — 150px curve on the
+  // inner edge, flipping sides with the slide, 0.6s ease-in-out.
+  // This branch touches AuthShell (an allowlisted file), so every
+  // file it changes is listed here, same pattern as PR #79/#81.
+  'codebettle/tests/auth-slider-video-shape.test.ts',
 ];
 
 function changedFiles(): string[] {
