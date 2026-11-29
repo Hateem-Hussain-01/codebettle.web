@@ -7,6 +7,19 @@
  * certificate immediately (same service + same enrollment gates as the
  * Issue form: completed + paid/free). The student then opens ONE shared
  * claim link, types the same name + email, and gets the Download page.
+ *
+ * NO ACCOUNT NEEDED (Eman, 29 Nov 2026): Allow issues the certificate
+ * whether or not the student has an account — the student never has
+ * to create one for this temporary flow. When the request's email has
+ * no User, approval provisions one (same unusable-password convention
+ * as user imports: a bcrypt hash of a random value nobody knows), and
+ * when there is no enrollment for the student in this course, it
+ * provisions that too, marked completed for this batch. Eman's
+ * approval IS the attestation that the student completed Batch 08.
+ * No payment is recorded as verified for a provisioned enrollment
+ * (paymentStatus 'free', amountPaid 0). An enrollment that DOES exist
+ * but is not completed still blocks approval — the admin marks it
+ * complete first, as before.
  * The issued Certificate row is PERMANENT (verifiable via /verify
  * forever); only the request form, the claim link and the admin
  * approval section are temporary — deleted when Eman says so.
@@ -22,13 +35,16 @@
  * seed"). Until it runs, reads return empty and writes return a clear
  * error telling him to run the migration first.
  */
+import { randomBytes } from 'node:crypto';
 import { getDb } from './client';
 import { mapCertificateRequestRow } from './mappers';
 import { parsePageParams, toPage, type Page } from './pagination';
-import type { Certificate, CertificateRequest, CertificateRequestStatus } from './types';
-import { getSafeUserByEmail } from './users';
-import { listEnrollments } from './enrollments';
+import type { Certificate, CertificateRequest, CertificateRequestStatus, Enrollment } from './types';
+import { getSafeUserByEmail, createUser } from './users';
+import { listEnrollments, createEnrollment, updateEnrollment } from './enrollments';
+import { getBatchesByCourse } from './batches';
 import { getEnrollmentBatchLabel } from './batches';
+import { hashPassword } from '../security';
 import { issueCertificateWithRetry } from '../services/certificate-service';
 
 /** The only course + batch this temporary flow serves. */
@@ -183,13 +199,17 @@ async function decideCertificateRequest(
 
 /**
  * Approve a request — and ISSUE the certificate right now. The student
- * account is found by email; the Batch 08 enrollment for that student
- * is found by course + batch label; the certificate is issued through
- * the same service as the admin Issue form (auto number CB-<year>-<seq>,
- * same gates: enrollment completed + payment paid/free, one certificate
- * per enrollment). A failure leaves the request pending with a clear
- * reason for the admin (no account / no enrollment / not completed /
- * payment not verified) — the certificate is never half-issued.
+ * account is found by email (or provisioned from the request's own
+ * name + email when there is none — Eman, 29 Nov 2026: Allow issues
+ * the certificate whether or not the student has an account); the
+ * Batch 08 enrollment for that student is found by course + batch
+ * label (or provisioned, marked completed, when there is none); the
+ * certificate is issued through the same service as the admin Issue
+ * form (auto number CB-<year>-<seq>, one certificate per enrollment).
+ * A failure leaves the request pending with a clear reason for the
+ * admin — the certificate is never half-issued. The only gate left
+ * is an enrollment that EXISTS but is not completed (or not paid/free):
+ * the admin marks it complete first, as before.
  */
 export async function approveCertificateRequest(
   id: string,
@@ -199,25 +219,58 @@ export async function approveCertificateRequest(
     const request = await getCertificateRequestById(id);
     if (!request) return { error: 'Certificate request not found' };
     if (request.status !== 'pending') return { error: 'This request has already been decided' };
-    const user = await getSafeUserByEmail(request.email);
-    if (!user) return { error: 'No student account found for this email' };
+    // No account for this email? Provision one from the request's own
+    // name + email — the student never has to create an account for
+    // this temporary flow. Unusable password: a bcrypt hash of a
+    // random value nobody knows (same convention as user imports);
+    // the student cannot sign in until a password is set via reset.
+    let user = await getSafeUserByEmail(request.email);
+    if (!user) {
+      user = await createUser({
+        name: request.studentName,
+        email: request.email,
+        passwordHash: await hashPassword(randomBytes(32).toString('hex')),
+        role: 'student',
+      });
+    }
     const { items: enrollments } = await listEnrollments({
       studentId: user.id,
       courseId: request.courseId,
       limit: '100',
     });
+    let enrollment: Enrollment | undefined;
     if (enrollments.length === 0) {
-      return { error: 'No enrollment found for this student in this course' };
-    }
-    // Prefer the enrollment in the requested batch (BATCH-8); otherwise
-    // the first enrollment, so the issue service reports the real gate
-    // failure (not completed / payment not verified) for it.
-    let enrollment = enrollments[0];
-    for (const candidate of enrollments) {
-      const label = await getEnrollmentBatchLabel(candidate.id).catch(() => null);
-      if (label === request.batch) {
-        enrollment = candidate;
-        break;
+      // No enrollment at all for this student in this course? Provision
+      // one, marked completed for this batch — Eman's approval is the
+      // attestation that the student completed it. No payment is
+      // recorded as verified ('free', amountPaid 0).
+      const batches = await getBatchesByCourse(request.courseId).catch(() => []);
+      const batch = batches.find((b) => `BATCH-${b.batchNumber}` === request.batch);
+      const created = await createEnrollment({
+        studentId: user.id,
+        courseId: request.courseId,
+        ...(batch ? { batchId: batch.id } : {}),
+        paymentStatus: 'free',
+        amountPaid: 0,
+      });
+      if ('error' in created) return { error: created.error };
+      const completed = await updateEnrollment(created.enrollment.id, {
+        isCompleted: true,
+        completedAt: new Date().toISOString(),
+      });
+      if (!completed) return { error: 'Could not set up the enrollment for this student' };
+      enrollment = completed;
+    } else {
+      // Prefer the enrollment in the requested batch (BATCH-8); otherwise
+      // the first enrollment, so the issue service reports the real gate
+      // failure (not completed / payment not verified) for it.
+      enrollment = enrollments[0];
+      for (const candidate of enrollments) {
+        const label = await getEnrollmentBatchLabel(candidate.id).catch(() => null);
+        if (label === request.batch) {
+          enrollment = candidate;
+          break;
+        }
       }
     }
     const issued = await issueCertificateWithRetry({

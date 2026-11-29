@@ -9,12 +9,13 @@ import { logAudit } from '@/lib/db/audit';
  *
  * The approval IS the issue: the certificate is created through the
  * same service as the admin Issue form (auto number CB-<year>-<seq>,
- * same enrollment gates: completed + paid/free, one certificate per
- * enrollment). The student then claims it at the shared link
- * /certificates/claim with the same name + email. A gate failure
- * (no account / no enrollment / not completed / payment not verified)
- * leaves the request pending with the reason in the error — the
- * certificate is never half-issued.
+ * one certificate per enrollment). The student then claims it at the
+ * shared link /certificates/claim with the same name + email. NO
+ * ACCOUNT NEEDED (Eman, 29 Nov 2026): approval provisions a missing
+ * account + enrollment instead of failing — the only gate failure
+ * left is an enrollment that EXISTS but is not completed (or not
+ * paid/free), which leaves the request pending with the reason in
+ * the error; the certificate is never half-issued.
  */
 export async function POST(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireAdminArea('certificates');
