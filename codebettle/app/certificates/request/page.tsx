@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FadeIn from '@/components/ui/FadeIn';
@@ -14,10 +13,12 @@ import toast from 'react-hot-toast';
  * Temporary certificate request form (Eman, 28 Nov 2026): Batch 08
  * students submit their first name, last name and the email they
  * enrolled with. The request goes into the admin's approval queue
- * (Admin -> Certificates) — nothing is issued here. Once the admin
- * approves it, the student opens the claim link to download. One link
- * for every student: /certificates/request. The course + batch are
- * fixed server-side (Python Crash Course, BATCH-8).
+ * (Admin -> Certificates) — nothing is issued here. After approval,
+ * Sir Hateem sends the student the download URL for their
+ * certificate — this page shows NO download button or link (Eman,
+ * 29 Nov 2026). One link for every student: /certificates/request.
+ * The course + batch are fixed server-side (Python Crash Course,
+ * BATCH-8).
  */
 export default function CertificateRequestPage() {
   const [firstName, setFirstName] = useState('');
@@ -110,14 +111,9 @@ export default function CertificateRequestPage() {
                 <p className="text-foreground font-semibold">Thanks, {submittedFirstName}!</p>
                 <p className="text-muted text-sm mt-1">
                   {alreadySubmitted
-                    ? 'A request for this email is already submitted — it is waiting for approval. Once approved, open the download link below with the same name and email.'
-                    : 'Your request is submitted. Once the admin approves it, open the download link below with the same name and email to download your certificate.'}
+                    ? 'A request for this email is already submitted — it is waiting for approval. Sir Hateem will send you the download URL for your certificate.'
+                    : 'Your request is submitted. Sir Hateem will send you the download URL for your certificate.'}
                 </p>
-                <div className="mt-5">
-                  <Link href="/certificates/claim">
-                    <Button>Download Your Certificate</Button>
-                  </Link>
-                </div>
               </Card>
             </FadeIn>
           )}
