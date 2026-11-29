@@ -213,7 +213,11 @@ test('the request page is a public name + email form for Batch 08 that never ask
   assert.ok(src.includes('/api/certificates/requests'), 'the form must post to the requests route');
   assert.ok(src.includes('Submit Request'), 'the button must say Submit Request');
   assert.ok(src.includes('Batch 08'), 'the form must say which batch it is for');
-  assert.ok(src.includes('/certificates/claim'), 'after submit it must point to the claim link');
+  // Success state (Eman, 29 Nov 2026): NO download button or link —
+  // Sir Hateem sends the download URL after approval.
+  assert.ok(!src.includes('/certificates/claim'), 'the request page must not point to the claim link');
+  assert.ok(!src.includes('Download Your Certificate'), 'the request page must not show a download button');
+  assert.ok(src.includes('Sir Hateem will send you the download URL'), 'the success message must say Sir Hateem will send the download URL');
   assert.ok(!src.includes('/auth/login'), 'the request form must never ask for a login');
   assert.ok(!src.includes('getRequestSession'), 'the request page must never require a session');
 });
