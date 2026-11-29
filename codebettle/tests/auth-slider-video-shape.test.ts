@@ -44,3 +44,27 @@ test('auth slider: everything else on the card is untouched', () => {
   assert.ok(src.includes('Create Your Account!'), 'the register-mode panel heading must stay');
   assert.ok(src.includes('overflow-hidden'), 'the panel must clip its decorations to the curved shape');
 });
+
+test('auth slider: no bleed — the covered form half fades to invisible on desktop, so the curve reveals only empty card', () => {
+  const src = read('components/auth/AuthShell.tsx');
+  // Both halves fade (150ms) instead of sitting visible behind the
+  // panel: the video's forms have no content in the curve zone, ours
+  // do (Back to Home link, gold button), and a visible covered form
+  // showed clipped fragments ("← Ba", a button sliver) through it.
+  assert.ok(src.includes("mode === 'login' ? 'opacity-100' : 'opacity-0'"), 'the login half must be invisible when the panel covers it');
+  assert.ok(src.includes("mode === 'register' ? 'opacity-100' : 'opacity-0'"), 'the register half must be invisible when the panel covers it');
+  assert.ok(src.includes('transition-opacity duration-150'), 'the halves must fade, not pop');
+  // Mobile behaviour is untouched: the inactive half is still
+  // display-none below md.
+  assert.ok(src.includes("hidden md:flex"), 'the inactive half must still hide on mobile');
+});
+
+test('auth slider: no blink — the panel copy cross-fades, never going empty mid-slide', () => {
+  const src = read('components/auth/AuthShell.tsx');
+  assert.ok(!src.includes('<AnimatePresence'), 'the panel must not use AnimatePresence mode="wait" (it left an empty gap mid-slide: the blink)');
+  assert.ok(src.includes('function PanelCopy'), 'both panel copy blocks must be rendered for the cross-fade');
+  assert.ok(src.includes('<PanelCopy mode="login"'), 'the login copy must be rendered');
+  assert.ok(src.includes('<PanelCopy mode="register"'), 'the register copy must be rendered');
+  assert.ok(src.includes('transition-opacity duration-300'), 'the copies must cross-fade by opacity');
+  assert.ok(src.includes('pointer-events-none opacity-0'), 'the inactive copy must not be clickable');
+});
