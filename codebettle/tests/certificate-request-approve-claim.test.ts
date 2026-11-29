@@ -11,12 +11,14 @@
 // temporary.
 //
 // These tests pin the whole chain: request create + dedupe, approve
-// issues a real certificate (and fails cleanly with no account / no
-// enrollment / not completed, leaving the request pending), reject
-// frees the email for a fresh request, claim answers only for the
-// matching name + email (wrong name = same generic not_found; pending
-// = 'pending'), and the claim fallback finds certificates issued the
-// old way. Page pins cover both public forms + the admin Allow button.
+// issues a real certificate (and, since 29 Nov 2026, provisions a
+// missing account + enrollment instead of failing — only an enrollment
+// that EXISTS but is not completed still fails, leaving the request
+// pending), reject frees the email for a fresh request, claim answers
+// only for the matching name + email (wrong name = same generic
+// not_found; pending = 'pending'), and the claim fallback finds
+// certificates issued the old way. Page pins cover both public forms
+// + the admin Allow button.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -29,6 +31,8 @@ import { createFakeDb, type FakeDb } from './fake-db';
 import type { SessionUser } from '../lib/services/auth-service';
 import { getCertificateByToken } from '../lib/db/certificates';
 import { listCertificateRequests } from '../lib/db/certificate-requests';
+import { getSafeUserByEmail } from '../lib/db/users';
+import { listEnrollments } from '../lib/db/enrollments';
 import { POST as requestPost } from '../app/api/certificates/requests/route';
 import { POST as claimPost } from '../app/api/certificates/claim/route';
 import { POST as approvePost } from '../app/api/admin/certificate-requests/[id]/approve/route';
@@ -125,27 +129,69 @@ test('approve: issues the real certificate at once (auto number, batch, token) a
   assert.equal((await listCertificateRequests({ status: 'pending' })).total, 0);
 });
 
-test('approve: fails cleanly with no account / no enrollment / not completed — the request stays pending', async () => {
+test('approve: no account / no enrollment — provisions the student + enrollment and issues the certificate (Eman, 29 Nov 2026)', async () => {
   __setTestSession(null);
   // No account at all for this email.
   await requestPost(requestBody('ghost@example.com', 'Ghost', 'Person'));
-  // No enrollment for this student.
+  // Account, but no enrollment for this student.
   await requestPost(requestBody('noenroll@example.com', 'No', 'Enrollment'));
-  // Enrollment exists but is not completed.
-  await requestPost(requestBody('notcomplete@example.com', 'Not', 'Complete'));
   const { items } = await listCertificateRequests({ status: 'pending' });
-  assert.equal(items.length, 3);
+  assert.equal(items.length, 2);
   __setTestSession(ADMIN);
   const approve = (id: string) =>
     approvePost(new NextRequest('http://localhost/api/admin/certificate-requests/x/approve', { method: 'POST' }), {
       params: Promise.resolve({ id }),
     });
   const byEmail = Object.fromEntries(items.map((r) => [r.email, r.id]));
-  assert.equal((await (await approve(byEmail['ghost@example.com'])).json()).error, 'No student account found for this email');
-  assert.equal((await (await approve(byEmail['noenroll@example.com'])).json()).error, 'No enrollment found for this student in this course');
-  assert.equal((await (await approve(byEmail['notcomplete@example.com'])).json()).error, 'Course is not completed yet');
-  // All three requests are still pending — nothing was half-issued.
-  assert.equal((await listCertificateRequests({ status: 'pending' })).total, 3);
+  // No account: the student is provisioned from the request's own
+  // name + email, the enrollment is provisioned as completed for
+  // Batch 08, and the certificate issues — no "student not found".
+  const ghost = await approve(byEmail['ghost@example.com']);
+  assert.equal(ghost.status, 200);
+  const ghostData = await ghost.json();
+  assert.equal(ghostData.certificate.certificateNumber, 'CB-2026-001');
+  assert.equal(ghostData.certificate.batch, 'BATCH-8');
+  assert.equal(ghostData.request.status, 'approved');
+  const ghostUser = await getSafeUserByEmail('ghost@example.com');
+  assert.ok(ghostUser, 'approval must create the student account');
+  assert.equal(ghostUser?.name, 'Ghost Person');
+  assert.equal(ghostData.certificate.studentId, ghostUser?.id);
+  const ghostEnrollments = await listEnrollments({ studentId: ghostUser!.id, courseId: 'course-3' });
+  assert.equal(ghostEnrollments.total, 1);
+  assert.equal(ghostEnrollments.items[0].isCompleted, true);
+  assert.equal(ghostEnrollments.items[0].batchId, 'batch-8');
+  assert.equal(ghostData.certificate.enrollmentId, ghostEnrollments.items[0].id);
+  // The issued certificate is verifiable by its token, and claimable
+  // by the same name + email — no login anywhere.
+  const verified = await getCertificateByToken(ghostData.certificate.verificationToken);
+  assert.equal(verified?.id, ghostData.certificate.id);
+  __setTestSession(null);
+  const claimed = await claimPost(claimBody('ghost@example.com', 'Ghost', 'Person'));
+  const claimedData = await claimed.json();
+  assert.equal(claimedData.status, 'found');
+  assert.equal(claimedData.verificationToken, ghostData.certificate.verificationToken);
+  // No enrollment: same provisioning, second certificate number.
+  __setTestSession(ADMIN);
+  const noEnroll = await approve(byEmail['noenroll@example.com']);
+  assert.equal(noEnroll.status, 200);
+  const noEnrollData = await noEnroll.json();
+  assert.equal(noEnrollData.certificate.certificateNumber, 'CB-2026-002');
+  assert.equal(noEnrollData.certificate.studentId, 'student-2');
+  assert.equal((await listCertificateRequests({ status: 'pending' })).total, 0);
+});
+
+test('approve: an enrollment that EXISTS but is not completed still fails — the request stays pending', async () => {
+  __setTestSession(null);
+  await requestPost(requestBody('notcomplete@example.com', 'Not', 'Complete'));
+  const { items } = await listCertificateRequests({ status: 'pending' });
+  assert.equal(items.length, 1);
+  __setTestSession(ADMIN);
+  const res = await approvePost(new NextRequest('http://localhost/api/admin/certificate-requests/x/approve', { method: 'POST' }), {
+    params: Promise.resolve({ id: items[0].id }),
+  });
+  assert.equal((await res.json()).error, 'Course is not completed yet');
+  // The request is still pending — nothing was half-issued.
+  assert.equal((await listCertificateRequests({ status: 'pending' })).total, 1);
   assert.equal((await listCertificateRequests({ status: 'approved' })).total, 0);
 });
 
