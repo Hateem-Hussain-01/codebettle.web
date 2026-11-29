@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Award, FolderKanban, GraduationCap } from 'lucide-react';
 import AuthSocialNav from './AuthSocialNav';
 
@@ -34,6 +34,16 @@ interface AuthShellProps {
  * cutting the animation short; the current query string (e.g.
  * ?redirect=...) is carried over.
  *
+ * NO BLEED (29 Nov 2026): the video's forms have no content in the
+ * curve zone, ours do (Back to Home link, gold button) — so the
+ * covered half fades to opacity-0 on desktop (150ms), and the curve
+ * reveals only empty card, never a clipped fragment. The half the
+ * panel covers is the one that is invisible; the incoming half fades
+ * in as the panel slides off it. NO BLINK: the panel's two copy
+ * blocks are both rendered, stacked, cross-fading by opacity — the
+ * panel never goes empty mid-slide (the old mode="wait" swap left a
+ * visible gap).
+ *
  * On small screens there is no room for two panels: only the active
  * form shows, with a compact banner above the card to switch modes.
  * The texture stays in the page background only — never inside the
@@ -60,6 +70,49 @@ function PanelBenefits() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** One side of the gold panel's copy. Both sides are always rendered,
+ * stacked on top of each other, cross-fading by opacity — the panel
+ * never goes empty mid-slide (the old AnimatePresence mode="wait" swap
+ * left a visible gap, which read as a blink). The inactive copy cannot
+ * be clicked or tabbed to. Text is unchanged from the pre-slider
+ * shell. */
+function PanelCopy({ mode, active, onSwitch }: { mode: AuthMode; active: boolean; onSwitch: (next: AuthMode) => void }) {
+  const copy =
+    mode === 'login'
+      ? {
+          heading: 'Welcome Back!',
+          text: 'Sign in to access your account and continue where you left off.',
+          button: 'SIGN UP',
+          next: 'register' as AuthMode,
+        }
+      : {
+          heading: 'Create Your Account!',
+          text: 'Join us today and explore all the features we have to offer.',
+          button: 'SIGN IN',
+          next: 'login' as AuthMode,
+        };
+  return (
+    <div
+      aria-hidden={!active || undefined}
+      className={`absolute inset-0 flex flex-col items-center justify-center px-8 text-center transition-opacity duration-300 ${
+        active ? 'opacity-100' : 'pointer-events-none opacity-0'
+      }`}
+    >
+      <h2 className="text-3xl font-black">{copy.heading}</h2>
+      <p className="mt-3 text-sm font-medium text-ink/75">{copy.text}</p>
+      <PanelBenefits />
+      <button
+        type="button"
+        tabIndex={active ? undefined : -1}
+        onClick={() => onSwitch(copy.next)}
+        className="mt-6 cursor-pointer rounded-full border-2 border-ink/80 px-8 py-2.5 text-sm font-bold tracking-widest text-ink transition-colors hover:bg-ink hover:text-primary"
+      >
+        {copy.button}
+      </button>
+    </div>
   );
 }
 
@@ -129,17 +182,21 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
       >
         <div className="relative overflow-hidden rounded-2xl border border-dark-border bg-dark-card shadow-2xl">
           <div className="grid md:grid-cols-2">
-            {/* Sign In form — left half. Hidden on mobile when register is active. */}
+            {/* Sign In form — left half. Hidden on mobile when register is active.
+                On desktop the covered half fades to opacity-0 (no bleed):
+                the panel's curve then reveals only empty card, never a
+                clipped fragment of the form behind it. */}
             <div
               aria-hidden={mode === 'register' || undefined}
               inert={mode === 'register' || undefined}
-              className={`flex flex-col justify-center p-4 sm:p-5 ${mode === 'register' ? 'hidden md:flex' : ''}`}
+              className={`flex flex-col justify-center p-4 sm:p-5 transition-opacity duration-150 ${mode === 'register' ? 'hidden md:flex' : ''} ${mode === 'login' ? 'opacity-100' : 'opacity-0'}`}
             >
               <Suspense fallback={<div className="text-center text-muted">Loading...</div>}>
                 {loginForm}
               </Suspense>
             </div>
             {/* Create Account form — right half. Hidden on mobile when login is active.
+                Same no-bleed fade as the left half (see above).
                 Wrapped in Suspense like the Sign In form: RegisterForm
                 reads ?redirect= via useSearchParams() (register-first
                 apply, Eman, 16 Nov 2026), and useSearchParams() must
@@ -148,7 +205,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             <div
               aria-hidden={mode === 'login' || undefined}
               inert={mode === 'login' || undefined}
-              className={`flex flex-col justify-center p-4 sm:p-5 ${mode === 'login' ? 'hidden md:flex' : ''}`}
+              className={`flex flex-col justify-center p-4 sm:p-5 transition-opacity duration-150 ${mode === 'login' ? 'hidden md:flex' : ''} ${mode === 'register' ? 'opacity-100' : 'opacity-0'}`}
             >
               <Suspense fallback={<div className="text-center text-muted">Loading...</div>}>
                 {registerForm}
@@ -181,48 +238,11 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             {/* Decorative soft circles for depth */}
             <div aria-hidden="true" className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
             <div aria-hidden="true" className="absolute -bottom-12 -left-8 h-44 w-44 rounded-full bg-ink/10 blur-2xl" />
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={mode}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25 }}
-                className="relative flex flex-col items-center"
-              >
-                {mode === 'login' ? (
-                  <>
-                    <h2 className="text-3xl font-black">Welcome Back!</h2>
-                    <p className="mt-3 text-sm font-medium text-ink/75">
-                      Sign in to access your account and continue where you left off.
-                    </p>
-                    <PanelBenefits />
-                    <button
-                      type="button"
-                      onClick={() => switchMode('register')}
-                      className="mt-6 cursor-pointer rounded-full border-2 border-ink/80 px-8 py-2.5 text-sm font-bold tracking-widest text-ink transition-colors hover:bg-ink hover:text-primary"
-                    >
-                      SIGN UP
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <h2 className="text-3xl font-black">Create Your Account!</h2>
-                    <p className="mt-3 text-sm font-medium text-ink/75">
-                      Join us today and explore all the features we have to offer.
-                    </p>
-                    <PanelBenefits />
-                    <button
-                      type="button"
-                      onClick={() => switchMode('login')}
-                      className="mt-6 cursor-pointer rounded-full border-2 border-ink/80 px-8 py-2.5 text-sm font-bold tracking-widest text-ink transition-colors hover:bg-ink hover:text-primary"
-                    >
-                      SIGN IN
-                    </button>
-                  </>
-                )}
-              </motion.div>
-            </AnimatePresence>
+            {/* Both copy blocks, cross-fading — the panel never goes
+                empty mid-slide, so the slide reads as one smooth
+                motion instead of a blink. */}
+            <PanelCopy mode="login" active={mode === 'login'} onSwitch={switchMode} />
+            <PanelCopy mode="register" active={mode === 'register'} onSwitch={switchMode} />
           </motion.div>
         </div>
       </motion.div>
