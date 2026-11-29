@@ -20,15 +20,19 @@ interface AuthShellProps {
  * sliding card (desktop) / single form + compact switch banner (mobile),
  * and the social navbar below the card.
  *
- * Sliding-panel behaviour (mirrors the reference video, in CodeBettle's
- * dark/gold theme instead of the video's purple): the card is split in
- * two — the Sign In form on the left, the Create Account form on the
- * right — and a gold overlay panel covers the inactive half. Switching
- * mode slides the overlay across the card (framer-motion, 0.6s) while
- * the form underneath is revealed. The URL is updated with
- * `router.replace` only after the slide finishes, so a refresh keeps
- * the right mode without cutting the animation short; the current query
- * string (e.g. ?redirect=...) is carried over.
+ * Sliding-panel behaviour (the reference video's slider, exact copy,
+ * in CodeBettle's dark/gold theme instead of the video's blue): the
+ * card is split in two — the Sign In form on the left, the Create
+ * Account form on the right — and a gold overlay panel covers the
+ * inactive half. The panel's INNER edge carries the video's big
+ * smooth curve (150px radius on both inner corners); when the panel
+ * slides across, the radius flips sides with it, so the curve is
+ * always on the edge facing the form. The slide runs 0.6s ease-in-out
+ * (the video's timing), with the x position and the corner radii
+ * animating together. The URL is updated with `router.replace` only
+ * after the slide finishes, so a refresh keeps the right mode without
+ * cutting the animation short; the current query string (e.g.
+ * ?redirect=...) is carried over.
  *
  * On small screens there is no room for two panels: only the active
  * form shows, with a compact banner above the card to switch modes.
@@ -156,13 +160,23 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
               The panel is a hardcoded gold gradient in BOTH themes, so
               everything on it uses --color-ink (stays near-black) and
               bright --color-primary on hover — never the theme-flipping
-              --color-dark / --color-primary-text tokens. */}
+              --color-dark / --color-primary-text tokens. overflow-hidden
+              clips the decorative circles to the panel's curved shape. */}
           <motion.div
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 hidden w-1/2 flex-col items-center justify-center bg-[linear-gradient(135deg,#FDE68A_0%,#F5C518_45%,#C9A000_100%)] px-8 text-center text-ink md:flex"
+            className="absolute inset-y-0 left-0 hidden w-1/2 flex-col items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#FDE68A_0%,#F5C518_45%,#C9A000_100%)] px-8 text-center text-ink md:flex"
             initial={false}
-            animate={{ x: mode === 'login' ? '100%' : '0%' }}
-            transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
+            animate={{
+              x: mode === 'login' ? '100%' : '0%',
+              // Video shape: big 150px curve on the inner edge, flipping
+              // sides with the slide (panel right -> curve on the left,
+              // panel left -> curve on the right).
+              borderTopLeftRadius: mode === 'login' ? 150 : 0,
+              borderBottomLeftRadius: mode === 'login' ? 150 : 0,
+              borderTopRightRadius: mode === 'login' ? 0 : 150,
+              borderBottomRightRadius: mode === 'login' ? 0 : 150,
+            }}
+            transition={{ duration: 0.6, ease: 'easeInOut' }}
           >
             {/* Decorative soft circles for depth */}
             <div aria-hidden="true" className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
