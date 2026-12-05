@@ -72,7 +72,7 @@ export default async function InstructorLayout({ children }: { children: React.R
           the banner (who is viewing + the way back). The session user
           is the teacher; session.viewAs names the viewing admin. */}
       {session.viewAs && <ViewAsBanner adminName={session.viewAs.adminName} adminBasePath={getAdminBasePath()} />}
-      <PortalLayout user={session} navItems={navItems} portalName="Instructor Portal" adminBasePath={getAdminBasePath()} hasTeamAccess={hasTeam} defaultCollapsed={defaultCollapsed}>
+      <PortalLayout user={session} navItems={navItems} portalName="Instructor Portal" adminBasePath={getAdminBasePath()} hasTeamAccess={hasTeam} isAmbassador={showAmbassadorNav} defaultCollapsed={defaultCollapsed}>
         {children}
       </PortalLayout>
     </>

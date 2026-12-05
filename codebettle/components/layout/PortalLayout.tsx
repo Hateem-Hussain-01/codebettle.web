@@ -46,6 +46,15 @@ interface PortalLayoutProps {
    */
   hasTeamAccess?: boolean;
   /**
+   * Approved ambassador (Eman, 5 Dec 2026 — smart login): the server
+   * layout passes true when the user holds an ACTIVE ambassador row,
+   * so the topbar switcher can offer the Ambassador Dashboard.
+   * Defaults to false — portals that do not check it simply never
+   * offer the switch. UI only: the ambassador page guard is the
+   * enforcement.
+   */
+  isAmbassador?: boolean;
+  /**
    * Hide the top-bar theme toggle (Eman, 15 Nov 2026): students change
    * the theme from Profile settings instead. Defaults to false — the
    * instructor and admin portals keep their top-bar toggle.
@@ -91,7 +100,7 @@ async function handleLogout() {
  * navItems; this layout only forwards them.
  */
 
-export default function PortalLayout({ user, navItems, children, portalName, adminBasePath = 'admin', hasTeamAccess = false, hideThemeToggle = false, defaultCollapsed = false }: PortalLayoutProps) {
+export default function PortalLayout({ user, navItems, children, portalName, adminBasePath = 'admin', hasTeamAccess = false, isAmbassador = false, hideThemeToggle = false, defaultCollapsed = false }: PortalLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Collapsed rail state (Eman, 18 Nov 2026): seeded from the cookie
   // the server layout read, so there is no first-paint flash for
@@ -159,7 +168,7 @@ export default function PortalLayout({ user, navItems, children, portalName, adm
   // user out. getPortalSwitch returns null unless the user holds the
   // OTHER portal's capability — a normal teacher/admin/student sees
   // no switch option at all.
-  const switchTarget = getPortalSwitch(user, pathname, adminBasePath, hasTeamAccess);
+  const switchTarget = getPortalSwitch(user, pathname, adminBasePath, hasTeamAccess, isAmbassador);
   // Bell/avatar stay in the CURRENT portal, not the user's primary
   // role: a teacher+admin whose primary role is 'instructor' but who
   // switched into the admin panel must get /admin/notifications, not

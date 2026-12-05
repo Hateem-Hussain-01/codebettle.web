@@ -27,6 +27,18 @@
  *   (see lib/rbac.ts), and a dual-role user reaches the other portals
  *   from either of them.
  *
+ * Ambassador Dashboard (Eman, 5 Dec 2026 — smart login): an approved
+ * ambassador (active Ambassador row) gets "Switch to Ambassador
+ * Dashboard" in every portal they can open except the admin portal
+ * (admins reach ambassadors through view-as). It sits below team in
+ * the priority order — admin > instructor > team > ambassador >
+ * student — and never points at the page the user is already on:
+ * on /student/ambassador itself the ambassador target is skipped,
+ * so a teacher+ambassador there is offered the Teacher Portal back.
+ * The ambassador check is a plain boolean passed in by the portal
+ * layout (the server layouts already look the row up for the nav
+ * item); it defaults to false, so existing callers keep working.
+ *
  * Team Portal (Eman, 16 Nov 2026): the same idea extends to the team
  * portal — a user with team access gets a switch option in every
  * portal they can open (admin / instructor / student / team), in the
@@ -52,7 +64,7 @@
 import { hasAdminCapability, hasTeacherCapability } from './rbac';
 import type { SessionUser } from './services/auth-service';
 
-export type PortalId = 'admin' | 'instructor' | 'student' | 'team';
+export type PortalId = 'admin' | 'instructor' | 'student' | 'team' | 'ambassador';
 
 export interface PortalSwitchTarget {
   /** Portal the link leads to. */
@@ -60,7 +72,7 @@ export interface PortalSwitchTarget {
   /** Dashboard of the target portal — the landing page after switching. */
   href: string;
   /** Exact button label shown in the topbar. */
-  label: 'Switch to Teacher Portal' | 'Switch to Admin Panel' | 'Switch to Student Portal' | 'Switch to Team Portal';
+  label: 'Switch to Teacher Portal' | 'Switch to Admin Panel' | 'Switch to Student Portal' | 'Switch to Team Portal' | 'Switch to Ambassador Dashboard';
 }
 
 const PORTAL_PREFIXES: Array<[string, PortalId]> = [
@@ -100,14 +112,21 @@ export function portalFromPathname(
  * passed in by the portal layout (which already checked it
  * server-side); it defaults to false so existing callers keep
  * working. Priority when several other portals are open to the user:
- * admin > instructor > team > student — the same order as the
- * post-login landing.
+ * admin > instructor > team > ambassador > student — the same order
+ * as the post-login landing, with the ambassador dashboard between
+ * team and student.
+ *
+ * Ambassador Dashboard (Eman, 5 Dec 2026 — smart login): `isAmbassador`
+ * is passed in the same way (the server layouts already look the row
+ * up for the nav item). On /student/ambassador itself the ambassador
+ * target is never offered — the user is already there.
  */
 export function getPortalSwitch(
   user: Pick<SessionUser, 'role' | 'isAdmin' | 'isTeacher' | 'viewAs'> | null | undefined,
   pathname: string | null | undefined,
   adminBasePath = 'admin',
   hasTeamAccess = false,
+  isAmbassador = false,
 ): PortalSwitchTarget | null {
   if (!user) return null;
   // View-as (17 Nov 2026): a viewing session gets no switch option —
@@ -117,6 +136,11 @@ export function getPortalSwitch(
   // would be offered the Admin Panel).
   if (user.viewAs) return null;
   const current = portalFromPathname(pathname, adminBasePath);
+  // The ambassador dashboard lives under /student/*, so the current
+  // portal reads 'student' there — but the ambassador target must
+  // never point at the page the user is already on.
+  const barePath = (pathname ?? '').split('?')[0].split('#')[0];
+  const onAmbassadorPage = barePath === '/student/ambassador';
   if (current === 'admin' && hasTeacherCapability(user)) {
     return { target: 'instructor', href: '/instructor/dashboard', label: 'Switch to Teacher Portal' };
   }
@@ -129,6 +153,9 @@ export function getPortalSwitch(
   if (current === 'instructor' && hasTeamAccess) {
     return { target: 'team', href: '/team/dashboard', label: 'Switch to Team Portal' };
   }
+  if (current === 'instructor' && isAmbassador && !onAmbassadorPage) {
+    return { target: 'ambassador', href: '/student/ambassador', label: 'Switch to Ambassador Dashboard' };
+  }
   if (current === 'student' && hasAdminCapability(user)) {
     return { target: 'admin', href: `/${adminBasePath}/dashboard`, label: 'Switch to Admin Panel' };
   }
@@ -138,11 +165,17 @@ export function getPortalSwitch(
   if (current === 'student' && hasTeamAccess) {
     return { target: 'team', href: '/team/dashboard', label: 'Switch to Team Portal' };
   }
+  if (current === 'student' && isAmbassador && !onAmbassadorPage) {
+    return { target: 'ambassador', href: '/student/ambassador', label: 'Switch to Ambassador Dashboard' };
+  }
   if (current === 'team' && hasAdminCapability(user)) {
     return { target: 'admin', href: `/${adminBasePath}/dashboard`, label: 'Switch to Admin Panel' };
   }
   if (current === 'team' && hasTeacherCapability(user)) {
     return { target: 'instructor', href: '/instructor/dashboard', label: 'Switch to Teacher Portal' };
+  }
+  if (current === 'team' && isAmbassador && !onAmbassadorPage) {
+    return { target: 'ambassador', href: '/student/ambassador', label: 'Switch to Ambassador Dashboard' };
   }
   if (current === 'team') {
     return { target: 'student', href: '/student/dashboard', label: 'Switch to Student Portal' };

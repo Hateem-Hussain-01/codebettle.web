@@ -245,7 +245,7 @@ test('mobile: the drawer is always expanded, has a close button, and auto-closes
 test('no loss: Sign Out, portal switcher, bell, UserMenu, BackButton and view-as all survive', () => {
   assert.match(sidebar, /Sign Out/);
   assert.match(sidebar, /onClick=\{onLogout\}/);
-  assert.match(portalLayout, /getPortalSwitch\(user, pathname, adminBasePath, hasTeamAccess\)/);
+  assert.match(portalLayout, /getPortalSwitch\(user, pathname, adminBasePath, hasTeamAccess, isAmbassador\)/);
   assert.match(portalLayout, /<NotificationBadge \/>/);
   assert.match(portalLayout, /<UserMenu/);
   assert.match(portalLayout, /<BackButton inline \/>/);
