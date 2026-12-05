@@ -34,7 +34,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             className={cn(
-              `w-full bg-dark-card border border-dark-border rounded-lg px-4 ${compact ? 'py-2' : 'py-2.5'} text-sm text-foreground placeholder-muted`,
+              `w-full bg-dark-card border border-dark-border rounded-lg px-4 ${compact ? 'py-1.5' : 'py-2.5'} text-sm text-foreground placeholder-muted`,
               'focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               icon ? 'pl-10' : '',

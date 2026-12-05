@@ -25,7 +25,7 @@ for (const file of ['components/auth/LoginForm.tsx', 'components/auth/RegisterFo
     assert.ok(src.includes('aria-label="Back to home"'), 'back link must be labelled for screen readers');
     assert.ok(src.includes('Back to Home'), 'back link must read "Back to Home" (desktop)');
     assert.ok(src.includes('absolute left-0 top-1'), 'back link must sit in the logo row, absolutely positioned');
-    assert.ok(src.includes('relative mb-4 text-center'), 'the header must be the positioning context');
+    assert.ok(src.includes('relative mb-3 text-center'), 'the header must be the positioning context');
     // Zero height cost: the link rides the existing logo row, it must
     // not add a line of its own — the auth pages fit one screen.
     assert.ok(!src.includes('Back to Home</h1>'), 'the back link must not become a heading');
