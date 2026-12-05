@@ -1,6 +1,6 @@
 /**
  * Ambassador flow — register-first apply, dashboard switcher,
- * login-form link (Eman, 16 Nov 2026).
+ * smart login (Eman, 5 Dec 2026).
  *
  * (1) /become-ambassador requires an account: logged-out visitors
  *     go to register, the API 401s without a session, 403s when the
@@ -13,9 +13,11 @@
  *     teacher-capable sessions, and the dashboard has a switcher
  *     (Student Portal always, Instructor Portal only with teacher
  *     capability).
- * (3) Login-form link: "Login as Ambassador" at the bottom of the
- *     login form — everywhere EXCEPT /ambassador/login itself (and
- *     the secret admin sign-in).
+ * (3) Smart login (Eman, 5 Dec 2026): the "Login as Ambassador"
+ *     link is gone — ambassadors sign in on the same form as
+ *     everyone else and switch to the Ambassador Dashboard from
+ *     inside. /ambassador/login stays as an entry point that
+ *     redirects to /student/ambassador after sign-in.
  * (4) Email link-up: an Ambassador row approved before the user
  *     registered (userId null — Areeba Imran) gets linked on
  *     register/login, and ensureAmbassadorForApplication + the
@@ -396,29 +398,23 @@ test('register-first: route guards are in place (401 / 403 / 409)', () => {
 });
 
 // ---------------------------------------------------------------------------
-// (3) Login-form ambassador link — wiring (source inspection)
+// (3) Smart login — no separate ambassador sign-in link (source inspection)
 // ---------------------------------------------------------------------------
 
-test('login link: LoginForm shows "Login as Ambassador" at the bottom, gated by prop and adminOnly', () => {
+test('login link: smart login has NO separate ambassador sign-in link in LoginForm', () => {
   const src = read('components/auth/LoginForm.tsx');
-  assert.ok(src.includes('href="/ambassador/login?redirect=/student/ambassador"'));
-  assert.ok(src.includes('Login as Ambassador'));
-  assert.ok(src.includes('showAmbassadorLink?: boolean'), 'conditional prop');
-  assert.ok(src.includes('showAmbassadorLink = true'), 'shown by default');
-  assert.ok(src.includes('showAmbassadorLink && !adminOnly'), 'hidden for the admin sign-in too');
-  // It is the LAST link block of the form (after the Sign up line).
-  // (Match on the href, not the label — the label also appears in
-  // the header comment above the component.)
-  const linkAt = src.indexOf('href="/ambassador/login?redirect=/student/ambassador"');
-  const signUpAt = src.indexOf('Don&apos;t have an account?');
-  assert.ok(linkAt > signUpAt, 'ambassador link comes after the Sign up line, at the end of the form');
+  assert.ok(!src.includes('href="/ambassador/login?redirect=/student/ambassador"'));
+  assert.ok(!src.includes('Login as Ambassador'));
+  assert.ok(!src.includes('showAmbassadorLink'));
+  assert.ok(!src.includes('/ambassador/login'));
 });
 
-test('login link: hidden on /ambassador/login itself, shown by default on /auth/login and /auth/register', () => {
-  assert.ok(read('app/ambassador/login/page.tsx').includes('<LoginForm showAmbassadorLink={false} />'));
+test('login link: /ambassador/login still renders the same smart form and redirects ambassadors', () => {
+  assert.ok(read('app/ambassador/login/page.tsx').includes('<LoginForm />'));
   assert.ok(read('app/auth/login/page.tsx').includes('<LoginForm />'));
   assert.ok(read('app/auth/register/page.tsx').includes('<LoginForm />'));
-  assert.ok(!read('app/auth/login/page.tsx').includes('showAmbassadorLink={false}'));
+  // The entry point still sends ambassadors to their dashboard.
+  assert.ok(read('app/ambassador/login/page.tsx').includes("redirect('/student/ambassador')"));
 });
 
 test('login link: RegisterForm honours ?redirect= so the register-first flow returns to the page', () => {

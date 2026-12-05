@@ -11,49 +11,41 @@ import toast from 'react-hot-toast';
 
 /**
  * Sign In form — the left half of the sliding auth card.
- * Posts to /api/auth with action 'login' and redirects to
- * /{role}/dashboard (or ?redirect=...). The Student | Instructor tabs
- * are REAL now: the selected tab is sent as requestedRole, and the
- * server rejects the sign-in (no session) when the account does not
- * hold that tab's capability — the server's instruction is then shown
- * inline under the tabs so the user sees which tab to switch to.
- * The Become an Instructor link is kept.
  *
- * `adminOnly` (secret admin sign-in page only): a single Admin tab,
- * no Student / Instructor tabs and no tab switching, and the form
- * sends requestedRole 'admin'. The server then only lets accounts
- * with admin capability through.
+ * Smart login (Eman, 5 Dec 2026): ONE sign-in page, no Student |
+ * Instructor tabs, no portal dropdown. The form posts to /api/auth
+ * with action 'login' and NO requestedRole — the server lands the
+ * user on their own portal by the account's capabilities (admin >
+ * teacher > team > student; an ambassador reaches the Ambassador
+ * Dashboard from the in-portal switcher). There is no wrong tab to
+ * pick, so there is no role-mismatch case on this page at all.
+ * Ambassadors sign in here too — the separate ambassador sign-in
+ * link is gone; the ambassador login page still exists as an entry
+ * point and redirects to the ambassador dashboard after sign-in via
+ * ?redirect=. The Become an Instructor link is kept (shown to
+ * everyone now).
  *
- * `showAmbassadorLink` (Eman, 16 Nov 2026): a "Login as Ambassador"
- * link at the very bottom of the form, to /ambassador/login. Shown
- * by default — EXCEPT on the ambassador login page itself (it would
- * link to itself; that page passes false) and on the secret admin
- * sign-in (adminOnly). The footer link and the /become-ambassador
- * link are the other two surfaces; this is the third.
+ * `adminOnly` (secret admin sign-in page only): the form sends
+ * requestedRole 'admin' and the server only lets accounts with admin
+ * capability through. A static "Admin" label marks the page — it is
+ * not a tab and cannot be switched. The admin portal is never
+ * offered on the public page.
  */
 export default function LoginForm({
   adminOnly = false,
-  showAmbassadorLink = true,
 }: {
   adminOnly?: boolean;
-  showAmbassadorLink?: boolean;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [role, setRole] = useState<'student' | 'instructor' | 'admin'>(adminOnly ? 'admin' : 'student');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  // The server's role-mismatch instruction (403). Shown inline, not as
-  // a toast, so it stays visible while the user looks at the tabs.
-  // Cleared as soon as the user switches tabs — switching is the fix.
+  // The server's role-mismatch instruction (403). Only the secret
+  // admin sign-in can produce one now (a non-admin on the Admin
+  // portal); shown inline, not as a toast, so it stays visible.
   const [roleMismatch, setRoleMismatch] = useState<string | null>(null);
-
-  const switchTab = (next: 'student' | 'instructor') => {
-    setRole(next);
-    setRoleMismatch(null);
-  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,13 +55,17 @@ export default function LoginForm({
       const res = await fetch('/api/auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'login', email, password, requestedRole: role }),
+        body: JSON.stringify(
+          adminOnly
+            ? { action: 'login', email, password, requestedRole: 'admin' }
+            : { action: 'login', email, password },
+        ),
       });
       const data = await res.json();
       if (!res.ok) {
-        // 403 = role mismatch: the instruction goes inline under the
-        // tabs (no toast, so it is not shown twice). Every other
-        // error keeps the toast, as before.
+        // 403 = role mismatch on the secret admin sign-in: the
+        // instruction goes inline under the form (no toast, so it is
+        // not shown twice). Every other error keeps the toast.
         if (res.status === 403) { setRoleMismatch(data.error); return; }
         toast.error(data.error);
         return;
@@ -104,37 +100,11 @@ export default function LoginForm({
         <p className="mt-1 text-sm text-muted">Sign in to continue your learning journey</p>
       </div>
 
-      {adminOnly ? (
-        <div role="tablist" aria-label="Sign in as" className="mb-3 rounded-lg border border-dark-border bg-background p-1">
-          <button
-            type="button"
-            role="tab"
-            aria-selected
-            className="w-full cursor-default rounded-md bg-primary px-3 py-2 text-sm font-semibold text-ink"
-          >
+      {adminOnly && (
+        <div className="mb-3 rounded-lg border border-dark-border bg-background p-1">
+          <p className="w-full rounded-md bg-primary px-3 py-2 text-center text-sm font-semibold text-ink">
             Admin
-          </button>
-        </div>
-      ) : (
-        <div role="tablist" aria-label="Sign in as" className="mb-3 grid grid-cols-2 gap-1 rounded-lg border border-dark-border bg-background p-1">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={role === 'student'}
-            onClick={() => switchTab('student')}
-            className={`cursor-pointer rounded-md px-3 py-2 text-sm font-semibold transition-colors ${role === 'student' ? 'bg-primary text-ink' : 'text-muted hover:text-foreground'}`}
-          >
-            Student
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={role === 'instructor'}
-            onClick={() => switchTab('instructor')}
-            className={`cursor-pointer rounded-md px-3 py-2 text-sm font-semibold transition-colors ${role === 'instructor' ? 'bg-primary text-ink' : 'text-muted hover:text-foreground'}`}
-          >
-            Instructor
-          </button>
+          </p>
         </div>
       )}
 
@@ -179,12 +149,10 @@ export default function LoginForm({
         <Button type="submit" fullWidth size="lg" loading={loading}>Sign In</Button>
       </form>
 
-      {role === 'instructor' && (
-        <p className="mt-3 text-center text-sm text-muted">
-          Want to teach?{' '}
-          <Link href="/become-instructor" className="font-medium text-primary-text hover:underline">Become an Instructor</Link>
-        </p>
-      )}
+      <p className="mt-3 text-center text-sm text-muted">
+        Want to teach?{' '}
+        <Link href="/become-instructor" className="font-medium text-primary-text hover:underline">Become an Instructor</Link>
+      </p>
 
       <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted">
         <ShieldCheck className="h-3.5 w-3.5 text-primary-text" />
@@ -204,15 +172,6 @@ export default function LoginForm({
           Sign up
         </Link>
       </p>
-
-      {showAmbassadorLink && !adminOnly && (
-        <p className="mt-3 text-center text-sm text-muted">
-          Are you an ambassador?{' '}
-          <Link href="/ambassador/login?redirect=/student/ambassador" className="font-medium text-primary-text hover:underline">
-            Login as Ambassador
-          </Link>
-        </p>
-      )}
     </div>
   );
 }

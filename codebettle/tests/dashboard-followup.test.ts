@@ -454,6 +454,21 @@ const FOLLOWUP_ALLOWLIST = [
   // This branch touches AuthShell (an allowlisted file), so every
   // file it changes is listed here, same pattern as PR #79/#81.
   'codebettle/tests/auth-slider-video-shape.test.ts',
+  // Smart login (Eman, 5 Dec 2026): one sign-in page, no Student |
+  // Instructor tabs, no portal dropdown — the account's own role
+  // decides the landing, and the in-portal switcher (extended with
+  // the Ambassador Dashboard) moves between held portals. This
+  // branch touches LoginForm + the auth route + PortalLayout (all
+  // allowlisted files), so every file it changes is listed here,
+  // same pattern as PR #79/#81.
+  'codebettle/lib/portal-switch.ts',
+  'codebettle/app/student/layout.tsx',
+  'codebettle/app/instructor/layout.tsx',
+  'codebettle/app/ambassador/login/page.tsx',
+  'codebettle/tests/login-role-guard.test.ts',
+  'codebettle/tests/portal-switch.test.ts',
+  'codebettle/tests/smart-login.test.ts',
+  'codebettle/tests/ambassador-flow-register-switcher.test.ts',
 ];
 
 function changedFiles(): string[] {

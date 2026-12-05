@@ -60,8 +60,9 @@ export default async function AmbassadorLoginPage() {
       </>
     );
   }
-  // The ambassador link is hidden here on purpose: this IS the
-  // ambassador login page, so the link would point at itself
-  // (LoginForm's showAmbassadorLink prop, default shown elsewhere).
-  return <AuthShell initialMode="login" loginForm={<LoginForm showAmbassadorLink={false} />} registerForm={<RegisterForm />} />;
+  // Smart login (Eman, 5 Dec 2026): the form is the same one as
+  // /auth/login — no tabs, no separate ambassador sign-in. After
+  // sign-in the `?redirect=` param sends ambassadors to
+  // /student/ambassador.
+  return <AuthShell initialMode="login" loginForm={<LoginForm />} registerForm={<RegisterForm />} />;
 }

@@ -6,6 +6,7 @@ import { hasTeacherCapability } from '@/lib/rbac';
 import { getAdminBasePath } from '@/lib/admin-url';
 import { countUnsubmittedVisibleAssignments } from '@/lib/db/assignments';
 import { getAmbassadorByUserId } from '@/lib/db/ambassadors';
+import { hasTeamAccess } from '@/lib/db/team';
 import PortalLayout from '@/components/layout/PortalLayout';
 import ViewAsBanner from '@/components/layout/ViewAsBanner';
 import TeacherMessagePopup from '@/components/notifications/TeacherMessagePopup';
@@ -114,6 +115,18 @@ export default async function StudentLayout({ children }: { children: React.Reac
     ? [...navItems, { href: '/student/ambassador', label: 'Ambassador', icon: <Users className="w-5 h-5" /> }]
     : navItems;
 
+  // Portal switcher (Eman, 5 Dec 2026 — smart login): a team member
+  // whose primary role is student lands on the team portal, but when
+  // they come here to take a course the topbar must still offer the
+  // way back to the team portal. Fail-safe: a missing team table
+  // reads as no access — the switcher must never break the sidebar.
+  let hasTeam = false;
+  try {
+    hasTeam = await hasTeamAccess(session);
+  } catch {
+    hasTeam = false;
+  }
+
   // Ambassador view-as shows ONLY the Ambassador nav item: the
   // viewing scope is the dashboard alone, and the other items would
   // only bounce back here. Real students keep the full nav.
@@ -137,7 +150,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
       {/* Theme toggle lives in Profile settings for students (Eman,
           15 Nov 2026) — the top-bar toggle is hidden in this portal
           only; instructor/admin portals keep theirs. */}
-      <PortalLayout user={session} navItems={navItemsForRender} portalName="Student Portal" adminBasePath={getAdminBasePath()} hideThemeToggle defaultCollapsed={defaultCollapsed}>
+      <PortalLayout user={session} navItems={navItemsForRender} portalName="Student Portal" adminBasePath={getAdminBasePath()} hasTeamAccess={hasTeam} isAmbassador={showAmbassadorNav} hideThemeToggle defaultCollapsed={defaultCollapsed}>
         {children}
       </PortalLayout>
       {/* Phase 3, Worker C: "Message from Your Teacher" popup. It shows

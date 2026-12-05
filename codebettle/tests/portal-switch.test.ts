@@ -126,6 +126,53 @@ test('switcher: pure student sees NO switch option anywhere', () => {
   assert.equal(getPortalSwitch(undefined, '/instructor/dashboard'), null);
 });
 
+// ---------------------------------------------------------------------------
+// Ambassador Dashboard (Eman, 5 Dec 2026 — smart login)
+// ---------------------------------------------------------------------------
+
+const studentAmbassador = { ...studentOnly, id: 's-amb' };
+const teacherAmbassador = { ...teacherOnly, id: 't-amb' };
+
+test('switcher: approved ambassador in the student portal is offered the Ambassador Dashboard', () => {
+  const target = getPortalSwitch(studentAmbassador, '/student/dashboard', 'admin', false, true);
+  assert.ok(target);
+  assert.equal(target.label, 'Switch to Ambassador Dashboard');
+  assert.equal(target.href, '/student/ambassador');
+  assert.equal(target.target, 'ambassador');
+});
+
+test('switcher: teacher+ambassador in the instructor portal is offered the Ambassador Dashboard', () => {
+  const target = getPortalSwitch(teacherAmbassador, '/instructor/dashboard', 'admin', false, true);
+  assert.ok(target);
+  assert.equal(target.label, 'Switch to Ambassador Dashboard');
+  assert.equal(target.href, '/student/ambassador');
+});
+
+test('switcher: on /student/ambassador itself the ambassador target is never offered', () => {
+  // A student+ambassador already on the page sees nothing (no
+  // self-pointing switch).
+  assert.equal(getPortalSwitch(studentAmbassador, '/student/ambassador', 'admin', false, true), null);
+  // A teacher+ambassador there is offered the way back to the
+  // Teacher Portal instead.
+  assert.equal(getPortalSwitch(teacherAmbassador, '/student/ambassador', 'admin', false, true)?.label, 'Switch to Teacher Portal');
+});
+
+test('switcher: priority — teacher beats ambassador, team beats ambassador, ambassador beats the student fallback', () => {
+  // Teacher capability outranks the ambassador dashboard.
+  assert.equal(getPortalSwitch(teacherAmbassador, '/student/dashboard', 'admin', false, true)?.label, 'Switch to Teacher Portal');
+  // Team access outranks the ambassador dashboard in the student portal.
+  assert.equal(getPortalSwitch(studentAmbassador, '/student/dashboard', 'admin', true, true)?.label, 'Switch to Team Portal');
+  // Inside the team portal itself there is no "switch to team" to
+  // offer — the ambassador dashboard outranks the plain student fallback.
+  assert.equal(getPortalSwitch(studentAmbassador, '/team/dashboard', 'admin', true, true)?.label, 'Switch to Ambassador Dashboard');
+  assert.equal(getPortalSwitch(studentAmbassador, '/team/dashboard', 'admin', false, true)?.label, 'Switch to Ambassador Dashboard');
+});
+
+test('switcher: ambassador flag off means no ambassador switch, even for a dual-role user', () => {
+  assert.equal(getPortalSwitch(studentAmbassador, '/student/dashboard'), null);
+  assert.equal(getPortalSwitch(teacherAmbassador, '/instructor/dashboard'), null);
+});
+
 test('switcher: legacy primary roles alone confer no switch (no flag, no second portal)', () => {
   // role 'admin' with no explicit flags: admin capability via legacy
   // fallback, but no teacher capability — so no way over.
@@ -256,7 +303,10 @@ test('wiring: PortalLayout renders the switch as a <Link> from getPortalSwitch, 
   const src = read('components/layout/PortalLayout.tsx');
   // Team Portal (Eman, 16 Nov 2026): the layout passes the server-checked
   // team access as the 4th argument, so team members get a switch option.
-  assert.match(src, /getPortalSwitch\(user, pathname, adminBasePath, hasTeamAccess\)/);
+  // Ambassador Dashboard (Eman, 5 Dec 2026 — smart login): the 5th
+  // argument is the server-checked ambassador flag, so approved
+  // ambassadors get a switch option to /student/ambassador.
+  assert.match(src, /getPortalSwitch\(user, pathname, adminBasePath, hasTeamAccess, isAmbassador\)/);
   assert.match(src, /href=\{switchTarget\.href\}/);
   assert.match(src, /aria-label=\{switchTarget\.label\}/);
   // The switch link sits in the topbar <header>, next to the bell —
@@ -271,6 +321,7 @@ test('wiring: PortalLayout renders the switch as a <Link> from getPortalSwitch, 
   assert.ok(helper.includes('Switch to Admin Panel'));
   assert.ok(helper.includes('Switch to Student Portal'));
   assert.ok(helper.includes('Switch to Team Portal'));
+  assert.ok(helper.includes('Switch to Ambassador Dashboard'));
 });
 
 test('wiring: bell and avatar follow the CURRENT portal, not the primary role', () => {

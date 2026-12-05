@@ -12,11 +12,11 @@ const suffix = () => `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 const PASSWORD = 'TestPass123';
 
 const STUDENT_MSG =
-  'This account is registered as a Student. Please switch to the Student tab to sign in.';
+  'This account is registered as a Student. Please sign in on the main sign-in page.';
 const INSTRUCTOR_MSG =
-  'This account is registered as an Instructor. Please switch to the Instructor tab to sign in.';
+  'This account is registered as an Instructor. Please sign in on the main sign-in page.';
 const ADMIN_MSG =
-  'This sign-in is for admins only. Please use the Student or Instructor sign-in instead.';
+  'This sign-in is for admins only. Please use the main sign-in page instead.';
 
 test.beforeEach(() => {
   __setDbClient(createFakeDb().asClient());
@@ -177,15 +177,24 @@ test('unknown email with the Instructor tab still returns the generic error (no 
   assert.equal(res.body.error, 'Invalid email or password');
 });
 
-test('requestedRole omitted is treated as the Student tab (a crafted request cannot bypass the guard)', async () => {
+test('smart login: requestedRole omitted signs in by the account\'s own role — no tab to mismatch', async () => {
+  // Smart login (Eman, 5 Dec 2026): the public form sends no role,
+  // so there is no guard to trip — the landing follows the account.
   const student = await makeUser('omitted-student', 'student');
   const s = await attemptLogin(student, PASSWORD);
   assert.equal(s.status, 200);
+  assert.equal(s.body.dashboardUrl, '/student/dashboard');
 
   const instructor = await makeUser('omitted-instructor', 'instructor', { isTeacher: true });
   const i = await attemptLogin(instructor, PASSWORD);
-  assert.equal(i.status, 403);
-  assert.equal(i.body.error, INSTRUCTOR_MSG);
+  assert.equal(i.status, 200);
+  assert.equal(i.body.dashboardUrl, '/instructor/dashboard');
+
+  const admin = await makeUser('omitted-admin', 'admin', { isAdmin: true });
+  const a = await attemptLogin(admin, PASSWORD);
+  assert.equal(a.status, 200);
+  // No ADMIN_BASE_PATH in the test env, so the default 'admin' base is used.
+  assert.equal(a.body.dashboardUrl, '/admin/dashboard');
 });
 
 test('legacy rows (role without the flag) still work via the transitional fallback', async () => {

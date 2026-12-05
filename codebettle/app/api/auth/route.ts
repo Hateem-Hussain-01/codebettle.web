@@ -72,29 +72,29 @@ const loginSchema = z.object({
   action: z.literal('login'),
   email: z.string().min(1),
   password: z.string().min(1),
-  // The tab the sign-in page had selected. Sent by LoginForm;
-  // 'admin' comes from the secret admin sign-in page (its single
-  // Admin tab). Optional so older callers keep working. Absent = the
-  // default tab ('student') — a crafted request that omits it is
-  // treated as a Student-tab sign-in and CANNOT bypass the guard.
+  // Smart login (Eman, 5 Dec 2026): the public sign-in page sends NO
+  // role — the account's own capabilities decide the landing (see
+  // landingDashboardUrl below). Only the secret admin sign-in page
+  // sends a role ('admin'), and the guard below still applies to an
+  // explicitly requested portal. Optional so older callers keep
+  // working.
   requestedRole: z.enum(['student', 'instructor', 'admin']).optional(),
 });
 
 /**
- * Role-mismatch messages, keyed by the tab the caller asked for. For
- * the Student | Instructor tabs the account's actual role is always
- * the other one in a mismatch (a student has no teacher capability,
- * an instructor has no student capability), so the instruction is
- * always accurate. For the Admin tab the account is a student or an
- * instructor, so the message is generic on purpose.
+ * Role-mismatch messages, keyed by the portal the caller explicitly
+ * requested. Only a crafted request (or the secret admin sign-in
+ * page) ever requests a portal now — the public form sends none, so
+ * a normal user never sees these. The wording names no tabs: there
+ * is one sign-in page, and the account's own role decides the portal.
  */
 const ROLE_MISMATCH_MESSAGES: Record<LoginPortal, string> = {
   student:
-    'This account is registered as an Instructor. Please switch to the Instructor tab to sign in.',
+    'This account is registered as an Instructor. Please sign in on the main sign-in page.',
   instructor:
-    'This account is registered as a Student. Please switch to the Student tab to sign in.',
+    'This account is registered as a Student. Please sign in on the main sign-in page.',
   admin:
-    'This sign-in is for admins only. Please use the Student or Instructor sign-in instead.',
+    'This sign-in is for admins only. Please use the main sign-in page instead.',
 };
 
 const registerSchema = z.object({
@@ -141,7 +141,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email and password are required' }, { status: 400 });
     }
     const { email, password, requestedRole } = parsed.data;
-    const portal: LoginPortal = requestedRole ?? 'student';
     // Trusted IP (HIGH-A3 / U-2): x-real-ip first, else the LAST
     // X-Forwarded-For hop — the first entry is client-forged. The
     // same value is recorded on the login event and the session.
@@ -192,12 +191,15 @@ export async function POST(request: NextRequest) {
       });
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
-    // Role-mismatch guard — ONLY after the password is verified, so a
-    // wrong password still returns the generic error above and the
-    // message cannot be used to enumerate accounts. On mismatch NO
-    // session is created: the account stays signed out and the caller
-    // is told which tab to use instead.
-    if (!matchesLoginPortal(user, portal)) {
+    // Role-mismatch guard — ONLY when a portal was explicitly
+    // requested (today: only the secret admin sign-in page sends
+    // 'admin'), and ONLY after the password is verified, so a wrong
+    // password still returns the generic error above and the message
+    // cannot be used to enumerate accounts. On mismatch NO session
+    // is created. A smart login (no requestedRole) never mismatches:
+    // there is no tab to be wrong about — the landing below follows
+    // the account's own capabilities.
+    if (requestedRole !== undefined && !matchesLoginPortal(user, requestedRole)) {
       await safeRecordLoginEvent({
         email,
         userId: user.id,
@@ -206,7 +208,7 @@ export async function POST(request: NextRequest) {
         userAgent: request.headers.get('user-agent') ?? undefined,
       });
       return NextResponse.json(
-        { error: ROLE_MISMATCH_MESSAGES[portal] },
+        { error: ROLE_MISMATCH_MESSAGES[requestedRole] },
         { status: 403 }
       );
     }
