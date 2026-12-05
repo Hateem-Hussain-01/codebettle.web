@@ -85,7 +85,7 @@ export default function LoginForm({
 
   return (
     <div>
-      <div className="relative mb-4 text-center">
+      <div className="relative mb-3 text-center">
         <Link
           href="/"
           aria-label="Back to home"
@@ -96,8 +96,8 @@ export default function LoginForm({
           <span className="sm:hidden">Home</span>
         </Link>
         <Link href="/" className="gradient-text text-xl sm:text-2xl font-black">CodeBettle</Link>
-        <h1 className="mt-2 text-lg sm:text-xl font-bold text-foreground">Welcome Back</h1>
-        <p className="mt-1 text-sm text-muted">Sign in to continue your learning journey</p>
+        <h1 className="mt-1 text-lg sm:text-xl font-bold text-foreground">Welcome Back</h1>
+        <p className="mt-0.5 text-sm text-muted">Sign in to continue your learning journey</p>
       </div>
 
       {adminOnly && (
@@ -115,7 +115,7 @@ export default function LoginForm({
         </div>
       )}
 
-      <form onSubmit={handleLogin} className="space-y-2">
+      <form onSubmit={handleLogin} className="space-y-1.5">
         <Input
           compact
           label="Email Address"
@@ -139,7 +139,7 @@ export default function LoginForm({
             icon={<Lock className="h-4 w-4" />}
             required
           />
-          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-8 cursor-pointer text-muted hover:text-foreground">
+          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-7 cursor-pointer text-muted hover:text-foreground">
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>

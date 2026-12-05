@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, Eye, EyeOff, Lock, Mail, MailCheck, Phone, User } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Eye, EyeOff, Lock, Mail, MailCheck, Phone, User } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import { getSafeRedirect } from '@/lib/security';
@@ -43,6 +43,10 @@ export default function RegisterForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [verificationSent, setVerificationSent] = useState(false);
   const [continueTarget, setContinueTarget] = useState('/student/dashboard');
+  // Register fit (Eman, 5 Dec 2026): the optional referral field hides
+  // behind a toggle, collapsed by default, so the page fits without
+  // scrolling on 1366x768 laptops.
+  const [showReferral, setShowReferral] = useState(false);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -108,7 +112,7 @@ export default function RegisterForm() {
 
   return (
     <div>
-      <div className="relative mb-4 text-center">
+      <div className="relative mb-3 text-center">
         <Link
           href="/"
           aria-label="Back to home"
@@ -119,8 +123,8 @@ export default function RegisterForm() {
           <span className="sm:hidden">Home</span>
         </Link>
         <Link href="/" className="gradient-text text-xl sm:text-2xl font-black">CodeBettle</Link>
-        <h1 className="mt-2 text-lg sm:text-xl font-bold text-foreground">Create Your Account</h1>
-        <p className="mt-1 text-sm text-muted">Start your coding journey today</p>
+        <h1 className="mt-1 text-lg sm:text-xl font-bold text-foreground">Create Your Account</h1>
+        <p className="mt-0.5 text-sm text-muted">Start your coding journey today</p>
       </div>
 
       {verificationSent ? (
@@ -151,7 +155,7 @@ export default function RegisterForm() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleRegister} className="space-y-2">
+        <form onSubmit={handleRegister} className="space-y-1.5">
           <Input compact label="Full Name" placeholder="Your full name" value={form.name} onChange={set('name')} icon={<User className="h-4 w-4" />} error={errors.name} required />
           <Input compact label="Email Address" type="email" placeholder="you@example.com" value={form.email} onChange={set('email')} icon={<Mail className="h-4 w-4" />} error={errors.email} required />
           <Input compact label="Phone Number" type="tel" placeholder="+92 300 0000000" value={form.phone} onChange={set('phone')} icon={<Phone className="h-4 w-4" />} />
@@ -167,14 +171,31 @@ export default function RegisterForm() {
               error={errors.password}
               required
             />
-            <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-8 cursor-pointer text-muted hover:text-foreground">
+            <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-7 cursor-pointer text-muted hover:text-foreground">
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
           <Input compact label="Confirm Password" type="password" placeholder="Repeat your password" value={form.confirmPassword} onChange={set('confirmPassword')} icon={<Lock className="h-4 w-4" />} error={errors.confirmPassword} required />
           <div>
-            <Input compact label="Referral code (optional)" placeholder="e.g. U5W5GK" value={form.referralCode} onChange={set('referralCode')} icon={<User className="h-4 w-4" />} error={errors.referralCode} />
-            <p className="text-muted text-xs mt-1">Have a code from a CodeBettle ambassador? Enter it here — you get Rs 200 off your first course, and they earn credits for bringing you in.</p>
+            <button
+              type="button"
+              aria-expanded={showReferral}
+              onClick={() => setShowReferral(v => !v)}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-primary-text hover:underline"
+            >
+              Have a referral code?
+              <ChevronDown className={`h-4 w-4 transition-transform ${showReferral ? 'rotate-180' : ''}`} />
+            </button>
+            {(showReferral || errors.referralCode) && (
+              <>
+                <div className="mt-2">
+                  <Input compact label="Referral code (optional)" placeholder="e.g. U5W5GK" value={form.referralCode} onChange={set('referralCode')} icon={<User className="h-4 w-4" />} error={errors.referralCode} />
+                </div>
+                {!errors.referralCode && (
+                  <p className="text-muted text-xs mt-1">Have a code from a CodeBettle ambassador? Enter it here — you get Rs 200 off your first course, and they earn credits for bringing you in.</p>
+                )}
+              </>
+            )}
           </div>
           <Button type="submit" fullWidth size="lg" loading={loading}>Create Account</Button>
         </form>

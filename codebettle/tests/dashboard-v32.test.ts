@@ -376,6 +376,13 @@ const V32_ALLOWLIST = [
   'codebettle/tests/portal-switch.test.ts',
   'codebettle/tests/smart-login.test.ts',
   'codebettle/tests/ambassador-flow-register-switcher.test.ts',
+  // Register page fits without scrolling (Eman, 5 Dec 2026): the
+  // sign-up card overflowed on 1366x768 laptops — the referral field
+  // is collapsed behind a toggle by default and shell/form spacing
+  // is tightened. This branch touches AuthShell + the auth forms
+  // (allowlisted files), so every file it changes is listed here,
+  // same pattern as PR #79/#81.
+  'codebettle/tests/auth-pages-fit.test.ts',
 ];
 
 function changedFiles(): string[] {

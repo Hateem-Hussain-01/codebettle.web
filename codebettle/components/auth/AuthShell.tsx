@@ -140,7 +140,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
   );
 
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 py-2 sm:py-3">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 py-2">
       {/* Page background: code-based grid texture (visible but subtle) + dark veil + gold glow.
           The texture never enters the cards. Lines raised from 4.5% to 12%
           and the layer from 40% to 70% opacity — the old values were so
@@ -189,7 +189,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             <div
               aria-hidden={mode === 'register' || undefined}
               inert={mode === 'register' || undefined}
-              className={`flex flex-col justify-center p-4 sm:p-5 transition-opacity duration-150 ${mode === 'register' ? 'hidden md:flex' : ''} ${mode === 'login' ? 'opacity-100' : 'opacity-0'}`}
+              className={`flex flex-col justify-center p-4 transition-opacity duration-150 ${mode === 'register' ? 'hidden md:flex' : ''} ${mode === 'login' ? 'opacity-100' : 'opacity-0'}`}
             >
               <Suspense fallback={<div className="text-center text-muted">Loading...</div>}>
                 {loginForm}
@@ -205,7 +205,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             <div
               aria-hidden={mode === 'login' || undefined}
               inert={mode === 'login' || undefined}
-              className={`flex flex-col justify-center p-4 sm:p-5 transition-opacity duration-150 ${mode === 'login' ? 'hidden md:flex' : ''} ${mode === 'register' ? 'opacity-100' : 'opacity-0'}`}
+              className={`flex flex-col justify-center p-4 transition-opacity duration-150 ${mode === 'login' ? 'hidden md:flex' : ''} ${mode === 'register' ? 'opacity-100' : 'opacity-0'}`}
             >
               <Suspense fallback={<div className="text-center text-muted">Loading...</div>}>
                 {registerForm}
@@ -248,7 +248,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
       </motion.div>
 
       {/* Social navbar — below the card, outside it. */}
-      <div className="relative z-10 mt-3">
+      <div className="relative z-10 mt-2">
         <AuthSocialNav />
       </div>
     </div>
