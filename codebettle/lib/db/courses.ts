@@ -279,6 +279,16 @@ export async function getCourseBySlug(slug: string): Promise<Course | null> {
   return mapCourseRow(row, row.modules);
 }
 
+/**
+ * Resolve a course by the public URL value: slug first, then id.
+ * The public course API has ONE dynamic segment ([slug]) — the value in
+ * the URL may be a slug (course pages) or a course id (older callers of
+ * /api/courses/[id]/batches). Slug wins when both would match.
+ */
+export async function getCourseBySlugOrId(value: string): Promise<Course | null> {
+  return (await getCourseBySlug(value)) ?? (await getCourseById(value));
+}
+
 async function listWithCurriculum(
   base: ReturnType<typeof getDb>['orm']['public']['Course'],
   params: { limit: number; offset: number },
