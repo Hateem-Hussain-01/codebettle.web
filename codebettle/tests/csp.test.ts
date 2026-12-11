@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
-import { buildCspHeader, generateNonce } from '../lib/security';
+import { buildCspHeader, generateNonce, isHttpsRequest } from '../lib/security';
 import { proxy } from '../proxy';
 
 /**
@@ -43,7 +43,26 @@ test('the header locks down the rest: no objects, no framing, self-only forms', 
   assert.ok(csp.includes("base-uri 'self'"), csp);
   assert.ok(csp.includes("form-action 'self'"), csp);
   assert.ok(csp.includes("frame-ancestors 'none'"), csp);
-  assert.ok(csp.includes('upgrade-insecure-requests'), csp);
+  // upgrade-insecure-requests is HTTPS-only (Oracle plain-HTTP
+  // rendering, 11 Dec 2026): the default header must NOT carry it —
+  // on plain HTTP it makes browsers upgrade CSS/JS/images to HTTPS,
+  // which fails against a plaintext port.
+  assert.equal(csp.includes('upgrade-insecure-requests'), false, csp);
+});
+
+test('upgrade-insecure-requests is sent only when opted in (HTTPS requests)', () => {
+  assert.equal(buildCspHeader('n').includes('upgrade-insecure-requests'), false);
+  assert.equal(
+    buildCspHeader('n', false, { upgradeInsecureRequests: false }).includes('upgrade-insecure-requests'),
+    false,
+  );
+  assert.ok(
+    buildCspHeader('n', false, { upgradeInsecureRequests: true }).includes('upgrade-insecure-requests'),
+  );
+  // The opt-in composes with the framing exemption.
+  const embed = buildCspHeader('n', false, { allowFraming: true, upgradeInsecureRequests: true });
+  assert.ok(embed.includes('upgrade-insecure-requests'));
+  assert.match(embed, /frame-ancestors \*/);
 });
 
 test('generateNonce is unpredictable and unique per call', () => {
@@ -78,4 +97,65 @@ test('proxy: the portal gate still works — no cookie redirects, cookie passes 
   );
   assert.equal(authed.status, 200);
   assert.ok(nonceOf(authed.headers.get('Content-Security-Policy')), 'authed response carries CSP');
+});
+
+// ---------------------------------------------------------------------------
+// isHttpsRequest — decides whether the CSP may carry
+// upgrade-insecure-requests (HTTPS-only, Oracle plain-HTTP fix).
+// ---------------------------------------------------------------------------
+
+function httpsReq(url: string, forwardedProto?: string | null) {
+  return {
+    url,
+    headers: {
+      get: (name: string) => {
+        if (name === 'x-forwarded-proto') return forwardedProto ?? null;
+        return null;
+      },
+    },
+  };
+}
+
+test('isHttpsRequest: x-forwarded-proto https wins, http loses, first of a list wins', () => {
+  assert.equal(isHttpsRequest(httpsReq('http://localhost/', 'https')), true);
+  assert.equal(isHttpsRequest(httpsReq('http://localhost/', 'http')), false);
+  // Proxies append: "https, http" means the client-facing hop was HTTPS.
+  assert.equal(isHttpsRequest(httpsReq('http://localhost/', 'https, http')), true);
+  assert.equal(isHttpsRequest(httpsReq('https://example.com/', 'http, https')), false);
+  // Case-insensitive.
+  assert.equal(isHttpsRequest(httpsReq('http://localhost/', 'HTTPS')), true);
+  assert.equal(isHttpsRequest(httpsReq('http://localhost/', ' https ')), true);
+});
+
+test('isHttpsRequest: no header falls back to the request URL protocol', () => {
+  assert.equal(isHttpsRequest(httpsReq('https://codebettle-web.vercel.app/')), true);
+  assert.equal(isHttpsRequest(httpsReq('http://137.23.48.167:8082/')), false);
+  assert.equal(isHttpsRequest(httpsReq('http://localhost:3000/')), false);
+});
+
+test('isHttpsRequest: unparseable URL is not HTTPS (fail closed)', () => {
+  assert.equal(isHttpsRequest(httpsReq('not a url')), false);
+  assert.equal(isHttpsRequest(httpsReq('')), false);
+});
+
+test('proxy: plain-HTTP page response omits upgrade-insecure-requests; x-forwarded-proto: https keeps it', async () => {
+  // Oracle nginx sends X-Forwarded-Proto: http (and local dev has no
+  // header): the directive must be absent or browsers upgrade every
+  // subresource to HTTPS and the page renders unstyled.
+  const http = await proxy(new NextRequest('http://localhost/auth/login'));
+  assert.equal(
+    http.headers.get('Content-Security-Policy')?.includes('upgrade-insecure-requests'),
+    false,
+    http.headers.get('Content-Security-Policy'),
+  );
+  // Vercel sends x-forwarded-proto: https: the directive stays.
+  const https = await proxy(
+    new NextRequest('http://localhost/auth/login', {
+      headers: { 'x-forwarded-proto': 'https' },
+    }),
+  );
+  assert.ok(
+    https.headers.get('Content-Security-Policy')?.includes('upgrade-insecure-requests'),
+    https.headers.get('Content-Security-Policy'),
+  );
 });

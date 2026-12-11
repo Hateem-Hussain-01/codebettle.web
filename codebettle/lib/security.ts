@@ -102,11 +102,20 @@ export function getSafeRedirect(raw: string | null | undefined, fallback = '/'):
  * connect-src is 'self' only: no browser Supabase client exists in
  * this codebase (all Supabase access is server-side), so the browser
  * only ever talks to this origin.
+ *
+ * `upgrade-insecure-requests` is sent ONLY when
+ * `opts.upgradeInsecureRequests` is true: on a plain-HTTP deployment
+ * the directive makes browsers upgrade every subresource URL (CSS,
+ * JS, images) to HTTPS, which fails against a plaintext port — this
+ * broke the Oracle deployment (http://137.23.48.167:8082) on 11 Dec
+ * 2026, rendering the site unstyled. The proxy passes the flag only
+ * for HTTPS requests (see isHttpsRequest), so Vercel keeps the
+ * directive and plain-HTTP deployments omit it.
  */
 export function buildCspHeader(
   nonce: string,
   isDev = false,
-  opts?: { allowFraming?: boolean },
+  opts?: { allowFraming?: boolean; upgradeInsecureRequests?: boolean },
 ): string {
   // Embed exemption (Forms GHL upgrade): the standalone embed render
   // (?embed=1 on /forms/[slug]) is designed to be framed by other
@@ -115,6 +124,9 @@ export function buildCspHeader(
   // and proxy.ts, which is the only caller that ever passes
   // allowFraming: true.
   const frameAncestors = opts?.allowFraming ? 'frame-ancestors *;' : "frame-ancestors 'none';";
+  // upgrade-insecure-requests is HTTPS-only (see the doc comment
+  // above): gated on opts.upgradeInsecureRequests, default omitted.
+  const upgrade = opts?.upgradeInsecureRequests ? 'upgrade-insecure-requests;' : '';
   const csp = `
     default-src 'self';
     script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''};
@@ -126,7 +138,7 @@ export function buildCspHeader(
     base-uri 'self';
     form-action 'self';
     ${frameAncestors}
-    upgrade-insecure-requests;
+    ${upgrade}
   `;
   return csp.replace(/\s{2,}/g, ' ').trim();
 }
@@ -177,6 +189,36 @@ export function isSameOriginRequest(request: {
   }
   try {
     return new URL(candidate).origin === requestOrigin;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * True when this request arrived over HTTPS. The first value of the
+ * `x-forwarded-proto` header wins (proxies append, so a list like
+ * "https, http" means the client-facing hop was HTTPS); without the
+ * header, the request URL's own protocol decides. An unparseable URL
+ * is treated as not-HTTPS (fail closed: the CSP then omits
+ * upgrade-insecure-requests, which is the safe side on plain HTTP).
+ *
+ * `request` only needs `url` + `headers.get`, same shape as
+ * isSameOriginRequest, so the proxy (Edge) and unit tests (plain
+ * objects) share the rule. The proxy uses this to decide whether
+ * the CSP may carry upgrade-insecure-requests: Vercel sets
+ * x-forwarded-proto: https, the Oracle nginx sets http, and local
+ * dev has no header and an http: URL.
+ */
+export function isHttpsRequest(request: {
+  url: string;
+  headers: { get(name: string): string | null };
+}): boolean {
+  const forwarded = request.headers.get('x-forwarded-proto');
+  if (forwarded) {
+    return forwarded.split(',')[0].trim().toLowerCase() === 'https';
+  }
+  try {
+    return new URL(request.url).protocol === 'https:';
   } catch {
     return false;
   }

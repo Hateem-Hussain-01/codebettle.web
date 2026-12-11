@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { API_CSP, buildCspHeader, generateNonce, isSameOriginRequest, shouldAllowFraming } from '@/lib/security';
+import { API_CSP, buildCspHeader, generateNonce, isHttpsRequest, isSameOriginRequest, shouldAllowFraming } from '@/lib/security';
 import { adminUrl, getAdminBasePath, isAdminPath, isAdminSigninPath, isLegacyAdminPath } from '@/lib/admin-url';
 
 /**
@@ -146,7 +146,13 @@ export async function proxy(request: NextRequest) {
   // (?preview=1) is NOT an embed — it stays unframeable.
   const allowFraming = shouldAllowFraming(pathname, request.nextUrl.searchParams.get('embed'));
   const nonce = generateNonce();
-  const csp = buildCspHeader(nonce, process.env.NODE_ENV === 'development', { allowFraming });
+  // upgrade-insecure-requests is HTTPS-only: on plain HTTP it makes
+  // browsers upgrade subresources to HTTPS, which fails against a
+  // plaintext port (Oracle, 11 Dec 2026). Vercel sends
+  // x-forwarded-proto: https; Oracle nginx sends http; local dev
+  // has no header and an http: URL.
+  const isHttps = isHttpsRequest(request);
+  const csp = buildCspHeader(nonce, process.env.NODE_ENV === 'development', { allowFraming, upgradeInsecureRequests: isHttps });
 
   const session = request.cookies.get('cb_session');
   const adminBase = getAdminBasePath();

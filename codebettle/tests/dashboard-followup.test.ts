@@ -476,6 +476,14 @@ const FOLLOWUP_ALLOWLIST = [
   // (allowlisted files), so every file it changes is listed here,
   // same pattern as PR #79/#81.
   'codebettle/tests/auth-pages-fit.test.ts',
+  // CSP upgrade-insecure-requests is HTTPS-only (Hateem, 11 Dec
+  // 2026): the directive made browsers upgrade subresources to
+  // HTTPS on the plain-HTTP Oracle deployment, rendering the site
+  // unstyled. This branch touches proxy.ts (an allowlisted file),
+  // so every file it changes is listed here, same pattern as
+  // PR #79/#81.
+  'codebettle/lib/security.ts',
+  'codebettle/tests/csp.test.ts',
 ];
 
 function changedFiles(): string[] {
