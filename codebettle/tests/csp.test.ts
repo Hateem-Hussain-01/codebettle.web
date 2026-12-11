@@ -143,19 +143,14 @@ test('proxy: plain-HTTP page response omits upgrade-insecure-requests; x-forward
   // header): the directive must be absent or browsers upgrade every
   // subresource to HTTPS and the page renders unstyled.
   const http = await proxy(new NextRequest('http://localhost/auth/login'));
-  assert.equal(
-    http.headers.get('Content-Security-Policy')?.includes('upgrade-insecure-requests'),
-    false,
-    http.headers.get('Content-Security-Policy'),
-  );
+  const httpCsp = http.headers.get('Content-Security-Policy') ?? '';
+  assert.equal(httpCsp.includes('upgrade-insecure-requests'), false, httpCsp);
   // Vercel sends x-forwarded-proto: https: the directive stays.
   const https = await proxy(
     new NextRequest('http://localhost/auth/login', {
       headers: { 'x-forwarded-proto': 'https' },
     }),
   );
-  assert.ok(
-    https.headers.get('Content-Security-Policy')?.includes('upgrade-insecure-requests'),
-    https.headers.get('Content-Security-Policy'),
-  );
+  const httpsCsp = https.headers.get('Content-Security-Policy') ?? '';
+  assert.ok(httpsCsp.includes('upgrade-insecure-requests'), httpsCsp);
 });
