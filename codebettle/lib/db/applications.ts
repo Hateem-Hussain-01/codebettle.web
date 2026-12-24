@@ -61,7 +61,7 @@ export async function getApplicationById(id: string): Promise<InstructorApplicat
 /**
  * Phase 2: applications filed by one account (userId is set at submit
  * time by matching the applicant's email to a User). The applicant
- * portal uses this — "this user is an applicant" means "a row exists
+ * portal uses this - "this user is an applicant" means "a row exists
  * with userId = their id" (see the Phase 2 report for the full
  * recommendation). Newest first.
  */
@@ -85,7 +85,7 @@ export async function getApplicationByEmail(email: string): Promise<InstructorAp
 
 /**
  * Phase 2 (Module 3): the applicant's PENDING application for this
- * email, if any — the duplicate check. A reviewed (approved/rejected)
+ * email, if any - the duplicate check. A reviewed (approved/rejected)
  * application does not block a fresh one, so only pending rows count.
  */
 export async function getPendingApplicationByEmail(email: string): Promise<InstructorApplication | null> {
@@ -107,7 +107,7 @@ export interface CreateApplicationInput {
   message?: string;
   /** Phase 2: optional free-text "anything else we should know". */
   additionalInfo?: string;
-  /** Phase 2: "Why are you a good fit?" — validated in the service, nullable in the DB. */
+  /** Phase 2: "Why are you a good fit?" - validated in the service, nullable in the DB. */
   whyGoodFit?: string;
   /** Phase 2: applicant's account id (matched by email at submit time). */
   userId?: string;
@@ -117,7 +117,7 @@ export interface CreateApplicationInput {
   demoRecordingUrl?: string;
 }
 
-/** Create a pending application. No auth — the public form calls this. */
+/** Create a pending application. No auth - the public form calls this. */
 export async function createApplication(input: CreateApplicationInput): Promise<InstructorApplication> {
   const row = await getDb().orm.public.InstructorApplication.create({
     name: input.name,
@@ -141,7 +141,7 @@ export async function createApplication(input: CreateApplicationInput): Promise<
 /**
  * Phase 7 (GAP #B6): link every still-unlinked application filed
  * under this email to a newly created account. Only rows with userId
- * NULL are touched — an application already linked to an account is
+ * NULL are touched - an application already linked to an account is
  * never re-pointed. Emails are matched exactly: both the public form
  * (submitApplication) and registration (registerUser) normalise the
  * email first (trim + lowercase). Returns the number linked.

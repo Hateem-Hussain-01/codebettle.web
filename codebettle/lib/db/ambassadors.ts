@@ -1,9 +1,9 @@
 /**
- * Ambassador repository — referral tracking (Eman, 16 Nov 2026;
+ * Ambassador repository - referral tracking (Eman, 16 Nov 2026;
  * redesigned 20 Nov 2026).
  *
  * One row per approved ambassador (ADMIN-ASSIGNED 6-char referral
- * code — the auto-random code at approval is gone), referral
+ * code - the auto-random code at approval is gone), referral
  * attribution (who signed up with whose code), the 3-stage stats,
  * the ambassador's own group link + daily member count, and one-way
  * messages to the admin.
@@ -20,12 +20,12 @@
  * which Eman runs himself in the Supabase SQL Editor. Until it runs,
  * reads return empty (dashboards/admin show a "run the SQL" state)
  * and writes return a clear error telling the admin to run the SQL
- * first. No existing table is touched by this feature — attribution
+ * first. No existing table is touched by this feature - attribution
  * lives in its own table, NOT as a column on User (a new User column
  * would be selected by every user read, login included, so the whole
  * site would 42703 until the SQL runs; see the PR body).
  *
- * Counting rules (the 3 stages, derived from source tables — no
+ * Counting rules (the 3 stages, derived from source tables - no
  * separate counters that can drift):
  * - signups: ReferralAttribution rows for the ambassador.
  * - enrollments: Enrollment rows of the referred users.
@@ -65,7 +65,7 @@ export function isMissingReferralTableError(error: unknown): boolean {
 }
 
 export const AMBASSADOR_TABLE_MISSING_MESSAGE =
-  'The ambassador referral tables are not set up yet — run codebettle-ambassador-referral-migration.sql in the Supabase SQL Editor first.';
+  'The ambassador referral tables are not set up yet - run codebettle-ambassador-referral-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the Ambassador table exists (migration has run). */
 export async function isAmbassadorTableReady(): Promise<boolean> {
@@ -113,7 +113,7 @@ function emptyStatsResult(): { stats: ReferralStats; teamLevel1: ReferralTeamMem
  * row (re-assigning the same code to its owner is not a collision).
  *
  * The team-namespace check reads TeamReferralCode directly instead
- * of importing lib/db/team-credits.ts — that module imports this
+ * of importing lib/db/team-credits.ts - that module imports this
  * one (getAmbassadorByCode), so importing it back would be a cycle.
  * A missing team table (their SQL not run yet) means no team code
  * can conflict, so the check treats it as free.
@@ -124,7 +124,7 @@ export async function validateReferralCodeForAssignment(
 ): Promise<string | null> {
   const code = normalizeReferralCode(rawCode);
   if (!isReferralCodeFormat(code)) {
-    return 'Referral code must be exactly 6 characters (A–Z, 2–9 — no 0, O, 1 or I)';
+    return 'Referral code must be exactly 6 characters (A-Z, 2-9 - no 0, O, 1 or I)';
   }
   const ambassador = await getAmbassadorByCode(code);
   if (ambassador && ambassador.id !== exceptAmbassadorId) {
@@ -144,7 +144,7 @@ export async function validateReferralCodeForAssignment(
 
 /**
  * A fresh referral code that no ambassador holds yet. Regenerates on
- * collision (10 tries — with 32^6 combinations a collision is
+ * collision (10 tries - with 32^6 combinations a collision is
  * already near-impossible; the DB unique constraint is the backstop).
  * `rand` is injectable for tests (defaults to crypto.randomInt).
  *
@@ -160,7 +160,7 @@ export async function generateUniqueReferralCode(
     const existing = await getAmbassadorByCode(code);
     if (!existing) return code;
   }
-  throw new Error('Could not generate a unique referral code — please try again.');
+  throw new Error('Could not generate a unique referral code - please try again.');
 }
 
 // ---------------------------------------------------------------------------
@@ -218,7 +218,7 @@ export async function listAmbassadors(): Promise<Ambassador[]> {
 }
 
 // ---------------------------------------------------------------------------
-// Writes — ambassadors
+// Writes - ambassadors
 // ---------------------------------------------------------------------------
 
 export interface CreateAmbassadorInput {
@@ -228,7 +228,7 @@ export interface CreateAmbassadorInput {
   /**
    * Admin-assigned referral code (Eman, 20 Nov 2026). When given, it
    * is validated (format + free across both namespaces) and used
-   * as-is — the admin chooses every code. When omitted, a random code
+   * as-is - the admin chooses every code. When omitted, a random code
    * is generated (the backfill path only: no admin is present there
    * to choose). A taken/invalid code throws with the validation
    * message (routes map it to 400).
@@ -241,7 +241,7 @@ export interface CreateAmbassadorInput {
  * email: an existing ambassador for the email is returned instead of
  * a duplicate (the approve flow and the direct-grant flow can both
  * run for the same person). The coupon for the code is ensured by
- * the CALLER (routes), not here — this module cannot import
+ * the CALLER (routes), not here - this module cannot import
  * lib/db/ambassador-credits.ts (it imports this one).
  */
 export async function createAmbassador(input: CreateAmbassadorInput): Promise<Ambassador> {
@@ -267,7 +267,7 @@ export async function createAmbassador(input: CreateAmbassadorInput): Promise<Am
     return mapAmbassadorRow(row as never);
   } catch (error) {
     if (isMissingReferralTableError(error)) throw new Error(AMBASSADOR_TABLE_MISSING_MESSAGE);
-    // Race backstop: a concurrent create for the same email/code —
+    // Race backstop: a concurrent create for the same email/code -
     // re-read and return the winner instead of a raw 500.
     if (error instanceof Error && /duplicate key value violates unique constraint/i.test(error.message)) {
       const winner = await getAmbassadorByEmail(email);
@@ -281,7 +281,7 @@ export async function createAmbassador(input: CreateAmbassadorInput): Promise<Am
  * Link an ambassador row to a user account by email. Best-effort and
  * never throws for a missing table: called on login/register, where a
  * linking failure must never block sign-in. Links only when the row
- * is still unlinked (userId null) — an already-linked row is left
+ * is still unlinked (userId null) - an already-linked row is left
  * alone, and a row linked to someone else is never stolen.
  */
 export async function linkAmbassadorToUserByEmail(email: string, userId: string): Promise<Ambassador | null> {
@@ -307,13 +307,13 @@ export async function linkAmbassadorToUserByEmail(email: string, userId: string)
  * account now when one exists with the same email.
  *
  * `referralCode` is the admin-chosen code at approve time (Eman,
- * 20 Nov 2026) — validated inside createAmbassador. When omitted, a
+ * 20 Nov 2026) - validated inside createAmbassador. When omitted, a
  * random code is generated (the backfill path: no admin present).
  *
- * Healing (Eman, 16 Nov 2026 — register-first apply): an ambassador
+ * Healing (Eman, 16 Nov 2026 - register-first apply): an ambassador
  * approved BEFORE their account existed (e.g. Areeba Imran, approved
  * 16 Nov, userId null) gets linked here as soon as the account
- * exists — the early-return path below used to return the row
+ * exists - the early-return path below used to return the row
  * without ever trying the email lookup, so the backfill skipped it
  * forever and the dashboard never opened.
  */
@@ -347,7 +347,7 @@ export async function ensureAmbassadorForApplication(
   }
   const byEmail = await getAmbassadorByEmail(application.email);
   if (byEmail) {
-    // The row exists but was granted directly (no application link) —
+    // The row exists but was granted directly (no application link) -
     // attach the application so the admin view stays consistent, and
     // attach the account too when it exists and the row is unlinked.
     const patch: Record<string, unknown> = {};
@@ -357,7 +357,7 @@ export async function ensureAmbassadorForApplication(
         const user = await getUserByEmail(application.email);
         if (user) patch.userId = user.id;
       } catch {
-        // Best-effort only — a failed lookup must not block approval.
+        // Best-effort only - a failed lookup must not block approval.
       }
     }
     if (Object.keys(patch).length > 0) {
@@ -382,7 +382,7 @@ export async function ensureAmbassadorForApplication(
 
 /**
  * Backfill: every APPROVED application gets an ambassador row + code.
- * Idempotent — already-covered applications are skipped. Called
+ * Idempotent - already-covered applications are skipped. Called
  * (best-effort) when the admin ambassadors page loads, so
  * applications approved before this feature shipped get codes
  * without Eman running anything extra. Returns how many rows were
@@ -399,7 +399,7 @@ export async function backfillAmbassadorsForApprovedApplications(): Promise<numb
       if (before) {
         // Heal: an ambassador approved before their account existed
         // (userId null) gets linked now that they may have registered
-        // — ensureAmbassadorForApplication attaches the account by
+        // - ensureAmbassadorForApplication attaches the account by
         // email. A linked row needs no call at all.
         if (!before.userId) await ensureAmbassadorForApplication(application);
         continue;
@@ -428,7 +428,7 @@ export interface UpdateAmbassadorGroupInput {
  * Update an ambassador's group link / member count. Setting the count
  * also stamps groupCountUpdatedAt to now (the "last updated" date
  * the dashboard shows). Returns null when the ambassador does not
- * exist. Validation (URL shape, count >= 0) lives in the API route —
+ * exist. Validation (URL shape, count >= 0) lives in the API route -
  * this repository just applies the values.
  */
 export async function updateAmbassadorGroup(
@@ -451,11 +451,11 @@ export async function updateAmbassadorGroup(
 }
 
 /**
- * Change an ambassador's referral code (admin only — Referral Codes
+ * Change an ambassador's referral code (admin only - Referral Codes
  * page). The new code is validated (format + free across both
  * namespaces, except the ambassador's own current code) and the
  * caller must ensure/deactivate the matching coupons (see the API
- * route — this module cannot import lib/db/ambassador-credits.ts).
+ * route - this module cannot import lib/db/ambassador-credits.ts).
  * Returns the updated ambassador, or null when it does not exist.
  * Throws the validation message on a bad code.
  */
@@ -477,7 +477,7 @@ export async function updateAmbassadorCode(
 }
 
 /**
- * Activate / deactivate an ambassador (admin only — Referral Codes
+ * Activate / deactivate an ambassador (admin only - Referral Codes
  * page). A deactivated ambassador's code stops attributing new
  * signups (resolveReferralForSignup requires 'active'); their
  * existing team, stats and credits are untouched. The caller must
@@ -502,7 +502,7 @@ export async function updateAmbassadorStatus(
 /**
  * Own-record group update: resolves the ambassador from the signed-in
  * user's id first, so an ambassador can only ever edit THEIR OWN
- * record — the route passes the session user id, never a client-sent
+ * record - the route passes the session user id, never a client-sent
  * ambassador id. Returns null when the user is not an ambassador.
  */
 export async function updateOwnAmbassadorGroup(
@@ -519,11 +519,11 @@ export async function updateOwnAmbassadorGroup(
 // ---------------------------------------------------------------------------
 
 /**
- * Store the referrer for a newly registered user — server-side only.
+ * Store the referrer for a newly registered user - server-side only.
  * Called from registerUser with the ambassador id resolved from the
  * code the student TYPED on the register form (server-validated, never
  * trusted from the client as an id). Best-effort: a missing table or
- * a duplicate (the user already attributed) must never fail signup —
+ * a duplicate (the user already attributed) must never fail signup -
  * returns false in both cases.
  */
 export async function attributeSignupToAmbassador(ambassadorId: string, userId: string): Promise<boolean> {
@@ -732,7 +732,7 @@ export async function listAmbassadorsWithStats(): Promise<AmbassadorWithStats[]>
 
 /**
  * Send a message to the admin (from an ambassador's dashboard).
- * Message text only, 1–2000 chars (length is enforced by the API
+ * Message text only, 1-2000 chars (length is enforced by the API
  * route; this repository just stores it).
  */
 export async function createAmbassadorMessage(ambassadorId: string, message: string): Promise<AmbassadorMessage> {

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <title>CodeBettle Certificate of Completion</title>
 <!--
-  CodeBettle Certificate Template — "Python Crash Course" revision.
+  CodeBettle Certificate Template - "Python Crash Course" revision.
   Based on the approved Python design (PB8-_Sample.pdf), with layout fixes:
     * Student name smaller: Photograph Signature 28pt (was 33.81pt).
     * Course name is now "Python Crash Course" (short, one line) so it no
       longer wraps and overlaps BATCH-8 / "for successfully completing the".
     * Course row is truly centred (the old -23px left shift removed).
       The Python logo next to the course name was removed at the user's
-      request (13 Nov 2026) — the course name now stands alone, centred.
+      request (13 Nov 2026) - the course name now stands alone, centred.
     * Gold name-underline moved below the script descender (tails reach ~425px).
     * "for successfully completing the" shifted down to clear the moved line.
     * Signature gold line + "CEO" moved down so the "Ahmad" swash clears them
@@ -28,14 +28,14 @@
     Signature name ....... "Ahmad"               -> {{SIGNATURE_NAME}}
     Signature title ...... "CEO"                 -> {{SIGNATURE_TITLE}}
     QR code .............. per-certificate QR    -> {{QR_CODE}} (data URI of the QR,
-                                                        encoding https://codebettle-web.vercel.app/verify/<token>)
-  PREVIEW VALUES (used for the preview PNG only — the template itself keeps
+                                                        encoding https://codebettle.com/verify/<token>)
+  PREVIEW VALUES (used for the preview PNG only - the template itself keeps
   the placeholders above): student "Huffy", course "PYTHON CRASH COURSE",
   batch "BATCH-8", certificate number "CB-2026-008", signature "Ahmad" / "CEO",
   QR = the real QR for verify token 6006cac7b8547d94150a5ea2daceda97.
   NOTE: the certificate shows the course title with any trailing batch
   suffix stripped ("Python Crash Course Batch 09" -> "PYTHON CRASH
-  COURSE" — see stripBatchSuffixFromCourseName in template.ts), so a
+  COURSE" - see stripBatchSuffixFromCourseName in template.ts), so a
   live certificate reads "PYTHON CRASH COURSE" while the website keeps
   the full "Python Crash Course Batch 09" title. The batch ("BATCH-8")
   is a separate field and is unaffected.

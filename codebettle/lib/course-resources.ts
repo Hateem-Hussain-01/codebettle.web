@@ -1,7 +1,7 @@
 import type { PublicCourse } from '@/lib/db/types';
 
 /**
- * Per-course Resources — pure helpers (no fetch, no DB).
+ * Per-course Resources - pure helpers (no fetch, no DB).
  *
  * The Resources section on /student/courses/[id] reuses the already-fetched
  * gated content (GET /api/student/courses/[id]/content): the student-course
@@ -19,7 +19,7 @@ export interface CourseResource {
   url: string;
 }
 
-/** Minimal shape of a gated lesson — what the content endpoint returns. */
+/** Minimal shape of a gated lesson - what the content endpoint returns. */
 export interface GatedLessonMaterials {
   lessonId: string;
   materials: CourseResource[];
@@ -39,7 +39,7 @@ export interface GroupedModuleResources {
 
 const PRESENTATION_EXTENSIONS = new Set(['ppt', 'pptx', 'pps', 'ppsx', 'odp', 'key']);
 
-/** File extension of a name or URL, lowercased, without query/hash — '' when none. */
+/** File extension of a name or URL, lowercased, without query/hash - '' when none. */
 export function resourceExtension(name: string, url: string): string {
   for (const value of [name, url]) {
     const clean = value.split(/[?#]/, 1)[0].trim();

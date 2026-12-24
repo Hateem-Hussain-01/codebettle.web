@@ -60,7 +60,7 @@ export interface AuditLogFilters {
   from?: string;
   /** ISO date string (inclusive upper bound on createdAt). */
   to?: string;
-  /** Page size, clamped to 1–100 (default 100). */
+  /** Page size, clamped to 1-100 (default 100). */
   limit?: number;
   /** Rows to skip (default 0). */
   offset?: number;

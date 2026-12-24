@@ -4,15 +4,15 @@
  * TEMPLATE SELECTION: a course may carry its own full HTML template
  * (Course.certificateTemplateHtml, attached by an admin in the course
  * form). When set and non-empty, the PDF renders THAT template; when
- * absent, the PDF falls back to the default Python design — the fixed,
+ * absent, the PDF falls back to the default Python design - the fixed,
  * pixel-verified template in lib/certificates/template.html, bundled
  * as lib/certificates/assets/default-template.json (a plain fs read is
  * not traced reliably into the Vercel serverless bundle, so the file
  * is imported as data; regenerate it from template.html if the design
- * ever changes — see the regen command in assets/README.md).
+ * ever changes - see the regen command in assets/README.md).
  * The default template is NEVER stored in the DB.
  *
- * PLACEHOLDERS (same eight in every template — see the header comment
+ * PLACEHOLDERS (same eight in every template - see the header comment
  * in template.html): {{STUDENT_NAME}} {{COURSE_NAME}} {{COURSE_ICON}}
  * {{BATCH}} {{CERTIFICATE_NUMBER}} {{SIGNATURE_NAME}}
  * {{SIGNATURE_TITLE}} {{QR_CODE}}.
@@ -21,7 +21,7 @@
  * certificates keep their recorded batch); else the enrolment's
  * batch ("BATCH-<n>" from the Batch the student enrolled in); else
  * "BATCH-8" for the Python course (legacy fallback for certificates
- * issued before batches existed); otherwise no batch — and the batch
+ * issued before batches existed); otherwise no batch - and the batch
  * row is HIDDEN (a `.batch-row{display:none}` style is injected),
  * never left as an empty gold row.
  *
@@ -32,12 +32,12 @@
  *
  * COURSE NAME batch suffix: a trailing " Batch <number>" is stripped
  * from the course title before it is printed ("Python Crash Course
- * Batch 09" -> "PYTHON CRASH COURSE") — the certificate shows the
+ * Batch 09" -> "PYTHON CRASH COURSE") - the certificate shows the
  * course without its cohort suffix, while the website keeps the full
  * title. The batch itself ("BATCH-8") is a separate field and is
  * unaffected; resolveBatch still sees the original title.
  *
- * SIGNATURE: "Ahmad" / "CEO" — the official signatory from the
+ * SIGNATURE: "Ahmad" / "CEO" - the official signatory from the
  * approved design. Do not invent a different name.
  *
  * COURSE ICON: Python course -> the Python logo (repo asset). Any
@@ -54,7 +54,7 @@ export const DEFAULT_SIGNATURE_TITLE = 'CEO';
 /** Legacy fallback batch for the Python course's pre-batch certificates. New certificates take their batch from the enrolment's Batch. */
 export const PYTHON_DEFAULT_BATCH = 'BATCH-8';
 
-/** 1x1 transparent PNG — the {{COURSE_ICON}} fallback when a course has no usable image. */
+/** 1x1 transparent PNG - the {{COURSE_ICON}} fallback when a course has no usable image. */
 export const TRANSPARENT_ICON_DATA_URI =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=';
 
@@ -73,7 +73,7 @@ export function isPythonCourse(slug: string, title: string): boolean {
   return /python/i.test(slug) || /python/i.test(title);
 }
 
-/** Which placeholders a template HTML is missing (admin warning only — never a hard failure). */
+/** Which placeholders a template HTML is missing (admin warning only - never a hard failure). */
 export function findMissingPlaceholders(html: string): string[] {
   return CERTIFICATE_PLACEHOLDERS.filter((p) => !html.includes(p));
 }
@@ -127,7 +127,7 @@ function escapeHtml(value: string): string {
  * Hyphenated parts and apostrophe parts capitalise separately
  * ("mary-jane" -> "Mary-Jane", "o'brien" -> "O'Brien"). Leading/trailing
  * space is trimmed and runs of spaces collapse to one. Empty stays empty.
- * Only the student name is title-cased — never the course name, batch,
+ * Only the student name is title-cased - never the course name, batch,
  * certificate number or signature.
  */
 export function toTitleCaseName(name: string): string {
@@ -136,7 +136,7 @@ export function toTitleCaseName(name: string): string {
     .split(/\s+/)
     .filter((word) => word.length > 0)
     .map((word) => {
-      // Already mixed-case (e.g. "McDonald") — trust the stored casing.
+      // Already mixed-case (e.g. "McDonald") - trust the stored casing.
       if (word !== word.toLowerCase() && word !== word.toUpperCase()) return word;
       return word
         .split('-')
@@ -156,11 +156,11 @@ export function toTitleCaseName(name: string): string {
  * the certificate only ("Python Crash Course Batch 09" ->
  * "Python Crash Course"). Case-insensitive ("Batch 09", "BATCH 08",
  * "batch 10"), trailing whitespace tolerated. Only a TRAILING suffix
- * is removed — "Batch" anywhere else in the title is left alone
+ * is removed - "Batch" anywhere else in the title is left alone
  * ("Python Batch 09 Course" is unchanged). If stripping would leave
  * an empty string (the title IS the suffix, e.g. "Batch 09"), the
  * original title is returned unchanged. The website course title is
- * never touched — this is applied only when building the certificate.
+ * never touched - this is applied only when building the certificate.
  */
 export function stripBatchSuffixFromCourseName(title: string): string {
   const match = /\s+batch\s+\d+\s*$/i.exec(title);
@@ -184,7 +184,7 @@ const HIDE_BATCH_ROW_STYLE = '<style>.batch-row{display:none!important}</style>'
 
 /**
  * Substitute all placeholders into a template. Text values are
- * HTML-escaped; courseIcon/qrCode are data URIs (no escaping — they
+ * HTML-escaped; courseIcon/qrCode are data URIs (no escaping - they
  * contain no HTML-special characters). When batch is null the batch
  * row is hidden rather than left empty.
  */
@@ -200,7 +200,7 @@ export function substituteCertificatePlaceholders(html: string, values: Certific
     .replaceAll('{{QR_CODE}}', values.qrCode);
   if (values.batch === null) {
     // Hide the row (absolute layout: nothing else moves). Best-effort
-    // for custom templates — it hides any element classed batch-row.
+    // for custom templates - it hides any element classed batch-row.
     out = out.includes('</head>')
       ? out.replace('</head>', `${HIDE_BATCH_ROW_STYLE}</head>`)
       : `${HIDE_BATCH_ROW_STYLE}${out}`;
@@ -224,7 +224,7 @@ export async function resolveCourseIcon(
   const url = thumbnail?.trim() ?? '';
   if (!url) return TRANSPARENT_ICON_DATA_URI;
   try {
-    const absolute = /^https?:\/\//i.test(url) ? url : `https://codebettle-web.vercel.app${url.startsWith('/') ? '' : '/'}${url}`;
+    const absolute = /^https?:\/\//i.test(url) ? url : `https://codebettle.com${url.startsWith('/') ? '' : '/'}${url}`;
     const res = await fetch(absolute, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return TRANSPARENT_ICON_DATA_URI;
     const contentType = res.headers.get('content-type') ?? '';
@@ -265,7 +265,7 @@ export interface BuiltCertificateHtml {
  * Assemble the final HTML for one certificate: pick the template,
  * build the QR (bee logo between the dots), resolve the course icon
  * and batch, substitute everything. This HTML is what the headless
- * browser renders to PDF — it is never sent to the student.
+ * browser renders to PDF - it is never sent to the student.
  */
 export async function buildCertificateHtml(input: BuildCertificateHtmlInput): Promise<BuiltCertificateHtml> {
   const chosen = chooseCertificateTemplate(input.courseTemplateHtml);

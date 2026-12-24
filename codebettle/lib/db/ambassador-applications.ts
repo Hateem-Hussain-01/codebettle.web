@@ -3,7 +3,7 @@
  *
  * Campus ambassador applications from /become-ambassador. EXACT fields
  * from Eman's Google Form 'CodeBettle Ambassador' (13 Nov 2026
- * ~22:19 PKT) — all 8 required: Name, WhatsApp, Email, University /
+ * ~22:19 PKT) - all 8 required: Name, WhatsApp, Email, University /
  * Institute Name, Department & Semester (ONE field), leadership
  * position (radio), promotion plan (long text), prior ambassador
  * experience (Yes/No). Admins review applications in the Ambassador
@@ -33,7 +33,7 @@ export function isMissingAmbassadorApplicationTableError(error: unknown): boolea
 }
 
 export const AMBASSADOR_APPLICATION_TABLE_MISSING_MESSAGE =
-  'The AmbassadorApplication table is not set up yet — run codebettle-footer-bookcall-migration.sql in the Supabase SQL Editor first.';
+  'The AmbassadorApplication table is not set up yet - run codebettle-footer-bookcall-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the table exists (migration has run). */
 export async function isAmbassadorApplicationTableReady(): Promise<boolean> {

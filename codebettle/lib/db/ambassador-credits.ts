@@ -2,43 +2,43 @@
  * Ambassador Credit System repository (Eman, 20 Nov 2026).
  *
  * 100 credits per referred student (Eman's number), awarded on the
- * referred student's FIRST enrollment — never for signups alone
+ * referred student's FIRST enrollment - never for signups alone
  * (signup-only awards are farmable), never per enrollment (one
  * student enrolling in five courses still earns 100, exactly once).
  * The ambassador's code is ALSO a coupon: Rs 200 off per enrollment,
- * computed server-side at payment creation (P-3 rule) — the code IS
+ * computed server-side at payment creation (P-3 rule) - the code IS
  * a Coupon row (type fixed, value 200), created/kept canonical here.
  *
- * LEDGER (append-only — there is NO balance column anywhere):
+ * LEDGER (append-only - there is NO balance column anywhere):
  * - earn: +100 when a referred student enrolls for the first time,
  *   referenceId = the referred student's userId. One earn per
  *   student, ever (explicit check + the (kind, referenceId) unique
  *   constraint as backstop).
  * - hold: -N when a redemption is requested, referenceId = the
- *   redemption id (pending requests hold credits — no double-spend).
+ *   redemption id (pending requests hold credits - no double-spend).
  * - release: +N when a redemption is rejected, referenceId = the
  *   redemption id (the hold is released). An approved redemption
  *   needs no new entry: the hold IS the permanent deduction.
  * A member's balance is SUM(amount) over their ledger rows.
  * Redemption landed 21 Nov 2026 (Eman): ambassadors redeem for the
  * SAME goodies + prices as the team system (prices read from the
- * live admin setting in Credits Management — never hard-coded here).
+ * live admin setting in Credits Management - never hard-coded here).
  *
  * FAIL-SAFE (same shape as lib/db/team-credits.ts): the
  * AmbassadorCreditLedger table exists only after Eman runs
  * codebettle-ambassador-credits-migration.sql (migration
  * 20261120T1608_add_ambassador_credits). Until then every read
  * returns its empty fallback, attribution lookups return null, and
- * award calls return false — the dashboard shows 0 credits with a
+ * award calls return false - the dashboard shows 0 credits with a
  * "not set up yet" note, and registration/enrollment/payment work
  * exactly as before. No existing table is touched. Redemption has
  * its OWN fail-safe: the AmbassadorRedemption table exists only
  * after Eman runs codebettle-ambassador-redemption-migration.sql
  * (migration 20261120T1908_add_ambassador_redemptions). Until then
  * redemption reads return empty and request/decide refuse with that
- * file named — while credit earning keeps working.
+ * file named - while credit earning keeps working.
  *
- * The Coupon table itself is old (Phase 2) — the coupon ensure below
+ * The Coupon table itself is old (Phase 2) - the coupon ensure below
  * needs no fail-safe. It is best-effort by design: a coupon that
  * fails to sync on one call is repaired by the Referral Codes page
  * backfill on the next admin visit, so a transient failure never
@@ -64,7 +64,7 @@ import type {
 const AMBASSADOR_CREDIT_TABLES = ['AmbassadorCreditLedger'];
 const AMBASSADOR_REDEMPTION_TABLES = ['AmbassadorRedemption'];
 
-/** The coupon's use cap — effectively unlimited, but the column is NOT NULL. */
+/** The coupon's use cap - effectively unlimited, but the column is NOT NULL. */
 export const AMBASSADOR_COUPON_MAX_USES = 1_000_000;
 
 /** How long an ambassador's coupon stays valid from creation (years). */
@@ -93,10 +93,10 @@ export function isMissingAmbassadorRedemptionTableError(error: unknown): boolean
 }
 
 export const AMBASSADOR_CREDIT_TABLE_MISSING_MESSAGE =
-  'The ambassador credit table is not set up yet — run codebettle-ambassador-credits-migration.sql in the Supabase SQL Editor first.';
+  'The ambassador credit table is not set up yet - run codebettle-ambassador-credits-migration.sql in the Supabase SQL Editor first.';
 
 export const AMBASSADOR_REDEMPTION_TABLE_MISSING_MESSAGE =
-  'The ambassador redemption table is not set up yet — run codebettle-ambassador-redemption-migration.sql in the Supabase SQL Editor first.';
+  'The ambassador redemption table is not set up yet - run codebettle-ambassador-redemption-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the AmbassadorCreditLedger table exists (migration has run). */
 export async function isAmbassadorCreditTableReady(): Promise<boolean> {
@@ -155,14 +155,14 @@ function throwIfRedemptionTableMissing(error: unknown): never {
 }
 
 // ---------------------------------------------------------------------------
-// Coupon — the ambassador's code IS a Coupon row (Rs 200, fixed)
+// Coupon - the ambassador's code IS a Coupon row (Rs 200, fixed)
 // ---------------------------------------------------------------------------
 
 /**
  * The canonical coupon for an ambassador code: type fixed, value
  * AMBASSADOR_REFERRAL_DISCOUNT_PKR (200), active, applies to every
  * course. Creates it when missing; repairs it when a previous row
- * drifted (wrong value/type, deactivated, expired) — the invariant
+ * drifted (wrong value/type, deactivated, expired) - the invariant
  * "code == Rs 200 coupon" always holds after this call. Returns the
  * coupon, or null when the coupon write failed (best-effort: the
  * Referral Codes page backfill retries it).
@@ -215,7 +215,7 @@ export async function deactivateAmbassadorCoupon(code: string): Promise<void> {
 
 /**
  * Backfill: every ambassador's code gets its canonical coupon row.
- * Idempotent — already-correct coupons are left alone. Called
+ * Idempotent - already-correct coupons are left alone. Called
  * (best-effort) when the admin Referral Codes page loads, so codes
  * that predate this redesign (Eman's FG2SZU, Areeba's U5W5GK) get
  * their Rs 200 coupon without anyone running anything extra.
@@ -239,7 +239,7 @@ export async function ensureAmbassadorCouponsForAll(ambassadorCodes: string[]): 
 }
 
 // ---------------------------------------------------------------------------
-// Ledger — balance is SUM(amount); there is no balance column.
+// Ledger - balance is SUM(amount); there is no balance column.
 // ---------------------------------------------------------------------------
 
 /** All ledger entries, newest first. Empty when the table is missing. */
@@ -277,7 +277,7 @@ export async function getAmbassadorCreditBalances(ambassadorIds: string[]): Prom
   return out;
 }
 
-/** Balance + total earned for one ambassador (identical in v1 — only 'earn' exists). */
+/** Balance + total earned for one ambassador (identical in v1 - only 'earn' exists). */
 export async function getAmbassadorCreditSummary(ambassadorId: string): Promise<{ balance: number; earned: number }> {
   const entries = await listAmbassadorCreditLedgerForAmbassador(ambassadorId);
   const balance = entries.reduce((sum, e) => sum + e.amount, 0);
@@ -299,21 +299,34 @@ async function getLedgerEntryByKindAndReference(
 }
 
 /**
- * Award credits for an enrollment — the single choke point for ALL
+ * Award credits for an enrollment - the single choke point for ALL
  * ambassador credit earning. Best-effort and NEVER throws: a failure
  * must never break enrollment creation.
  *
- * Awarded on the referred student's FIRST enrollment, ever: the
- * attribution is looked up by the enrolled student, the earn entry's
- * referenceId is the student's userId (not the enrollment id), so a
- * second enrollment by the same student finds the existing entry and
- * awards nothing. The amount is Eman's constant (100) — never a
+ * Awarded once per referred student, ever: the attribution is
+ * looked up by the enrolled student, the earn entry's referenceId
+ * is the student's userId (not the enrollment id), so a second
+ * enrollment by the same student finds the existing entry and
+ * awards nothing. The amount is Eman's constant (100) - never a
  * setting, never a client value.
+ *
+ * Audit H4 (25 Dec 2026): eligibility is PAID, or FREE + COMPLETED.
+ * Awarding on enrollment creation let alt accounts farm 100 credits
+ * each with unpaid enrollments. Paid enrollments award when payment
+ * lands; genuinely free courses award on completion instead, so
+ * legitimate free-course referrals still earn - just not instantly.
+ * Callers invoke this on enrollment creation, payment approval and
+ * completion flips; the eligibility check here is the choke point.
  */
 export async function maybeAwardAmbassadorCreditsForEnrollment(enrollmentId: string): Promise<boolean> {
   try {
     const enrollment = await getEnrollmentById(enrollmentId);
     if (!enrollment) return false;
+    // Audit H4: paid, or free + completed - never on bare enrollment.
+    const eligible =
+      enrollment.paymentStatus === 'paid' ||
+      (enrollment.paymentStatus === 'free' && enrollment.isCompleted);
+    if (!eligible) return false;
     const attribution = await getDb().orm.public.ReferralAttribution.where({ userId: enrollment.studentId }).first();
     if (!attribution) return false;
     const ambassador = await getAmbassadorById(attribution.ambassadorId as string);
@@ -322,7 +335,7 @@ export async function maybeAwardAmbassadorCreditsForEnrollment(enrollmentId: str
     if (!Number.isInteger(amount) || amount <= 0) return false;
     const existing = await getLedgerEntryByKindAndReference('earn', enrollment.studentId);
     if (existing) return false;
-    // A human-readable line for the history view (best-effort — the
+    // A human-readable line for the history view (best-effort - the
     // entry is valid without it).
     let note: string | undefined;
     try {
@@ -357,7 +370,7 @@ export async function maybeAwardAmbassadorCreditsForEnrollment(enrollmentId: str
 }
 
 // ---------------------------------------------------------------------------
-// Coupon auto-set — the referred student gets Rs 200 off, server-side
+// Coupon auto-set - the referred student gets Rs 200 off, server-side
 // ---------------------------------------------------------------------------
 
 /**
@@ -366,7 +379,7 @@ export async function maybeAwardAmbassadorCreditsForEnrollment(enrollmentId: str
  * validated for THIS course (P-3: expiry, usage, applicability).
  * Returns the canonical code, or null when there is no attribution,
  * the ambassador is inactive, or the coupon cannot be used for this
- * course. Never throws — a lookup failure just means no auto-set.
+ * course. Never throws - a lookup failure just means no auto-set.
  *
  * Used at enrollment creation (both the admin and the self-enroll
  * paths): when the student entered no other coupon, couponUsed is
@@ -395,7 +408,7 @@ export async function resolveAmbassadorCouponForStudent(
  * Discounts given per ambassador code: how many enrollments recorded
  * `couponUsed` equal to each code. Used by the admin Referral Codes
  * page ("discounts given" column). Unknown codes (or a lookup
- * failure) map to 0 — the page must never 500 on this count.
+ * failure) map to 0 - the page must never 500 on this count.
  */
 export async function countAmbassadorDiscounts(codes: string[]): Promise<Map<string, number>> {
   const out = new Map<string, number>();
@@ -417,9 +430,9 @@ export async function countAmbassadorDiscounts(codes: string[]): Promise<Map<str
 }
 
 // ---------------------------------------------------------------------------
-// Redemptions — same goodies + prices as the team system (Eman, 21 Nov
+// Redemptions - same goodies + prices as the team system (Eman, 21 Nov
 // 2026). Prices come from the live admin setting in Credits
-// Management (getTeamCreditSettings) — never hard-coded here.
+// Management (getTeamCreditSettings) - never hard-coded here.
 // ---------------------------------------------------------------------------
 
 /** All redemptions, newest first. Empty when the table is missing. */
@@ -456,7 +469,7 @@ export async function getAmbassadorRedemptionById(id: string): Promise<Ambassado
  * enough credits, goody unpriced, not an ambassador).
  *
  * Double-spend guard: after creating the hold, the balance is
- * re-read — if it went negative (two requests racing the same
+ * re-read - if it went negative (two requests racing the same
  * credits), the request is rolled back (hold + redemption deleted)
  * and refused. A perfect race fails BOTH requests and the ambassador
  * retries; credits can never go negative.
@@ -468,13 +481,13 @@ export async function requestAmbassadorRedemption(
   const settings = await getTeamCreditSettings();
   const price = settings.goodyPrices[goody];
   if (!Number.isInteger(price) || price <= 0) {
-    return { error: 'This goody has no credit price yet — an admin sets its price in Credits Management first.' };
+    return { error: 'This goody has no credit price yet - an admin sets its price in Credits Management first.' };
   }
   const ambassador = await getAmbassadorById(ambassadorId);
   if (!ambassador || ambassador.status !== 'active') return { error: 'Ambassador access required' };
   const balance = await getAmbassadorCreditBalance(ambassadorId);
   if (balance < price) {
-    return { error: `Not enough credits — this goody costs ${price} credits and the balance is ${balance}.` };
+    return { error: `Not enough credits - this goody costs ${price} credits and the balance is ${balance}.` };
   }
   try {
     const row = await getDb().orm.public.AmbassadorRedemption.create({
@@ -495,7 +508,7 @@ export async function requestAmbassadorRedemption(
       });
       holdId = (hold as { id: string }).id;
     } catch (error) {
-      // The hold is the whole point — without it the credits could be
+      // The hold is the whole point - without it the credits could be
       // spent twice. Delete the redemption and refuse.
       try {
         await getDb().orm.public.AmbassadorRedemption.where({ id: redemption.id }).delete();
@@ -505,22 +518,22 @@ export async function requestAmbassadorRedemption(
         // with no hold is visible in the ledger view).
         console.error('[ambassador-credits] Redemption created but hold failed and cleanup failed', redemption.id, error);
       }
-      // The redemption itself was created (so its table exists) — a
+      // The redemption itself was created (so its table exists) - a
       // failed hold means the LEDGER table is missing, not the
       // redemption table.
       throwIfTableMissing(error);
-      return { error: 'Could not hold the credits — please try again.' };
+      return { error: 'Could not hold the credits - please try again.' };
     }
     const after = await getAmbassadorCreditBalance(ambassadorId);
     if (after < 0) {
-      // Two requests raced the same credits — roll this one back.
+      // Two requests raced the same credits - roll this one back.
       try {
         if (holdId) await getDb().orm.public.AmbassadorCreditLedger.where({ id: holdId }).delete();
         await getDb().orm.public.AmbassadorRedemption.where({ id: redemption.id }).delete();
       } catch (error) {
         console.error('[ambassador-credits] Rollback of a raced redemption failed', redemption.id, error);
       }
-      return { error: 'Not enough credits — another request used them first. Please try again.' };
+      return { error: 'Not enough credits - another request used them first. Please try again.' };
     }
     return { redemption };
   } catch (error) {
@@ -531,7 +544,7 @@ export async function requestAmbassadorRedemption(
 
 /**
  * Decide a pending redemption (admin). Approve: the hold IS the
- * deduction — no new ledger entry; the redemption flips to approved.
+ * deduction - no new ledger entry; the redemption flips to approved.
  * Reject: a release entry returns the held credits. The status flip
  * is a conditional update (status must still be pending), which
  * closes the double-decide race. Returns the updated redemption, or
@@ -539,7 +552,7 @@ export async function requestAmbassadorRedemption(
  *
  * Repair: deciding an already-REJECTED redemption whose release entry
  * is missing (a failed release at decide time) creates the release
- * instead of returning null — so "run the reject again" repairs it.
+ * instead of returning null - so "run the reject again" repairs it.
  */
 export async function decideAmbassadorRedemption(
   id: string,
@@ -586,7 +599,7 @@ export async function decideAmbassadorRedemption(
           });
         } catch (error) {
           // The redemption IS rejected; the release failed. Log loudly
-          // — deciding it rejected again repairs the missing release
+          // - deciding it rejected again repairs the missing release
           // (see the repair path above).
           console.error('[ambassador-credits] Redemption rejected but credit release failed', id, error);
         }

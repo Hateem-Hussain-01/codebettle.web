@@ -3,7 +3,7 @@
  *
  * Free career-guidance call requests from /book-a-call. The booking
  * is saved first; the email to the 3 recipients is best-effort
- * (Resend may not be configured) and never blocks the save — so the
+ * (Resend may not be configured) and never blocks the save - so the
  * repository never sends email, it only persists the request.
  *
  * FAIL-SAFE (same shape as lib/db/batches.ts): the BookACall table
@@ -29,7 +29,7 @@ export function isMissingBookACallTableError(error: unknown): boolean {
 }
 
 export const BOOK_A_CALL_TABLE_MISSING_MESSAGE =
-  'The BookACall table is not set up yet — run codebettle-footer-bookcall-migration.sql in the Supabase SQL Editor first.';
+  'The BookACall table is not set up yet - run codebettle-footer-bookcall-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the table exists (migration has run). */
 export async function isBookACallTableReady(): Promise<boolean> {

@@ -6,7 +6,7 @@
  * portals show their honest empty state, admin shows a "run the SQL"
  * state) and writes return a clear error.
  *
- * Submissions are Google Colab LINKS only — never files. There is no
+ * Submissions are Google Colab LINKS only - never files. There is no
  * file upload, no Storage bucket and no file handling anywhere here; a
  * submission is just a URL string in the database.
  */
@@ -47,7 +47,7 @@ async function withAssignmentTableFallback<T>(fetch: () => Promise<T>, fallback:
 }
 
 export const ASSIGNMENT_TABLES_MISSING_MESSAGE =
-  'Assignments tables are not set up yet — run codebettle-assignments-migration.sql in the Supabase SQL Editor first.';
+  'Assignments tables are not set up yet - run codebettle-assignments-migration.sql in the Supabase SQL Editor first.';
 
 function throwIfTablesMissing(error: unknown): never {
   if (isMissingAssignmentTableError(error)) {
@@ -72,7 +72,7 @@ export interface CreateAssignmentInput {
   batchId?: string | null;
   title: string;
   description: string;
-  /** ISO string or Date — coerced to a Date before the write. */
+  /** ISO string or Date - coerced to a Date before the write. */
   dueDate?: string | Date | null;
   maxMarks: number;
   createdBy: string;
@@ -87,7 +87,7 @@ export async function createAssignment(input: CreateAssignmentInput): Promise<As
       description: input.description,
       // Coerce the ISO string to a Date (repo convention, cf. quizzes):
       // the fake DB stores what it is given, and the mapper calls
-      // toISOString() on it — a string would crash.
+      // toISOString() on it - a string would crash.
       dueDate: input.dueDate ? new Date(input.dueDate) : null,
       maxMarks: input.maxMarks,
       createdBy: input.createdBy,
@@ -132,7 +132,7 @@ export interface UpdateAssignmentInput {
   title?: string;
   description?: string;
   batchId?: string | null;
-  /** ISO string or Date — coerced to a Date before the write. */
+  /** ISO string or Date - coerced to a Date before the write. */
   dueDate?: string | Date | null;
   maxMarks?: number;
 }
@@ -259,12 +259,12 @@ export async function listSubmissionsByStudent(studentId: string): Promise<Assig
 
 /**
  * Unsubmitted-assignment count for the student sidebar badge (Eman,
- * 15 Nov 2026) — how many of the student's VISIBLE assignments they
+ * 15 Nov 2026) - how many of the student's VISIBLE assignments they
  * have not submitted yet. Same visibility rule as GET
  * /api/student/assignments: a batch-scoped assignment shows only to
  * students enrolled in that batch; a course-wide assignment shows to
- * every enrolled student. A submitted assignment never counts —
- * graded or not — the badge is "work left to do", not "unread".
+ * every enrolled student. A submitted assignment never counts -
+ * graded or not - the badge is "work left to do", not "unread".
  * Returns 0 when the tables are not ready (migration not run) or the
  * student has no enrolments. No "seen" tracking, no new DB field.
  */
@@ -349,7 +349,7 @@ export async function gradeSubmission(
     if (!updated) return null;
     const graded = await getSubmissionById(id);
     // Audit (best-effort: a logging failure must never fail the grade
-    // itself — the marks are already saved at this point).
+    // itself - the marks are already saved at this point).
     try {
       const wasRegrade = previous?.status === 'graded';
       await logAudit({
@@ -358,7 +358,7 @@ export async function gradeSubmission(
         entity: 'assignment_submission',
         entityId: id,
         detail: wasRegrade
-          ? `Re-graded submission ${id}: ${previous?.marks ?? '—'} marks -> ${input.marks} marks`
+          ? `Re-graded submission ${id}: ${previous?.marks ?? '-'} marks -> ${input.marks} marks`
           : `Graded submission ${id}: ${input.marks} marks`,
       });
     } catch {
