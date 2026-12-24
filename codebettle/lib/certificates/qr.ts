@@ -2,9 +2,9 @@
  * Certificate QR code (Phase 2).
  *
  * The QR encodes ONLY the verify URL
- *   https://codebettle-web.vercel.app/verify/<verificationToken>
+ *   https://codebettle.com/verify/<verificationToken>
  * (the secret token, NOT the certificate number), at error-correction
- * level H (the highest — 30% of codewords recoverable).
+ * level H (the highest - 30% of codewords recoverable).
  *
  * THE LOGO SITS BETWEEN THE DOTS, NOT ON TOP OF THEM. A naive
  * implementation pastes a logo over a finished QR and covers dots;
@@ -27,14 +27,14 @@ import QRCode from 'qrcode';
 import { PNG } from 'pngjs';
 import images from './assets/images.json';
 
-/** Production verify base — the QR must always point at the live site. */
-export const VERIFY_BASE_URL = 'https://codebettle-web.vercel.app';
+/** Production verify base - the QR must always point at the live site. */
+export const VERIFY_BASE_URL = 'https://codebettle.com';
 
 export function verifyUrlForToken(verificationToken: string): string {
   return `${VERIFY_BASE_URL}/verify/${verificationToken}`;
 }
 
-/** Logo width as a fraction of the QR width (brief: ~15–20%). */
+/** Logo width as a fraction of the QR width (brief: ~15-20%). */
 export const QR_LOGO_FRACTION = 0.18;
 /** Quiet-zone width in modules (QR spec minimum is 4). */
 const QUIET_ZONE_MODULES = 4;
@@ -56,7 +56,7 @@ export interface QrMatrix {
 
 /**
  * Build the QR module matrix for a URL, with the centre square cleared
- * for the logo. Pure function of the URL — unit-tested directly.
+ * for the logo. Pure function of the URL - unit-tested directly.
  */
 export function buildQrMatrix(verifyUrl: string): QrMatrix {
   const qr = QRCode.create(verifyUrl, { errorCorrectionLevel: 'H' });
@@ -80,7 +80,7 @@ export function buildQrMatrix(verifyUrl: string): QrMatrix {
 export interface QrPngResult {
   /** PNG bytes (white quiet zone, black modules, bee in the centre). */
   png: Buffer;
-  /** `data:image/png;base64,…` — goes straight into the {{QR_CODE}} placeholder. */
+  /** `data:image/png;base64,…` - goes straight into the {{QR_CODE}} placeholder. */
   dataUri: string;
   matrix: QrMatrix;
   /** PNG side length in pixels. */
@@ -158,7 +158,7 @@ export function buildVerifyQrPng(verifyUrl: string): QrPngResult {
     }
   }
   // Bee in the cleared centre (exactly the cleared square, no overlap
-  // with any live module — the modules under it are all off).
+  // with any live module - the modules under it are all off).
   const logoPx = matrix.clearedSide * MODULE_PX;
   const logoX0 = (matrix.clearedStart + QUIET_ZONE_MODULES) * MODULE_PX;
   const logoY0 = (matrix.clearedStart + QUIET_ZONE_MODULES) * MODULE_PX;
