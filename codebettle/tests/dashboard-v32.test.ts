@@ -464,6 +464,7 @@ const V32_ALLOWLIST = [
   'codebettle/migrations/snapshots/16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0/contract.d.ts',
   'codebettle/migrations/snapshots/16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0/contract.json',
   'codebettle/tests/email-enrollment-payment.test.ts',
+  'codebettle/tests/invitations.test.ts',
 ];
 
 

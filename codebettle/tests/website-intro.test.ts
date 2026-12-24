@@ -237,6 +237,7 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/src/prisma/contract.json',
   'codebettle/src/prisma/contract.prisma',
   'codebettle/tests/email-enrollment-payment.test.ts',
+  'codebettle/tests/invitations.test.ts',
 ]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope

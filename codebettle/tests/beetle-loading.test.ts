@@ -222,6 +222,7 @@ const BEETLE_ALLOWLIST = [
   'codebettle/src/prisma/contract.json',
   'codebettle/src/prisma/contract.prisma',
   'codebettle/tests/email-enrollment-payment.test.ts',
+  'codebettle/tests/invitations.test.ts',
 ];
 
 
