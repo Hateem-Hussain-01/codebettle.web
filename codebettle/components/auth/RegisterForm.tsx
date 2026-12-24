@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, ChevronDown, Eye, EyeOff, Lock, Mail, MailCheck, Phone, User } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import { getSafeRedirect } from '@/lib/security';
 import toast from 'react-hot-toast';
 
@@ -30,7 +31,16 @@ import toast from 'react-hot-toast';
  * the Sign In links below carry it too, so switching to sign-in
  * does not drop it.
  */
-export default function RegisterForm() {
+export default function RegisterForm({
+  googleEnabled = false,
+}: {
+  /**
+   * Google sign-in (25 Dec 2026): true only when the server has
+   * GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET configured. A referral
+   * code typed above rides along when the Google button is clicked.
+   */
+  googleEnabled?: boolean;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const signInHref =
@@ -199,6 +209,13 @@ export default function RegisterForm() {
           </div>
           <Button type="submit" fullWidth size="lg" loading={loading}>Create Account</Button>
         </form>
+      )}
+
+      {!verificationSent && googleEnabled && (
+        <GoogleSignInButton
+          referralCode={form.referralCode}
+          redirect={searchParams.get('redirect')}
+        />
       )}
 
       {!verificationSent && (

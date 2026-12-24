@@ -335,6 +335,11 @@ export function successStoryUploadRateLimitKey(ip: string, kind?: string): strin
   return kind ? `success-story-upload:${kind}:${ip}` : `success-story-upload:${ip}`;
 }
 
+/** Google sign-in start + callback: keyed by IP + step (spam guard). */
+export function googleAuthRateLimitKey(ip: string, step: 'start' | 'callback'): string {
+  return `google-auth:${step}:${ip}`;
+}
+
 /** Test helper: clear all windows (and reset the warning flags). Never call in production code. */
 export function __clearRateLimits(): void {
   windows.clear();

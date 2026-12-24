@@ -410,9 +410,9 @@ test('login link: smart login has NO separate ambassador sign-in link in LoginFo
 });
 
 test('login link: /ambassador/login still renders the same smart form and redirects ambassadors', () => {
-  assert.ok(read('app/ambassador/login/page.tsx').includes('<LoginForm />'));
-  assert.ok(read('app/auth/login/page.tsx').includes('<LoginForm />'));
-  assert.ok(read('app/auth/register/page.tsx').includes('<LoginForm />'));
+  assert.ok(read('app/ambassador/login/page.tsx').includes('<LoginForm googleEnabled={googleEnabled} />'));
+  assert.ok(read('app/auth/login/page.tsx').includes('<LoginForm googleEnabled={googleEnabled} />'));
+  assert.ok(read('app/auth/register/page.tsx').includes('<LoginForm googleEnabled={googleEnabled} />'));
   // The entry point still sends ambassadors to their dashboard.
   assert.ok(read('app/ambassador/login/page.tsx').includes("redirect('/student/ambassador')"));
 });
