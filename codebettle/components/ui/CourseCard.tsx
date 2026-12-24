@@ -10,7 +10,6 @@ import type { PublicCourse } from '@/lib/db/types';
 
 interface CourseCardProps {
   course: PublicCourse;
-  instructorName: string;
   isWishlisted?: boolean;
   onWishlist?: (id: string) => void;
   index?: number;
@@ -32,7 +31,7 @@ interface CourseCardProps {
   editorFileName?: string;
 }
 
-export default function CourseCard({ course, instructorName, isWishlisted, onWishlist, index = 0, showPrice = true, editorFileName }: CourseCardProps) {
+export default function CourseCard({ course, isWishlisted, onWishlist, index = 0, showPrice = true, editorFileName }: CourseCardProps) {
   const totalLessons = course.modules.reduce((acc, m) => acc + m.lessons.length, 0);
 
   return (
@@ -68,8 +67,11 @@ export default function CourseCard({ course, instructorName, isWishlisted, onWis
                 from-black keep the wishlist heart and the level pill
                 readable in light mode too. */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-            {course.isFeatured && (
+            {course.isFeatured && !course.isComingSoon && (
               <span className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 bg-primary text-ink rounded-full">Featured</span>
+            )}
+            {course.isComingSoon && (
+              <span className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 bg-amber-400 text-ink rounded-full">Coming Soon</span>
             )}
             {onWishlist && (
               <button
@@ -96,8 +98,8 @@ export default function CourseCard({ course, instructorName, isWishlisted, onWis
             </h3>
             <p className="text-xs text-muted mb-3 line-clamp-2 flex-1">{course.description}</p>
 
-            <p className="text-xs text-muted mb-3">By <span className="text-primary-text">{instructorName}</span></p>
-
+            {/* Trainer name is NOT shown on the card (Hateem, 25 Dec
+                2026); it stays on the course detail page only. */}
             {/* Meta */}
             <div className="flex items-center gap-3 text-xs text-muted mb-4">
               <span className="flex items-center gap-1"><Star className="w-3 h-3 text-primary-text fill-primary-text" />{course.rating}</span>
@@ -114,9 +116,15 @@ export default function CourseCard({ course, instructorName, isWishlisted, onWis
                   {formatPrice(course.price)}
                 </span>
               )}
-              <span className="text-xs px-3 py-1.5 bg-primary/10 text-primary-text rounded-lg font-medium group-hover:bg-primary group-hover:text-ink transition-all">
-                Enroll Now →
-              </span>
+              {course.isComingSoon ? (
+                <span className="text-xs px-3 py-1.5 bg-amber-400/10 text-amber-400 rounded-lg font-medium">
+                  Coming Soon
+                </span>
+              ) : (
+                <span className="text-xs px-3 py-1.5 bg-primary/10 text-primary-text rounded-lg font-medium group-hover:bg-primary group-hover:text-ink transition-all">
+                  Enroll Now →
+                </span>
+              )}
             </div>
           </div>
         </div>

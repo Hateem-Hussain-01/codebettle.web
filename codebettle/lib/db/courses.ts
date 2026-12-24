@@ -66,7 +66,7 @@ const LEGACY_COURSE_FIELDS = [
 /** Course columns added after the legacy set - the ones a pre-migration
  * table lacks (certificateTemplateHtml from Phase 2, outlineUrl from the
  * course-outline feature, urlKey from the instructor opaque-key feature). */
-const NEW_COURSE_COLUMNS = ['certificateTemplateHtml', 'outlineUrl', 'urlKey'];
+const NEW_COURSE_COLUMNS = ['certificateTemplateHtml', 'outlineUrl', 'urlKey', 'isComingSoon'];
 
 /**
  * Run a course read, retrying without the newer columns when the
@@ -569,6 +569,7 @@ export interface UpdateCourseInput {
   schedule?: CourseSchedule | null;
   status?: CourseStatus;
   isFeatured?: boolean;
+  isComingSoon?: boolean;
   isCompleted?: boolean;
   requirements?: string[];
   whatYouLearn?: string[];

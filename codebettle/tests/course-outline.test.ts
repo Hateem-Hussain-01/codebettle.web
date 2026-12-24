@@ -223,7 +223,7 @@ function cardCourse(overrides: Partial<Course> = {}): Course {
     id: 'course-1', slug: 'py-crash', title: 'Python Crash Course Batch 09', description: 'Intro',
     longDescription: 'Long', thumbnail: '/t.png', category: 'Web Development', level: 'beginner',
     price: 1500, isFree: false, instructorId: 'inst-1', zoomLink: '', status: 'published',
-    isFeatured: true, isCompleted: false,
+    isFeatured: true, isComingSoon: false, isCompleted: false,
     modules: [{ id: 'mod-1', title: 'Intro', lessons: [] }],
     requirements: [], whatYouLearn: [], tags: [], enrolledCount: 3, rating: 4.5, reviewCount: 2,
     createdAt: '2024-04-01', updatedAt: '2024-04-01', outlineUrl: OUTLINE_URL,
@@ -233,7 +233,7 @@ function cardCourse(overrides: Partial<Course> = {}): Course {
 
 function renderCard(props: Record<string, unknown> = {}): string {
   return renderToStaticMarkup(
-    createElement(CourseCard, { course: cardCourse(), instructorName: 'Usman', ...props }),
+    createElement(CourseCard, { course: cardCourse(), ...props }),
   );
 }
 

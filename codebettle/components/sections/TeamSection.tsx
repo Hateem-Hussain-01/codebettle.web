@@ -2,7 +2,8 @@ import FadeIn from '@/components/ui/FadeIn';
 import TiltCard from '@/components/ui/TiltCard';
 import { GithubIcon, LinkedInIcon } from '@/components/auth/BrandIcons';
 import type { TeamMember } from '@/lib/db/types';
-import { resolveTeamSocials, type TeamSocialPlatform } from '@/lib/management';
+import { resolveTeamSocials, teamLinkedInUrl, type TeamSocialPlatform } from '@/lib/management';
+import TeamCardInteractive from './TeamCardInteractive';
 import { Globe } from 'lucide-react';
 
 /**
@@ -20,6 +21,14 @@ import { Globe } from 'lucide-react';
  * in GitHub, LinkedIn, X, Website order. A member with 1 filled link
  * shows 1 icon; with none the icons row is not rendered at all, so no
  * empty row or gap breaks the layout.
+ *
+ * Card click opens the member's full details (Hateem, 25 Dec 2026)
+ * through the TeamCardInteractive client shell, so this section
+ * stays a server component. The LinkedIn icon also sits right of
+ * the member's name on the card when a LinkedIn URL exists (it
+ * appears automatically once the admin fills the field). Hover
+ * movement was reduced the same day: tilt 5 -> 2 degrees, lift
+ * 4px -> 2px, photo zoom 1.05 -> 1.02.
  */
 export default function TeamSection({ members }: { members: TeamMember[] }) {
   if (members.length === 0) {
@@ -34,14 +43,16 @@ export default function TeamSection({ members }: { members: TeamMember[] }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {members.map((member) => {
           const socials = resolveTeamSocials(member);
+          const linkedinUrl = teamLinkedInUrl(member);
           return (
-          <TiltCard key={member.id} max={5} className="h-full">
+          <TiltCard key={member.id} max={2} className="h-full">
+          <TeamCardInteractive member={member}>
           <article
-            className="group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-primary/40 hover:-translate-y-1 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 h-full flex flex-col"
+            className="group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 h-full flex flex-col"
           >
             {member.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500" />
             ) : (
               <div className="w-full aspect-[4/3] bg-primary/10 flex items-center justify-center">
                 <span className="text-6xl font-black text-primary-text">{member.fullName.charAt(0).toUpperCase()}</span>
@@ -49,7 +60,20 @@ export default function TeamSection({ members }: { members: TeamMember[] }) {
             )}
             <div className="p-5 flex flex-col flex-1">
               <div className="min-w-0">
-                <h3 className="text-lg font-bold text-foreground leading-tight">{member.fullName}</h3>
+                <h3 className="text-lg font-bold text-foreground leading-tight flex items-center gap-2">
+                  <span className="min-w-0 truncate">{member.fullName}</span>
+                  {linkedinUrl && (
+                    <a
+                      href={linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${member.fullName} on LinkedIn`}
+                      className="relative z-10 shrink-0 text-muted hover:text-primary-text transition-colors"
+                    >
+                      <LinkedInIcon className="w-4 h-4" />
+                    </a>
+                  )}
+                </h3>
                 <p className="text-sm text-primary-text font-medium">{member.designation}</p>
               </div>
               {member.bio && <p className="text-sm text-muted leading-relaxed mt-3 line-clamp-3">{member.bio}</p>}
@@ -62,6 +86,7 @@ export default function TeamSection({ members }: { members: TeamMember[] }) {
               )}
             </div>
           </article>
+          </TeamCardInteractive>
           </TiltCard>
           );
         })}

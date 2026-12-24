@@ -399,6 +399,8 @@ export function mapCourseRow(
     schedule: toSchedule(row.schedule),
     status: row.status,
     isFeatured: row.isFeatured,
+    // Rows read before the Coming Soon migration carry no column.
+    isComingSoon: row.isComingSoon ?? false,
     isCompleted: row.isCompleted,
     completedAt: row.completedAt ? dateToString(row.completedAt) : undefined,
     modules: [...modulesWithLessons]

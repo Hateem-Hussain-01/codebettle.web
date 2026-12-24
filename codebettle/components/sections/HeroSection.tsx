@@ -175,7 +175,7 @@ export default function HeroSection() {
           sits behind the headline too, so it renders at half
           strength; the 3D scene itself is dimmed to 35% in
           HeroSceneWrapper. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30">
         <PublicPageBackdrop variant="hero" particles={false} />
       </div>
       {/* Real 3D scene (lazy, desktop + WebGL only - phones and
@@ -275,7 +275,7 @@ export default function HeroSection() {
             className="relative min-w-0"
           >
             {/* Glow behind the window */}
-            <div aria-hidden="true" className="absolute -inset-8 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+            <div aria-hidden="true" className="absolute -inset-8 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
               <div className="glass-card rounded-2xl overflow-hidden text-left shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6)]">
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-dark-border">

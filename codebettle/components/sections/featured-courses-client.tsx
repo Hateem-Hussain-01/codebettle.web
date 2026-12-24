@@ -17,7 +17,7 @@ interface FeaturedCoursesClientProps {
  * The price is hidden here on purpose: the fee is revealed only when a
  * student opens the course (course detail page), not on the home page.
  */
-export default function FeaturedCoursesClient({ courses, instructorNames }: FeaturedCoursesClientProps) {
+export default function FeaturedCoursesClient({ courses }: FeaturedCoursesClientProps) {
   const { wishlistedIds, signedIn, loaded, toggle } = useWishlist();
 
   return (
@@ -26,7 +26,6 @@ export default function FeaturedCoursesClient({ courses, instructorNames }: Feat
         <TiltCard key={course.id} max={5} className="h-full">
           <CourseCard
             course={course}
-            instructorName={instructorNames[course.instructorId] ?? 'CodeBettle Instructor'}
             index={i}
             isWishlisted={wishlistedIds.has(course.id)}
             onWishlist={signedIn && loaded ? toggle : undefined}

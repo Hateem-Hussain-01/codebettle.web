@@ -192,6 +192,9 @@ export async function enrollSelfService(
   if (course.status !== 'published') {
     return badRequest('This course is not open for enrolment');
   }
+  if (course.isComingSoon) {
+    return badRequest('This course is coming soon and is not open for enrolment yet');
+  }
   if (await isEnrolled(actor.id, input.courseId)) {
     return conflict('You are already enrolled in this course');
   }

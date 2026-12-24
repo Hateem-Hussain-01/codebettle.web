@@ -234,6 +234,8 @@ export interface Course {
   schedule?: CourseSchedule;
   status: CourseStatus;
   isFeatured: boolean;
+  /** Coming Soon (25 Dec 2026): published but not currently offered; enrollment disabled. */
+  isComingSoon: boolean;
   isCompleted: boolean;
   completedAt?: string;
   modules: Module[];
@@ -1186,6 +1188,7 @@ export type CourseRow = Pick<
   | 'schedule'
   | 'status'
   | 'isFeatured'
+  | 'isComingSoon'
   | 'isCompleted'
   | 'completedAt'
   | 'requirements'
@@ -1207,8 +1210,8 @@ export type CourseRow = Pick<
  * fallback) does not return them, and the mapper treats a missing value
  * as null.
  */
-export type CourseRowLike = Omit<CourseRow, 'certificateTemplateHtml' | 'outlineUrl' | 'urlKey'> &
-  Partial<Pick<CourseRow, 'certificateTemplateHtml' | 'outlineUrl' | 'urlKey'>>;
+export type CourseRowLike = Omit<CourseRow, 'certificateTemplateHtml' | 'outlineUrl' | 'urlKey' | 'isComingSoon'> &
+  Partial<Pick<CourseRow, 'certificateTemplateHtml' | 'outlineUrl' | 'urlKey' | 'isComingSoon'>>;
 
 export type ModuleRow = Pick<Models.public_Module, 'id' | 'courseId' | 'title' | 'position'>;
 

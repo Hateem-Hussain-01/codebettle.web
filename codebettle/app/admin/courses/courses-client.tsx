@@ -7,7 +7,7 @@ import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 import Modal from '@/components/ui/Modal';
 import FadeIn from '@/components/ui/FadeIn';
-import { Search, Plus, Edit, Trash2, Eye, EyeOff, Star, Video, Archive } from 'lucide-react';
+import { Search, Plus, Edit, Trash2, Eye, EyeOff, Star, Video, Archive, Clock } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 import Link from 'next/link';
 import { useAdminUrl } from '@/components/admin/AdminBasePathContext';
@@ -71,6 +71,15 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
     toast.success(updated.isFeatured ? 'Course featured' : 'Course unfeatured');
   };
 
+  const toggleComingSoon = async (id: string) => {
+    const course = courseList.find(c => c.id === id);
+    if (!course) return;
+    const updated = await patchCourse(id, { isComingSoon: !course.isComingSoon });
+    if (!updated) return;
+    setCourseList(cs => cs.map(c => c.id === id ? updated : c));
+    toast.success(updated.isComingSoon ? 'Course marked Coming Soon' : 'Course is live for enrollment');
+  };
+
   const deleteCourse = async (id: string) => {
     const res = await fetch(`/api/admin/courses/${id}`, { method: 'DELETE' });
     const data = await res.json();
@@ -116,6 +125,7 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
                         <div className="min-w-0">
                           <p className="text-foreground text-xs font-medium truncate max-w-[160px]">{course.title}</p>
                           {course.isFeatured && <span className="text-primary-text text-xs">★ Featured</span>}
+                          {course.isComingSoon && <span className="text-amber-400 text-xs"> Coming Soon</span>}
                         </div>
                       </div>
                     </td>
@@ -138,6 +148,9 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
                         </button>
                         <button onClick={() => toggleFeatured(course.id)} title="Toggle Featured" className={`p-1 cursor-pointer transition-colors ${course.isFeatured ? 'text-primary-text' : 'text-muted hover:text-primary-text'}`}>
                           <Star className="w-4 h-4" />
+                        </button>
+                        <button onClick={() => toggleComingSoon(course.id)} title="Toggle Coming Soon" className={`p-1 cursor-pointer transition-colors ${course.isComingSoon ? 'text-amber-400' : 'text-muted hover:text-amber-400'}`}>
+                          <Clock className="w-4 h-4" />
                         </button>
                         {course.status !== 'archived' && (
                           <button onClick={() => archiveCourse(course.id)} title="Archive" className="text-muted hover:text-yellow-400 transition-colors p-1 cursor-pointer">

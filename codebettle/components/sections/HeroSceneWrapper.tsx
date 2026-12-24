@@ -43,7 +43,7 @@ export default function HeroSceneWrapper({ scrollYProgress }: { scrollYProgress:
   // opacity - still fully visible and animated, but the headline and
   // subtext now read clearly over it. The scroll fade above
   // multiplies on top of this base dim.
-  const HERO_SCENE_OPACITY = 0.35;
+  const HERO_SCENE_OPACITY = 0.2;
   const sceneOpacityDimmed = useTransform(sceneOpacity, (v) => v * HERO_SCENE_OPACITY);
 
   useEffect(() => {
