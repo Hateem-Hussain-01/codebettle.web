@@ -65,8 +65,8 @@ export default function ContactPage() {
           {/* Shared public-page backdrop (Step 2): static grid + glows,
               plus a slow gold particle field on desktop/WebGL. */}
           <PublicPageBackdrop variant="hero" />
-          <div aria-hidden="true" className="absolute top-8 left-[12%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
-          <div aria-hidden="true" className="absolute bottom-6 right-[10%] w-24 h-24 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
+          <div aria-hidden="true" className="absolute top-8 left-[12%] w-20 h-20 rounded-full bg-primary/5 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
+          <div aria-hidden="true" className="absolute bottom-6 right-[10%] w-24 h-24 rounded-full bg-primary/[0.035] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
           {/* Step 3: floating gold shapes at the left edge - the
               same world as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="left" />

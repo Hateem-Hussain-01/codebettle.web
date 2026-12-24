@@ -33,7 +33,7 @@ interface CoursesClientProps {
   instructorNames: Record<string, string>;
 }
 
-export default function CoursesClient({ courses: allCourses, instructorNames }: CoursesClientProps) {
+export default function CoursesClient({ courses: allCourses }: CoursesClientProps) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [level, setLevel] = useState('All');
@@ -75,8 +75,8 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
               a slow gold particle field on desktop/WebGL. */}
           <PublicPageBackdrop variant="hero" />
           {/* Floating gold orbs - pure decoration, slow drift. */}
-          <div aria-hidden="true" className="absolute top-10 left-[12%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
-          <div aria-hidden="true" className="absolute bottom-8 right-[10%] w-28 h-28 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
+          <div aria-hidden="true" className="absolute top-10 left-[12%] w-20 h-20 rounded-full bg-primary/5 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
+          <div aria-hidden="true" className="absolute bottom-8 right-[10%] w-28 h-28 rounded-full bg-primary/[0.035] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
           {/* Floating gold shapes at the left edge - the same world
               as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="left" />
@@ -160,7 +160,6 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
                 <CourseCard
                   key={course.id}
                   course={course}
-                  instructorName={instructorNames[course.instructorId] ?? 'Instructor'}
                   index={i}
                   isWishlisted={wishlistedIds.has(course.id)}
                   onWishlist={signedIn && loaded ? toggle : undefined}

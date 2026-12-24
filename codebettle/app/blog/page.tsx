@@ -31,8 +31,8 @@ export default async function BlogPage() {
               a slow gold particle field on desktop/WebGL. */}
           <PublicPageBackdrop variant="hero" />
           {/* Floating gold orbs - pure decoration, slow drift. */}
-          <div aria-hidden="true" className="absolute top-10 left-[12%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
-          <div aria-hidden="true" className="absolute bottom-8 right-[10%] w-28 h-28 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
+          <div aria-hidden="true" className="absolute top-10 left-[12%] w-20 h-20 rounded-full bg-primary/5 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
+          <div aria-hidden="true" className="absolute bottom-8 right-[10%] w-28 h-28 rounded-full bg-primary/[0.035] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
           {/* Floating gold shapes at the right edge - the same world
               as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="right" />

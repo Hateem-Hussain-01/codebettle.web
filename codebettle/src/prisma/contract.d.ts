@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0'>;
+  StorageHashBase<'b07d9a993cab77f9b2e7463008ded74a22c63cba8cb4a021224312ae6c8f3544'>;
 export type ExecutionHash =
   ExecutionHashBase<'46c6a2226d68884856e48d19ef8dc77c14ee344ea27cd2951b0ab048cfa48170'>;
 export type ProfileHash =
@@ -1010,6 +1010,7 @@ export namespace Models {
     enrolledCount: FieldOutputTypes['public']['Course']['enrolledCount'];
     id: FieldOutputTypes['public']['Course']['id'];
     instructorId: FieldOutputTypes['public']['Course']['instructorId'];
+    isComingSoon: FieldOutputTypes['public']['Course']['isComingSoon'];
     isCompleted: FieldOutputTypes['public']['Course']['isCompleted'];
     isFeatured: FieldOutputTypes['public']['Course']['isFeatured'];
     isFree: FieldOutputTypes['public']['Course']['isFree'];
@@ -3896,6 +3897,16 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly isComingSoon: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
                   readonly many: false;
                 };
                 readonly isCompleted: {
@@ -10948,6 +10959,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly isComingSoon: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
               readonly isCompleted: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
@@ -11186,6 +11201,7 @@ type ContractBase = Omit<
                 readonly enrolledCount: { readonly column: 'enrolledCount' };
                 readonly id: { readonly column: 'id' };
                 readonly instructorId: { readonly column: 'instructorId' };
+                readonly isComingSoon: { readonly column: 'isComingSoon' };
                 readonly isCompleted: { readonly column: 'isCompleted' };
                 readonly isFeatured: { readonly column: 'isFeatured' };
                 readonly isFree: { readonly column: 'isFree' };

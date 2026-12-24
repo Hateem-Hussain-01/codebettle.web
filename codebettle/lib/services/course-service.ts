@@ -229,6 +229,7 @@ export interface UpdateCourseServiceInput {
   schedule?: CourseSchedule | null;
   status?: CourseStatus;
   isFeatured?: boolean;
+  isComingSoon?: boolean;
   isCompleted?: boolean;
   requirements?: string[];
   whatYouLearn?: string[];
@@ -279,6 +280,7 @@ export async function updateCourseService(
     schedule: input.schedule,
     status: input.status,
     isFeatured: input.isFeatured,
+    isComingSoon: input.isComingSoon,
     isCompleted: input.isCompleted,
     requirements: input.requirements,
     whatYouLearn: input.whatYouLearn,

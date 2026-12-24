@@ -248,6 +248,10 @@ model Course {
   schedule        Json?
   status          CourseStatus       @default(draft)
   isFeatured      Boolean            @default(false)
+  // Coming Soon (Hateem, 25 Dec 2026): a published course that is not
+  // currently offered. The card and detail page show a Coming Soon
+  // badge and enrollment is disabled (and rejected server-side).
+  isComingSoon    Boolean            @default(false)
   isCompleted     Boolean            @default(false)
   completedAt     DateTime?
   requirements    String[]

@@ -51,7 +51,7 @@ test('toPublicCourse strips zoomLink and keeps everything else', () => {
     id: 'c1', slug: 's', title: 'T', description: 'd', longDescription: 'ld',
     thumbnail: '/t.png', category: 'Web Development', level: 'beginner', price: 5000,
     isFree: false, instructorId: 'inst-1', zoomLink: ZOOM, status: 'published',
-    isFeatured: false, isCompleted: false, modules: [], requirements: [], whatYouLearn: [],
+    isFeatured: false, isComingSoon: false, isCompleted: false, modules: [], requirements: [], whatYouLearn: [],
     tags: [], enrolledCount: 0, rating: 0, reviewCount: 0,
     createdAt: '2024-01-01', updatedAt: '2024-01-01',
   };

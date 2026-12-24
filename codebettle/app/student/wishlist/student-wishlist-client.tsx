@@ -26,7 +26,7 @@ interface StudentWishlistClientProps {
  * API on mount so add/remove from course cards shows up here too.
  * Removing an entry deletes it through the API (own entries only).
  */
-export default function StudentWishlistClient({ initialItems, courses: initialCourses, instructorNames }: StudentWishlistClientProps) {
+export default function StudentWishlistClient({ initialItems, courses: initialCourses }: StudentWishlistClientProps) {
   const [items, setItems] = useState<WishlistEntry[]>(initialItems);
   const [courses, setCourses] = useState<PublicCourse[]>(initialCourses);
 
@@ -81,10 +81,9 @@ export default function StudentWishlistClient({ initialItems, courses: initialCo
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {wishlisted.map((course, i) => {
-            const instructorName = instructorNames[course.instructorId] || 'Instructor';
             return (
               <div key={course.id} className="relative">
-                <CourseCard course={course} instructorName={instructorName} index={i} isWishlisted={true} onWishlist={removeFromWishlist} />
+                <CourseCard course={course} index={i} isWishlisted={true} onWishlist={removeFromWishlist} />
               </div>
             );
           })}

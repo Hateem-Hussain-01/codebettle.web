@@ -53,7 +53,7 @@ test('hero 3D scene renders at once - no intro fade-in gating', () => {
   assert.ok(!wrapper.includes('INTRO_DONE_FALLBACK_MS'), 'scene must not carry the intro fallback');
   assert.ok(!wrapper.includes('introFade'), 'scene must not carry the intro fade value');
   assert.ok(wrapper.includes('HERO_SCENE_OPACITY'), 'wrapper must still carry the named dim factor');
-  assert.ok(wrapper.includes('0.35'), '3D scene must still render at 35% opacity');
+  assert.ok(wrapper.includes('HERO_SCENE_OPACITY = 0.2'), '3D scene must render at 20% opacity (reduced 25 Dec 2026)');
   assert.ok(wrapper.includes('sceneOpacityDimmed'), 'scroll fade must still multiply on top of the dim');
   assert.ok(wrapper.includes('<HeroScene scrollYProgress={scrollYProgress}'), 'scene must still render (dimmed, not removed)');
 });
@@ -67,7 +67,7 @@ test('hero has no count-up anymore (upper stats removed 20 Nov) - typewriter unt
   assert.ok(hero.includes('TYPEWRITER_WORDS'), 'hero typewriter must be untouched');
   assert.ok(hero.includes('setTimeout(() => setDisplayed(word.slice(0, displayed.length + 1)), 80)'), 'hero typing speed (80ms) must be unchanged');
   assert.ok(hero.includes('<PublicPageBackdrop variant="hero" particles={false}'), 'static backdrop must still render (dimmed, not removed)');
-  assert.ok(hero.includes('opacity-50'), 'static backdrop must render at half strength');
+  assert.ok(hero.includes('opacity-30'), 'static backdrop must render at 30% strength (reduced 25 Dec 2026)');
 });
 
 
@@ -238,6 +238,35 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/src/prisma/contract.prisma',
   'codebettle/tests/email-enrollment-payment.test.ts',
   'codebettle/tests/invitations.test.ts',
+  // Cards + Coming Soon PR (25 Dec 2026).
+  'codebettle/components/sections/TeamCardInteractive.tsx',
+  'codebettle/components/sections/TeamMemberDialog.tsx',
+  'codebettle/lib/management.ts',
+  'codebettle/app/about/page.tsx',
+  'codebettle/app/admin/courses/courses-client.tsx',
+  'codebettle/app/blog/page.tsx',
+  'codebettle/app/contact/page.tsx',
+  'codebettle/app/courses/[slug]/course-detail-client.tsx',
+  'codebettle/app/courses/courses-client.tsx',
+  'codebettle/app/student/wishlist/student-wishlist-client.tsx',
+  'codebettle/app/success-stories/page.tsx',
+  'codebettle/components/sections/HeroSection.tsx',
+  'codebettle/components/sections/HowItWorks.tsx',
+  'codebettle/components/sections/TeamSection.tsx',
+  'codebettle/components/sections/featured-courses-client.tsx',
+  'codebettle/components/ui/CourseCard.tsx',
+  'codebettle/components/ui/PremiumBackdrop.tsx',
+  'codebettle/lib/db/courses.ts',
+  'codebettle/lib/services/course-service.ts',
+  'codebettle/migrations/app/20261224T2109_add_course_coming_soon/migration.json',
+  'codebettle/migrations/app/20261224T2109_add_course_coming_soon/migration.ts',
+  'codebettle/migrations/app/20261224T2109_add_course_coming_soon/ops.json',
+  'codebettle/migrations/snapshots/b07d9a993cab77f9b2e7463008ded74a22c63cba8cb4a021224312ae6c8f3544/contract.d.ts',
+  'codebettle/migrations/snapshots/b07d9a993cab77f9b2e7463008ded74a22c63cba8cb4a021224312ae6c8f3544/contract.json',
+  'codebettle/tests/cards-coming-soon.test.ts',
+  'codebettle/tests/course-outline.test.ts',
+  'codebettle/tests/public-course-dto.test.ts',
+  'codebettle/tests/recording-leak.test.ts',
 ]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope

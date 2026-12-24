@@ -93,6 +93,7 @@ export const courseUpdateSchema = z.object({
   schedule: scheduleSchema.nullable().optional(),
   status: z.enum(courseStatuses).optional(),
   isFeatured: z.boolean().optional(),
+  isComingSoon: z.boolean().optional(),
   isCompleted: z.boolean().optional(),
   requirements: z.array(z.string()).optional(),
   whatYouLearn: z.array(z.string()).optional(),

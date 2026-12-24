@@ -3658,6 +3658,13 @@
                   "kind": "scalar"
                 }
               },
+              "isComingSoon": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
               "isCompleted": {
                 "nullable": false,
                 "type": {
@@ -4049,6 +4056,9 @@
                 },
                 "instructorId": {
                   "column": "instructorId"
+                },
+                "isComingSoon": {
+                  "column": "isComingSoon"
                 },
                 "isCompleted": {
                   "column": "isCompleted"
@@ -14012,6 +14022,15 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "isComingSoon": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
                 "isCompleted": {
                   "codecId": "pg/bool@1",
                   "dataType": "pg/bool",
@@ -20329,7 +20348,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0"
+    "storageHash": "b07d9a993cab77f9b2e7463008ded74a22c63cba8cb4a021224312ae6c8f3544"
   },
   "execution": {
     "executionHash": "46c6a2226d68884856e48d19ef8dc77c14ee344ea27cd2951b0ab048cfa48170",

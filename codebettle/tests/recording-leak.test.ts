@@ -91,7 +91,7 @@ test('toPublicCourse strips recording URLs, materials URLs and Zoom - and does n
     id: 'c1', slug: 's', title: 'T', description: 'd', longDescription: 'ld',
     thumbnail: '/t.png', category: 'Web Development', level: 'beginner', price: 5000,
     isFree: false, instructorId: 'inst-1', zoomLink: ZOOM, status: 'published',
-    isFeatured: false, isCompleted: false,
+    isFeatured: false, isComingSoon: false, isCompleted: false,
     modules: [{
       id: 'm1', title: 'Basics', lessons: [{
         id: 'l1', title: 'L1', description: 'First', date: '', driveRecordingUrl: REC,

@@ -175,15 +175,28 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                         <span className="text-lg text-muted line-through">{formatPrice(course.price)}</span>
                       )}
                     </div>
-                    {!course.isFree && (
-                      <div className="flex gap-2 mb-4">
-                        <Input placeholder="Coupon code" value={couponCode} onChange={e => setCouponCode(e.target.value.toUpperCase())} icon={<Tag className="w-4 h-4" />} />
-                        <Button variant="outline" size="sm" onClick={handleApplyCoupon} className="flex-shrink-0">Apply</Button>
-                      </div>
+                    {course.isComingSoon && !enrolled ? (
+                      <>
+                        <span className="mb-3 flex w-full items-center justify-center rounded-lg bg-amber-400/10 px-4 py-3 text-sm font-bold text-amber-400">
+                          Coming Soon
+                        </span>
+                        <p className="mb-3 text-center text-xs text-muted">
+                          This course is not open for enrollment yet. It will be announced soon.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        {!course.isFree && (
+                          <div className="flex gap-2 mb-4">
+                            <Input placeholder="Coupon code" value={couponCode} onChange={e => setCouponCode(e.target.value.toUpperCase())} icon={<Tag className="w-4 h-4" />} />
+                            <Button variant="outline" size="sm" onClick={handleApplyCoupon} className="flex-shrink-0">Apply</Button>
+                          </div>
+                        )}
+                        <Button fullWidth size="lg" neon onClick={handleEnroll} disabled={enrolling} className="mb-3">
+                          {enrolled ? 'Continue Learning' : enrolling ? 'Enrolling…' : course.isFree ? 'Enroll for Free' : 'Enroll Now'}
+                        </Button>
+                      </>
                     )}
-                    <Button fullWidth size="lg" neon onClick={handleEnroll} disabled={enrolling} className="mb-3">
-                      {enrolled ? 'Continue Learning' : enrolling ? 'Enrolling…' : course.isFree ? 'Enroll for Free' : 'Enroll Now'}
-                    </Button>
                     {/* Your progress - Student Progress Tracking. Only for an
                         enrolled student: bar + % + next lesson (or complete). */}
                     {enrolled && progress && (

@@ -147,6 +147,17 @@ export function resolveTeamSocials(member: {
   return links;
 }
 
+/**
+ * The member's LinkedIn URL for the icon right of the name on the
+ * card and in the details dialog (Hateem, 25 Dec 2026). Null when
+ * no URL is filled, so the icon appears automatically once the
+ * admin adds one - never invented.
+ */
+export function teamLinkedInUrl(member: { linkedinUrl?: string | null }): string | null {
+  const url = member.linkedinUrl?.trim();
+  return url ? url : null;
+}
+
 // ---------------------------------------------------------------------------
 // Video & Vision layout config (stored as SiteSetting keys, read through
 // getSiteSettings(); see lib/services/settings-service.ts).
