@@ -275,6 +275,13 @@ export default function AmbassadorDashboardClient({
         <p className="text-muted text-sm mt-1">
           Share your referral code - everyone who types it when they register joins your team.
         </p>
+        <p className="text-muted text-sm mt-2">
+          See where you rank on the{' '}
+          <Link href="/ambassadors" className="text-primary-text hover:underline">
+            public Ambassador Leaderboard
+          </Link>
+          .
+        </p>
       </FadeIn>
 
       {/* Referral code - the ONLY way a student joins your team

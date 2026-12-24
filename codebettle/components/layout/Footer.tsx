@@ -263,6 +263,12 @@ export default function Footer() {
                 Log in
               </Link>
             </p>
+            <p className="text-muted text-sm mt-2">
+              See who is leading on the{' '}
+              <Link href="/ambassadors" className="text-primary-text hover:underline">
+                Ambassador Leaderboard
+              </Link>
+            </p>
           </div>
         </div>
 
