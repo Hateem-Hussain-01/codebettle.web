@@ -5,10 +5,10 @@ import { reviewApplicationService } from '@/lib/services/application-service';
 import { getApplicationDetailService } from '@/lib/services/recruitment-service';
 
 /**
- * GET /api/admin/applications/[id] — one application with its stage
+ * GET /api/admin/applications/[id] - one application with its stage
  * history, internal notes, current stage and the pipeline stages
  * (admin only). The detail view the recruitment manager reads from.
- * PATCH /api/admin/applications/[id] — approve or reject an application
+ * PATCH /api/admin/applications/[id] - approve or reject an application
  * (admin only). Only a pending application can be reviewed; re-reviewing
  * returns 400. Business logic lives in
  * lib/services/application-service.ts.

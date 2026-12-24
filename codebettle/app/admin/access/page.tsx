@@ -6,7 +6,7 @@ import { isSuperAdmin } from '@/lib/super-admin';
 import AdminAccessClient from './access-client';
 
 /**
- * Admin access management (Item G) — authorized administrators only
+ * Admin access management (Item G) - authorized administrators only
  * (Phase 5, Module 23: /admin/access is no longer merely full-admin).
  * The layout also blocks anyone else from /admin/access, but this page
  * re-checks so the gate does not depend on the layout alone.

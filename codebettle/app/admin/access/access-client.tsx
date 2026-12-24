@@ -49,9 +49,9 @@ function grantedCount(user: AccessUser): number {
 
 function accessSummary(user: AccessUser): string {
   if (!hasAdminCapability(user)) return 'No admin access';
-  if (isFullAdminUser(user)) return 'Full admin — all areas';
+  if (isFullAdminUser(user)) return 'Full admin - all areas';
   const n = grantedCount(user);
-  return n === 0 ? 'Admin — no areas granted' : `Restricted admin — ${n} of ${ADMIN_AREAS.length} areas`;
+  return n === 0 ? 'Admin - no areas granted' : `Restricted admin - ${n} of ${ADMIN_AREAS.length} areas`;
 }
 
 export default function AdminAccessClient() {
@@ -176,7 +176,7 @@ export default function AdminAccessClient() {
 
   const handleRevoke = async () => {
     if (!selected) return;
-    if (!window.confirm(`Revoke admin access for ${selected.name}? They will return to their previous role — a teacher keeps teaching — and be signed out of the admin portal. Their account and data are NOT deleted.`)) return;
+    if (!window.confirm(`Revoke admin access for ${selected.name}? They will return to their previous role - a teacher keeps teaching - and be signed out of the admin portal. Their account and data are NOT deleted.`)) return;
     setRevoking(true);
     try {
       const res = await fetch(`/api/admin/access/users/${selected.id}`, {
@@ -200,9 +200,9 @@ export default function AdminAccessClient() {
 
   /**
    * Module 18 "Grant Admin Access" submit.
-   * Case A — an account with this email already exists: grant admin to
-   * it directly (the flag-preserving PATCH — a teacher stays a teacher).
-   * Case B — no account: create an invitation; the invitee sets their
+   * Case A - an account with this email already exists: grant admin to
+   * it directly (the flag-preserving PATCH - a teacher stays a teacher).
+   * Case B - no account: create an invitation; the invitee sets their
    * own password from the link. When email is not configured the
    * invite link is shown here to copy by hand.
    */
@@ -229,7 +229,7 @@ export default function AdminAccessClient() {
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error ?? 'Could not grant admin access');
-        toast.success(`${existing.name} already had an account — admin access granted directly`);
+        toast.success(`${existing.name} already had an account - admin access granted directly`);
         await loadUsers();
         selectUser(data.user as AccessUser);
         return;
@@ -249,7 +249,7 @@ export default function AdminAccessClient() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Could not send the invitation');
       setInviteResult({ email: data.invitation.email, inviteUrl: data.inviteUrl, portalUrl: data.portalUrl, emailSent: data.emailSent });
-      toast.success(data.emailSent ? `Invitation sent to ${email}` : 'Invitation created — email is not configured, copy the link below');
+      toast.success(data.emailSent ? `Invitation sent to ${email}` : 'Invitation created - email is not configured, copy the link below');
       setInviteFirstName('');
       setInviteLastName('');
       setInviteEmail('');
@@ -270,7 +270,7 @@ export default function AdminAccessClient() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Could not resend the invitation');
       setInviteResult({ email: data.invitation.email, inviteUrl: data.inviteUrl, portalUrl: data.portalUrl, emailSent: data.emailSent });
-      toast.success(data.emailSent ? `Invitation resent to ${inv.email}` : 'New invitation created — email is not configured, copy the link below');
+      toast.success(data.emailSent ? `Invitation resent to ${inv.email}` : 'New invitation created - email is not configured, copy the link below');
       await loadInvitations();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Could not resend the invitation');
@@ -350,7 +350,7 @@ export default function AdminAccessClient() {
         </p>
       </FadeIn>
 
-      {/* Module 18: Grant Admin Access — invite a new person, or grant to an existing account. */}
+      {/* Module 18: Grant Admin Access - invite a new person, or grant to an existing account. */}
       <FadeIn delay={0.03}>
         <Card>
           <h2 className="text-foreground font-bold flex items-center gap-2">
@@ -359,7 +359,7 @@ export default function AdminAccessClient() {
           <p className="text-muted text-sm mt-1">
             Invite someone to join as an admin. If they already have an account, admin access is
             granted directly (a teacher stays a teacher). If not, they get an invitation link and
-            set their own password — nobody here chooses a password for them. Invitations expire
+            set their own password - nobody here chooses a password for them. Invitations expire
             after 7 days and can only be used once.
           </p>
           <form onSubmit={handleInviteSubmit} className="mt-4 space-y-4">
@@ -417,7 +417,7 @@ export default function AdminAccessClient() {
             </div>
             <p className="text-xs text-muted">
               {inviteCheckedCount === ADMIN_AREAS.length
-                ? 'All areas checked — saving grants full admin access.'
+                ? 'All areas checked - saving grants full admin access.'
                 : `${inviteCheckedCount} of ${ADMIN_AREAS.length} areas selected.`}
             </p>
             <Button type="submit" loading={inviting} disabled={inviting || inviteCheckedCount === 0}>
@@ -429,12 +429,12 @@ export default function AdminAccessClient() {
               <p className="text-sm font-semibold text-foreground">
                 {inviteResult.emailSent
                   ? `Invitation sent to ${inviteResult.email}`
-                  : `Invitation created for ${inviteResult.email} — email is not configured`}
+                  : `Invitation created for ${inviteResult.email} - email is not configured`}
               </p>
               <p className="text-xs text-muted mt-1">
                 {inviteResult.emailSent
                   ? 'The invitee sets their own password from the emailed link (expires in 7 days).'
-                  : 'No activation email was sent because email delivery is not set up yet. Copy the link below and share it yourself — it is the only copy; the link cannot be recovered later.'}
+                  : 'No activation email was sent because email delivery is not set up yet. Copy the link below and share it yourself - it is the only copy; the link cannot be recovered later.'}
               </p>
               <div className="mt-2 flex gap-2">
                 <input
@@ -456,8 +456,8 @@ export default function AdminAccessClient() {
                 <div className="mt-4 pt-3 border-t border-dark-border">
                   <p className="text-sm font-semibold text-foreground">Admin sign-in link</p>
                   <p className="text-xs text-muted mt-1">
-                    Share this with the new admin too — it is the only way to reach the admin sign-in page. Save this
-                    link — you cannot find it by searching.
+                    Share this with the new admin too - it is the only way to reach the admin sign-in page. Save this
+                    link - you cannot find it by searching.
                   </p>
                   <div className="mt-2 flex gap-2">
                     <input
@@ -479,7 +479,7 @@ export default function AdminAccessClient() {
                       variant="outline"
                       type="button"
                       onClick={() => {
-                        const text = `CodeBettle admin sign-in link\n${inviteResult.portalUrl}\n\nSave this link — you cannot find it by searching.\n`;
+                        const text = `CodeBettle admin sign-in link\n${inviteResult.portalUrl}\n\nSave this link - you cannot find it by searching.\n`;
                         const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement('a');
@@ -538,7 +538,7 @@ export default function AdminAccessClient() {
                         ? <ShieldCheck className="w-3 h-3 text-primary-text" />
                         : <ShieldAlert className="w-3 h-3" />}
                       {accessSummary(user)}
-                      {user.status === 'suspended' && ' — suspended'}
+                      {user.status === 'suspended' && ' - suspended'}
                     </p>
                   </button>
                 );
@@ -599,7 +599,7 @@ export default function AdminAccessClient() {
 
                 <p className="text-xs text-muted">
                   {checkedCount === ADMIN_AREAS.length
-                    ? 'All areas checked — saving grants full admin access.'
+                    ? 'All areas checked - saving grants full admin access.'
                     : `${checkedCount} of ${ADMIN_AREAS.length} areas selected.`}
                 </p>
 

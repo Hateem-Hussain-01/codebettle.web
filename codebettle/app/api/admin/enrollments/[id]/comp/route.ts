@@ -4,7 +4,7 @@ import { enrollmentCompSchema } from '@/lib/api-schemas';
 import { compEnrollmentService } from '@/lib/services/enrollment-service';
 
 /**
- * POST /api/admin/enrollments/[id]/comp — grant complimentary access
+ * POST /api/admin/enrollments/[id]/comp - grant complimentary access
  * to a paid course (Phase 3, MEDIUM-B1). Full admin only, with a
  * required reason that is recorded in the `enrollment.comp` audit
  * entry. This is the ONLY way to make a paid-course enrolment free:

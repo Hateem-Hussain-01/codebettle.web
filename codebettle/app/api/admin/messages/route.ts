@@ -3,7 +3,7 @@ import { requireAdminArea } from '@/lib/api-helpers';
 import { listContactMessages } from '@/lib/db/contact-messages';
 
 /**
- * GET /api/admin/messages — paginated contact-form inbox (admin only).
+ * GET /api/admin/messages - paginated contact-form inbox (admin only).
  * Query params: page, limit, unreadOnly=true.
  */
 export async function GET(request: NextRequest) {

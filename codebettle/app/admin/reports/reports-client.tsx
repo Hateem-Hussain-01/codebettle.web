@@ -175,7 +175,7 @@ export default function ReportsClient({
           { label: 'Total Revenue', value: `PKR ${overview.totalRevenue.toLocaleString()}`, icon: <DollarSign className="w-6 h-6" />, color: 'text-purple-400 bg-purple-400/10' },
           { label: 'Certificates Issued', value: overview.certificatesIssued, icon: <Award className="w-6 h-6" />, color: 'text-yellow-400 bg-yellow-400/10' },
           { label: 'Published Courses', value: overview.coursesPublished, icon: <BookOpen className="w-6 h-6" />, color: 'text-cyan-400 bg-cyan-400/10' },
-          { label: 'Avg. Course Rating', value: overview.averageRating === null ? '—' : `${overview.averageRating} / 5`, icon: <Star className="w-6 h-6" />, color: 'text-orange-400 bg-orange-400/10' },
+          { label: 'Avg. Course Rating', value: overview.averageRating === null ? '-' : `${overview.averageRating} / 5`, icon: <Star className="w-6 h-6" />, color: 'text-orange-400 bg-orange-400/10' },
           { label: 'Completions', value: overview.completedEnrollments, icon: <BarChart2 className="w-6 h-6" />, color: 'text-green-400 bg-green-400/10' },
         ].map((s, i) => (
           <FadeIn key={s.label} delay={0.05 + Math.min(i, 3) * 0.05}>

@@ -20,12 +20,12 @@ import {
 } from '@/lib/page-builder';
 
 /**
- * GET /api/admin/page-builder/[id] — one page (for the editor).
- * PATCH — update title / slug / status / blocks. Body fields are all
+ * GET /api/admin/page-builder/[id] - one page (for the editor).
+ * PATCH - update title / slug / status / blocks. Body fields are all
  * optional; `blocks` must be an array (each item's type must be a
- * known block type — unknown blocks are dropped by the repository's
+ * known block type - unknown blocks are dropped by the repository's
  * sanitiser). A taken slug is a 409; an unknown id is a 404.
- * DELETE — real delete: the row is removed from the database.
+ * DELETE - real delete: the row is removed from the database.
  *
  * Guard: requireAdminArea('page-builder').
  */
@@ -56,7 +56,7 @@ function isUniqueSlugError(error: unknown): boolean {
 
 function tableMissingResponse(): NextResponse {
   return NextResponse.json(
-    { error: 'Page Builder tables are not set up yet — run codebettle-page-builder-migration.sql in the Supabase SQL Editor first.' },
+    { error: 'Page Builder tables are not set up yet - run codebettle-page-builder-migration.sql in the Supabase SQL Editor first.' },
     { status: 503 },
   );
 }

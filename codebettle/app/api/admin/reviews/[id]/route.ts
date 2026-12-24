@@ -8,11 +8,11 @@ import {
 } from '@/lib/services/course-image-storage';
 
 /**
- * PATCH /api/admin/reviews/[id] — edit a review (any subset of fields,
+ * PATCH /api/admin/reviews/[id] - edit a review (any subset of fields,
  * including the enabled toggle and the carousel order). Guard:
  * requireAdminArea('reviews').
  *
- * DELETE — remove a review. Guard: requireFullAdmin (destructive).
+ * DELETE - remove a review. Guard: requireFullAdmin (destructive).
  */
 export async function PATCH(
   request: NextRequest,
@@ -68,7 +68,7 @@ export async function DELETE(
     if (!deleted) return NextResponse.json({ error: 'Review not found' }, { status: 404 });
     // Best-effort: remove the review's photo from Storage too. The
     // row is already gone, so a storage failure must not turn this
-    // into an error — the delete itself succeeded.
+    // into an error - the delete itself succeeded.
     if (current.photoUrl) {
       const path = studentReviewPhotoPathFromUrl(current.photoUrl);
       if (path) {

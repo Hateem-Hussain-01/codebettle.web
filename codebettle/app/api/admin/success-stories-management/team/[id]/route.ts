@@ -8,11 +8,11 @@ import {
 } from '@/lib/services/course-image-storage';
 
 /**
- * PATCH /api/admin/success-stories-management/team/[id] — edit a team
+ * PATCH /api/admin/success-stories-management/team/[id] - edit a team
  * member (any subset of fields, including the enabled toggle and the
  * order/level for reordering). Guard: requireAdminArea.
  *
- * DELETE — remove a team member. Guard: requireFullAdmin (destructive,
+ * DELETE - remove a team member. Guard: requireFullAdmin (destructive,
  * same rule as deleting a success story submission).
  */
 export async function PATCH(
@@ -86,7 +86,7 @@ export async function DELETE(
     if (!deleted) return NextResponse.json({ error: 'Team member not found' }, { status: 404 });
     // Best-effort: remove the member's photo from Storage too. The
     // row is already gone, so a storage failure must not turn this
-    // into an error — the delete itself succeeded.
+    // into an error - the delete itself succeeded.
     if (current.photoUrl) {
       const path = teamMemberPhotoPathFromUrl(current.photoUrl);
       if (path) {

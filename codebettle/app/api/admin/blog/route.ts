@@ -4,7 +4,7 @@ import { blogCreateSchema } from '@/lib/api-schemas';
 import { createBlogPostService } from '@/lib/services/blog-service';
 
 /**
- * POST /api/admin/blog — create a blog post (admin or instructor-author).
+ * POST /api/admin/blog - create a blog post (admin or instructor-author).
  * The author is always the signed-in user. Business logic lives in
  * lib/services/blog-service.ts.
  */

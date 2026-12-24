@@ -4,8 +4,8 @@ import { lessonUpdateSchema } from '@/lib/api-schemas';
 import { deleteLessonService, updateLessonService } from '@/lib/services/course-service';
 
 /**
- * PATCH /api/admin/courses/[id]/modules/[moduleId]/lessons/[lessonId] —
- * edit a lesson (admin only). DELETE — delete a lesson (admin only).
+ * PATCH /api/admin/courses/[id]/modules/[moduleId]/lessons/[lessonId] -
+ * edit a lesson (admin only). DELETE - delete a lesson (admin only).
  */
 export async function PATCH(
   request: NextRequest,

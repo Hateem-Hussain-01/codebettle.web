@@ -4,7 +4,7 @@ import { uploadStudentReviewPhotoImage } from '@/lib/services/course-image-stora
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/reviews/photo — upload a review photo (admin only,
+ * POST /api/admin/reviews/photo - upload a review photo (admin only,
  * `reviews` area): multipart/form-data with a single `photo` field.
  * JPG/PNG/WebP only, 5 MB max (validated server-side). The image goes
  * to the public `course-images` bucket (`reviews/<uuid>.<ext>`) and the

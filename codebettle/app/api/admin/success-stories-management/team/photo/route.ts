@@ -4,7 +4,7 @@ import { uploadTeamMemberPhotoImage } from '@/lib/services/course-image-storage'
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/success-stories-management/team/photo — upload a team
+ * POST /api/admin/success-stories-management/team/photo - upload a team
  * member photo (admin only, `success-stories-management` area):
  * multipart/form-data with a single `photo` field. JPG/PNG/WebP only,
  * 5 MB max (validated server-side, before the storage client is built).

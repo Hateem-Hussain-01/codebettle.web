@@ -4,7 +4,7 @@ import { applicationRequestInfoSchema } from '@/lib/api-schemas';
 import { requestInfo } from '@/lib/services/recruitment-service';
 
 /**
- * POST /api/admin/applications/[id]/request-info — ask a pending
+ * POST /api/admin/applications/[id]/request-info - ask a pending
  * applicant for more information. Writes an info_requested history
  * entry + audit log and notifies the applicant with the message.
  * The application stays pending. Admin only (applications area).

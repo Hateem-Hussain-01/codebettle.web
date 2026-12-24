@@ -15,7 +15,7 @@ const decideSchema = z.object({
 });
 
 /**
- * POST /api/admin/ambassador-redemptions/[id] — approve or reject an
+ * POST /api/admin/ambassador-redemptions/[id] - approve or reject an
  * ambassador redemption request (admin `credits` area). Approve: the
  * hold IS the deduction (the goody is issued, nothing more is
  * deducted). Reject: the held credits are released back to the

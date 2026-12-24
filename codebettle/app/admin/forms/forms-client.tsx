@@ -37,7 +37,7 @@ export default function FormsClient() {
   const [statusFilter, setStatusFilter] = useState('');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [createName, setCreateName] = useState('');
-  // Purpose is free text — prefilled 'General', the admin can
+  // Purpose is free text - prefilled 'General', the admin can
   // overwrite it with anything (Registration, Feedback, …).
   const [createType, setCreateType] = useState('General');
   const [createDescription, setCreateDescription] = useState('');
@@ -58,7 +58,7 @@ export default function FormsClient() {
       }
       setForms(Array.isArray(body.forms) ? body.forms : []);
     } catch {
-      setLoadError('Could not load forms — check your connection and try again');
+      setLoadError('Could not load forms - check your connection and try again');
     } finally {
       setLoading(false);
     }
@@ -112,7 +112,7 @@ export default function FormsClient() {
       setCreateType('General');
       router.push(adminUrl(`/forms/${created.id}/builder`));
     } catch {
-      toast.error('Could not create the form — check your connection and try again');
+      toast.error('Could not create the form - check your connection and try again');
     } finally {
       setCreating(false);
     }
@@ -136,7 +136,7 @@ export default function FormsClient() {
       setForms((fs) => fs.map((f) => (f.id === saved.id ? saved : f)));
       toast.success(saved.status === 'published' ? 'Form published' : 'Form moved to drafts');
     } catch {
-      toast.error('Could not update the form — check your connection and try again');
+      toast.error('Could not update the form - check your connection and try again');
     } finally {
       setBusyId(null);
     }
@@ -156,7 +156,7 @@ export default function FormsClient() {
       toast.success('Form deleted');
       setDeleteTarget(null);
     } catch {
-      toast.error('Could not delete the form — check your connection and try again');
+      toast.error('Could not delete the form - check your connection and try again');
     } finally {
       setDeleting(false);
     }
@@ -217,7 +217,7 @@ export default function FormsClient() {
           </p>
           <p className="text-muted text-sm mt-1">
             {forms.length === 0
-              ? 'Create your first form for any purpose — registration, feedback, job applications and more.'
+              ? 'Create your first form for any purpose - registration, feedback, job applications and more.'
               : 'Try clearing the status filter.'}
           </p>
           {forms.length === 0 && (
@@ -309,7 +309,7 @@ export default function FormsClient() {
                         </button>
                         <button
                           onClick={() => window.open(`/forms/${form.slug}?preview=1`, '_blank', 'noopener,noreferrer')}
-                          title="Preview form in a new tab (admin preview — drafts included)"
+                          title="Preview form in a new tab (admin preview - drafts included)"
                           className="text-muted hover:text-primary-text p-1 cursor-pointer"
                         >
                           <ExternalLink className="w-4 h-4" />
@@ -358,7 +358,7 @@ export default function FormsClient() {
             rows={3}
           />
           <p className="text-xs text-muted">
-            The form starts as a draft with an empty schema — you add fields in the builder next.
+            The form starts as a draft with an empty schema - you add fields in the builder next.
           </p>
           <div className="flex gap-3">
             <Button variant="secondary" fullWidth onClick={() => setIsCreateOpen(false)} disabled={creating}>

@@ -25,7 +25,7 @@ export default function AnnouncementsClient({ announcements: allAnnouncements }:
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState({ title: '', content: '' });
   const [saving, setSaving] = useState(false);
-  // Phase 3 (Worker B) — course announcements. The list above stays
+  // Phase 3 (Worker B) - course announcements. The list above stays
   // site-wide only (as before); a course announcement is posted to the
   // course's enrolled students and confirmed by toast, not added here.
   const [scope, setScope] = useState<'site-wide' | 'course'>('site-wide');
@@ -48,7 +48,7 @@ export default function AnnouncementsClient({ announcements: allAnnouncements }:
       setCourses(items);
       if (items[0]) setCourseId(items[0].id);
     } catch {
-      toast.error('Could not load courses — site-wide only for now');
+      toast.error('Could not load courses - site-wide only for now');
     } finally {
       setCoursesLoaded(true);
     }
@@ -85,7 +85,7 @@ export default function AnnouncementsClient({ announcements: allAnnouncements }:
       setForm({ title: '', content: '' });
       setScope('site-wide');
     } catch {
-      toast.error('Could not publish the announcement — please try again');
+      toast.error('Could not publish the announcement - please try again');
     } finally {
       setSaving(false);
     }
@@ -102,7 +102,7 @@ export default function AnnouncementsClient({ announcements: allAnnouncements }:
       setList(l => l.filter(a => a.id !== ann.id));
       toast.success('Deleted');
     } catch {
-      toast.error('Could not delete the announcement — please try again');
+      toast.error('Could not delete the announcement - please try again');
     }
   };
 

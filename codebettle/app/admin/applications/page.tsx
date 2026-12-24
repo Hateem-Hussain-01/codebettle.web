@@ -67,11 +67,11 @@ type StatusFilter = 'all' | 'pending' | 'approved' | 'rejected';
 const PAGE_LIMIT = 10;
 
 /**
- * Admin applications — backed by the real API routes (Phase 3 + Phase 2
+ * Admin applications - backed by the real API routes (Phase 3 + Phase 2
  * recruitment). GET /api/admin/applications?status=&page=&limit= on
  * mount and whenever the status filter or page changes;
  * PATCH /api/admin/applications/[id] to approve or reject (only a
- * pending application can be reviewed — the server returns 400 on a
+ * pending application can be reviewed - the server returns 400 on a
  * re-review); POST .../stage to move a pending application through
  * the pipeline, POST .../request-info to ask for more information,
  * POST .../onboard for the final "Approve & Onboard as Teacher" step,
@@ -113,7 +113,7 @@ export default function AdminApplicationsPage() {
   /**
    * Open an applicant's CV or demo recording. The files live in the
    * PRIVATE `application-files` bucket, so the stored cvUrl /
-   * demoRecordingUrl is a storage path, not a public URL — this mints a
+   * demoRecordingUrl is a storage path, not a public URL - this mints a
    * short-lived signed URL (admin only) and opens it in a new tab.
    */
   const openApplicationFile = async (id: string, kind: 'cv' | 'demo') => {
@@ -157,7 +157,7 @@ export default function AdminApplicationsPage() {
       const data = await res.json();
       if (res.ok) setStages(data.stages ?? []);
     } catch {
-      // Stages are a secondary panel — the applications list is the priority.
+      // Stages are a secondary panel - the applications list is the priority.
     }
   };
 
@@ -222,7 +222,7 @@ export default function AdminApplicationsPage() {
       });
       const data = await res.json();
       if (!res.ok) { toast.error(data.error || 'Could not send the request'); return; }
-      toast.success('Information requested — the applicant has been notified');
+      toast.success('Information requested - the applicant has been notified');
       setInfoNote((m) => ({ ...m, [id]: '' }));
       if (expandedId === id) loadDetail(id);
     } finally {
@@ -236,7 +236,7 @@ export default function AdminApplicationsPage() {
       const res = await fetch(`/api/admin/applications/${id}/onboard`, { method: 'POST' });
       const data = await res.json();
       if (!res.ok) { toast.error(data.error || 'Could not onboard the applicant'); return; }
-      toast.success(`${data.application.email} is now a teacher — same account, same credentials`);
+      toast.success(`${data.application.email} is now a teacher - same account, same credentials`);
       if (expandedId === id) loadDetail(id);
     } finally {
       setOnboardingId(null);
@@ -350,7 +350,7 @@ export default function AdminApplicationsPage() {
 
   const pending = apps.filter(a => a.status === 'pending');
   const reviewed = apps.filter(a => a.status !== 'pending');
-  // Terminal stages are never assigned by hand — they are reached via
+  // Terminal stages are never assigned by hand - they are reached via
   // Reject / Approve & Onboard. The assign dropdown hides them.
   const assignableStages = stages.filter((s) => s.name !== 'Successfully Onboarded' && s.name !== 'Rejected');
 
@@ -362,15 +362,15 @@ export default function AdminApplicationsPage() {
         {detail && (
           <>
             <div>
-              <h3 className="text-foreground text-sm font-semibold mb-2">Stage history {detail.currentStageName ? `— current: ${detail.currentStageName}` : ''}</h3>
+              <h3 className="text-foreground text-sm font-semibold mb-2">Stage history {detail.currentStageName ? `- current: ${detail.currentStageName}` : ''}</h3>
               {detail.history.length === 0 ? (
                 <p className="text-muted text-xs">No stage moves yet.</p>
               ) : (
                 <ol className="space-y-1.5">
                   {detail.history.map((h) => (
                     <li key={h.id} className="text-xs text-muted">
-                      <span className="text-foreground">{h.stageName}</span> — {h.action.replaceAll('_', ' ')}
-                      {h.note ? ` — “${h.note}”` : ''} · {formatDateShort(h.createdAt)}
+                      <span className="text-foreground">{h.stageName}</span> - {h.action.replaceAll('_', ' ')}
+                      {h.note ? ` - “${h.note}”` : ''} · {formatDateShort(h.createdAt)}
                     </li>
                   ))}
                 </ol>
@@ -379,7 +379,7 @@ export default function AdminApplicationsPage() {
               {app.additionalInfo && <p className="text-muted text-xs mt-1"><span className="text-foreground">Additional info:</span> {app.additionalInfo}</p>}
             </div>
             <div>
-              <h3 className="text-foreground text-sm font-semibold mb-2">Internal notes <span className="text-muted font-normal">(admin-only — applicants never see these)</span></h3>
+              <h3 className="text-foreground text-sm font-semibold mb-2">Internal notes <span className="text-muted font-normal">(admin-only - applicants never see these)</span></h3>
               {detail.notes.length === 0 ? (
                 <p className="text-muted text-xs">No notes yet.</p>
               ) : (
@@ -426,11 +426,11 @@ export default function AdminApplicationsPage() {
         <p className="text-muted text-sm mt-1">{total} total · {apps.filter(a => a.status === 'approved').length} approved on this page</p>
       </FadeIn>
 
-      {/* Pipeline stages — admin-managed (Module 20). */}
+      {/* Pipeline stages - admin-managed (Module 20). */}
       <FadeIn delay={0.03}>
         <Card>
           <h2 className="text-foreground font-semibold mb-1">Recruitment pipeline</h2>
-          <p className="text-muted text-xs mb-3">Applicants see only their current stage, completed stages and the next step — never this full list. Deleting a stage keeps its history (the stage name stays on past entries).</p>
+          <p className="text-muted text-xs mb-3">Applicants see only their current stage, completed stages and the next step - never this full list. Deleting a stage keeps its history (the stage name stays on past entries).</p>
           {stages.length === 0 ? (
             <p className="text-muted text-sm">Loading stages…</p>
           ) : (

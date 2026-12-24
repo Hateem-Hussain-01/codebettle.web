@@ -9,7 +9,7 @@ import type { Assignment } from '@/lib/db/types';
 import { AlertTriangle, ClipboardList, Trash2 } from 'lucide-react';
 
 /**
- * Admin > Assignments — every assignment across all courses, with
+ * Admin > Assignments - every assignment across all courses, with
  * the teacher, submission counts and grading status. Admins can open
  * any assignment to view its Colab link submissions and grade them,
  * or delete an assignment (with its submissions).
@@ -93,7 +93,7 @@ export default function AdminAssignmentsClient() {
       <div>
         <h1 className="text-2xl font-black text-foreground">Assignments</h1>
         <p className="text-muted text-sm mt-1">
-          Every assignment across all courses. Students submit a Google Colab link — no files.
+          Every assignment across all courses. Students submit a Google Colab link - no files.
         </p>
       </div>
 
@@ -101,7 +101,7 @@ export default function AdminAssignmentsClient() {
         <Card className="p-4 flex items-start gap-3 border-yellow-500/40">
           <AlertTriangle className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
           <p className="text-sm text-foreground/80">
-            Assignments are not set up yet — run <code className="font-mono">codebettle-assignments-migration.sql</code> in
+            Assignments are not set up yet - run <code className="font-mono">codebettle-assignments-migration.sql</code> in
             the Supabase SQL Editor first.
           </p>
         </Card>

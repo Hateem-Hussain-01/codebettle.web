@@ -4,8 +4,8 @@ import { applicationStageReorderSchema } from '@/lib/api-schemas';
 import { reorderStagesService } from '@/lib/services/recruitment-service';
 
 /**
- * POST /api/admin/recruitment/stages/reorder — apply a new pipeline
- * order. Body: { ids: string[] } — the full stage id list in the new
+ * POST /api/admin/recruitment/stages/reorder - apply a new pipeline
+ * order. Body: { ids: string[] } - the full stage id list in the new
  * order (positions become 1..n). Admin only (applications area).
  */
 export async function POST(request: NextRequest) {

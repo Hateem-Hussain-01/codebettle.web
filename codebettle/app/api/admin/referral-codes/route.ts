@@ -6,10 +6,10 @@ import { ensureAmbassadorCoupon } from '@/lib/db/ambassador-credits';
 import type { ReferralCodeRow } from '@/app/admin/referral-codes/referral-codes-client';
 
 /**
- * POST /api/admin/referral-codes — assign a code (admin only).
+ * POST /api/admin/referral-codes - assign a code (admin only).
  *
  * Gives ambassador status + an ADMIN-CHOSEN referral code to an
- * email (Eman, 20 Nov 2026) — no application needed. The code is
+ * email (Eman, 20 Nov 2026) - no application needed. The code is
  * validated (6 chars, free across both namespaces) and the code's
  * Rs 200 coupon is ensured right away. A fresh grant has no uses
  * yet, so the returned row carries zeros.
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
       email: parsed.data.email,
       referralCode: parsed.data.referralCode,
     });
-    // The code IS a Rs 200 coupon — ensure it now (best-effort: a
+    // The code IS a Rs 200 coupon - ensure it now (best-effort: a
     // failed coupon sync is repaired by the page backfill on the next
     // admin visit).
     await ensureAmbassadorCoupon(ambassador.referralCode);

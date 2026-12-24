@@ -94,7 +94,7 @@ export default function TeamAdminClient({ grants, memberNames, tasks, announceme
   /**
    * Admin-assisted view-as: open the member's actual team portal,
    * view-only. Same pattern as "Switch to Ambassador Dashboard" on
-   * the Ambassadors page. No time limit — the session lasts until the
+   * the Ambassadors page. No time limit - the session lasts until the
    * admin clicks Exit in the banner, signs out, or closes the
    * browser. Only members linked to an account can be viewed
    * (userId is null until they sign in with the granted email);
@@ -251,7 +251,7 @@ export default function TeamAdminClient({ grants, memberNames, tasks, announceme
         <h2 className="text-lg font-bold text-foreground">Team access</h2>
         <p className="text-sm text-muted mt-1">
           Grant access by email. The member signs in with their own email + password; a grant made before they register
-          links to their account automatically. Revoking takes effect immediately — the row stays for audit.
+          links to their account automatically. Revoking takes effect immediately - the row stays for audit.
         </p>
         <form onSubmit={grant} className="mt-4 flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
@@ -275,14 +275,14 @@ export default function TeamAdminClient({ grants, memberNames, tasks, announceme
                     {g.email}
                   </p>
                   <p className="text-xs text-muted">
-                    {g.userId ? 'Account linked' : 'No account yet — links on their first sign-in'} · granted{' '}
+                    {g.userId ? 'Account linked' : 'No account yet - links on their first sign-in'} · granted{' '}
                     {formatDateShort(g.grantedAt)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <Badge variant={g.status === 'active' ? 'success' : 'muted'}>{g.status === 'active' ? 'Active' : 'Revoked'}</Badge>
                   {/* View-as entry point: one Switch per granted team
-                      member row — only when the grant is linked to an
+                      member row - only when the grant is linked to an
                       account (userId) and active. An unlinked grant
                       has no account to view, and a revoked grant is
                       refused by the service, so a button there would
@@ -423,7 +423,7 @@ export default function TeamAdminClient({ grants, memberNames, tasks, announceme
       {/* Files */}
       <Card className="p-6">
         <h2 className="text-lg font-bold text-foreground">Files</h2>
-        <p className="text-sm text-muted mt-1">Shared with the team (private bucket). Images, PDF, Office documents, text/CSV or ZIP — 10 MB max.</p>
+        <p className="text-sm text-muted mt-1">Shared with the team (private bucket). Images, PDF, Office documents, text/CSV or ZIP - 10 MB max.</p>
         <form onSubmit={uploadFile} className="mt-4 flex flex-col sm:flex-row gap-3">
           <input
             ref={fileRef}

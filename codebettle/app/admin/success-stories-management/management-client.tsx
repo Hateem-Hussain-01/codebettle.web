@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Admin > Success Stories Management (PR #32) — the single management
+ * Admin > Success Stories Management (PR #32) - the single management
  * surface for the Success Stories page and the About page team:
  * - CEO Message: edited in Settings (linked, not duplicated here).
  * - Video & Vision: upload/replace the video (signed upload, 100 MB),
@@ -196,7 +196,7 @@ export default function ManagementClient() {
       if (!res.ok) throw new Error(await readError(res, 'Could not save the video layout'));
       const json = (await res.json()) as { video: ConfigResponse['video'] };
       setConfig((c) => (c ? { ...c, video: json.video } : c));
-      flash('Video layout saved — the public page shows it now.');
+      flash('Video layout saved - the public page shows it now.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Could not save the video layout');
     } finally {
@@ -224,7 +224,7 @@ export default function ManagementClient() {
       if (!urlRes.ok) throw new Error(await readError(urlRes, 'Could not prepare the video upload'));
       const signed = (await urlRes.json()) as { signedUrl: string; path: string };
       const putRes = await fetch(signed.signedUrl, { method: 'PUT', headers: { 'Content-Type': videoFile.type }, body: videoFile });
-      if (!putRes.ok) throw new Error('The video upload failed — please try again');
+      if (!putRes.ok) throw new Error('The video upload failed - please try again');
       const saveRes = await fetch('/api/admin/success-stories-management/video', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -234,7 +234,7 @@ export default function ManagementClient() {
       const json = (await saveRes.json()) as { videoUrl: string };
       setConfig((c) => (c ? { ...c, video: { ...c.video, videoUrl: json.videoUrl } } : c));
       setVideoFile(null);
-      flash('Video uploaded — the public page shows it now.');
+      flash('Video uploaded - the public page shows it now.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Video upload failed');
     } finally {
@@ -271,7 +271,7 @@ export default function ManagementClient() {
         body: JSON.stringify(statsForm),
       });
       if (!res.ok) throw new Error(await readError(res, 'Could not save the stats'));
-      flash('Stats saved — the public page shows them now.');
+      flash('Stats saved - the public page shows them now.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Could not save the stats');
     } finally {
@@ -344,7 +344,7 @@ export default function ManagementClient() {
   const moveTeamMember = async (member: TeamMember, direction: 'up' | 'down') => {
     // Reorder in the WHOLE team list (flat): swap the display order
     // with the adjacent member. The About page shows the team in
-    // exactly this sortOrder — the arrows ARE the public display
+    // exactly this sortOrder - the arrows ARE the public display
     // order (Eman's 14 Nov 2026 change).
     const sorted = [...team].sort(compareTeamMembers);
     const idx = sorted.findIndex((m) => m.id === member.id);
@@ -445,7 +445,7 @@ export default function ManagementClient() {
       setStoryForm(EMPTY_STORY_FORM);
       setShowStoryForm(false);
       await load();
-      flash('Story added — it is published on the Success Stories page now.');
+      flash('Story added - it is published on the Success Stories page now.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Could not add the story');
     } finally {
@@ -479,23 +479,23 @@ export default function ManagementClient() {
         <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 text-yellow-300 text-sm px-4 py-3 flex gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
-            The Success Stories Management tables are not set up yet — run{' '}
+            The Success Stories Management tables are not set up yet - run{' '}
             <code className="font-mono">codebettle-success-stories-mgmt-migration.sql</code> in the Supabase SQL Editor first. The team, reviews and story controls below will not save until then.
           </span>
         </div>
       )}
 
-      {/* CEO Message — kept in Settings, linked here (not duplicated). */}
+      {/* CEO Message - kept in Settings, linked here (not duplicated). */}
       <section className="bg-dark-card border border-dark-border rounded-xl p-6">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <Settings className="w-5 h-5 text-primary-text" /> CEO Message
         </h2>
         <p className="text-sm text-muted mt-2">
-          The CEO message, vision text and CEO photo are edited in Admin &gt; Settings &gt; Success Stories — the same editor as before, so there is only one place to change them.
+          The CEO message, vision text and CEO photo are edited in Admin &gt; Settings &gt; Success Stories - the same editor as before, so there is only one place to change them.
         </p>
         <div className="mt-4">
           <Link href={adminUrl("/settings")}>
-            <Button variant="secondary" size="sm">Open Settings — Success Stories</Button>
+            <Button variant="secondary" size="sm">Open Settings - Success Stories</Button>
           </Link>
         </div>
       </section>
@@ -514,7 +514,7 @@ export default function ManagementClient() {
                   {config.video.videoUrl}
                 </a>
               ) : (
-                <span>No video uploaded yet — the public page shows a placeholder.</span>
+                <span>No video uploaded yet - the public page shows a placeholder.</span>
               )}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -584,7 +584,7 @@ export default function ManagementClient() {
                 </Button>
               )}
             </div>
-            <p className="text-xs text-muted">The video uploads directly to the public success-stories bucket — it never travels through this server, which is what makes the 100 MB limit work.</p>
+            <p className="text-xs text-muted">The video uploads directly to the public success-stories bucket - it never travels through this server, which is what makes the 100 MB limit work.</p>
           </>
         )}
       </section>
@@ -609,7 +609,7 @@ export default function ManagementClient() {
           </Button>
         </div>
         {team.length === 0 && (
-          <p className="text-sm text-muted">No team members yet — add the real team here. Nothing is shown on the About page until you do.</p>
+          <p className="text-sm text-muted">No team members yet - add the real team here. Nothing is shown on the About page until you do.</p>
         )}
         {showTeamForm && (
           <div className="rounded-lg border border-dark-border bg-background p-4 space-y-3">
@@ -706,7 +706,7 @@ export default function ManagementClient() {
                 })}
               </div>
               {teamForm.visibleSocials.length >= MAX_VISIBLE_SOCIALS && (
-                <p className="text-xs text-muted mt-1.5">2 picked — unpick one to choose a different link.</p>
+                <p className="text-xs text-muted mt-1.5">2 picked - unpick one to choose a different link.</p>
               )}
             </div>
             <div className="flex gap-2">
@@ -842,7 +842,7 @@ export default function ManagementClient() {
           </div>
         )}
         {stories.length === 0 ? (
-          <p className="text-sm text-muted">No stories yet — approved student submissions and admin-added stories will appear here.</p>
+          <p className="text-sm text-muted">No stories yet - approved student submissions and admin-added stories will appear here.</p>
         ) : (
           <ul className="divide-y divide-dark-border">
             {[...stories]

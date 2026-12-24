@@ -7,15 +7,15 @@ import FadeIn from '@/components/ui/FadeIn';
 import AdminNotificationComposeForm from '@/components/notifications/AdminNotificationComposeForm';
 
 /**
- * Admin compose notification — server wrapper (Phase 3, Worker B).
+ * Admin compose notification - server wrapper (Phase 3, Worker B).
  *
- * Server-side guard (defence in depth — the admin layout already
+ * Server-side guard (defence in depth - the admin layout already
  * redirects non-admins and restricted admins, and areaForAdminPath maps
  * /admin/notifications/compose to the `notifications` area):
  * - no session or no admin capability -> /auth/login
  * - admin without the `notifications` area -> first granted area
  * The POST /api/admin/notifications endpoint enforces the same gate
- * again — hiding this page alone would never be the enforcement.
+ * again - hiding this page alone would never be the enforcement.
  */
 export default async function AdminComposeNotificationPage() {
   const session = await getSession();

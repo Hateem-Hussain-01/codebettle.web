@@ -47,7 +47,7 @@ export default function MessagesClient({ initialMessages, total }: MessagesClien
         <div>
           <h1 className="text-2xl font-black text-foreground">Messages</h1>
           <p className="text-muted text-sm mt-1">
-            Contact-form messages from visitors{unreadCount > 0 ? ` — ${unreadCount} unread` : ''} ({total} total)
+            Contact-form messages from visitors{unreadCount > 0 ? ` - ${unreadCount} unread` : ''} ({total} total)
           </p>
         </div>
         <Button variant={unreadOnly ? 'primary' : 'outline'} onClick={() => setUnreadOnly(v => !v)}>
@@ -58,7 +58,7 @@ export default function MessagesClient({ initialMessages, total }: MessagesClien
       {shown.length === 0 ? (
         <Card className="py-16 text-center">
           <Mail className="w-10 h-10 text-muted mx-auto mb-3" />
-          <p className="text-foreground font-medium">No messages{unreadOnly ? ' — nothing unread' : ' yet'}</p>
+          <p className="text-foreground font-medium">No messages{unreadOnly ? ' - nothing unread' : ' yet'}</p>
           <p className="text-muted text-sm mt-1">Messages sent through the contact form will appear here.</p>
         </Card>
       ) : (

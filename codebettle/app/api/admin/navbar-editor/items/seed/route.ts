@@ -3,7 +3,7 @@ import { requireAdminArea } from '@/lib/api-helpers';
 import { listNavItems, seedDefaultNavItems } from '@/lib/db/nav-items';
 
 /**
- * POST /api/admin/navbar-editor/items/seed — persist the default nav
+ * POST /api/admin/navbar-editor/items/seed - persist the default nav
  * config (the current hardcoded items, with 'Spotlight' for
  * /success-stories) into the NavItem table, the first time an admin
  * edits the navbar while the table is empty. Idempotent: a second

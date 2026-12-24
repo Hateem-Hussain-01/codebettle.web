@@ -3,7 +3,7 @@ import { requireAdminArea, serviceError } from '@/lib/api-helpers';
 import { exportFormSubmissionsCsvService } from '@/lib/services/form-service';
 
 /**
- * GET /api/admin/forms/[id]/submissions/export — download every
+ * GET /api/admin/forms/[id]/submissions/export - download every
  * submission for a form as CSV (Phase 6). One row per submission,
  * one column per schema field (in field order). Query param
  * `reviewed=true|false` limits the export to reviewed or

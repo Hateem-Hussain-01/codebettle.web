@@ -8,8 +8,8 @@ import {
 } from '@/lib/db/links';
 
 /**
- * GET /api/admin/links-page/links — list all links (admin view,
- * display order). POST — add one. Guard: requireAdminArea('links-page').
+ * GET /api/admin/links-page/links - list all links (admin view,
+ * display order). POST - add one. Guard: requireAdminArea('links-page').
  * Includes `tablesReady` so the admin UI can show a "run the SQL" state
  * when the migration has not run yet.
  */

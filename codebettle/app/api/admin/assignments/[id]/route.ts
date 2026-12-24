@@ -9,10 +9,10 @@ import {
 type Params = { params: Promise<{ id: string }> };
 
 /**
- * GET /api/admin/assignments/[id] — one assignment with its
- * submissions (enriched with student names). DELETE — delete the
+ * GET /api/admin/assignments/[id] - one assignment with its
+ * submissions (enriched with student names). DELETE - delete the
  * assignment and its submissions. Guard: GET requireAdminArea
- * ('assignments'); DELETE requireFullAdmin (NEW-8 — a destructive
+ * ('assignments'); DELETE requireFullAdmin (NEW-8 - a destructive
  * delete must not rest on the area grant alone, matching DELETE
  * /api/admin/course-reviews/[id]).
  */

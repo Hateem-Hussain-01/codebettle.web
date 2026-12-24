@@ -8,9 +8,9 @@ import { areSuccessStoryTablesReady } from '@/lib/db/success-stories';
 import { SUCCESS_STORY_LIMITS } from '@/lib/success-story-validation';
 
 /**
- * GET /api/admin/success-stories-management/stories — the stories the
+ * GET /api/admin/success-stories-management/stories - the stories the
  * management tab shows (all statuses, for visibility/ordering).
- * POST — add a story directly as an admin (created already approved,
+ * POST - add a story directly as an admin (created already approved,
  * marked adminCreated). Guard: requireAdminArea
  * ('success-stories-management').
  */

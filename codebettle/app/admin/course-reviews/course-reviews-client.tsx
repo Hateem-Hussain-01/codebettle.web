@@ -8,11 +8,11 @@ import type { Review, ReviewStatus } from '@/lib/db/types';
 import { AlertTriangle, Check, Pencil, Trash2, X } from 'lucide-react';
 
 /**
- * Admin > Course Reviews — the moderation queue for student-submitted
+ * Admin > Course Reviews - the moderation queue for student-submitted
  * per-course reviews (consistent with Success Stories). Pending reviews
  * are not public until approved. Approve / Reject, edit before
  * publishing, real DB delete. Nothing here touches the admin-managed
- * home carousel (StudentReview) — that lives in Admin > Reviews.
+ * home carousel (StudentReview) - that lives in Admin > Reviews.
  */
 
 type Tab = 'all' | ReviewStatus;
@@ -263,7 +263,7 @@ export default function CourseReviewsClient() {
                     <Button
                       size="sm"
                       disabled={busyId === review.id || !columnsReady}
-                      onClick={() => void patch(review, { status: 'approved' }, 'Review approved — it is now public.')}
+                      onClick={() => void patch(review, { status: 'approved' }, 'Review approved - it is now public.')}
                     >
                       <Check className="mr-1 h-4 w-4" /> Approve
                     </Button>
@@ -273,7 +273,7 @@ export default function CourseReviewsClient() {
                       size="sm"
                       variant="secondary"
                       disabled={busyId === review.id || !columnsReady}
-                      onClick={() => void patch(review, { status: 'rejected' }, 'Review rejected — it stays hidden.')}
+                      onClick={() => void patch(review, { status: 'rejected' }, 'Review rejected - it stays hidden.')}
                     >
                       <X className="mr-1 h-4 w-4" /> Reject
                     </Button>

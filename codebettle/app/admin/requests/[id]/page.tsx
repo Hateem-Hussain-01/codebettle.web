@@ -7,7 +7,7 @@ import RequestDetailClient from './request-detail-client';
 
 /**
  * Admin request detail (Phase 3, Worker C). The detail is loaded +
- * enriched server-side (the API returns a bare row — no student
+ * enriched server-side (the API returns a bare row - no student
  * name/email or course title). The admin layout enforces the
  * 'requests' area server-side.
  */

@@ -33,7 +33,7 @@ interface RequestsClientProps {
 /**
  * Admin support-request queue (Phase 3, Worker C).
  * Presentational: rows are loaded + enriched server-side (see
- * page.tsx — the API returns bare rows, so student names/emails and
+ * page.tsx - the API returns bare rows, so student names/emails and
  * course titles are resolved on the server). Status/category filters,
  * search and pagination navigate by updating the URL search params,
  * which re-renders the server page. Clicking a row opens its detail
@@ -74,7 +74,7 @@ export default function RequestsClient({
         <div>
           <h1 className="text-2xl font-black text-foreground">Student Requests</h1>
           <p className="text-muted text-sm mt-1">
-            Support requests from students ({total} total{newCount > 0 ? ` — ${newCount} new on this page` : ''})
+            Support requests from students ({total} total{newCount > 0 ? ` - ${newCount} new on this page` : ''})
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => router.refresh()}>

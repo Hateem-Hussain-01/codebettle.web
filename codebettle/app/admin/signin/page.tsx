@@ -12,10 +12,10 @@ export const metadata = {
  * Admin sign-in page (PR #33).
  *
  * Lives at the SECRET admin base path (e.g. /portal-<random>/signin)
- * — it is not linked from the public site, the sitemap or robots.txt,
+ * - it is not linked from the public site, the sitemap or robots.txt,
  * and the old /admin/* URLs are blocked by the proxy. The admin
  * layout exempts this page from its guard (it renders the login form
- * with no portal chrome). The form shows a single Admin tab — there
+ * with no portal chrome). The form shows a single Admin tab - there
  * are no Student / Instructor tabs here, and the server only lets
  * accounts with admin capability through (a student or instructor
  * gets a 403 telling them to use the public sign-in). After login
@@ -39,7 +39,7 @@ export default function AdminSigninPage() {
         </div>
         <div className="mt-6 bg-dark-card border border-dark-border rounded-xl p-5 text-center">
           <p className="text-sm text-muted leading-relaxed">
-            This is a private link — it is not on the public website and cannot be found by searching. Save it now.
+            This is a private link - it is not on the public website and cannot be found by searching. Save it now.
           </p>
           <div className="mt-3">
             <SavePortalLinkButton />

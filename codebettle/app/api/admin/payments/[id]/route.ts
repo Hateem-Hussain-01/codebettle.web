@@ -4,7 +4,7 @@ import { paymentReviewSchema } from '@/lib/api-schemas';
 import { reviewPaymentService } from '@/lib/services/payment-service';
 
 /**
- * PATCH /api/admin/payments/[id] — approve or reject a payment
+ * PATCH /api/admin/payments/[id] - approve or reject a payment
  * submission (Phase 1c). Admin only, `enrollments` area, and the
  * service enforces the `verifyPayment` RBAC capability. Body:
  * `{ decision: 'approved' | 'rejected', reviewNote?: string }`.
@@ -24,7 +24,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   if (body === null) return invalidBody();
   const parsed = paymentReviewSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: 'Invalid review — decision must be approved or rejected' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid review - decision must be approved or rejected' }, { status: 400 });
   }
   const result = await reviewPaymentService(auth.session, id, parsed.data);
   if ('error' in result) return serviceError(result);

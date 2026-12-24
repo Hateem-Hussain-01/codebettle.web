@@ -12,12 +12,12 @@ import { getAmbassadorMeetingLink } from '@/lib/services/settings-service';
 import AmbassadorsClient from './ambassadors-client';
 
 /**
- * Admin Ambassadors — server wrapper (PR #33 + referral tracking).
+ * Admin Ambassadors - server wrapper (PR #33 + referral tracking).
  *
  * ONE page, no new sidebar tab (Eman, 16 Nov 2026): applications
  * (existing), ambassadors with referral codes + 3-stage numbers +
  * team tree + group link/member count, the ambassador meeting link,
- * and the ambassador messages — all sections of this page.
+ * and the ambassador messages - all sections of this page.
  *
  * Backfill: applications approved before referral tracking shipped
  * get their ambassador row + code here (best-effort, idempotent),
@@ -30,7 +30,7 @@ export default async function AdminAmbassadorsPage() {
 
   // Referral tables: backfill + load everything the page's sections
   // need. All of it is fail-safe (empty when the migration has not
-  // run) — the page never 500s on a missing referral table.
+  // run) - the page never 500s on a missing referral table.
   let referralReady = false;
   let ambassadors: Awaited<ReturnType<typeof listAmbassadorsWithStats>> = [];
   let messages: Awaited<ReturnType<typeof listAmbassadorMessages>> = [];

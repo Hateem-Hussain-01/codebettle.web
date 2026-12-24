@@ -19,9 +19,9 @@ function teamTableError(e: unknown): NextResponse | null {
 }
 
 /**
- * GET /api/admin/team/access — all team access grants (admin `team` area).
- * POST — grant team access by email (idempotent; re-activates a revoked
- * grant). DELETE ?email= — revoke (row stays for audit).
+ * GET /api/admin/team/access - all team access grants (admin `team` area).
+ * POST - grant team access by email (idempotent; re-activates a revoked
+ * grant). DELETE ?email= - revoke (row stays for audit).
  */
 export async function GET() {
   const auth = await requireAdminArea('team');

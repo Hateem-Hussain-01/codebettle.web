@@ -5,13 +5,13 @@ import { getSupportRequestById } from '@/lib/db/support-requests';
 import { updateSupportRequestService } from '@/lib/services/support-request-service';
 
 /**
- * GET /api/admin/requests/[id] — full detail of one support request
+ * GET /api/admin/requests/[id] - full detail of one support request
  * (Phase 3, admin only).
- * PATCH /api/admin/requests/[id] — triage it. Body: { status?,
+ * PATCH /api/admin/requests/[id] - triage it. Body: { status?,
  * adminReply? } where status is new | under_review | in_progress |
  * resolved | rejected. Moving to resolved/rejected stamps
  * resolvedBy/resolvedAt; moving back out clears them. A status
- * change — or a new admin reply — notifies the student
+ * change - or a new admin reply - notifies the student
  * (best-effort). Same 'messages' area guard as the list route (see
  * app/api/admin/requests/route.ts).
  */

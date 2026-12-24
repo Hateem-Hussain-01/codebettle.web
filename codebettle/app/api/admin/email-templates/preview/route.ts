@@ -6,7 +6,7 @@ import { samplePlaceholderValues } from '@/lib/email/placeholders';
 import { getAppBaseUrl } from '@/lib/email/resend';
 
 /**
- * POST /api/admin/email-templates/preview — render a draft template
+ * POST /api/admin/email-templates/preview - render a draft template
  * (subject + HTML body) with sample data, exactly as the test email
  * would send it. Used by the builder preview. Needs no database
  * access, so it works even before the EmailTemplate SQL has run.

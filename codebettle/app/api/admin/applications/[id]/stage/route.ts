@@ -4,7 +4,7 @@ import { applicationAssignStageSchema } from '@/lib/api-schemas';
 import { assignStage } from '@/lib/services/recruitment-service';
 
 /**
- * POST /api/admin/applications/[id]/stage — move a pending application
+ * POST /api/admin/applications/[id]/stage - move a pending application
  * to a pipeline stage. Writes a history entry + audit log and notifies
  * the applicant (when they have an account). Terminal stages are NOT
  * assigned here: 'Rejected' goes through Reject, 'Successfully

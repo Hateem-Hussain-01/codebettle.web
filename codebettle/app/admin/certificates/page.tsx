@@ -6,7 +6,7 @@ import { listCertificates } from '@/lib/db/certificates';
 import CertificatesClient from './certificates-client';
 
 /**
- * Admin certificates — server wrapper (Phase 3).
+ * Admin certificates - server wrapper (Phase 3).
  * The certificate list is fetched client-side from
  * GET /api/admin/certificates with real pagination (replacing the
  * per-student-fetch workaround). The wrapper only passes the
@@ -18,7 +18,7 @@ export default async function AdminCertificatesPage() {
   const students = await getAllUsers();
   const courses = await getAllCourses();
 
-  // Completed enrolments that do not have a certificate yet — and whose
+  // Completed enrolments that do not have a certificate yet - and whose
   // payment is verified (SECURITY NEW-1: a pending-payment enrolment is
   // never offered for issuing, matching the issueCertificate gate).
   const { items: enrollments } = await listEnrollments({ limit: '100' });

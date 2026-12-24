@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Admin > Navbar Editor (PR #32) — nav items (label, destination,
+ * Admin > Navbar Editor (PR #32) - nav items (label, destination,
  * order, enable/disable) and the navbar logo.
  *
  * - The navbar reads its items + logo from the DB (GET /api/nav); when
@@ -29,7 +29,7 @@ import {
  *   admin can edit them; a second seed is a no-op.
  * - "Change Logo" uploads a new logo (JPG/PNG/WebP, 2 MB max) to the
  *   public course-images bucket and saves its URL as the
- *   navbarLogoUrl setting — the navbar shows it with no deploy.
+ *   navbarLogoUrl setting - the navbar shows it with no deploy.
  */
 
 interface ItemsResponse {
@@ -110,7 +110,7 @@ export default function NavbarEditorClient() {
       const res = await fetch('/api/admin/navbar-editor/items/seed', { method: 'POST' });
       if (!res.ok) throw new Error(await readError(res, 'Could not load the current nav'));
       await load();
-      flash('Current nav loaded — edit, reorder or disable the items below.');
+      flash('Current nav loaded - edit, reorder or disable the items below.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Could not load the current nav');
     } finally {
@@ -199,7 +199,7 @@ export default function NavbarEditorClient() {
       if (!res.ok) throw new Error(await readError(res, 'Logo upload failed'));
       const json = (await res.json()) as { url: string };
       setLogoUrl(json.url);
-      flash('Logo changed — the navbar shows it now.');
+      flash('Logo changed - the navbar shows it now.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Logo upload failed');
     } finally {
@@ -235,7 +235,7 @@ export default function NavbarEditorClient() {
         <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 text-yellow-300 text-sm px-4 py-3 flex gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
-            The nav item table is not set up yet — run{' '}
+            The nav item table is not set up yet - run{' '}
             <code className="font-mono">codebettle-success-stories-mgmt-migration.sql</code> in the Supabase SQL Editor first.
           </span>
         </div>
@@ -296,7 +296,7 @@ export default function NavbarEditorClient() {
 
         {fromDefaults && (
           <p className="text-sm text-muted">
-            No nav config is saved yet — the navbar is showing its current items. “Load current nav for editing” saves those items here so you can change them.
+            No nav config is saved yet - the navbar is showing its current items. “Load current nav for editing” saves those items here so you can change them.
           </p>
         )}
 
@@ -321,7 +321,7 @@ export default function NavbarEditorClient() {
                 className="w-full bg-dark-card border border-dark-border rounded-lg px-4 py-2.5 text-sm text-foreground"
               >
                 {NAV_DESTINATION_OPTIONS.map((opt) => (
-                  <option key={opt.href} value={opt.href}>{opt.label} — {opt.href}</option>
+                  <option key={opt.href} value={opt.href}>{opt.label} - {opt.href}</option>
                 ))}
                 <option value="__custom">Custom path / URL…</option>
               </select>
@@ -344,7 +344,7 @@ export default function NavbarEditorClient() {
         )}
 
         {items.length === 0 && !fromDefaults ? (
-          <p className="text-sm text-muted">No nav items saved — the navbar is showing its fallback items.</p>
+          <p className="text-sm text-muted">No nav items saved - the navbar is showing its fallback items.</p>
         ) : (
           <ul className="divide-y divide-dark-border">
             {items.map((item) => (

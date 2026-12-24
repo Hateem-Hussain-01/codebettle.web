@@ -13,7 +13,7 @@ const decideSchema = z.object({
 });
 
 /**
- * POST /api/admin/credits/redemptions/[id] — approve or reject a
+ * POST /api/admin/credits/redemptions/[id] - approve or reject a
  * team redemption request (admin `credits` area). Approve: the hold
  * IS the deduction (the goody is issued, nothing more is deducted).
  * Reject: the held credits are released back to the member.

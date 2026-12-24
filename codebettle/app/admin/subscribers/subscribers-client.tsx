@@ -42,7 +42,7 @@ export default function SubscribersClient({ initialSubscribers, total, tableMiss
           <p className="text-foreground font-medium">Subscribers are not set up yet</p>
           <p className="text-muted text-sm mt-1">
             Run <code className="text-primary-text">codebettle-footer-bookcall-migration.sql</code> in the Supabase SQL
-            Editor first — until then subscriptions cannot be saved and this list stays empty.
+            Editor first - until then subscriptions cannot be saved and this list stays empty.
           </p>
         </Card>
       )}

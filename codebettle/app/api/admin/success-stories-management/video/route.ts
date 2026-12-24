@@ -15,16 +15,16 @@ import {
 import { isVideoLayout, isVideoOrientation, isVideoPosition } from '@/lib/management';
 
 /**
- * POST /api/admin/success-stories-management/video — save the page
+ * POST /api/admin/success-stories-management/video - save the page
  * video after a signed upload (admin only, `success-stories-management`
- * area). Body: { path } — the storage path returned by
+ * area). Body: { path } - the storage path returned by
  * /video-upload-url. The file is verified server-side first
  * (exists, video MIME, 100 MB max) and a client-supplied path is never
  * trusted. The public URL is saved as the `videoUrl` setting, so the
  * public page shows the video with no deploy. Body { path: null }
  * removes the video (placeholder returns).
  *
- * PATCH — save the video layout config: { layout?, position?,
+ * PATCH - save the video layout config: { layout?, position?,
  * orientation? }. The public page reads it from settings with no
  * deploy; invalid values are rejected (400).
  */
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
   }
   const info = await verifySuccessStoryFile(SUCCESS_STORIES_BUCKET, v.path);
   if (!info.exists) {
-    return NextResponse.json({ error: 'The uploaded video could not be found — please upload it again' }, { status: 400 });
+    return NextResponse.json({ error: 'The uploaded video could not be found - please upload it again' }, { status: 400 });
   }
   if (info.mime && !(VIDEO_MIMES as readonly string[]).includes(info.mime)) {
     return NextResponse.json({ error: 'The uploaded file is not a supported video type' }, { status: 400 });
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
   // U-5: verify the ACTUAL bytes server-side, exactly like the public
   // submit path (success-story-service.ts verifyReferencedFiles). The
   // Storage MIME above is just the Content-Type the uploader declared
-  // on the direct PUT, so it is attacker-controlled — a renamed file
+  // on the direct PUT, so it is attacker-controlled - a renamed file
   // would pass the metadata checks. On mismatch the object is deleted
   // (matching the public path) and the save is rejected; an
   // unverifiable file is rejected fail-closed.
@@ -69,13 +69,13 @@ export async function POST(request: NextRequest) {
   if (contents === 'mismatch') {
     await deleteSuccessStoryFile(SUCCESS_STORIES_BUCKET, v.path);
     return NextResponse.json(
-      { error: 'The video contents do not match its file type — please upload it again' },
+      { error: 'The video contents do not match its file type - please upload it again' },
       { status: 400 },
     );
   }
   if (contents === 'unavailable') {
     return NextResponse.json(
-      { error: 'The video could not be verified — please upload it again' },
+      { error: 'The video could not be verified - please upload it again' },
       { status: 400 },
     );
   }

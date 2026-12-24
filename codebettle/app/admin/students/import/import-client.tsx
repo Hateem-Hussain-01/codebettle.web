@@ -40,7 +40,7 @@ interface ImportResult {
 const SAMPLE_CSV = 'name,email,role,phone\nAli Khan,ali@example.com,student,03001234567\nSara Ahmed,sara@example.com,instructor,';
 
 /**
- * Admin CSV user import — preview/review first, confirm imports only the
+ * Admin CSV user import - preview/review first, confirm imports only the
  * valid rows. Imported users get an unusable password (a bcrypt hash of a
  * random value) and cannot sign in until an admin sets a password via the
  * existing reset/setup flow. Admin accounts can never be imported.
@@ -117,7 +117,7 @@ export default function StudentsImportClient() {
         <div>
           <h1 className="text-2xl font-black text-foreground">Import Users (CSV)</h1>
           <p className="text-muted text-sm mt-1">
-            Columns: name, email, role, phone (phone optional). Role must be student or instructor — admin accounts are never importable.
+            Columns: name, email, role, phone (phone optional). Role must be student or instructor - admin accounts are never importable.
           </p>
         </div>
       </FadeIn>
@@ -142,7 +142,7 @@ export default function StudentsImportClient() {
             <Upload className="w-4 h-4" />Choose .csv file
           </Button>
           <Button onClick={() => void loadPreview()} loading={previewing}>Preview</Button>
-          <p className="text-muted text-xs">Preview first — nothing is written until you confirm the import.</p>
+          <p className="text-muted text-xs">Preview first - nothing is written until you confirm the import.</p>
         </div>
         <p className="text-muted text-xs">
           Imported users cannot sign in until an admin sets a password for them (existing reset/setup flow). No password column is accepted in the CSV.
@@ -188,9 +188,9 @@ export default function StudentsImportClient() {
                 {preview.invalid.map(row => (
                   <tr key={`invalid-${row.line}`} className="border-b border-dark-border/40 last:border-0 bg-red-500/5">
                     <td className="py-3 px-4 text-muted text-xs">{row.line}</td>
-                    <td className="py-3 px-4 text-foreground text-xs font-medium">{row.row.name || '—'}</td>
-                    <td className="py-3 px-4 text-muted text-xs">{row.row.email || '—'}</td>
-                    <td className="py-3 px-4 text-muted text-xs">{row.row.role || '—'}</td>
+                    <td className="py-3 px-4 text-foreground text-xs font-medium">{row.row.name || '-'}</td>
+                    <td className="py-3 px-4 text-muted text-xs">{row.row.email || '-'}</td>
+                    <td className="py-3 px-4 text-muted text-xs">{row.row.role || '-'}</td>
                     <td className="py-3 px-4 text-muted text-xs">{row.row.phone || ''}</td>
                     <td className="py-3 px-4">
                       <Badge variant="danger">Invalid</Badge>

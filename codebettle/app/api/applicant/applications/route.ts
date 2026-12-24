@@ -4,12 +4,12 @@ import { applicationCreateSchema } from '@/lib/api-schemas';
 import { createApplicantApplication, listMyApplications } from '@/lib/services/recruitment-service';
 
 /**
- * GET /api/applicant/applications — the signed-in user's own
+ * GET /api/applicant/applications - the signed-in user's own
  * applications (tracking summaries). Any signed-in user may list
- * their OWN applications — including onboarded teachers (their
- * Teacher Portal → My Profile section reads this) — ownership is
+ * their OWN applications - including onboarded teachers (their
+ * Teacher Portal → My Profile section reads this) - ownership is
  * the only gate: getApplicationsByUserId(session.id).
- * POST /api/applicant/applications — file a new application from the
+ * POST /api/applicant/applications - file a new application from the
  * applicant portal. Same fields + validation as the public
  * become-instructor form (applicationCreateSchema), plus the portal
  * duplicate rule (one pending application at a time) and the
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
   // recruitment application as the viewed teacher (the service
   // requires the application email to match the account email, so
   // without this check the viewed person's identity would be
-  // usable). GET (listing their own applications) stays open —
+  // usable). GET (listing their own applications) stays open -
   // reads are the point of viewing.
   const viewOnly = assertNotViewAs(auth.session);
   if (viewOnly) return viewOnly;

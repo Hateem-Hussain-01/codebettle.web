@@ -4,8 +4,8 @@ import { moduleUpdateSchema } from '@/lib/api-schemas';
 import { deleteModuleService, updateModuleService } from '@/lib/services/course-service';
 
 /**
- * PATCH /api/admin/courses/[id]/modules/[moduleId] — rename / reorder a
- * module (admin only). DELETE — delete a module and its lessons (admin only).
+ * PATCH /api/admin/courses/[id]/modules/[moduleId] - rename / reorder a
+ * module (admin only). DELETE - delete a module and its lessons (admin only).
  */
 export async function PATCH(
   request: NextRequest,

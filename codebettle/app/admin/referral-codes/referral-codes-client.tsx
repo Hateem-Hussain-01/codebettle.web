@@ -11,16 +11,16 @@ import toast from 'react-hot-toast';
 import type { AmbassadorStatus } from '@/lib/db/types';
 
 /**
- * Admin Referral Codes — the 33rd admin area (Eman, 20 Nov 2026).
+ * Admin Referral Codes - the 33rd admin area (Eman, 20 Nov 2026).
  *
  * Codes are ADMIN-ASSIGNED: the admin types the code when granting
- * or approving (6 chars, A–Z/2–9, no 0/O/1/I) — there is no
+ * or approving (6 chars, A-Z/2-9, no 0/O/1/I) - there is no
  * auto-random code any more. Every code IS a Rs 200 coupon (created
  * server-side when the code is assigned) and earns its ambassador
  * 100 credits per referred student on their first enrollment.
  *
  * This page shows every code with its owner, uses, credits awarded
- * and discounts given — and lets the admin assign a code to a new
+ * and discounts given - and lets the admin assign a code to a new
  * ambassador by email, change a code, or deactivate/reactivate one.
  * Deactivating stops the code attributing NEW signups; the
  * ambassador's existing team, stats and credits are untouched.
@@ -58,7 +58,7 @@ export default function ReferralCodesClient({ initialRows, referralReady, credit
     try {
       await navigator.clipboard.writeText(code);
     } catch {
-      // Clipboard unavailable — the code is still visible to copy by hand.
+      // Clipboard unavailable - the code is still visible to copy by hand.
     }
     setCopiedCode(code);
     setTimeout(() => setCopiedCode((c) => (c === code ? null : c)), 2000);
@@ -141,7 +141,7 @@ export default function ReferralCodesClient({ initialRows, referralReady, credit
         <h1 className="text-2xl font-black text-foreground">Referral Codes</h1>
         <p className="text-muted text-sm mt-1">
           Every ambassador&apos;s code, owner, uses, credits awarded and discounts given. Codes are assigned by the
-          admin — each code is also a Rs 200 coupon and earns its ambassador 100 credits per referred student.
+          admin - each code is also a Rs 200 coupon and earns its ambassador 100 credits per referred student.
         </p>
       </FadeIn>
 
@@ -150,7 +150,7 @@ export default function ReferralCodesClient({ initialRows, referralReady, credit
           <p className="text-foreground font-medium">Referral codes are not set up yet</p>
           <p className="text-muted text-sm mt-1">
             Run <code className="text-primary-text">codebettle-ambassador-referral-migration.sql</code> in the Supabase SQL
-            Editor first — until then no referral codes can be shown.
+            Editor first - until then no referral codes can be shown.
           </p>
         </Card>
       ) : (
@@ -160,12 +160,12 @@ export default function ReferralCodesClient({ initialRows, referralReady, credit
               <p className="text-foreground font-medium">Credits are not set up yet</p>
               <p className="text-muted text-sm mt-1">
                 Run <code className="text-primary-text">codebettle-ambassador-credits-migration.sql</code> in the Supabase SQL
-                Editor first — until then every ambassador shows 0 credits (uses and discounts still work).
+                Editor first - until then every ambassador shows 0 credits (uses and discounts still work).
               </p>
             </Card>
           ) : null}
 
-          {/* Assign a code — give ambassador status + a code to one of
+          {/* Assign a code - give ambassador status + a code to one of
               your own people by email, no application needed. */}
           <Card>
             <h2 className="text-foreground font-semibold mb-1">Assign a code</h2>

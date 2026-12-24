@@ -4,17 +4,17 @@ import { invalidBody, readJson, requireAdminArea, serviceError } from '@/lib/api
 import { createFormService, listFormsService } from '@/lib/services/form-service';
 
 /**
- * GET /api/admin/forms — list form definitions (Phase 6).
+ * GET /api/admin/forms - list form definitions (Phase 6).
  * Query params: page, limit, status (draft|published), type
  * (exact purpose string).
- * POST /api/admin/forms — create a form definition. Body: { name,
+ * POST /api/admin/forms - create a form definition. Body: { name,
  * slug?, type, description?, schema, status? }. `type` is the
  * form's free-text purpose (any non-empty string up to 50 chars).
  * The schema is validated (field ids unique, types allowed, options
  * required for select/radio/checkbox); the slug is generated from
  * the name when omitted and made unique automatically.
  *
- * Guard: requireAdminArea('forms') — restricted admins need the
+ * Guard: requireAdminArea('forms') - restricted admins need the
  * 'forms' area granted. Full admins pass.
  */
 const createSchema = z.object({

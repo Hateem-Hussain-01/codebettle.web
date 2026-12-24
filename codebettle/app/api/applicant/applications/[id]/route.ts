@@ -3,7 +3,7 @@ import { requireSession, serviceError } from '@/lib/api-helpers';
 import { getApplicantTracking } from '@/lib/services/recruitment-service';
 
 /**
- * GET /api/applicant/applications/[id] — the applicant-safe tracking
+ * GET /api/applicant/applications/[id] - the applicant-safe tracking
  * view for ONE of the caller's own applications.
  *
  * ENFORCEMENT IS IN THE SERVICE (buildApplicantTrackingView), not the

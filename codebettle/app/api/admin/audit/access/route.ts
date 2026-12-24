@@ -14,16 +14,16 @@ import {
 import type { SafeUser } from '@/lib/db/types';
 
 /**
- * GET /api/admin/audit/access — who can view the audit log (Phase 5,
+ * GET /api/admin/audit/access - who can view the audit log (Phase 5,
  * Module 23). Official administrators only; a signed-in non-official
  * gets a denial AuditLog entry first (see logDeniedAuditAttempt).
  *
  * Response: { officials: [{ id, name, email }],
- *             granted: [{ id, name, email }] } — officials are the two
+ *             granted: [{ id, name, email }] } - officials are the two
  * official administrators (where a user row exists for them), granted
  * are the non-official admins explicitly given the flag.
  *
- * POST /api/admin/audit/access — grant audit-log viewing to an admin.
+ * POST /api/admin/audit/access - grant audit-log viewing to an admin.
  * Official administrators only. Body: { userId }. The service refuses
  * unknown / inactive / non-admin targets (404/400); granting an
  * official or an already-granted admin is a no-op success.

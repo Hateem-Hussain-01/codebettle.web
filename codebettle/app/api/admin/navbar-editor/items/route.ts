@@ -8,11 +8,11 @@ import {
 import { validateNavItem } from '@/lib/management';
 
 /**
- * GET /api/admin/navbar-editor/items — list all nav items (admin view,
- * display order). POST — add one. Guard: requireAdminArea('navbar-editor').
+ * GET /api/admin/navbar-editor/items - list all nav items (admin view,
+ * display order). POST - add one. Guard: requireAdminArea('navbar-editor').
  * Includes `tablesReady` so the admin UI can show a "run the SQL" state
  * when the migration has not run yet. When the table is empty, GET also
- * returns `fromDefaults: true` — the navbar itself falls back to the
+ * returns `fromDefaults: true` - the navbar itself falls back to the
  * hardcoded items until an admin saves a config.
  */
 export async function GET() {

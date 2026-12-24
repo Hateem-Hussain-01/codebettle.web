@@ -8,9 +8,9 @@ import {
 } from '@/lib/services/settings-service';
 
 /**
- * GET /api/admin/links-page/settings — the Links page contact details
- * (tagline, phone, email, location). PATCH — update any subset.
- * Guard: requireAdminArea('links-page') — the editor works with just
+ * GET /api/admin/links-page/settings - the Links page contact details
+ * (tagline, phone, email, location). PATCH - update any subset.
+ * Guard: requireAdminArea('links-page') - the editor works with just
  * the links-page area, it does NOT need the 'settings' area. Business
  * logic lives in lib/services/settings-service.ts (updateSiteSettings
  * validates + persists; reads are fail-safe).

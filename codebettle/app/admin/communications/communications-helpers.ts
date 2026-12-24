@@ -1,7 +1,7 @@
 /**
- * Communications dashboard helpers (Phase 3, Module 14 — Worker D).
+ * Communications dashboard helpers (Phase 3, Module 14 - Worker D).
  *
- * Pure functions only — no Next.js imports, unit-testable. The dashboard
+ * Pure functions only - no Next.js imports, unit-testable. The dashboard
  * is a READ/AGGREGATE view over data other workers create; nothing here
  * creates a notification, an announcement or a request, and no new model
  * or store is introduced.
@@ -9,7 +9,7 @@
  * Two honest limits of the underlying data, documented here so the tabs
  * do not over-claim:
  *
- * 1. A Notification row carries NO sender/author — but Phase 3 DID add
+ * 1. A Notification row carries NO sender/author - but Phase 3 DID add
  *    `announcementId`: rows fanned out from an Announcement carry it,
  *    admin-composed targeted sends (Worker B's POST /api/admin/notifications,
  *    which writes type 'announcement' with NO announcementId) do not.
@@ -18,7 +18,7 @@
  *    - announcementId null + non-system type -> admin-composed targeted
  *      send (tabs 2/3). The compose page is admin-only, so targeted rows
  *      are admin-sent BY CONSTRUCTION. Teacher origin is shown where it
- *      IS knowable — the announcement's author (tabs 4–5). A teacher
+ *      IS knowable - the announcement's author (tabs 4-5). A teacher
  *      compose path does not exist; if one ever does, it must store a
  *      sender on the row before tab 5 can list those sends.
  *
@@ -97,7 +97,7 @@ export const TICK_LABELS: Record<DeliveryStatus, { label: string; ticks: string 
  * Notification types the SYSTEM creates on its own (notification-service
  * event helpers). Anything that is neither one of these nor fanned out
  * from an announcement (announcementId set) is an admin-composed
- * targeted send — Worker B's compose writes type 'announcement' with NO
+ * targeted send - Worker B's compose writes type 'announcement' with NO
  * announcementId, so type alone cannot split them; announcementId does.
  */
 export const SYSTEM_NOTIFICATION_TYPES: readonly string[] = [

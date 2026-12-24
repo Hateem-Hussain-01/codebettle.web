@@ -4,13 +4,13 @@ import { deleteSuccessStory } from '@/lib/services/success-story-service';
 import { updateSuccessStorySubmission } from '@/lib/db/success-stories';
 
 /**
- * PATCH /api/admin/success-stories-management/stories/[id] — story
+ * PATCH /api/admin/success-stories-management/stories/[id] - story
  * visibility + ordering from the management tab: { enabled?,
  * displayOrder?, featured? }. Guard:
  * requireAdminArea('success-stories-management'). (Status review
  * stays in the existing /api/admin/success-stories/[id] route.)
  *
- * DELETE — remove a story. Guard: requireFullAdmin (destructive, same
+ * DELETE - remove a story. Guard: requireFullAdmin (destructive, same
  * rule as the existing story route).
  */
 export async function PATCH(

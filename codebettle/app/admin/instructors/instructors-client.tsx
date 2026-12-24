@@ -22,7 +22,7 @@ interface InstructorsClientProps {
 }
 
 /**
- * Admin instructors — wired to the real admin user APIs (Phase 3):
+ * Admin instructors - wired to the real admin user APIs (Phase 3):
  * POST /api/admin/users (role 'instructor') to create, PUT to edit
  * (incl. bio/expertise), PATCH to suspend/activate, DELETE to remove.
  * Course counts and courses taught come from the server wrapper as props.
@@ -132,7 +132,7 @@ export default function InstructorsClient({ instructors: allInstructors, courseC
 
   /**
    * Admin-assisted view-as: open the teacher's actual Teacher Portal,
-   * view-only. No time limit — the session lasts until the admin
+   * view-only. No time limit - the session lasts until the admin
    * clicks Exit in the banner, signs out, or closes the browser.
    * Suspended teachers never get the button (the service refuses
    * them), so this only ever fires for active accounts.
@@ -156,7 +156,7 @@ export default function InstructorsClient({ instructors: allInstructors, courseC
   /**
    * Assign a course to the instructor picked in the "Assign Course" modal.
    * PATCHes { instructorId } to the existing /api/admin/courses/[id]
-   * endpoint — the same one the course detail page uses. One instructor
+   * endpoint - the same one the course detail page uses. One instructor
    * may teach many courses, so this never un-assigns their other courses;
    * if the course belonged to someone else, it moves (their count drops).
    */
@@ -287,7 +287,7 @@ export default function InstructorsClient({ instructors: allInstructors, courseC
         )}
       </Modal>
 
-      {/* Assign Course Modal — pick a course to assign to this instructor.
+      {/* Assign Course Modal - pick a course to assign to this instructor.
           Courses they already teach are marked; the rest show who teaches
           them now (assigning moves the course to this instructor). */}
       <Modal isOpen={!!assignTarget} onClose={() => setAssignTarget(null)} title={assignTarget ? `Assign Course to ${assignTarget.name}` : 'Assign Course'}>
@@ -345,7 +345,7 @@ export default function InstructorsClient({ instructors: allInstructors, courseC
             <Input label="Email" type="email" placeholder="instructor@email.com" value={editForm.email} onChange={e => setEditForm(f => ({ ...f, email: e.target.value }))} />
             <Input label="Phone" placeholder="Phone number" value={editForm.phone} onChange={e => setEditForm(f => ({ ...f, phone: e.target.value }))} />
             <Textarea label="Bio" placeholder="Short bio" value={editForm.bio} onChange={e => setEditForm(f => ({ ...f, bio: e.target.value }))} rows={3} />
-            <Input label="Expertise" placeholder="React, Python, UI/UX — comma separated" value={editForm.expertise} onChange={e => setEditForm(f => ({ ...f, expertise: e.target.value }))} />
+            <Input label="Expertise" placeholder="React, Python, UI/UX - comma separated" value={editForm.expertise} onChange={e => setEditForm(f => ({ ...f, expertise: e.target.value }))} />
             <div className="flex gap-3">
               <Button variant="secondary" fullWidth onClick={() => setEditTarget(null)}>Cancel</Button>
               <Button fullWidth onClick={saveEdit} loading={editSaving}>Save Changes</Button>

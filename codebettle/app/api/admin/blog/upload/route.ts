@@ -4,13 +4,13 @@ import { uploadBlogPdf } from '@/lib/services/blog-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/blog/upload — upload a blog PDF (admin or instructor).
+ * POST /api/admin/blog/upload - upload a blog PDF (admin or instructor).
  * multipart/form-data with a single `file` field. PDF only, 10 MB max.
  * Returns { url, path }: store the url as the post's pdfUrl; keep the path
  * if the file ever needs deleting from Storage.
  *
  * When the Supabase service-role key is not configured, this returns 503
- * with a plain message — never a stack trace, never the key.
+ * with a plain message - never a stack trace, never the key.
  */
 export async function POST(request: NextRequest) {
   const auth = await requireRoles(['admin', 'instructor']);

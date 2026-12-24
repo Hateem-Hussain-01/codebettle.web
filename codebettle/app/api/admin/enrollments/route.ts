@@ -5,9 +5,9 @@ import { listEnrollments } from '@/lib/db/enrollments';
 import { createEnrollmentService } from '@/lib/services/enrollment-service';
 
 /**
- * GET /api/admin/enrollments — paginated enrolments (admin only).
+ * GET /api/admin/enrollments - paginated enrolments (admin only).
  * Query params: page, limit, studentId, courseId.
- * POST /api/admin/enrollments — create an enrolment (admin only).
+ * POST /api/admin/enrollments - create an enrolment (admin only).
  * Business logic lives in lib/services/enrollment-service.ts.
  */
 export async function GET(request: NextRequest) {

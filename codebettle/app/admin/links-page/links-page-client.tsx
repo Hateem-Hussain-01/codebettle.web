@@ -21,16 +21,16 @@ import {
 } from 'lucide-react';
 
 /**
- * Admin > Links Page — the public /links page editor (Linktree-style).
+ * Admin > Links Page - the public /links page editor (Linktree-style).
  *
  * - Link buttons (label, URL, icon, order, enable/disable) with
  *   up/down arrows: the admin's arrow order IS the public order.
  * - Contact details (tagline, phone, email, location) shown on the
- *   card — saved through /api/admin/links-page/settings.
+ *   card - saved through /api/admin/links-page/settings.
  * - Copy link + Share for the page URL (the production URL, never a
  *   localhost/dev one). Share uses the Web Share API where the
  *   browser supports it, otherwise it copies the link.
- * - The /links page is NOT in the navbar, footer, sitemap or robots —
+ * - The /links page is NOT in the navbar, footer, sitemap or robots -
  *   it is reached only by this direct link, sent to clients.
  * - "Load default links" seeds the 6 default links once, so an admin
  *   can edit them; a second seed is a no-op.
@@ -140,19 +140,19 @@ export default function LinksPageClient() {
     if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
-      flash('Link copied — send it to your client.');
+      flash('Link copied - send it to your client.');
     } else {
-      fail('Could not copy the link — copy it from the box above.');
+      fail('Could not copy the link - copy it from the box above.');
     }
   };
 
   const shareLink = async () => {
     if (canShare) {
       try {
-        await navigator.share({ title: 'CodeBettle', text: 'CodeBettle — courses, calls and contacts', url: LINKS_PAGE_URL });
+        await navigator.share({ title: 'CodeBettle', text: 'CodeBettle - courses, calls and contacts', url: LINKS_PAGE_URL });
         return;
       } catch (e) {
-        // The user dismissed the share sheet (AbortError) — not an
+        // The user dismissed the share sheet (AbortError) - not an
         // error. Any other failure falls through to copy.
         if (e instanceof Error && e.name === 'AbortError') return;
       }
@@ -166,7 +166,7 @@ export default function LinksPageClient() {
       const res = await fetch('/api/admin/links-page/links/seed', { method: 'POST' });
       if (!res.ok) throw new Error(await readError(res, 'Could not load the default links'));
       await load();
-      flash('Default links loaded — edit, reorder or disable them below.');
+      flash('Default links loaded - edit, reorder or disable them below.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Could not load the default links');
     } finally {
@@ -183,7 +183,7 @@ export default function LinksPageClient() {
         body: JSON.stringify(details),
       });
       if (!res.ok) throw new Error(await readError(res, 'Could not save the details'));
-      flash('Contact details saved — the public page shows them now.');
+      flash('Contact details saved - the public page shows them now.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Could not save the details');
     } finally {
@@ -272,7 +272,7 @@ export default function LinksPageClient() {
           <Link2 className="w-6 h-6 text-primary-text" /> Links Page
         </h1>
         <p className="text-muted text-sm mt-1">
-          The public Links page for clients (Linktree-style). It is not in the navbar, footer or sitemap — clients reach it only through the link below, which you send them.
+          The public Links page for clients (Linktree-style). It is not in the navbar, footer or sitemap - clients reach it only through the link below, which you send them.
         </p>
       </div>
 
@@ -289,7 +289,7 @@ export default function LinksPageClient() {
         <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 text-yellow-300 text-sm px-4 py-3 flex gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
-            The links table is not set up yet — run{' '}
+            The links table is not set up yet - run{' '}
             <code className="font-mono">codebettle-links-page-migration.sql</code> in the Supabase SQL Editor first.
           </span>
         </div>
@@ -351,7 +351,7 @@ export default function LinksPageClient() {
 
         {links.length === 0 && tablesReady && (
           <p className="text-sm text-muted">
-            No links saved yet — the public page shows its empty state. “Load default links” adds the 6 standard links (Courses, Book a Call, Success Stories, Ambassador, WhatsApp, WhatsApp Community).
+            No links saved yet - the public page shows its empty state. “Load default links” adds the 6 standard links (Courses, Book a Call, Success Stories, Ambassador, WhatsApp, WhatsApp Community).
           </p>
         )}
 

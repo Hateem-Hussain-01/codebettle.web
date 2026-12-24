@@ -7,9 +7,9 @@ import { submitApplication } from '@/lib/services/application-service';
 import type { ApplicationStatus } from '@/lib/db/types';
 
 /**
- * GET /api/admin/applications — paginated instructor applications (admin only).
+ * GET /api/admin/applications - paginated instructor applications (admin only).
  * Query params: page, limit, status=pending|approved|rejected.
- * POST /api/admin/applications — submit an application (PUBLIC, no auth:
+ * POST /api/admin/applications - submit an application (PUBLIC, no auth:
  * the become-instructor form). Business logic lives in
  * lib/services/application-service.ts.
  */

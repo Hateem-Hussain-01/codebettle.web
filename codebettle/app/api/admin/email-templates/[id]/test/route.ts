@@ -3,11 +3,11 @@ import { requireAdminArea, serviceError } from '@/lib/api-helpers';
 import { sendTestEmailService } from '@/lib/services/email-template-service';
 
 /**
- * POST /api/admin/email-templates/[id]/test — send a test email of
+ * POST /api/admin/email-templates/[id]/test - send a test email of
  * the template to the signed-in admin's own email address, resolved
  * with sample data. Best-effort: when Resend is not configured the
  * response is { sent: false, reason: 'email-not-configured' } (HTTP
- * 200 — not an error), so the UI can explain that email delivery
+ * 200 - not an error), so the UI can explain that email delivery
  * still needs the Resend key + domain verification.
  *
  * Guard: requireAdminArea('email-templates').

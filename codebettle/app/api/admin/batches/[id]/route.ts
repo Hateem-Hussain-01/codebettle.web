@@ -5,9 +5,9 @@ import { getBatchById } from '@/lib/db/batches';
 import { deleteBatchService, updateBatchService } from '@/lib/services/batch-service';
 
 /**
- * GET /api/admin/batches/[id] — one batch (admin only).
- * PATCH /api/admin/batches/[id] — status, dates, capacity, instructor.
- * DELETE — delete a batch (admin only; refused when students are enrolled).
+ * GET /api/admin/batches/[id] - one batch (admin only).
+ * PATCH /api/admin/batches/[id] - status, dates, capacity, instructor.
+ * DELETE - delete a batch (admin only; refused when students are enrolled).
  * Business logic lives in lib/services/batch-service.ts.
  */
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

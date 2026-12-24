@@ -8,7 +8,7 @@ import {
 } from '@/lib/services/reporting-service';
 
 /**
- * GET /api/admin/reports — admin-only reporting (Phase 4).
+ * GET /api/admin/reports - admin-only reporting (Phase 4).
  *   ?from=YYYY-MM-DD&to=YYYY-MM-DD        -> admin overview for the range
  *   ?courseId=...&from&to                 -> per-course report
  *   ?studentId=...&from&to                -> per-student report

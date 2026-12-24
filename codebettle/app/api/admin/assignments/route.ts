@@ -3,7 +3,7 @@ import { requireAdminArea } from '@/lib/api-helpers';
 import { areAssignmentTablesReady, enrichAssignments, listAllAssignments } from '@/lib/db/assignments';
 
 /**
- * GET /api/admin/assignments — every assignment (admin view),
+ * GET /api/admin/assignments - every assignment (admin view),
  * enriched with course title, batch label, creator name and
  * submission/graded counts. Includes `tablesReady` so the admin UI
  * can show a "run the SQL" state when the migration has not run yet.

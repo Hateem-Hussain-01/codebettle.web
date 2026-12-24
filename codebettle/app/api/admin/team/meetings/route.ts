@@ -23,8 +23,8 @@ function teamTableError(e: unknown): NextResponse | null {
 }
 
 /**
- * GET /api/admin/team/meetings — all team meetings (admin `team`
- * area). POST — schedule one (title + start date/time, optional
+ * GET /api/admin/team/meetings - all team meetings (admin `team`
+ * area). POST - schedule one (title + start date/time, optional
  * meeting link + agenda).
  */
 export async function GET() {

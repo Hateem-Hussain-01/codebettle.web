@@ -7,12 +7,12 @@ import {
 } from '@/lib/services/payment-account-service';
 
 /**
- * GET /api/admin/payment-accounts — list all payment accounts, in
+ * GET /api/admin/payment-accounts - list all payment accounts, in
  * display order (admin only, `settings` area).
- * POST /api/admin/payment-accounts — create one (admin only).
+ * POST /api/admin/payment-accounts - create one (admin only).
  * Business logic lives in lib/services/payment-account-service.ts.
  * Payment-account data is RECEIVING-account info (account numbers /
- * holder names students pay into), not secrets — but writes are
+ * holder names students pay into), not secrets - but writes are
  * admin-only (managePaymentAccounts capability).
  */
 export async function GET() {

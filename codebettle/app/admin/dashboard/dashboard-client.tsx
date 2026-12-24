@@ -14,7 +14,7 @@ const MONTH_DATA = [
 ];
 
 // Theme audit: these are data colours for the pie slices and legend dots
-// (colour swatches, not text) — readable on a dark or a white card. The
+// (colour swatches, not text) - readable on a dark or a white card. The
 // axis stroke #6B7280 equals --color-muted in both themes, and the bar
 // fill #F5C518 is brand gold in both themes. Left as literals on purpose.
 const CATEGORY_DATA = [
@@ -37,7 +37,7 @@ export default function DashboardClient({ users, students, instructors, courses,
   const totalRevenue = enrollments.reduce((acc, e) => acc + e.amountPaid, 0);
   const publishedCount = courses.filter(c => c.status === 'published').length;
   // listEnrollments returns newest first, so the first 6 rows are the
-  // recent enrollments — same visible result as the old
+  // recent enrollments - same visible result as the old
   // enrollments.slice(-6).reverse() on the ascending seed array.
   const recentEnrollments = enrollments.slice(0, 6);
 
@@ -48,7 +48,7 @@ export default function DashboardClient({ users, students, instructors, courses,
         <p className="text-muted text-sm mt-1">Platform overview and analytics</p>
       </FadeIn>
 
-      {/* Stats — canonical StatCard (V32): count-up values, staggered
+      {/* Stats - canonical StatCard (V32): count-up values, staggered
           entrance, glass surface. Total Revenue passes the number
           (not the pre-formatted string) with prefix/suffix, so it
           counts up to the same "PKR 12K" it showed before. */}

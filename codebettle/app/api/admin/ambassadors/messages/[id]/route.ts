@@ -4,7 +4,7 @@ import { invalidBody, readJson, requireAdminArea } from '@/lib/api-helpers';
 import { markAmbassadorMessageRead } from '@/lib/db/ambassadors';
 
 /**
- * PATCH /api/admin/ambassadors/messages/[id] — mark an ambassador's
+ * PATCH /api/admin/ambassadors/messages/[id] - mark an ambassador's
  * message read (admin only). Body: { read: true }.
  */
 const patchSchema = z.object({ read: z.literal(true) });

@@ -7,9 +7,9 @@ import { onCertificateIssued } from '@/lib/services/notification-service';
 import { logAudit } from '@/lib/db/audit';
 
 /**
- * GET /api/admin/certificates — paginated certificates (admin only).
+ * GET /api/admin/certificates - paginated certificates (admin only).
  * Query params: page, limit, studentId, courseId.
- * POST /api/admin/certificates — issue a certificate (admin only).
+ * POST /api/admin/certificates - issue a certificate (admin only).
  * The enrolment must be completed and have no certificate yet (enforced
  * in the repository). When certificateNumber is omitted it is generated
  * as CB-<year>-<seq>, seq = existing count + 1, zero-padded to 3 digits,
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     entityId: issued.certificate.id,
     detail: certificateNumber,
   });
-  // Notify the student (Phase 4 hook — best-effort, never throws).
+  // Notify the student (Phase 4 hook - best-effort, never throws).
   await onCertificateIssued(issued.certificate);
   return NextResponse.json({ certificate: issued.certificate }, { status: 201 });
 }

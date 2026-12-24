@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { invalidBody, readJson, requireAdminArea } from '@/lib/api-helpers';
 import { deleteBookACall, updateBookACallStatus } from '@/lib/db/book-a-call';
 
-/** PATCH /api/admin/book-a-call/[id] — change a request's status (admin only). Body: { status: 'new' | 'contacted' | 'done' }. */
+/** PATCH /api/admin/book-a-call/[id] - change a request's status (admin only). Body: { status: 'new' | 'contacted' | 'done' }. */
 const patchSchema = z.object({ status: z.enum(['new', 'contacted', 'done']) });
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -18,7 +18,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   return NextResponse.json({ booking: updated });
 }
 
-/** DELETE /api/admin/book-a-call/[id] — delete a request (admin only). */
+/** DELETE /api/admin/book-a-call/[id] - delete a request (admin only). */
 export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireAdminArea('book-a-call');
   if ('error' in auth) return auth.error;

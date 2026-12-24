@@ -20,15 +20,15 @@ import Card from '@/components/ui/Card';
 import CreditsAdminClient from './credits-client';
 
 /**
- * Admin Credits Management (PR B, Eman 16 Nov 2026) — the DEDICATED
+ * Admin Credits Management (PR B, Eman 16 Nov 2026) - the DEDICATED
  * credits section (NOT inside the Team section): (1) credits per
  * referred enrolled student, (2) each goody's credit price, (3) all
  * team members' credit balances, (4) redemption requests
  * (approve/reject), (5) credit history/ledger. Ambassador redemption
- * requests (Eman, 21 Nov 2026) are decided here too — same goodies +
+ * requests (Eman, 21 Nov 2026) are decided here too - same goodies +
  * prices, same approve/reject flow.
  *
- * The numbers here are the LIVE settings — the team portal and the
+ * The numbers here are the LIVE settings - the team portal and the
  * ambassador dashboard read them directly. The seeded values are
  * PLACEHOLDERS (Eman sets the real numbers himself).
  *
@@ -55,7 +55,7 @@ export default async function AdminCreditsPage() {
   }
 
   // Backfill referral codes for members granted before this feature
-  // shipped (best-effort — a failure never blocks the page).
+  // shipped (best-effort - a failure never blocks the page).
   try {
     await backfillTeamReferralCodes();
   } catch (error) {
@@ -108,7 +108,7 @@ export default async function AdminCreditsPage() {
         <h1 className="text-2xl font-black text-foreground">Credits Management</h1>
         <p className="text-muted mt-1">
           Team credits: earn rate, goody prices, member balances, redemption requests and the ledger. The numbers
-          below are live — the team portal and the ambassador dashboard show them everywhere. Ambassador redemption
+          below are live - the team portal and the ambassador dashboard show them everywhere. Ambassador redemption
           requests are decided here too.
         </p>
       </div>

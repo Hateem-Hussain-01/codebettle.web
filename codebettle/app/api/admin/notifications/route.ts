@@ -8,12 +8,12 @@ import { getEmailTemplateById, isEmailTemplateTableMissing } from '@/lib/db/emai
 import { logAudit } from '@/lib/db/audit';
 
 /**
- * POST /api/admin/notifications — admin broadcast send (Phase 3).
+ * POST /api/admin/notifications - admin broadcast send (Phase 3).
  *
- * Guard: requireAdminArea('notifications') — the 'notifications' area
+ * Guard: requireAdminArea('notifications') - the 'notifications' area
  * exists in ADMIN_AREAS (In-app notifications), so a restricted admin
  * needs that area granted; full admins pass. ('announcements' was not
- * used: this endpoint is not an announcement — it sends notifications
+ * used: this endpoint is not an announcement - it sends notifications
  * directly, with no Announcement row.)
  *
  * Body: {
@@ -31,7 +31,7 @@ import { logAudit } from '@/lib/db/audit';
  * placeholders are resolved per recipient. See sendAdminNotification.
  * Creates one Notification row per recipient. important /
  * special_notice categories bypass the per-event prefs toggle (see
- * notification-service.ts) — they must reach everyone, otherwise the
+ * notification-service.ts) - they must reach everyone, otherwise the
  * acknowledge gate is meaningless.
  *
  * Returns { created: n, skipped: n } (skipped = recipients whose
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
     } catch (error) {
       if (isEmailTemplateTableMissing(error)) {
         return NextResponse.json(
-          { error: 'Email templates are not set up yet — run the email-template SQL migration first' },
+          { error: 'Email templates are not set up yet - run the email-template SQL migration first' },
           { status: 400 },
         );
       }

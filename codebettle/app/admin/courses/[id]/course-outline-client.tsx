@@ -31,7 +31,7 @@ export default function CourseOutlineClient({ courseId, initialOutlineUrl }: Cou
     const url = outlineUrl.trim();
     if (!url) { toast.error('Paste the outline PDF URL first'); return; }
     try {
-      // Must be a valid http(s) URL — the server validates this too
+      // Must be a valid http(s) URL - the server validates this too
       // (courseUpdateSchema), but fail fast here for a clear message.
       new URL(url);
     } catch {
@@ -48,7 +48,7 @@ export default function CourseOutlineClient({ courseId, initialOutlineUrl }: Cou
       const data = await res.json();
       if (!res.ok) { toast.error(data.error || 'Could not save the outline URL'); return; }
       setAttached(true);
-      toast.success('Course outline saved — it shows on the public course page');
+      toast.success('Course outline saved - it shows on the public course page');
       router.refresh();
     } finally {
       setSaving(false);
@@ -67,7 +67,7 @@ export default function CourseOutlineClient({ courseId, initialOutlineUrl }: Cou
       if (!res.ok) { toast.error(data.error || 'Could not remove the outline'); return; }
       setOutlineUrl('');
       setAttached(false);
-      toast.success('Outline removed — no download button on the course page');
+      toast.success('Outline removed - no download button on the course page');
       router.refresh();
     } finally {
       setRemoving(false);
@@ -80,8 +80,8 @@ export default function CourseOutlineClient({ courseId, initialOutlineUrl }: Cou
         <h2 className="text-foreground font-bold mb-1 text-sm">Course Outline</h2>
         <p className="text-muted text-xs mb-4">
           {attached
-            ? 'An outline PDF is attached — it shows as a download button on the public course page.'
-            : 'No outline attached — no download button on the public course page.'}
+            ? 'An outline PDF is attached - it shows as a download button on the public course page.'
+            : 'No outline attached - no download button on the public course page.'}
         </p>
         <div className="space-y-3">
           <Input

@@ -21,8 +21,8 @@ function teamTableError(e: unknown): NextResponse | null {
 }
 
 /**
- * GET /api/admin/team/announcements — all team announcements
- * (admin `team` area). POST — post one (title + body).
+ * GET /api/admin/team/announcements - all team announcements
+ * (admin `team` area). POST - post one (title + body).
  */
 export async function GET() {
   const auth = await requireAdminArea('team');

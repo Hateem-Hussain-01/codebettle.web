@@ -55,7 +55,7 @@ const EMPTY_FORM: AccountForm = {
 };
 
 function accountRef(account: PaymentAccount): string {
-  return account.accountNumber ?? account.iban ?? account.walletNumber ?? '—';
+  return account.accountNumber ?? account.iban ?? account.walletNumber ?? '-';
 }
 
 export default function AdminSettingsPage() {
@@ -79,12 +79,12 @@ export default function AdminSettingsPage() {
   const photoInputRef = useRef<HTMLInputElement>(null);
   // True once the saved settings have loaded. The RichTextEditors below
   // are uncontrolled (initialHtml is read once, like the email builder)
-  // so they only mount after the load — otherwise they would start
+  // so they only mount after the load - otherwise they would start
   // with the pre-load empty values and never pick up the saved HTML.
   const [settingsLoaded, setSettingsLoaded] = useState(false);
 
   // Load the persisted settings on mount. The useState defaults above
-  // are only the pre-load placeholder — the saved values replace them
+  // are only the pre-load placeholder - the saved values replace them
   // as soon as the fetch returns. A failed load leaves the placeholders
   // in place and says so, instead of silently showing stale values.
   const loadSettings = async () => {
@@ -117,7 +117,7 @@ export default function AdminSettingsPage() {
       if (data.settings) setSettings(data.settings);
       toast.success('Settings saved successfully!');
     } catch (e) {
-      // Never toast success when the save failed — that was the bug.
+      // Never toast success when the save failed - that was the bug.
       toast.error(e instanceof Error ? e.message : 'Could not save settings');
     } finally {
       setSaving(false);
@@ -126,11 +126,11 @@ export default function AdminSettingsPage() {
 
   // --- CEO photo (Success Stories) ---
   // "Update Image" uploads the picked file first (POST
-  // /api/admin/settings/ceo-photo — server-side type/size validation),
+  // /api/admin/settings/ceo-photo - server-side type/size validation),
   // then saves the returned public URL as the ceoPhotoUrl setting, so
   // the public page shows the new photo with no code deploy. The photo
   // saves immediately on its own (like the payment accounts and social
-  // links below) — it does not wait for the page's Save button.
+  // links below) - it does not wait for the page's Save button.
   const handleCeoPhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -172,7 +172,7 @@ export default function AdminSettingsPage() {
 
   // --- Payment Accounts Management (real backend, Phase 1e) ---
   // Every change goes through /api/admin/payment-accounts and is verified
-  // by re-fetching the list afterwards — the saved state shown is the
+  // by re-fetching the list afterwards - the saved state shown is the
   // state read back from the server, never an optimistic local guess.
   const [accounts, setAccounts] = useState<PaymentAccount[]>([]);
   const [accountsLoading, setAccountsLoading] = useState(true);
@@ -267,7 +267,7 @@ export default function AdminSettingsPage() {
       // Read-back: re-fetch the list and confirm the saved account is there.
       const list = await loadAccounts();
       const saved = list.find((a) => a.id === (data.account as PaymentAccount).id);
-      if (!saved) throw new Error('Saved, but the account did not come back from the server — please reload');
+      if (!saved) throw new Error('Saved, but the account did not come back from the server - please reload');
       setFormOpen(false);
       toast.success(editing ? 'Payment account updated' : 'Payment account added');
     } catch (e) {
@@ -289,7 +289,7 @@ export default function AdminSettingsPage() {
       const list = await loadAccounts();
       const saved = list.find((a) => a.id === account.id);
       if (!saved || saved.isActive === account.isActive) {
-        throw new Error('The change did not persist — please reload');
+        throw new Error('The change did not persist - please reload');
       }
       toast.success(saved.isActive ? 'Payment account activated' : 'Payment account deactivated');
     } catch (e) {
@@ -331,7 +331,7 @@ export default function AdminSettingsPage() {
       if (!res.ok) throw new Error(data.error ?? 'Could not delete payment account');
       const list = await loadAccounts();
       if (list.some((a) => a.id === deleteTarget.id)) {
-        throw new Error('The account was not deleted — please reload');
+        throw new Error('The account was not deleted - please reload');
       }
       setDeleteTarget(null);
       toast.success('Payment account deleted');
@@ -426,7 +426,7 @@ export default function AdminSettingsPage() {
       // Read-back: re-fetch the list and confirm the saved icon is there.
       const list = await loadSocialLinks();
       const saved = list.find((l) => l.id === (data.link as SocialLink).id);
-      if (!saved) throw new Error('Saved, but the icon did not come back from the server — please reload');
+      if (!saved) throw new Error('Saved, but the icon did not come back from the server - please reload');
       setSocialFormOpen(false);
       toast.success(socialEditing ? 'Social icon updated' : 'Social icon added');
     } catch (e) {
@@ -448,7 +448,7 @@ export default function AdminSettingsPage() {
       const list = await loadSocialLinks();
       const saved = list.find((l) => l.id === link.id);
       if (!saved || saved.isEnabled === link.isEnabled) {
-        throw new Error('The change did not persist — please reload');
+        throw new Error('The change did not persist - please reload');
       }
       toast.success(saved.isEnabled ? 'Social icon enabled' : 'Social icon disabled');
     } catch (e) {
@@ -490,7 +490,7 @@ export default function AdminSettingsPage() {
       if (!res.ok) throw new Error(data.error ?? 'Could not delete social icon');
       const list = await loadSocialLinks();
       if (list.some((l) => l.id === socialDeleteTarget.id)) {
-        throw new Error('The icon was not deleted — please reload');
+        throw new Error('The icon was not deleted - please reload');
       }
       setSocialDeleteTarget(null);
       toast.success('Social icon deleted');
@@ -532,7 +532,7 @@ export default function AdminSettingsPage() {
       <FadeIn delay={0.12}>
       <Card>
         <h2 className="text-foreground font-bold mb-1 flex items-center gap-2"><Trophy className="w-4 h-4 text-primary-text" />Success Stories</h2>
-        <p className="text-muted text-sm mb-4">Shown on the public Success Stories page. Rich text — bold, italic, headings, lists, links and images work the same as in the email builder. Leave a field empty to show the default placeholder text on the page.</p>
+        <p className="text-muted text-sm mb-4">Shown on the public Success Stories page. Rich text - bold, italic, headings, lists, links and images work the same as in the email builder. Leave a field empty to show the default placeholder text on the page.</p>
         {!settingsLoaded ? (
           <p className="text-muted text-sm">Loading Success Stories texts…</p>
         ) : (
@@ -576,13 +576,13 @@ export default function AdminSettingsPage() {
               label="CEO Message"
               initialHtml={settings.ceoMessage}
               onChange={(html) => setSettings((s) => ({ ...s, ceoMessage: html }))}
-              footerNote="Formatting is saved as HTML and shown on the public Success Stories page under the CEO's photo. Images are embedded (max 200 KB each) — no external image links."
+              footerNote="Formatting is saved as HTML and shown on the public Success Stories page under the CEO's photo. Images are embedded (max 200 KB each) - no external image links."
             />
             <RichTextEditor
               label="CodeBettle Vision"
               initialHtml={settings.visionText}
               onChange={(html) => setSettings((s) => ({ ...s, visionText: html }))}
-              footerNote="Formatting is saved as HTML and shown on the public Success Stories page next to the portrait video. Images are embedded (max 200 KB each) — no external image links."
+              footerNote="Formatting is saved as HTML and shown on the public Success Stories page next to the portrait video. Images are embedded (max 200 KB each) - no external image links."
             />
           </div>
         )}
@@ -595,7 +595,7 @@ export default function AdminSettingsPage() {
           <h2 className="text-foreground font-bold flex items-center gap-2"><Share2 className="w-4 h-4 text-primary-text" />Footer Social Icons</h2>
           <Button size="sm" onClick={openSocialAdd}><Plus className="w-4 h-4" />Add Icon</Button>
         </div>
-        <p className="text-muted text-sm mb-4">Icons shown in the website footer. Only the icon name and link are needed — the icon is fetched automatically from the name. Only enabled icons are shown; while no icons are added here, the footer shows its default LinkedIn, Instagram, Facebook, GitHub, WhatsApp and Email links.</p>
+        <p className="text-muted text-sm mb-4">Icons shown in the website footer. Only the icon name and link are needed - the icon is fetched automatically from the name. Only enabled icons are shown; while no icons are added here, the footer shows its default LinkedIn, Instagram, Facebook, GitHub, WhatsApp and Email links.</p>
         {socialLoading && <p className="text-muted text-sm">Loading footer social icons…</p>}
         {socialError && (
           <div className="flex items-center justify-between gap-3">
@@ -687,7 +687,7 @@ export default function AdminSettingsPage() {
             <h2 className="text-foreground font-bold mb-1">Maintenance Mode</h2>
             <p className="text-muted text-sm mb-4">When enabled, visitors will see a maintenance page. Only admins can access the site.</p>
             {/* Theme audit: the switch track (yellow-400) and knob (bg-white)
-                are fixed in both themes — standard switch look, readable on white too. */}
+                are fixed in both themes - standard switch look, readable on white too. */}
             <label className="flex items-center gap-3 cursor-pointer">
               <div
                 onClick={() => setSettings(s => ({ ...s, maintenanceMode: !s.maintenanceMode }))}
@@ -794,7 +794,7 @@ export default function AdminSettingsPage() {
 
       <Modal isOpen={formOpen} onClose={() => setFormOpen(false)} title={editing ? 'Edit Payment Account' : 'Add Payment Account'} size="lg">
         <div className="space-y-4">
-          <Input label="Label *" placeholder="e.g. HBL — Main account" value={form.label} onChange={e => setForm(f => ({ ...f, label: e.target.value }))} />
+          <Input label="Label *" placeholder="e.g. HBL - Main account" value={form.label} onChange={e => setForm(f => ({ ...f, label: e.target.value }))} />
           <Select label="Method *" options={METHOD_OPTIONS} value={form.method} onChange={e => setForm(f => ({ ...f, method: e.target.value as PaymentMethod }))} />
           <Input label="Account Holder *" placeholder="e.g. CodeBettle" value={form.accountHolder} onChange={e => setForm(f => ({ ...f, accountHolder: e.target.value }))} />
           <Input label="Bank / Service Name" placeholder="e.g. HBL" value={form.bankName} onChange={e => setForm(f => ({ ...f, bankName: e.target.value }))} />

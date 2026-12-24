@@ -5,9 +5,9 @@ import { uploadTeamFile } from '@/lib/services/team-file-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/team/files — upload a shared team file as an admin
+ * POST /api/admin/team/files - upload a shared team file as an admin
  * (admin `team` area). Admins upload here, not through the team
- * portal route — team access is a separate grant and an admin does
+ * portal route - team access is a separate grant and an admin does
  * not hold it by virtue of being an admin.
  * multipart/form-data with a single `file` field. Same type/size
  * rules as the team upload route. 503 with a plain message when the
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     }
     if (message.includes('Bucket not found') || message.includes('bucket')) {
       return NextResponse.json(
-        { error: 'The team-files storage bucket is not set up yet — create a private `team-files` bucket in Supabase Storage first' },
+        { error: 'The team-files storage bucket is not set up yet - create a private `team-files` bucket in Supabase Storage first' },
         { status: 503 },
       );
     }

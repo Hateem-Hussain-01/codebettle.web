@@ -4,10 +4,10 @@ import { deleteNavItem, getNavItemById, updateNavItem } from '@/lib/db/nav-items
 import { validateNavItem } from '@/lib/management';
 
 /**
- * PATCH /api/admin/navbar-editor/items/[id] — edit a nav item (label,
+ * PATCH /api/admin/navbar-editor/items/[id] - edit a nav item (label,
  * href, order, enabled toggle). Guard: requireAdminArea('navbar-editor').
  *
- * DELETE — remove a nav item. Guard: requireFullAdmin (destructive).
+ * DELETE - remove a nav item. Guard: requireFullAdmin (destructive).
  * Deleting every item returns the navbar to its hardcoded fallback.
  */
 export async function PATCH(

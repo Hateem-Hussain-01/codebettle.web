@@ -8,9 +8,9 @@ import {
 } from '@/lib/services/user-import-service';
 
 /**
- * POST /api/admin/users/import — CSV user import (admin only).
+ * POST /api/admin/users/import - CSV user import (admin only).
  * Two steps: preview first, then confirm.
- * - { csv } (confirm omitted/false): preview only — validates every row
+ * - { csv } (confirm omitted/false): preview only - validates every row
  *   and returns { totalRows, validCount, invalidCount, valid, invalid }.
  *   Nothing is written.
  * - { csv, confirm: true, valid: [...] }: imports ONLY the valid rows

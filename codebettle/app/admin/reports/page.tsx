@@ -5,7 +5,7 @@ import { getAdminOverview, getDataIntegritySummary } from '@/lib/services/report
 import ReportsClient from './reports-client';
 
 /**
- * Admin reports — server wrapper (Phase 4).
+ * Admin reports - server wrapper (Phase 4).
  * Fetches the overview, integrity summary, students and courses on the
  * server. The client re-fetches through /api/admin/reports when the
  * date filter or a per-course / per-student selector changes, and

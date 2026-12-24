@@ -7,9 +7,9 @@ import {
 } from '@/lib/services/social-link-service';
 
 /**
- * PATCH /api/admin/social-links/[id] — edit an icon, including
+ * PATCH /api/admin/social-links/[id] - edit an icon, including
  * enable/disable via `isEnabled` (admin only, `settings` area).
- * DELETE — delete an icon (admin only). When the last icon is
+ * DELETE - delete an icon (admin only). When the last icon is
  * deleted the footer falls back to the hardcoded defaults.
  * Business logic lives in lib/services/social-link-service.ts.
  */

@@ -4,7 +4,7 @@ import { getAllCourses } from '@/lib/db/courses';
 import InstructorsClient from './instructors-client';
 
 /**
- * Admin instructors — server wrapper (Phase 2).
+ * Admin instructors - server wrapper (Phase 2).
  * Fetches instructors and all courses on the server; the per-instructor
  * course count and the list of courses taught become maps passed as props.
  */

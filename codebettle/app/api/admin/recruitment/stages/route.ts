@@ -4,9 +4,9 @@ import { applicationStageSchema } from '@/lib/api-schemas';
 import { createStageService, listStagesService } from '@/lib/services/recruitment-service';
 
 /**
- * GET /api/admin/recruitment/stages — the pipeline stages in display
+ * GET /api/admin/recruitment/stages - the pipeline stages in display
  * order (seeds the eight defaults on a fresh install).
- * POST — create a custom stage (position = end of the pipeline).
+ * POST - create a custom stage (position = end of the pipeline).
  * Admin only (applications area).
  */
 export async function GET() {

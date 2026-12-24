@@ -5,7 +5,7 @@ import { areSuccessStoryTablesReady } from '@/lib/db/success-stories';
 import { areTeamMemberTablesReady } from '@/lib/db/team-members';
 
 /**
- * GET /api/admin/success-stories-management/config — the page-level
+ * GET /api/admin/success-stories-management/config - the page-level
  * config the management tab edits: video + vision layout and the three
  * wide stat cards (all SiteSetting keys). Guard:
  * requireAdminArea('success-stories-management'). Includes

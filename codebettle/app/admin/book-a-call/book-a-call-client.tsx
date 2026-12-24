@@ -68,7 +68,7 @@ export default function BookACallClient({ initialBookings, total, tableMissing }
           <h1 className="text-2xl font-black text-foreground">Book a Call</h1>
           <p className="text-muted text-sm mt-1">
             Free career-guidance call requests from /book-a-call
-            {newCount > 0 ? ` — ${newCount} new` : ''} ({total} total)
+            {newCount > 0 ? ` - ${newCount} new` : ''} ({total} total)
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -85,7 +85,7 @@ export default function BookACallClient({ initialBookings, total, tableMissing }
           <p className="text-foreground font-medium">Book a Call is not set up yet</p>
           <p className="text-muted text-sm mt-1">
             Run <code className="text-primary-text">codebettle-footer-bookcall-migration.sql</code> in the Supabase SQL
-            Editor first — until then requests cannot be saved and this list stays empty.
+            Editor first - until then requests cannot be saved and this list stays empty.
           </p>
         </Card>
       )}
@@ -93,7 +93,7 @@ export default function BookACallClient({ initialBookings, total, tableMissing }
       {shown.length === 0 ? (
         <Card className="py-16 text-center">
           <CalendarCheck className="w-10 h-10 text-muted mx-auto mb-3" />
-          <p className="text-foreground font-medium">No requests{filter !== 'all' ? ` — nothing ${filter}` : ' yet'}</p>
+          <p className="text-foreground font-medium">No requests{filter !== 'all' ? ` - nothing ${filter}` : ' yet'}</p>
           <p className="text-muted text-sm mt-1">Requests from the /book-a-call form will appear here.</p>
         </Card>
       ) : (

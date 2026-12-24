@@ -51,7 +51,7 @@ type StatusFilter = 'all' | 'active' | 'suspended';
 const PAGE_LIMITS = [10, 25, 50];
 
 /**
- * Admin Students — backed by real API routes (/api/admin/users).
+ * Admin Students - backed by real API routes (/api/admin/users).
  * No user data is imported into this client component, so no password
  * hash ever reaches the browser bundle from this page.
  * Pagination (page/limit) is server-side via the extended GET; search and

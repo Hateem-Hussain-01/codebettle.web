@@ -4,12 +4,12 @@ import { invalidBody, readJson, requireAdminArea } from '@/lib/api-helpers';
 import { SettingsValidationError, getAmbassadorMeetingLink, updateSiteSettings } from '@/lib/services/settings-service';
 
 /**
- * GET /api/admin/ambassadors/meeting-link — the current ambassador
+ * GET /api/admin/ambassadors/meeting-link - the current ambassador
  * meeting link (admin only).
  *
- * PATCH /api/admin/ambassadors/meeting-link — set/update the ONE
+ * PATCH /api/admin/ambassadors/meeting-link - set/update the ONE
  * ambassador meeting link (admin only). Body: { meetingLink: string }
- * — an http(s) URL, or '' to clear it. Stored as the
+ * - an http(s) URL, or '' to clear it. Stored as the
  * `ambassador.meetingLink` site setting, so ambassadors see the new
  * value on their next dashboard load (no stale value). The dashboard
  * reads it fresh from the DB every time.

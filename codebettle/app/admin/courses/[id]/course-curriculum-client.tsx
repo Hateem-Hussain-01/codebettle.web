@@ -34,7 +34,7 @@ function cloneModules(modules: Module[]): Module[] {
 }
 
 /**
- * Admin curriculum manager — the course detail page's interactive half.
+ * Admin curriculum manager - the course detail page's interactive half.
  * Modules/lessons are created, renamed, reordered (PATCH {position}),
  * edited and deleted through /api/admin/courses/[id]/modules/... .
  * Local edits are staged in state; each action saves through the API
@@ -202,7 +202,7 @@ export default function CourseCurriculumClient({ courseId, modules: initialModul
       </div>
 
       {modules.length === 0 && (
-        <p className="text-muted text-sm text-center py-6">No curriculum yet — add the first module below.</p>
+        <p className="text-muted text-sm text-center py-6">No curriculum yet - add the first module below.</p>
       )}
 
       <div className="space-y-4">

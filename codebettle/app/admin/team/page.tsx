@@ -13,11 +13,11 @@ import Card from '@/components/ui/Card';
 import TeamAdminClient from './team-client';
 
 /**
- * Admin Team — the Team Portal's admin surface (Eman, 16 Nov 2026).
+ * Admin Team - the Team Portal's admin surface (Eman, 16 Nov 2026).
  *
  * ONE page (admin `team` area): team access grants by email (+ the
  * linked account state), task create/edit/assign, announcement posts,
- * meeting scheduling, file upload. Admins manage everything here —
+ * meeting scheduling, file upload. Admins manage everything here -
  * they do NOT need the team portal itself.
  *
  * Fail-safe: until Eman runs codebettle-team-portal-migration.sql the
@@ -65,7 +65,7 @@ export default async function AdminTeamPage() {
         <h1 className="text-2xl font-black text-foreground">Team</h1>
         <p className="text-muted mt-1">
           Team portal access, tasks, announcements, meetings and files. Credits live in their own section
-          (Credits Management) — not here.
+          (Credits Management) - not here.
         </p>
       </div>
       <TeamAdminClient

@@ -3,11 +3,11 @@ import { requireAdminArea } from '@/lib/api-helpers';
 import { isSubscriberTableReady, listSubscribers } from '@/lib/db/subscribers';
 
 /**
- * GET /api/admin/subscribers — paginated newsletter subscribers (admin only).
+ * GET /api/admin/subscribers - paginated newsletter subscribers (admin only).
  * Query params: page, limit.
  * Returns { subscribers, page, totalPages, total, tableMissing }.
  * tableMissing is true when the Subscriber SQL migration has not run
- * yet — the UI shows a "run the SQL" state instead of an error.
+ * yet - the UI shows a "run the SQL" state instead of an error.
  */
 export async function GET(request: NextRequest) {
   const auth = await requireAdminArea('subscribers');

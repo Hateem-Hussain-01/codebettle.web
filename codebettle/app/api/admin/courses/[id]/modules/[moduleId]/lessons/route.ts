@@ -3,7 +3,7 @@ import { invalidBody, readJson, requireAdminArea, serviceError } from '@/lib/api
 import { lessonCreateSchema } from '@/lib/api-schemas';
 import { createLessonService } from '@/lib/services/course-service';
 
-/** POST /api/admin/courses/[id]/modules/[moduleId]/lessons — add a lesson (admin only). */
+/** POST /api/admin/courses/[id]/modules/[moduleId]/lessons - add a lesson (admin only). */
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string; moduleId: string }> },

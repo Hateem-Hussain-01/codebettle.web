@@ -53,7 +53,7 @@ export default function RequestDetailClient({ initialRequest }: { initialRequest
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        toast.error(data.error || 'Could not save — please try again.');
+        toast.error(data.error || 'Could not save - please try again.');
         return;
       }
       // PATCH returns the bare row; keep the server-enriched names.
@@ -63,7 +63,7 @@ export default function RequestDetailClient({ initialRequest }: { initialRequest
       setAdminReply(updated.adminReply ?? adminReply);
       toast.success('Request updated');
     } catch {
-      toast.error('Could not save — please try again.');
+      toast.error('Could not save - please try again.');
     } finally {
       setSaving(false);
     }
@@ -145,7 +145,7 @@ export default function RequestDetailClient({ initialRequest }: { initialRequest
             />
             <Textarea
               label="Reply to student"
-              placeholder="Write a reply — the student will see it on their request."
+              placeholder="Write a reply - the student will see it on their request."
               value={adminReply}
               onChange={(e) => setAdminReply(e.target.value)}
               rows={4}

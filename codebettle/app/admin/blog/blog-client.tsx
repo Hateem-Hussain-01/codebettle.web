@@ -43,7 +43,7 @@ function plainTextOf(html: string): string {
  * library is installed (checked package.json) and none is added.
  *
  * The editor is UNCONTROLLED: the DOM is the source of truth while
- * typing. React must NOT re-apply `initialHtml` on every keystroke —
+ * typing. React must NOT re-apply `initialHtml` on every keystroke -
  * the old code did exactly that (dangerouslySetInnerHTML driven by
  * parent state), which reset the DOM and dropped the caret to the
  * start on every input, so text typed backwards and backspace did
@@ -62,8 +62,8 @@ function RichTextEditor({
   const ref = useRef<HTMLDivElement>(null);
   // Last HTML this editor emitted (sanitized). Compared against the
   // sanitized `initialHtml` prop so the sync effect below can tell an
-  // editor-driven change (leave the DOM alone — the caret stays put)
-  // from an outside change (open another post, reset the form —
+  // editor-driven change (leave the DOM alone - the caret stays put)
+  // from an outside change (open another post, reset the form -
   // rewrite the DOM). Both sides are sanitized, so the comparison is
   // apples-to-apples even if the sanitizer normalizes the markup.
   const lastEmittedRef = useRef<string | null>(null);
@@ -81,7 +81,7 @@ function RichTextEditor({
   // mount this writes the initial HTML into the (otherwise empty) div;
   // afterwards it fires when the parent passes genuinely new HTML.
   // When the change came from this editor itself, the DOM already
-  // holds it — doing nothing here is what keeps the caret in place
+  // holds it - doing nothing here is what keeps the caret in place
   // while typing (and makes backspace work).
   useEffect(() => {
     const el = ref.current;
@@ -211,7 +211,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
       set('pdfUrl', body.url as string);
       toast.success('PDF uploaded');
     } catch {
-      toast.error('PDF upload failed — check your connection and try again');
+      toast.error('PDF upload failed - check your connection and try again');
     } finally {
       setUploading(false);
     }
@@ -270,7 +270,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
       setForm(EMPTY_FORM);
       router.refresh();
     } catch {
-      toast.error('Could not save the article — check your connection and try again');
+      toast.error('Could not save the article - check your connection and try again');
     } finally {
       setSaving(false);
     }
@@ -294,7 +294,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
       toast.success(saved.isPublished ? 'Article published' : 'Article moved to drafts');
       router.refresh();
     } catch {
-      toast.error('Could not update the article — check your connection and try again');
+      toast.error('Could not update the article - check your connection and try again');
     } finally {
       setBusyId(null);
     }
@@ -314,7 +314,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
       toast.success('Post deleted');
       router.refresh();
     } catch {
-      toast.error('Could not delete the article — check your connection and try again');
+      toast.error('Could not delete the article - check your connection and try again');
     } finally {
       setBusyId(null);
     }

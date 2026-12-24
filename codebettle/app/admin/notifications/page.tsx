@@ -9,7 +9,7 @@ import { getUserNotificationPrefs } from '@/lib/db/users';
 import NotificationsClient from '@/app/student/notifications/student-notifications-client';
 
 /**
- * Admin notifications — server wrapper (Phase 4).
+ * Admin notifications - server wrapper (Phase 4).
  * Lists the signed-in admin's own notifications via the notification
  * repository, reusing the shared notifications client.
  */

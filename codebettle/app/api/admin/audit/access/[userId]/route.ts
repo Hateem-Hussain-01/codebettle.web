@@ -3,11 +3,11 @@ import { logDeniedAuditAttempt, requireSuperAdmin, serviceError } from '@/lib/ap
 import { revokeAuditAccess } from '@/lib/services/audit-access-service';
 
 /**
- * DELETE /api/admin/audit/access/[userId] — revoke audit-log viewing
+ * DELETE /api/admin/audit/access/[userId] - revoke audit-log viewing
  * from an admin (Phase 5, Module 23). Official administrators only;
  * a signed-in non-official gets a denial AuditLog entry first (see
  * logDeniedAuditAttempt). The service refuses unknown targets (404)
- * and officials (403 — officials always have access and cannot be
+ * and officials (403 - officials always have access and cannot be
  * revoked); revoking a user who does not hold the flag is a no-op
  * success. Response: { user } (safe fields).
  */

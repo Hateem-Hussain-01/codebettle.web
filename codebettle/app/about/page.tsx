@@ -15,8 +15,8 @@ export default async function AboutPage() {
   // Admin-managed team (PR #32, moved here from /success-stories by
   // Eman's 13 Nov 2026 change; flat by his 14 Nov 2026 change):
   // enabled members only, ONE flat list in the admin-set display
-  // order (sortOrder) — no department/hierarchy grouping. Empty
-  // until the migration has run / an admin adds members — the
+  // order (sortOrder) - no department/hierarchy grouping. Empty
+  // until the migration has run / an admin adds members - the
   // section shows its honest empty state instead of breaking.
   const teamMembers = await listEnabledTeamMembers();
 
@@ -29,10 +29,10 @@ export default async function AboutPage() {
           {/* Shared public-page backdrop (Step 2): static grid + glows,
               plus a slow gold particle field on desktop/WebGL. */}
           <PublicPageBackdrop variant="hero" />
-          {/* Floating gold orbs — pure decoration, slow drift. */}
+          {/* Floating gold orbs - pure decoration, slow drift. */}
           <div aria-hidden="true" className="absolute top-10 left-[12%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
           <div aria-hidden="true" className="absolute bottom-8 right-[10%] w-28 h-28 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
-          {/* Step 3: a few floating gold shapes at the hero edges —
+          {/* Step 3: a few floating gold shapes at the hero edges -
               the same world as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="split" />
           <FadeIn className="relative max-w-3xl mx-auto px-4">
@@ -66,9 +66,9 @@ export default async function AboutPage() {
             ))}
           </div>
 
-          {/* Team — admin-managed (Admin > Success Stories Management).
+          {/* Team - admin-managed (Admin > Success Stories Management).
               Step 3: the team block leans gently toward the viewer as
-              it scrolls in (SectionDepth) — the cards themselves
+              it scrolls in (SectionDepth) - the cards themselves
               already tilt on hover. */}
           <SectionDepth>
             <FadeIn className="text-center mb-12">

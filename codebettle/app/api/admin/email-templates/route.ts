@@ -8,14 +8,14 @@ import {
 import { isEmailConfigured } from '@/lib/email/resend';
 
 /**
- * GET /api/admin/email-templates — list email templates.
+ * GET /api/admin/email-templates - list email templates.
  * Returns { templates, tableMissing }. tableMissing is true when the
- * EmailTemplate SQL migration has not run yet — the UI shows a
+ * EmailTemplate SQL migration has not run yet - the UI shows a
  * "run the SQL" state instead of an error.
- * POST /api/admin/email-templates — create a template. Body: { name,
+ * POST /api/admin/email-templates - create a template. Body: { name,
  * subject, htmlBody, type?: 'broadcast' | 'system', isActive? }.
  *
- * Guard: requireAdminArea('email-templates') — restricted admins need
+ * Guard: requireAdminArea('email-templates') - restricted admins need
  * the 'email-templates' area granted. Full admins pass.
  */
 const createSchema = z.object({

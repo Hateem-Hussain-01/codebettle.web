@@ -6,9 +6,9 @@ import { createCourseService } from '@/lib/services/course-service';
 import type { CourseCategory, CourseLevel, CourseStatus } from '@/lib/db/types';
 
 /**
- * GET /api/admin/courses — paginated course list (admin only).
+ * GET /api/admin/courses - paginated course list (admin only).
  * Query params: page, limit, search, category, level, status, instructorId.
- * POST /api/admin/courses — create a course (admin only; draft).
+ * POST /api/admin/courses - create a course (admin only; draft).
  * Business logic lives in lib/services/course-service.ts.
  */
 function asEnum<T extends readonly string[]>(value: string | null, allowed: T): T[number] | undefined {

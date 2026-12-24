@@ -5,12 +5,12 @@ import { startTeamViewAs } from '@/lib/services/recruitment-service';
 import { VIEW_AS_COOKIE } from '@/lib/view-as';
 
 /**
- * POST /api/admin/view-as/team — mint a signed token to view ONE
+ * POST /api/admin/view-as/team - mint a signed token to view ONE
  * team member's portal (/team/dashboard), and set it as an httpOnly
  * cookie. Mirrors POST /api/admin/view-as/ambassador, gated on the
  * 'team' admin area instead of 'ambassadors'.
  *
- * NO TIME LIMIT (Eman, 16 Nov 2026 — the ADM-02 30-minute TTL is
+ * NO TIME LIMIT (Eman, 16 Nov 2026 - the ADM-02 30-minute TTL is
  * removed): the token carries no expiry. The viewing session ends on
  * Exit (POST /api/admin/view-as/exit), sign-out, or closing the
  * browser (the cookie is a browser-session cookie, no max-age
@@ -32,7 +32,7 @@ import { VIEW_AS_COOKIE } from '@/lib/view-as';
  * return to /admin/team).
  */
 export async function POST(request: NextRequest) {
-  // Entry point is the admin Team page — the Team access list's
+  // Entry point is the admin Team page - the Team access list's
   // per-row "Switch to Team Portal" button.
   const auth = await requireAdminAreas(['team']);
   if ('error' in auth) return auth.error;
@@ -51,9 +51,9 @@ export async function POST(request: NextRequest) {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    // No max-age attribute: a browser-session cookie — closing the
+    // No max-age attribute: a browser-session cookie - closing the
     // browser ends the viewing session. The token itself carries no
-    // expiry either (Eman, 16 Nov 2026 — the ADM-02 30-minute TTL is
+    // expiry either (Eman, 16 Nov 2026 - the ADM-02 30-minute TTL is
     // removed); it is re-validated server-side on every request and
     // dies with the admin's own session.
     path: '/',

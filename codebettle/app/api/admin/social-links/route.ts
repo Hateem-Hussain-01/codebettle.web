@@ -7,13 +7,13 @@ import {
 } from '@/lib/services/social-link-service';
 
 /**
- * GET /api/admin/social-links — list all footer social icons, in
- * display order (admin only, `settings` area — same area as the
+ * GET /api/admin/social-links - list all footer social icons, in
+ * display order (admin only, `settings` area - same area as the
  * payment accounts managed on the same settings page).
- * POST /api/admin/social-links — add one (admin only).
+ * POST /api/admin/social-links - add one (admin only).
  * Business logic lives in lib/services/social-link-service.ts. Only
  * two things are required per icon: Icon Name and Icon Link. The icon
- * itself is auto-fetched from the name — no image upload.
+ * itself is auto-fetched from the name - no image upload.
  */
 export async function GET() {
   const auth = await requireAdminArea('settings');
