@@ -35,6 +35,23 @@ export async function POST(request: NextRequest) {
   }
   const body = await readJson(request);
   if (body === null) return invalidBody();
+  // Honeypot: a filled hidden `website` field means a bot. Answer
+  // with a plausible success and create nothing, so the bot learns
+  // nothing and no spam row lands in the admin queue.
+  const honeypot = (body as Record<string, unknown>).website;
+  if (typeof honeypot === 'string' && honeypot.trim() !== '') {
+    return NextResponse.json(
+      {
+        ok: true,
+        submissionNumber: `SS-${new Date().getFullYear()}-0000`,
+        submissionId: '',
+        submittedAt: new Date().toISOString(),
+        status: 'pending',
+        duplicate: false,
+      },
+      { status: 201 },
+    );
+  }
   const session = await getRequestSession();
   const result = await submitSuccessStory(body as never, session?.id ?? null);
   if (!result.ok) {

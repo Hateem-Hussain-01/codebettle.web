@@ -128,18 +128,22 @@ export async function createSuccessStorySignedUpload(
   if (!config.mimes.includes(mime)) {
     throw new Error(`File type ${mime} is not allowed for this upload`);
   }
-  if (!Number.isFinite(size) || size <= 0 || size > config.maxBytes) {
+  if (!Number.isInteger(size) || size <= 0 || size > config.maxBytes) {
     throw new Error(`File must be ${Math.round(config.maxBytes / (1024 * 1024))} MB or smaller`);
   }
   const ext = extensionForMime(mime, kind === 'profile' ? 'profile' : kind === 'evidence' ? 'evidence' : 'video');
   if (!ext) throw new Error(`File type ${mime} is not allowed for this upload`);
   const storage = client ?? getSuccessStoryStorageClient();
   const path = `${config.prefix}/${randomUUID()}.${ext}`;
-  const { data, error } = await storage.storage.from(config.bucket).createSignedUploadUrl(path);
+  // upsert: false (audit M3) - the minted URL can only CREATE this one
+  // fresh UUID path, never overwrite an existing object.
+  const { data, error } = await storage.storage
+    .from(config.bucket)
+    .createSignedUploadUrl(path, { upsert: false });
   if (error || !data) {
     throw new Error(`Could not prepare the upload: ${error?.message ?? 'unknown error'}`);
   }
-  return { signedUrl: data.signedUrl, path, bucket: config.bucket, expiresInSeconds: 3600 };
+  return { signedUrl: data.signedUrl, path, bucket: config.bucket, expiresInSeconds: 7200 };
 }
 
 /** Public URL for a file in the public `success-stories` bucket. */

@@ -139,6 +139,30 @@ export function youtubeVideoId(value: string): string | null {
   return null;
 }
 
+const UUID_FILE = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+
+/**
+ * Strict storage-path check (audit M3): a submission may only reference
+ * files the signed-upload endpoint minted - `<prefix>/<uuid>.<ext>`
+ * with an extension allowed for that kind. Anything else (another
+ * prefix, a nested path, traversal, a guessed name, a script
+ * extension) is rejected before any storage lookup happens.
+ */
+export function isSuccessStoryStoragePath(
+  kind: 'profile' | 'evidence' | 'video',
+  path: unknown,
+): path is string {
+  if (typeof path !== 'string') return false;
+  const extensions =
+    kind === 'profile'
+      ? 'jpg|png|webp'
+      : kind === 'video'
+        ? 'mp4|webm|mov'
+        : 'jpg|png|webp|gif|pdf|doc|docx|xls|xlsx|ppt|pptx|txt';
+  const prefix = kind === 'profile' ? 'profiles' : kind === 'video' ? 'videos' : 'evidence';
+  return new RegExp(`^${prefix}/${UUID_FILE}\\.(${extensions})$`).test(path);
+}
+
 export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 }
@@ -228,6 +252,8 @@ export interface SuccessStorySubmitInput {
   consentContact?: boolean;
   achievements?: SuccessStoryAchievementInput[];
   idempotencyKey: string;
+  /** Honeypot: hidden form field humans leave empty. Filled = bot. */
+  website?: string;
 }
 
 /**
@@ -249,7 +275,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   else if (!isValidEmail(v.email)) errors.push('Email address is not valid');
   if (!isNonEmptyString(v.profilePicturePath)) {
     errors.push('Profile picture is required');
-  } else if (typeof v.profilePicturePath !== 'string' || !v.profilePicturePath.startsWith('profiles/')) {
+  } else if (!isSuccessStoryStoragePath('profile', v.profilePicturePath)) {
     errors.push('Profile picture reference is not valid');
   }
   if (!isNonEmptyString(v.country)) errors.push('Country is required');
@@ -339,7 +365,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
               if (ev.kind === 'link' && !isHttpUrl(ev.url as string)) {
                 errors.push(`${ePrefix}: link must be a valid URL starting with http:// or https://`);
               }
-              if (ev.kind === 'file' && !(ev.url as string).startsWith('evidence/')) {
+              if (ev.kind === 'file' && !isSuccessStoryStoragePath('evidence', ev.url)) {
                 errors.push(`${ePrefix}: file reference is not valid`);
               }
               if (isNonEmptyString(ev.label)) checkLength(ev.label as string, SUCCESS_STORY_LIMITS.evidenceLabel, `${ePrefix} label`, errors);
@@ -371,7 +397,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   if (isNonEmptyString(v.videoUrl) && !isHttpUrl(v.videoUrl)) {
     errors.push('YouTube video link must be a valid URL starting with http:// or https://');
   }
-  if (isNonEmptyString(v.videoPath) && !v.videoPath.startsWith('videos/')) {
+  if (isNonEmptyString(v.videoPath) && !isSuccessStoryStoragePath('video', v.videoPath)) {
     errors.push('Video reference is not valid');
   }
   if (isNonEmptyString(v.videoDescription)) checkLength(v.videoDescription, SUCCESS_STORY_LIMITS.videoDescription, 'Video description', errors);
@@ -382,6 +408,12 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   if (v.consentAccuracy !== true) errors.push('Information accuracy confirmation is required');
   if (v.consentContact !== undefined && typeof v.consentContact !== 'boolean') {
     errors.push('Contact permission is not valid');
+  }
+
+  // Honeypot: the hidden `website` field must stay empty. A filled
+  // value means a bot filled every field it could see in the DOM.
+  if (v.website !== undefined && v.website !== null && v.website !== '') {
+    errors.push('Submission could not be accepted');
   }
 
   // Idempotency key (client-generated UUID for the form session).

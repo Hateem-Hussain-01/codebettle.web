@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAdminUrl } from '@/components/admin/AdminBasePathContext';
 import {
-  Plus, Trash2, Eye, EyeOff, Pencil, ListChecks, Inbox, ExternalLink,
+  Plus, Trash2, Eye, EyeOff, Pencil, ListChecks, Inbox, ExternalLink, Trophy,
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -174,6 +174,31 @@ export default function FormsClient() {
         <Button onClick={() => setIsCreateOpen(true)}>
           <Plus className="w-4 h-4" />New Form
         </Button>
+      </FadeIn>
+
+      <FadeIn delay={0.03}>
+        <Card className="p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex items-start gap-3 flex-1">
+            <Trophy className="w-6 h-6 text-primary-text shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold text-foreground">Success Story Form</p>
+              <p className="text-sm text-muted mt-0.5">
+                Permanent public form at{' '}
+                <span className="text-primary-text font-medium">/success-story-form</span>.
+                Submissions land as pending in Success Stories, where they can be edited,
+                approved (with featured control) or rejected before anything is published.
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-2 shrink-0">
+            <Button variant="outline" size="sm" onClick={() => window.open('/success-story-form', '_blank')}>
+              <ExternalLink className="w-4 h-4" />Open public form
+            </Button>
+            <Button size="sm" onClick={() => router.push(adminUrl('/success-stories'))}>
+              <Inbox className="w-4 h-4" />View submissions
+            </Button>
+          </div>
+        </Card>
       </FadeIn>
 
       <FadeIn delay={0.05} className="flex flex-col sm:flex-row gap-3">
