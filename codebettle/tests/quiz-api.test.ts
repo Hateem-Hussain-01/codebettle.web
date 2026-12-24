@@ -1,5 +1,5 @@
 /**
- * Quiz API tests (Phase 5) — route-level checks, including the critical
+ * Quiz API tests (Phase 5) - route-level checks, including the critical
  * answer-key security test: the attempt payload a student receives must
  * never contain correct answers, in any field, at any endpoint.
  */
@@ -103,7 +103,7 @@ test('ANSWER-KEY SECURITY: the start-attempt payload never contains the key', as
   });
   assert.equal(res.status, 201);
   const raw = await res.text();
-  // The key lives in these fields — none may appear in any student payload.
+  // The key lives in these fields - none may appear in any student payload.
   assert.equal(raw.includes('isCorrect'), false, raw);
   assert.equal(raw.includes('correctText'), false, raw);
   assert.equal(raw.includes('acceptedAnswers'), false, raw);

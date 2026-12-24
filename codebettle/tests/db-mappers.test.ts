@@ -17,7 +17,7 @@ import {
 import { parsePageParams, toPage } from '../lib/db/pagination';
 import type { CourseRow, EnrollmentRow, LessonProgressRow, LessonRow, ModuleRow, UserRow } from '../lib/db/types';
 
-/** Build a row from a partial (tests only — the real client returns full rows). */
+/** Build a row from a partial (tests only - the real client returns full rows). */
 function row<T>(partial: Record<string, unknown>): T {
   return partial as unknown as T;
 }
@@ -46,7 +46,7 @@ test('date helpers round-trip; invalid strings throw', () => {
 });
 
 test('social links / schedule / materials tolerate null and malformed Json', () => {
-  // Prisma returns Json columns as parsed values, never strings — a
+  // Prisma returns Json columns as parsed values, never strings - a
   // string is not a valid Json object here, so it reads as absent.
   assert.equal(toSocialLinks(null), undefined);
   assert.equal(toSocialLinks('{"github":"https://github.com/x"}'), undefined);

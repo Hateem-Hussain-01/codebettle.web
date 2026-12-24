@@ -1,5 +1,5 @@
 /**
- * Module 18 tests — admin invitations (Phase 2).
+ * Module 18 tests - admin invitations (Phase 2).
  *
  * Covers the behaviours the coordinator asked for:
  * - An invitation is created with a hash-only token (raw token never stored).

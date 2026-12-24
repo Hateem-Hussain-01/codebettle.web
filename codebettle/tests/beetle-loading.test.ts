@@ -1,4 +1,4 @@
-// Beetle loading effect (Eman, 20 Nov 2026 — "web mn koi loading
+// Beetle loading effect (Eman, 20 Nov 2026 - "web mn koi loading
 // effect bhi lagao beetle ko use krty howay").
 //
 // A small bee loader (the real CodeBettle bee, same embedded PNG as
@@ -6,10 +6,10 @@
 // loads, via loading.tsx. It never blocks the page: no full-screen
 // overlay, no scroll lock, no artificial delay. Dark + gold only.
 // The cursor is untouched (normal/default per Eman's standing
-// decision) — this is a LOADING effect only.
+// decision) - this is a LOADING effect only.
 //
 // These tests pin the wiring (render + source-level, like the other
-// guard tests). They do not render pixels — visual verification
+// guard tests). They do not render pixels - visual verification
 // against a rendered repro page is in the PR body.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +26,7 @@ const repoRoot = join(root, '..');
 const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 const src = read('components/ui/BeetleLoader.tsx');
 // Doc comments explain what the loader does NOT do ("no scroll lock",
-// "the cursor stays normal") — strip comments before the
+// "the cursor stays normal") - strip comments before the
 // doesNotMatch assertions, same as the theme-light-audit does, so the
 // explanations themselves cannot trip the rules.
 const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
@@ -39,7 +39,7 @@ const LOADING_SEGMENTS = [
 ];
 
 // ---------------------------------------------------------------------------
-// Render — the bee, the status role, the caption, no full-screen overlay
+// Render - the bee, the status role, the caption, no full-screen overlay
 // ---------------------------------------------------------------------------
 
 test('render: BeetleLoader renders the real bee, a status role and the caption', () => {
@@ -54,31 +54,31 @@ test('render: BeetleLoader renders the real bee, a status role and the caption',
     /src="data:image\/png;base64,/,
     'loader must render the bee as a bundled data URI (no network fetch)',
   );
-  assert.match(html, /alt=""/, 'bee image is decorative — the status role carries the meaning');
+  assert.match(html, /alt=""/, 'bee image is decorative - the status role carries the meaning');
 });
 
 test('render: BeetleLoader never renders a full-screen overlay', () => {
   const html = renderToStaticMarkup(React.createElement(BeetleLoader));
-  assert.doesNotMatch(html, /fixed inset-0/, 'no fixed full-screen overlay — the page stays usable');
+  assert.doesNotMatch(html, /fixed inset-0/, 'no fixed full-screen overlay - the page stays usable');
   assert.doesNotMatch(html, /position:\s*fixed/, 'no fixed positioning at all');
 });
 
 // ---------------------------------------------------------------------------
-// Source — never blocks, no fake delay, reduced-motion safe, cursor untouched
+// Source - never blocks, no fake delay, reduced-motion safe, cursor untouched
 // ---------------------------------------------------------------------------
 
 test('source: BeetleLoader never locks scroll or invents a delay', () => {
   assert.doesNotMatch(code, /document\.body\.style\.overflow/, 'no scroll lock while loading');
-  assert.doesNotMatch(code, /setTimeout/, 'no artificial waiting — instant navigations simply skip it');
+  assert.doesNotMatch(code, /setTimeout/, 'no artificial waiting - instant navigations simply skip it');
   assert.doesNotMatch(code, /setInterval/, 'no timer of any kind');
 });
 
 test('source: BeetleLoader leaves the cursor alone', () => {
-  assert.doesNotMatch(code, /cursor/, 'loading effect only — the cursor stays normal/default');
+  assert.doesNotMatch(code, /cursor/, 'loading effect only - the cursor stays normal/default');
 });
 
 test('source: BeetleLoader uses the real bee and reads reduced motion in an effect', () => {
-  assert.match(src, /images\.bee/, 'same embedded bee PNG as the intro — no invented mascot, no external image');
+  assert.match(src, /images\.bee/, 'same embedded bee PNG as the intro - no invented mascot, no external image');
   assert.match(
     src,
     /matchMedia\('\(prefers-reduced-motion: reduce\)'\)/,
@@ -90,13 +90,13 @@ test('source: BeetleLoader uses the real bee and reads reduced motion in an effe
 });
 
 test('source: BeetleLoader is dark + gold only (tokens, no new colours)', () => {
-  assert.doesNotMatch(code, /#[0-9a-fA-F]{3,8}/, 'no hex colour literals — theme tokens only');
+  assert.doesNotMatch(code, /#[0-9a-fA-F]{3,8}/, 'no hex colour literals - theme tokens only');
   assert.match(src, /bg-primary\/25/, 'gold glow from the primary token');
   assert.match(src, /text-muted/, 'caption in the muted token');
 });
 
 // ---------------------------------------------------------------------------
-// Wiring — one loading.tsx per portal segment, all rendering the loader
+// Wiring - one loading.tsx per portal segment, all rendering the loader
 // ---------------------------------------------------------------------------
 
 test('wiring: every portal segment has a loading.tsx that renders BeetleLoader', () => {
@@ -111,7 +111,7 @@ test('wiring: every portal segment has a loading.tsx that renders BeetleLoader',
 });
 
 test('wiring: the loader sits inside the portal content area (sidebar + topbar stay mounted)', () => {
-  // loading.tsx renders as PortalLayout's children — inside <main>,
+  // loading.tsx renders as PortalLayout's children - inside <main>,
   // below the header. The loader itself must not escape that box:
   // it is in-flow (flex) with a bounded height, never fixed.
   assert.match(src, /flex min-h-\[50vh\]/, 'loader is an in-flow centred block, not an overlay');
@@ -129,7 +129,118 @@ const BEETLE_ALLOWLIST = [
   'codebettle/app/team/loading.tsx',
   'codebettle/app/admin/loading.tsx',
   'codebettle/tests/beetle-loading.test.ts',
+  // Domain + favicon + em-dash sweep (25 Dec 2026): site URL moves
+  // to https://codebettle.com, the bee favicon replaces the generic
+  // icon, and every em/en dash becomes a hyphen (owner rule). Files
+  // whose diff is dash substitutions only are exempt via
+  // dashOnlyFiles(); these entries are the files whose diffs carry
+  // more than that, plus the guard files coordinating scope.
+  'codebettle/.env.example',
+  'codebettle/README.md',
+  'codebettle/app/apple-icon.png',
+  'codebettle/app/favicon.ico',
+  'codebettle/app/icon.png',
+  'codebettle/app/layout.tsx',
+  'codebettle/app/robots.ts',
+  'codebettle/app/sitemap.ts',
+  'codebettle/lib/certificates/assets/default-template.json',
+  'codebettle/lib/certificates/qr.ts',
+  'codebettle/lib/certificates/template.ts',
+  'codebettle/lib/email/resend.ts',
+  'codebettle/lib/email/templates.ts',
+  'codebettle/lib/links.ts',
+  'codebettle/tests/certificate-qr.test.ts',
+  'codebettle/tests/certificate-template.test.ts',
+  'codebettle/tests/csp.test.ts',
+  'codebettle/tests/dashboard-followup.test.ts',
+  'codebettle/tests/dashboard-v32.test.ts',
+  'codebettle/tests/email-service.test.ts',
+  'codebettle/tests/email-templates.test.ts',
+  'codebettle/tests/email-verification.test.ts',
+  'codebettle/tests/footer-bookcall.test.ts',
+  'codebettle/tests/links-page.test.ts',
+  'codebettle/tests/no-em-dash.test.ts',
+  'codebettle/tests/premium-3d-public-pages.test.ts',
+  'codebettle/tests/rich-text-sanitize.test.ts',
+  'codebettle/tests/security-group-b.test.ts',
+  'codebettle/tests/security-phase3-auth.test.ts',
+  'codebettle/tests/seo.test.ts',
+  'codebettle/tests/website-intro.test.ts',
+  // Security audit fixes C2 + H1-H4 (25 Dec 2026): view-as admin
+  // targets refused + guards reject viewAs, restricted admins
+  // cannot manage admin accounts, layout guards fail closed,
+  // certificate lookup stops leaking the download token, referral
+  // credits earn on paid / free+completed only.
+  'codebettle/app/admin/layout.tsx',
+  'codebettle/app/api/certificates/[id]/download/route.ts',
+  'codebettle/app/api/certificates/lookup/route.ts',
+  'codebettle/app/certificates/page.tsx',
+  'codebettle/app/student/layout.tsx',
+  'codebettle/lib/api-helpers.ts',
+  'codebettle/lib/auth.ts',
+  'codebettle/lib/db/ambassador-credits.ts',
+  'codebettle/lib/db/team-credits.ts',
+  'codebettle/lib/rbac.ts',
+  'codebettle/lib/services/admin-service.ts',
+  'codebettle/lib/services/enrollment-service.ts',
+  'codebettle/lib/services/payment-service.ts',
+  'codebettle/lib/services/recruitment-service.ts',
+  'codebettle/next.config.ts',
+  'codebettle/proxy.ts',
+  'codebettle/tests/ambassador-credits.test.ts',
+  'codebettle/tests/certificate-email-form.test.ts',
+  'codebettle/tests/security-audit-c2-h1-h4.test.ts',
+  'codebettle/tests/security-phase3-ratelimit.test.ts',
+  'codebettle/tests/team-credits.test.ts',
+  // Proxy-aware same-origin check (25 Dec 2026): login on
+  // codebettle.com was rejected behind Caddy TLS termination.
+  'codebettle/lib/security.ts',
+  // Audit H2 (25 Dec 2026): student layout pin updated to the
+  // fail-closed ambassador view-as behaviour.
+  'codebettle/tests/view-as-extension.test.ts',
 ];
+
+
+// Mechanical em/en-dash sweep exemption (25 Dec 2026 - owner rule:
+// no em dash anywhere on the web). A changed file is exempt from
+// this scope guard when its entire diff vs origin/main consists
+// only of em/en-dash-to-hyphen substitutions. Any other change in
+// the file still trips the guard.
+function dashOnlyFiles(): Set<string> {
+  let diff: string;
+  try {
+    diff = execSync('git diff origin/main', {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return new Set();
+  }
+  const result = new Set<string>();
+  for (const section of diff.split(/^diff --git /m).slice(1)) {
+    const header = section.match(/^a\/(.+?) b\/(.+)$/m);
+    if (!header || /^Binary files/m.test(section)) continue;
+    const removed: string[] = [];
+    const added: string[] = [];
+    for (const line of section.split('\n')) {
+      if (line.startsWith('---') || line.startsWith('+++')) continue;
+      if (line.startsWith('-')) removed.push(line.slice(1));
+      else if (line.startsWith('+')) added.push(line.slice(1));
+    }
+    if (removed.length === 0 || removed.length !== added.length) continue;
+    if (!removed.some((l) => l.includes('\u2014') || l.includes('\u2013'))) continue;
+    const normalized = removed
+      .map((l) => l.replace(/[\u2014\u2013]/g, '-'))
+      .sort();
+    const sortedAdded = [...added].sort();
+    if (normalized.every((l, i) => l === sortedAdded[i])) {
+      result.add(header[2].trim());
+    }
+  }
+  return result;
+}
 
 function changedFiles(): string[] {
   const cmds = [
@@ -146,7 +257,7 @@ function changedFiles(): string[] {
         if (f) out.add(f);
       }
     } catch {
-      // No git available (or not a git checkout) — the manual diff
+      // No git available (or not a git checkout) - the manual diff
       // audit in the PR body is the backstop; do not fail the suite.
       return [];
     }
@@ -157,7 +268,7 @@ function changedFiles(): string[] {
 test('beetle scope: only the loader + the four portal loading.tsx + tests change', () => {
   const changed = changedFiles();
   if (changed.length === 0) return; // Merged state (empty diff) passes trivially.
-  // The guard only applies to a branch that touches beetle files —
+  // The guard only applies to a branch that touches beetle files -
   // later branches (e.g. the intro or sidebar work) must not trip it.
   // The guard's own test file does not count: editing this guard must
   // not arm it.
@@ -165,7 +276,10 @@ test('beetle scope: only the loader + the four portal loading.tsx + tests change
     (f) => f !== 'codebettle/tests/beetle-loading.test.ts',
   );
   if (!changed.some((f) => beetleSource.includes(f))) return;
-  const outside = changed.filter((f) => !BEETLE_ALLOWLIST.includes(f));
+  const dashOnly = dashOnlyFiles();
+  const outside = changed.filter(
+    (f) => !BEETLE_ALLOWLIST.includes(f) && !dashOnly.has(f),
+  );
   assert.equal(
     outside.length,
     0,

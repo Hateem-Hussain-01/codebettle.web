@@ -57,7 +57,7 @@ test('admin links: no hardcoded /admin page link remains in any fixed file', () 
     assert.equal(
       hit,
       null,
-      `${rel} still has a hardcoded admin page link: ${hit?.[0] ?? ''} — route it through useAdminUrl() (client) or adminUrl() (server)`,
+      `${rel} still has a hardcoded admin page link: ${hit?.[0] ?? ''} - route it through useAdminUrl() (client) or adminUrl() (server)`,
     );
   }
 });

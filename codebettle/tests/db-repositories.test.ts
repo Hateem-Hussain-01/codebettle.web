@@ -174,7 +174,7 @@ test('certificates: listed per student; issue requires a completed enrolment', a
   });
   assert.ok('error' in notCompleted);
 
-  // A fresh completed enrolment (stu-2) can be issued — and only once.
+  // A fresh completed enrolment (stu-2) can be issued - and only once.
   const created = await createEnrollment({
     studentId: 'stu-2',
     courseId: 'course-1',

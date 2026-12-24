@@ -1,5 +1,5 @@
 /**
- * Phase 3, Worker C — support requests + teacher-message popup.
+ * Phase 3, Worker C - support requests + teacher-message popup.
  *
  * Pure-function tests only (no DB, no network): request category/status
  * labels + badge mapping, attachment validation (size/type), attachment
@@ -104,7 +104,7 @@ test('teacher-message filter: course-linked notifications match, other links do 
 });
 
 test('teacher-message filter: plain announcements without any marker do NOT match', () => {
-  // No linkUrl, no teacher type — a site-wide announcement (even an
+  // No linkUrl, no teacher type - a site-wide announcement (even an
   // important one) must never be mislabelled as a personal message
   // from a teacher.
   assert.equal(isTeacherMessage(baseNotification()), false);

@@ -12,11 +12,11 @@ import type { PublicCourse } from '../lib/db/types';
 import CourseResources from '../app/student/courses/[id]/course-resources';
 
 /**
- * Per-course Resources (Worker A) — the Resources section inside each
+ * Per-course Resources (Worker A) - the Resources section inside each
  * /student/courses/[id] page. Pure grouping/detection is unit-tested
  * directly; the section itself is tested with renderToStaticMarkup
  * (same pattern as tests/public-forms.test.ts). The gated endpoint and
- * the per-lesson materials rendering are untouched — no API tests here.
+ * the per-lesson materials rendering are untouched - no API tests here.
  */
 
 const lesson = (over: Partial<PublicCourse['modules'][number]['lessons'][number]> = {}) => ({
@@ -51,7 +51,7 @@ const gated: GatedLessonMaterials[] = [
     { name: 'Cheat sheet', url: 'https://example.com/cheatsheet.pdf?download=1' },
   ] },
   { lessonId: 'l4', materials: [{ name: 'Project.zip', url: 'https://example.com/project.zip' }] },
-  // Lesson the course does not have — must be ignored, never rendered.
+  // Lesson the course does not have - must be ignored, never rendered.
   { lessonId: 'l-ghost', materials: [{ name: 'Ghost.pdf', url: 'https://example.com/ghost.pdf' }] },
 ];
 
@@ -115,7 +115,7 @@ test('collectCourseResources: empty input gives empty groups and a zero count', 
 });
 
 // ---------------------------------------------------------------------------
-// Rendering — verified enrolment
+// Rendering - verified enrolment
 // ---------------------------------------------------------------------------
 
 test('rendering: verified student sees every material grouped by module then lesson, with open links', () => {
@@ -151,7 +151,7 @@ test('rendering: verified enrolment still loading the gated content shows a load
 });
 
 // ---------------------------------------------------------------------------
-// Rendering — pending payment (strict gating)
+// Rendering - pending payment (strict gating)
 // ---------------------------------------------------------------------------
 
 test('rendering: pending-payment student sees a locked notice and NO material names or URLs', () => {
@@ -161,7 +161,7 @@ test('rendering: pending-payment student sees a locked notice and NO material na
   for (const leaked of ['Slides.pdf', 'Deck.pptx', 'Cheat sheet', 'Project.zip', 'drive.google.com', 'example.com/deck']) {
     assert.doesNotMatch(html, new RegExp(leaked.replace('.', '\\.')), `pending view must not leak: ${leaked}`);
   }
-  // Even the lesson titles that carry materials must not appear here —
+  // Even the lesson titles that carry materials must not appear here -
   // only the locked notice.
   assert.doesNotMatch(html, /Intro|Basics|Advanced/);
 });
@@ -184,9 +184,9 @@ test('wiring: student course content renders CourseResources below the lesson li
   const page = read('app/student/courses/[id]/student-course-content.tsx');
   assert.match(page, /import CourseResources from '\.\/course-resources'/);
   assert.match(page, /<CourseResources modules=\{modules\} lessons=\{content\?\.lessons \?\? null\} paymentPending=\{paymentPending\} \/>/);
-  // No second fetch for resources — the section reuses the gated content
+  // No second fetch for resources - the section reuses the gated content
   // (exactly one fetch of the content endpoint in this file). The
-  // progress toggle POSTs to /progress (mark/unmark a lesson) — that is
+  // progress toggle POSTs to /progress (mark/unmark a lesson) - that is
   // a write, not a second content fetch, so it is allowed here.
   assert.equal((page.match(/fetch\(`\/api\/student\/courses\/\$\{courseId\}\/content`/g) ?? []).length, 1);
   assert.match(page, /fetch\(`\/api\/student\/courses\/\$\{courseId\}\/progress`, \{\s*method: 'POST'/);

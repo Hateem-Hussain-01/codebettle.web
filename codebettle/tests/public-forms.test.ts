@@ -20,7 +20,7 @@ import {
 } from '../app/forms/[slug]/form-fields';
 
 /**
- * Phase 6 (Worker C) — public form rendering.
+ * Phase 6 (Worker C) - public form rendering.
  * Pure validation + submit-response logic is unit-tested directly; the
  * schema-driven field renderer is tested with renderToStaticMarkup
  * (one check per field type). Server-side enforcement lives in the POST
@@ -218,8 +218,8 @@ test('submit: other failures are a generic error', () => {
 
 test('success message: custom form setting wins, else the default', () => {
   // Settings live inside the schema (builder writes them there).
-  const fromSchema = { schema: { successMessage: '  Thanks — see you soon!  ' } } as unknown as PublicForm;
-  assert.equal(getSuccessMessage(fromSchema), 'Thanks — see you soon!');
+  const fromSchema = { schema: { successMessage: '  Thanks - see you soon!  ' } } as unknown as PublicForm;
+  assert.equal(getSuccessMessage(fromSchema), 'Thanks - see you soon!');
   const fromSettings = { schema: { fields: [] }, settings: { successMessage: 'Got it!' } } as unknown as PublicForm;
   assert.equal(getSuccessMessage(fromSettings), 'Got it!');
   assert.equal(getSuccessMessage({ schema: { fields: [] } } as unknown as PublicForm), DEFAULT_SUCCESS_MESSAGE);

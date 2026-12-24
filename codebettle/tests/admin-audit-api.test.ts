@@ -16,7 +16,7 @@ import { GET as invitationsGet } from '../app/api/admin/access/invitations/route
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 5, Module 23 (Worker B) — audit API + audit-access API + the
+ * Phase 5, Module 23 (Worker B) - audit API + audit-access API + the
  * re-gated access-management surface.
  *
  * Guards under test: requireSuperAdmin (official administrators only),
@@ -101,7 +101,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// GET /api/admin/audit — gates + denial logging
+// GET /api/admin/audit - gates + denial logging
 // ---------------------------------------------------------------------------
 
 test('audit API: signed-out user gets 401 and no denial entry is written', async () => {
@@ -138,7 +138,7 @@ test('audit API: restricted and non-official full admins are denied, each with a
 });
 
 // ---------------------------------------------------------------------------
-// GET /api/admin/audit — listing, filters, pagination, actor names
+// GET /api/admin/audit - listing, filters, pagination, actor names
 // ---------------------------------------------------------------------------
 
 test('audit API: granted admin lists entries with actor names and emails resolved', async () => {
@@ -273,7 +273,7 @@ test('audit API: invalid query params are 400', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// /api/admin/audit/access — list / grant / revoke
+// /api/admin/audit/access - list / grant / revoke
 // ---------------------------------------------------------------------------
 
 test('audit-access GET: official lists officials and granted; others get 403 with a denial entry', async () => {

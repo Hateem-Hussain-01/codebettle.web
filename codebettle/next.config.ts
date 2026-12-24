@@ -7,11 +7,11 @@ import type { NextConfig } from "next";
  *
  * NOTE: X-Frame-Options is NOT set here any more. It used to be DENY
  * for every path, but the Forms GHL embed render (?embed=1 on
- * /forms/[slug]) must be frameable — and headers() matches paths, not
+ * /forms/[slug]) must be frameable - and headers() matches paths, not
  * query strings, so it cannot make that exemption. X-Frame-Options is
  * now set per-request in proxy.ts (DENY everywhere except the embed
  * render; see setPageSecurityHeaders there). API routes and static
- * assets get no X-Frame-Options from either layer — they return JSON /
+ * assets get no X-Frame-Options from either layer - they return JSON /
  * files, never a frameable document, so the header is meaningless there.
  */
 const securityHeaders = [
@@ -61,7 +61,7 @@ const nextConfig: NextConfig = {
    * The Chromium .br archives are read off disk at request time
    * through a dynamically computed path, so Next's file tracer
    * cannot see them and packs the download function WITHOUT the
-   * binary — the route deploys cleanly and throws at launch. Name
+   * binary - the route deploys cleanly and throws at launch. Name
    * them by hand for the download route. The key is the route path
    * with the dynamic segment escaped (picomatch would read [id] as
    * a character class otherwise); the glob is resolved from the

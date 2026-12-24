@@ -39,7 +39,7 @@ import { getPortalSwitch, portalFromPathname, primaryPortalDashboard } from '../
 import { portalMenuLinks } from '../lib/user-menu';
 
 // ---------------------------------------------------------------------------
-// Admin base path (PR #33) — secret admin URL helpers
+// Admin base path (PR #33) - secret admin URL helpers
 // ---------------------------------------------------------------------------
 
 const ORIGINAL_ADMIN_BASE_PATH = process.env.ADMIN_BASE_PATH;
@@ -126,7 +126,7 @@ test('portal-switch and user-menu honour the secret admin base path', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Repositories (PR #33) — fake DB
+// Repositories (PR #33) - fake DB
 // ---------------------------------------------------------------------------
 
 let fake: FakeDb;
@@ -245,8 +245,8 @@ test('book-a-call email carries the booking, never a fee', () => {
     courseInterest: 'Python',
     guidanceNeeded: 'Which course should I start with?',
     preferredContact: 'Evenings, WhatsApp',
-    adminUrl: 'https://codebettle-web.vercel.app/admin/book-a-call',
-    siteUrl: 'https://codebettle-web.vercel.app',
+    adminUrl: 'https://codebettle.com/admin/book-a-call',
+    siteUrl: 'https://codebettle.com',
   });
   assert.match(template.subject, /Ali Khan/);
   assert.match(template.html, /Ali Khan/);
@@ -262,9 +262,9 @@ test('book-a-call email carries the booking, never a fee', () => {
 test('admin invitation email carries the secret portal link only when given', () => {
   const withPortal = adminInvitationEmail({
     name: 'Ahmad',
-    inviteUrl: 'https://codebettle-web.vercel.app/auth/accept-invitation?token=abc',
+    inviteUrl: 'https://codebettle.com/auth/accept-invitation?token=abc',
     expiresInDays: 7,
-    portalUrl: 'https://codebettle-web.vercel.app/portal-Xyz/signin',
+    portalUrl: 'https://codebettle.com/portal-Xyz/signin',
   });
   assert.match(withPortal.html, /portal-Xyz\/signin/);
   assert.match(withPortal.html, /cannot be found by searching/);
@@ -272,7 +272,7 @@ test('admin invitation email carries the secret portal link only when given', ()
   assert.match(withPortal.text, /portal-Xyz\/signin/);
   const withoutPortal = adminInvitationEmail({
     name: 'Ahmad',
-    inviteUrl: 'https://codebettle-web.vercel.app/auth/accept-invitation?token=abc',
+    inviteUrl: 'https://codebettle.com/auth/accept-invitation?token=abc',
     expiresInDays: 7,
   });
   assert.equal(withoutPortal.html.includes('portal-'), false);

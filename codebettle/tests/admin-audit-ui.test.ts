@@ -1,4 +1,4 @@
-// Phase 5, Module 23 — audit log UI helpers (Worker C, UI).
+// Phase 5, Module 23 - audit log UI helpers (Worker C, UI).
 //
 // Pure-function tests for the audit log table (query building,
 // pagination), the audit nav-visibility predicate, the grant-candidate
@@ -6,7 +6,7 @@
 // client. The components call Worker B's APIs (GET /api/admin/audit,
 // GET/POST /api/admin/audit/access, DELETE /api/admin/audit/access/
 // [userId]) and Worker A's lib/super-admin + SessionUser.canViewAuditLog,
-// which have since landed in this tree — these tests cover the
+// which have since landed in this tree - these tests cover the
 // client-side logic plus static checks that the pages import the right
 // gates and carry no visible role label. One contract note the UI had
 // to adapt to: the audit API filters `actor` by user id, not by
@@ -226,7 +226,7 @@ test('audit client: fetches the audit API, renders Access & Permissions, no visi
   assert.equal(client.includes('super-admin'), false);
 });
 
-test('audit client: no fabricated rows — empty state, never placeholder data', () => {
+test('audit client: no fabricated rows - empty state, never placeholder data', () => {
   const client = read('app/admin/audit/audit-client.tsx');
   assert.match(client, /No audit entries/);
   assert.doesNotMatch(client, /lorem|John Doe|Jane Doe|sample entry/i);

@@ -14,7 +14,7 @@ const INST2: SessionUser = { id: 'inst-2', name: 'Sara', email: 'sara@codebettle
 const STU1: SessionUser = { id: 'stu-1', name: 'Ali', email: 'ali@example.com', role: 'student' };
 
 // Opaque instructor-portal keys (48 hex) for the seeded courses. Instructor
-// routes resolve the URL param as a urlKey only — a raw course id 404s.
+// routes resolve the URL param as a urlKey only - a raw course id 404s.
 const KEY1 = 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6';
 const KEY2 = 'f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1';
 

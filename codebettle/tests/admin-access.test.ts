@@ -197,7 +197,7 @@ test('grant: a student becomes a restricted admin with exactly the checked areas
   });
   assert.ok(!('error' in result));
   // Phase 2: granting sets the isAdmin FLAG and preserves the primary
-  // role — a student granted admin stays role 'student' (their home
+  // role - a student granted admin stays role 'student' (their home
   // portal) with admin capability from the flag.
   assert.equal(result.user.isAdmin, true);
   assert.equal(result.user.role, 'student');

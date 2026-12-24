@@ -10,7 +10,7 @@
  * read `globalThis.AsyncLocalStorage` ONCE, at first import (the Next
  * server runtime sets that global; the tsx test runner does not), so
  * this module MUST be imported before any module that loads
- * `next/headers` or a route handler — it sets the global first, then
+ * `next/headers` or a route handler - it sets the global first, then
  * loads the storage modules with `createRequire` (static imports would
  * hoist above the assignment and load the fakes instead).
  *
@@ -22,7 +22,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createRequire } from 'node:module';
 
-// Set before any Next module loads — see the header comment.
+// Set before any Next module loads - see the header comment.
 (globalThis as unknown as { AsyncLocalStorage?: unknown }).AsyncLocalStorage ??=
   AsyncLocalStorage;
 

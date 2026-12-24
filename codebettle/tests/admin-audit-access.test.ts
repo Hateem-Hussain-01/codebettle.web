@@ -1,9 +1,9 @@
 /**
- * Phase 5 (Module 23) — Super Admin & Audit: data layer + services.
+ * Phase 5 (Module 23) - Super Admin & Audit: data layer + services.
  *
  * Covers lib/super-admin.ts, lib/services/audit-access-service.ts,
  * lib/db/audit.ts getAuditLogFiltered, lib/db/users.ts getUsersByIds,
- * and the SessionUser canViewAuditLog wiring. No live database — the
+ * and the SessionUser canViewAuditLog wiring. No live database - the
  * in-memory fake db stands in (see tests/fake-db.ts).
  */
 import test from 'node:test';
@@ -151,7 +151,7 @@ test('grant: granting an official is a no-op success (no write, no audit entry)'
   const result = await grantAuditAccess('official-1', 'official-2');
   assert.ok(!('error' in result));
   assert.equal(result.user.email, OFFICIAL_2);
-  // Officials have access without the flag — the flag stays false.
+  // Officials have access without the flag - the flag stays false.
   assert.equal(result.user.canViewAuditLog, false);
   const after = await getAuditLog();
   assert.equal(after.length, before.length);

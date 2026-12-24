@@ -12,11 +12,11 @@ import { getAuditLog } from '../lib/db/audit';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 1e (Module 16) — admin Payment Accounts CRUD under Settings.
+ * Phase 1e (Module 16) - admin Payment Accounts CRUD under Settings.
  * Routes are guarded by requireAdminArea('settings') and the service
  * enforces the managePaymentAccounts RBAC capability (admin-only).
  * Payment-account data is RECEIVING-account info (account numbers /
- * holder names students pay into), not secrets — but writes are
+ * holder names students pay into), not secrets - but writes are
  * admin-only all the same.
  */
 
@@ -40,7 +40,7 @@ function jsonReq(url: string, method: string, body?: unknown): NextRequest {
 }
 
 const BANK_BODY = {
-  label: 'HBL — Main',
+  label: 'HBL - Main',
   method: 'bank',
   accountHolder: 'CodeBettle',
   bankName: 'HBL',
@@ -70,7 +70,7 @@ test('admin CRUD: create (201) -> list -> PATCH edit -> DELETE, with audit entri
   const created = await createAccount(jsonReq('http://localhost/api/admin/payment-accounts', 'POST', BANK_BODY));
   assert.equal(created.status, 201);
   const createdBody = await created.json() as { account: { id: string; label: string; method: string } };
-  assert.equal(createdBody.account.label, 'HBL — Main');
+  assert.equal(createdBody.account.label, 'HBL - Main');
   assert.equal(createdBody.account.method, 'bank');
 
   const listed = await listAccounts();
@@ -80,12 +80,12 @@ test('admin CRUD: create (201) -> list -> PATCH edit -> DELETE, with audit entri
   assert.equal(listBody.accounts[0].id, createdBody.account.id);
 
   const updated = await updateAccount(
-    jsonReq(`http://localhost/api/admin/payment-accounts/${createdBody.account.id}`, 'PATCH', { label: 'HBL — Updated', displayOrder: 3 }),
+    jsonReq(`http://localhost/api/admin/payment-accounts/${createdBody.account.id}`, 'PATCH', { label: 'HBL - Updated', displayOrder: 3 }),
     { params: Promise.resolve({ id: createdBody.account.id }) },
   );
   assert.equal(updated.status, 200);
   const updatedBody = await updated.json() as { account: { label: string; displayOrder: number } };
-  assert.equal(updatedBody.account.label, 'HBL — Updated');
+  assert.equal(updatedBody.account.label, 'HBL - Updated');
   assert.equal(updatedBody.account.displayOrder, 3);
 
   const audit = await getAuditLog();
@@ -116,7 +116,7 @@ test('deleting a payment account referenced by submissions succeeds and keeps th
 
   // Two submissions: one paid into this account, one into another account.
   const snapshot = {
-    label: 'HBL — Main', method: 'bank', accountHolder: 'CodeBettle',
+    label: 'HBL - Main', method: 'bank', accountHolder: 'CodeBettle',
     bankName: 'HBL', accountNumber: '12345678901234',
   };
   fake.seed('PaymentSubmission', [
@@ -141,7 +141,7 @@ test('deleting a payment account referenced by submissions succeeds and keeps th
   assert.equal((await listPaymentAccounts()).length, 0);
 
   // The referencing submission survives, detached, with its frozen
-  // snapshot byte-for-byte intact — history is not rewritten.
+  // snapshot byte-for-byte intact - history is not rewritten.
   const kept = await getPaymentSubmissionById('sub-1');
   assert.ok(kept);
   assert.equal(kept.paymentAccountId, undefined);
@@ -181,7 +181,7 @@ test('delete requires the admin area guard: restricted admin without settings ge
     new NextRequest(`http://localhost/api/admin/payment-accounts/${account.id}`, { method: 'DELETE' }),
     { params: Promise.resolve({ id: account.id }) },
   )).status, 403);
-  // The account is still there — the denied delete changed nothing.
+  // The account is still there - the denied delete changed nothing.
   assert.equal((await listPaymentAccounts()).length, 1);
 });
 

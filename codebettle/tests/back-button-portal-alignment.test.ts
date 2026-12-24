@@ -7,13 +7,13 @@
  * Root cause: PortalLayout mounted BackButton as a FIXED chip at
  * top-[4.5rem] (72px), but the portal header is only h-14 (56px)
  * and the content starts at p-4 (16px) / sm:p-6 (24px), so the page
- * heading starts at 72px (mobile) / 80px (desktop) — exactly where
- * the ~28px-tall chip floated (72–100px).
+ * heading starts at 72px (mobile) / 80px (desktop) - exactly where
+ * the ~28px-tall chip floated (72-100px).
  *
  * Fix: the portal mounts BackButton INLINE, in-flow in the header
  * bar (left side, next to the mobile menu button). In-flow it takes
- * a flex slot inside the h-14 header — a separate row above <main>
- * — so it structurally cannot overlap any page heading, on desktop
+ * a flex slot inside the h-14 header - a separate row above <main>
+ * - so it structurally cannot overlap any page heading, on desktop
  * or mobile, at any scroll position. The fixed chip is kept for
  * public pages only, where the headings start far below it (main
  * pt-16 + hero py-16/20 ≈ 192px, the chip ends at ~108px).
@@ -52,7 +52,7 @@ test('BackButton accepts an inline prop for in-flow mounting', () => {
   );
 });
 
-test('inline BackButton renders in-flow — no fixed positioning', () => {
+test('inline BackButton renders in-flow - no fixed positioning', () => {
   // The inline branch must emit `relative` (in-flow) and never
   // `fixed`: cn() is a plain join (lib/utils.ts), so emitting both
   // would leave the winner to CSS order. The ternary guarantees
@@ -84,9 +84,9 @@ test('BackButton behaviour is unchanged (back-or-home, hidden on /)', () => {
 // PortalLayout: the Back button lives INSIDE the header, in-flow
 // ---------------------------------------------------------------------------
 
-test('portal mounts BackButton inline inside the header — no fixed chip over content', () => {
+test('portal mounts BackButton inline inside the header - no fixed chip over content', () => {
   // The old offset survives only in explanatory comments (the
-  // header comment above the mount and BackButton's doc comment) —
+  // header comment above the mount and BackButton's doc comment) -
   // no JSX mount may use it. Scope the check to mounts, not prose.
   assert.ok(
     !portalLayout.includes('<BackButton className='),
@@ -102,7 +102,7 @@ test('portal mounts BackButton inline inside the header — no fixed chip over c
   );
   // The inline mount must sit inside the <header> element (before
   // its closing tag), in the left group with the mobile menu button
-  // — in-flow in the h-14 bar, a separate flex row above <main>,
+  // - in-flow in the h-14 bar, a separate flex row above <main>,
   // so it structurally cannot overlap a page heading.
   const headerStart = portalLayout.indexOf('<header');
   const headerEnd = portalLayout.indexOf('</header>', headerStart);
@@ -127,7 +127,7 @@ test('portal mounts BackButton inline inside the header — no fixed chip over c
 test('portal header geometry: the chip fits the h-14 bar with room to spare', () => {
   // Chip height: py-1.5 (12px) + text-xs line (~16px) ≈ 28px.
   // Header height: h-14 = 56px. 28 < 56, so the chip fits inside
-  // the bar with ~14px vertical margin — no overflow onto content.
+  // the bar with ~14px vertical margin - no overflow onto content.
   assert.ok(backButton.includes('px-3 py-1.5'), 'chip padding must stay py-1.5');
   assert.ok(backButton.includes('text-xs'), 'chip text must stay text-xs');
   assert.ok(portalLayout.includes('h-14'), 'portal header must stay h-14');

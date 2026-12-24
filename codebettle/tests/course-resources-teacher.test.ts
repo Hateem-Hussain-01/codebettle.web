@@ -1,4 +1,4 @@
-// Per-course Resources — teacher side (Worker B).
+// Per-course Resources - teacher side (Worker B).
 //
 // Pure-function tests for the lesson materials editor in the instructor
 // curriculum builder, plus static wiring checks that the client component
@@ -56,7 +56,7 @@ test('sanitize: trims values and drops fully-empty rows, keeps incomplete rows f
     { name: '', url: '' },
     { name: '   ', url: '   ' },
   ]), [slides()]);
-  // A row with only a name (or only a URL) is NOT dropped here — it is
+  // A row with only a name (or only a URL) is NOT dropped here - it is
   // incomplete and validateMaterials() must reject it instead.
   assert.deepEqual(sanitizeMaterials([{ name: 'Slides', url: '' }]), [{ name: 'Slides', url: '' }]);
   assert.deepEqual(sanitizeMaterials([{ name: '', url: 'https://example.com/x.pdf' }]), [{ name: '', url: 'https://example.com/x.pdf' }]);

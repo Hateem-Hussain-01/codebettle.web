@@ -1,5 +1,5 @@
 // Auth slider shape + animation (Eman, 29 Nov 2026): the sliding panel
-// on the login/signup card must copy the reference video exactly — a
+// on the login/signup card must copy the reference video exactly - a
 // big smooth 150px curve on the panel's INNER edge, flipping sides
 // with the slide, 0.6s ease-in-out. Everything else stays exactly as
 // it is: the gold gradient, the forms, the texts, the colours.
@@ -45,7 +45,7 @@ test('auth slider: everything else on the card is untouched', () => {
   assert.ok(src.includes('overflow-hidden'), 'the panel must clip its decorations to the curved shape');
 });
 
-test('auth slider: no bleed — the covered form half fades to invisible on desktop, so the curve reveals only empty card', () => {
+test('auth slider: no bleed - the covered form half fades to invisible on desktop, so the curve reveals only empty card', () => {
   const src = read('components/auth/AuthShell.tsx');
   // Both halves fade (150ms) instead of sitting visible behind the
   // panel: the video's forms have no content in the curve zone, ours
@@ -59,7 +59,7 @@ test('auth slider: no bleed — the covered form half fades to invisible on desk
   assert.ok(src.includes("hidden md:flex"), 'the inactive half must still hide on mobile');
 });
 
-test('auth slider: no blink — the panel copy cross-fades, never going empty mid-slide', () => {
+test('auth slider: no blink - the panel copy cross-fades, never going empty mid-slide', () => {
   const src = read('components/auth/AuthShell.tsx');
   assert.ok(!src.includes('<AnimatePresence'), 'the panel must not use AnimatePresence mode="wait" (it left an empty gap mid-slide: the blink)');
   assert.ok(src.includes('function PanelCopy'), 'both panel copy blocks must be rendered for the cross-fade');

@@ -1,9 +1,9 @@
-// Fully-3D Step 2 — scroll-driven camera + tilt on cards + shared
+// Fully-3D Step 2 - scroll-driven camera + tilt on cards + shared
 // gold particle/grid backdrop (Eman, 17 Nov 2026).
 //
-// These tests verify the wiring — the scroll mapping, the camera
+// These tests verify the wiring - the scroll mapping, the camera
 // dolly + pause, the tilt on all four card types, and the shared
-// backdrop on all four public pages — without rendering WebGL (no
+// backdrop on all four public pages - without rendering WebGL (no
 // WebGL in jsdom; the scenes are never mounted in tests). Visual
 // verification against the rendered pages is in the PR body.
 import test from 'node:test';
@@ -27,7 +27,7 @@ test('scrollCameraZ: camera dollies gently in (z 10 → 7.5) as the hero scrolls
   assert.equal(scrollCameraZ(0), 10);
   assert.equal(scrollCameraZ(0.5), 8.75);
   assert.equal(scrollCameraZ(1), 7.5);
-  // Out-of-range progress clamps — a fast scroll can never fling the camera.
+  // Out-of-range progress clamps - a fast scroll can never fling the camera.
   assert.equal(scrollCameraZ(-0.5), 10);
   assert.equal(scrollCameraZ(2), 7.5);
 });
@@ -68,7 +68,7 @@ test('HeroSection drives the scene from its own scroll progress', () => {
     'hero must pass its scroll progress to the scene wrapper',
   );
   // The hero keeps its scroll wiring; the headline is the two-line
-  // typewriter (Eman, 17 Nov 2026 — screenshot redesign).
+  // typewriter (Eman, 17 Nov 2026 - screenshot redesign).
   assert.ok(hero.includes('whitespace-nowrap'), 'headline lines must stay one line each');
   assert.ok(hero.includes('text-[clamp(1.9rem,4.6vw,3.1rem)]'), 'headline must keep the fluid clamp size');
   assert.ok(hero.includes('TYPEWRITER_WORDS'), 'typewriter must stay');
@@ -142,11 +142,11 @@ test('PublicPageParticles is a slow gold R3F field that pauses out of view', () 
   assert.ok(particles.includes('speed={0.2}'), 'particles must drift slowly (speed 0.2)');
   assert.ok(particles.includes('IntersectionObserver'), 'particles must watch their own visibility');
   assert.ok(particles.includes("frameloop={inView ? 'always' : 'never'}"), 'particles must pause their loop out of view');
-  assert.ok(!particles.includes('#3B82F6'), 'particles must not introduce blue — dark + gold only');
+  assert.ok(!particles.includes('#3B82F6'), 'particles must not introduce blue - dark + gold only');
 });
 
 test('the shared backdrop is on all four public pages, once each', () => {
-  // Home: the hero uses it (particles off — the hero scene already
+  // Home: the hero uses it (particles off - the hero scene already
   // carries the particle field) and FeaturedCourses uses it (soft).
   const hero = read('components/sections/HeroSection.tsx');
   assert.ok(hero.includes('PublicPageBackdrop'), 'hero must use the shared backdrop');
@@ -160,7 +160,7 @@ test('the shared backdrop is on all four public pages, once each', () => {
     assert.ok(src.includes('PublicPageBackdrop'), `${page} must use the shared backdrop`);
     assert.ok(!src.includes('PremiumBackdrop'), `${page} must not keep the old backdrop too`);
   }
-  // The static base itself is not deleted — the shared component composes it.
+  // The static base itself is not deleted - the shared component composes it.
   const base = read('components/ui/PremiumBackdrop.tsx');
   assert.ok(base.includes('linear-gradient'), 'PremiumBackdrop must keep its grid');
 });

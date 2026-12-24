@@ -148,16 +148,16 @@ test('wire values are lowercase; labels are the display form', () => {
 test('formatSubmissionValue: arrays, booleans and empties render plainly', () => {
   assert.equal(formatSubmissionValue('hello'), 'hello');
   assert.equal(formatSubmissionValue(['a', 'b']), 'a, b');
-  assert.equal(formatSubmissionValue([]), '—');
+  assert.equal(formatSubmissionValue([]), '-');
   assert.equal(formatSubmissionValue(true), 'Yes');
   assert.equal(formatSubmissionValue(false), 'No');
-  assert.equal(formatSubmissionValue(null), '—');
-  assert.equal(formatSubmissionValue(undefined), '—');
-  assert.equal(formatSubmissionValue(''), '—');
+  assert.equal(formatSubmissionValue(null), '-');
+  assert.equal(formatSubmissionValue(undefined), '-');
+  assert.equal(formatSubmissionValue(''), '-');
   assert.equal(formatSubmissionValue(3.5), '3.5');
 });
 
-test('reconciliation: validateSchema empty fields — default errors, { requireFields: false } passes (draft save)', () => {
+test('reconciliation: validateSchema empty fields - default errors, { requireFields: false } passes (draft save)', () => {
   assert.ok(validateSchema({ fields: [] }).length > 0);
   assert.deepEqual(validateSchema({ fields: [] }, { requireFields: false }), []);
   assert.deepEqual(

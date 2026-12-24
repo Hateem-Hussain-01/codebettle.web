@@ -1,5 +1,5 @@
 /**
- * Course urlKey regression tests — opaque instructor-portal key.
+ * Course urlKey regression tests - opaque instructor-portal key.
  *
  * Eman (14 Nov ~22:39 PKT): even with a direct URL, opening another
  * instructor's course must error, and the course key should be hashed /
@@ -7,7 +7,7 @@
  *
  * The fix: every course carries a random 48-hex urlKey, unrelated to its
  * id. Instructor pages and API routes resolve the URL param as a urlKey
- * ONLY — a raw course id 404s, another instructor's key 403s (404 on the
+ * ONLY - a raw course id 404s, another instructor's key 403s (404 on the
  * page), the owning instructor's key works. The ownership check stays as
  * the second layer (defense in depth). Public/student surfaces never see
  * the key (toPublicCourse strips it).
@@ -116,7 +116,7 @@ test('URLKEY-RESOLVE: getCourseByUrlKey finds by key and returns null for a raw 
   assert.equal(found.id, 'course-1');
   assert.equal(found.urlKey, KEY1);
 
-  // A raw course id is not a key — it must match nothing.
+  // A raw course id is not a key - it must match nothing.
   assert.equal(await getCourseByUrlKey('course-1'), null);
   assert.equal(await getCourseByUrlKey('course-2'), null);
   // An unknown 48-hex key matches nothing either.
@@ -210,7 +210,7 @@ test('URLKEY-RETRY: a urlKey unique-constraint collision is retried with a fresh
 
 // ─── Instructor routes ──────────────────────────────────────────────────────
 
-test('URLKEY-ROUTE-PATCH: PATCH /api/instructor/courses/[id] — raw id → 404; other instructor\'s key → 403; own key → 200', async () => {
+test('URLKEY-ROUTE-PATCH: PATCH /api/instructor/courses/[id] - raw id → 404; other instructor\'s key → 403; own key → 200', async () => {
   __setTestSession(INST1_SESSION);
   const raw = await patchInstructorCourse(
     jsonReq('http://x/api/instructor/courses/course-1', 'PATCH', { title: 'Hacked' }),
@@ -234,7 +234,7 @@ test('URLKEY-ROUTE-PATCH: PATCH /api/instructor/courses/[id] — raw id → 404;
   assert.equal(body.course.id, 'course-1');
 });
 
-test('URLKEY-ROUTE-MODULES: POST /api/instructor/courses/[id]/modules — raw id → 404; own key → 201', async () => {
+test('URLKEY-ROUTE-MODULES: POST /api/instructor/courses/[id]/modules - raw id → 404; own key → 201', async () => {
   __setTestSession(INST1_SESSION);
   const raw = await postInstructorModule(
     jsonReq('http://x/api/instructor/courses/course-1/modules', 'POST', { title: 'Module X' }),
@@ -251,7 +251,7 @@ test('URLKEY-ROUTE-MODULES: POST /api/instructor/courses/[id]/modules — raw id
   assert.equal(body.module.title, 'Module A');
 });
 
-test('URLKEY-ROUTE-LESSON: PATCH lesson — raw id → 404; other instructor\'s key → 403; own key → 200', async () => {
+test('URLKEY-ROUTE-LESSON: PATCH lesson - raw id → 404; other instructor\'s key → 403; own key → 200', async () => {
   // Seed one module + lesson through the (id-based) services first.
   const mod = await createModuleService(INST1, 'course-1', { title: 'M1' });
   assert.ok('module' in mod, JSON.stringify(mod));
@@ -280,7 +280,7 @@ test('URLKEY-ROUTE-LESSON: PATCH lesson — raw id → 404; other instructor\'s 
   assert.equal(body.lesson.title, 'Renamed lesson');
 });
 
-test('URLKEY-ANNOUNCE: POST /api/instructor/announcements — raw courseId → 404; other instructor\'s key → 403; own key → 201 with the real id stored', async () => {
+test('URLKEY-ANNOUNCE: POST /api/instructor/announcements - raw courseId → 404; other instructor\'s key → 403; own key → 201 with the real id stored', async () => {
   __setTestSession(INST1_SESSION);
   const raw = await postInstructorAnnouncement(
     jsonReq('http://x/api/instructor/announcements', 'POST', { title: 'Hi', content: 'Hello', courseId: 'course-1' }),
@@ -297,7 +297,7 @@ test('URLKEY-ANNOUNCE: POST /api/instructor/announcements — raw courseId → 4
   );
   assert.equal(own.status, 201);
   const body = await own.json();
-  // The announcement stores the REAL course id as its FK — the key is
+  // The announcement stores the REAL course id as its FK - the key is
   // only the URL identifier, never stored anywhere else.
   assert.equal(body.announcement.courseId, 'course-1');
 });
@@ -313,7 +313,7 @@ test('URLKEY-LIST-DATA: getCoursesByInstructor returns courses each carrying a u
   assert.equal(`/instructor/courses/${mine[0].urlKey}`, `/instructor/courses/${KEY1}`);
 });
 
-test('URLKEY-PUBLIC: toPublicCourse strips the urlKey (and the Zoom link) — the public API must never leak the key', async () => {
+test('URLKEY-PUBLIC: toPublicCourse strips the urlKey (and the Zoom link) - the public API must never leak the key', async () => {
   const full = await getCourseByUrlKey(KEY1);
   assert.ok(full);
   const pub = toPublicCourse(full);

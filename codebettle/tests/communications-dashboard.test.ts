@@ -54,7 +54,7 @@ test.beforeEach(() => {
     // System rows: excluded from the targeted tabs.
     { id: 'not-system', userId: 'stu-1', type: 'enrollment', announcementId: null, title: "You're enrolled", body: 'Welcome', readAt: null, acknowledgedAt: null, createdAt: D('2024-06-05') },
     { id: 'not-support', userId: 'admin-1', type: 'support_request', announcementId: null, title: 'New support request', body: 'Complaints: Help', readAt: null, acknowledgedAt: null, createdAt: D('2024-06-05') },
-    // Announcement fan-out: announcementId set — excluded from targeted tabs.
+    // Announcement fan-out: announcementId set - excluded from targeted tabs.
     { id: 'not-announcement', userId: 'stu-2', type: 'announcement', announcementId: 'ann-course', title: 'Class moved', body: 'Tuesday class moves to 6pm', readAt: null, acknowledgedAt: null, createdAt: D('2024-06-06') },
   ]);
 });

@@ -1,10 +1,10 @@
 // Premium 3D public pages (Eman, 16 Nov 2026).
 //
 // Static design tests for the transformation of the four public
-// pages (Home, About, Spotlight, Contact). They verify the wiring —
+// pages (Home, About, Spotlight, Contact). They verify the wiring -
 // the hero has no statistics, the lower statistics section is
 // intact, the tilt math is correct, and the reduced-motion /
-// pointer guards exist. They do not render pixels — visual
+// pointer guards exist. They do not render pixels - visual
 // verification against the rendered pages is in the PR body.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,19 +19,19 @@ const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 
 // ---------------------------------------------------------------- hero stats
 
-// (17 Nov 2026 — screenshot redesign, Eman): the hero HAD a stats
-// row again — a NEW one, the three stats from the preview screenshot
+// (17 Nov 2026 - screenshot redesign, Eman): the hero HAD a stats
+// row again - a NEW one, the three stats from the preview screenshot
 // (1500+ Students trained / 300+ Reviews / 4.8/5 Average rating,
 // counting up on page load). The OLD four-stat grid from before PR #60
 // (1,500+ Students / 8+ Courses / 5+ Instructors) must stay gone; the
 // separate StatsSection below the hero keeps the four real stats.
-// (20 Nov 2026 — Eman): the upper hero stats are REMOVED — the same
+// (20 Nov 2026 - Eman): the upper hero stats are REMOVED - the same
 // numbers appeared twice ("upper walay stats ko remove kr do"). The
 // hero now has NO stats row at all; the StatsSection below is the
 // only stats on the page. The typewriter is untouched by the redesign
-// — it still cycles the role phrases on headline line 2 (Eman's 17 Nov
+// - it still cycles the role phrases on headline line 2 (Eman's 17 Nov
 // correction to the original brief).
-test('hero has NO stats row (upper stats removed 20 Nov) — the old 4-stat grid stays gone', () => {
+test('hero has NO stats row (upper stats removed 20 Nov) - the old 4-stat grid stays gone', () => {
   const hero = read('components/sections/HeroSection.tsx');
   // The removed block rendered this exact grid (numbers + labels).
   assert.ok(!hero.includes("['1,500+', 'Students']"), 'hero stats grid must be gone');
@@ -43,7 +43,7 @@ test('hero has NO stats row (upper stats removed 20 Nov) — the old 4-stat grid
   assert.ok(hero.includes('Become a'), 'hero headline must stay');
   assert.ok(hero.includes('Explore Courses'), 'hero CTA must stay');
   assert.ok(hero.includes('TYPEWRITER_WORDS'), 'typewriter must stay');
-  // The upper hero stats row is REMOVED (Eman, 20 Nov 2026) — the
+  // The upper hero stats row is REMOVED (Eman, 20 Nov 2026) - the
   // same numbers twice looked bad. No HERO_STATS, no load counter,
   // no stats row markup anywhere in the hero.
   assert.ok(!hero.includes('HERO_STATS'), 'hero must not define a stats row');
@@ -59,15 +59,15 @@ test('hero is a real 3D scene: the code window stays, the old parallax/chips/til
   assert.ok(hero.includes('student.py'), 'hero visual must be the student.py code window (screenshot redesign, 17 Nov 2026)');
   assert.ok(hero.includes('Developer'), 'code window must show the Developer class snippet');
   assert.ok(hero.includes('HeroSceneWrapper'), 'hero must mount the real 3D scene wrapper');
-  // The old PR #60 hero motion is replaced by the scene — none of it
+  // The old PR #60 hero motion is replaced by the scene - none of it
   // may survive in the hero (it would fight the 3D camera parallax).
-  assert.ok(!hero.includes('FLOATING_ICONS'), 'floating icons must be gone — the scene carries the motion now');
+  assert.ok(!hero.includes('FLOATING_ICONS'), 'floating icons must be gone - the scene carries the motion now');
   assert.ok(!hero.includes('Live interactive classes'), 'live-classes chip must be gone');
   assert.ok(!hero.includes('Verified certificates'), 'certificates chip must be gone');
-  assert.ok(!hero.includes('<TiltCard'), 'TiltCard must be gone from the hero — the code window is static now');
+  assert.ok(!hero.includes('<TiltCard'), 'TiltCard must be gone from the hero - the code window is static now');
   assert.ok(!hero.includes("ui/TiltCard"), 'the TiltCard import must be gone from the hero');
   assert.ok(!hero.includes('useMotionValue'), 'mouse parallax motion values must be gone');
-  assert.ok(!hero.includes('onMouseMove'), 'the hero must not track the mouse itself — the scene does it');
+  assert.ok(!hero.includes('onMouseMove'), 'the hero must not track the mouse itself - the scene does it');
 });
 
 // ---------------------------------------------------------------- stats section
@@ -128,6 +128,48 @@ test('float animations are transform-only and covered by reduced-motion CSS', ()
   assert.ok(css.includes('transform: translateY'), 'float must be transform-only');
 });
 
+
+// Mechanical em/en-dash sweep exemption (25 Dec 2026 - owner rule:
+// no em dash anywhere on the web). A changed file is exempt from
+// this scope guard when its entire diff vs origin/main consists
+// only of em/en-dash-to-hyphen substitutions. Any other change in
+// the file still trips the guard.
+function dashOnlyFiles(): Set<string> {
+  let diff: string;
+  try {
+    diff = execSync('git diff origin/main', {
+      cwd: root,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return new Set();
+  }
+  const result = new Set<string>();
+  for (const section of diff.split(/^diff --git /m).slice(1)) {
+    const header = section.match(/^a\/(.+?) b\/(.+)$/m);
+    if (!header || /^Binary files/m.test(section)) continue;
+    const removed: string[] = [];
+    const added: string[] = [];
+    for (const line of section.split('\n')) {
+      if (line.startsWith('---') || line.startsWith('+++')) continue;
+      if (line.startsWith('-')) removed.push(line.slice(1));
+      else if (line.startsWith('+')) added.push(line.slice(1));
+    }
+    if (removed.length === 0 || removed.length !== added.length) continue;
+    if (!removed.some((l) => l.includes('\u2014') || l.includes('\u2013'))) continue;
+    const normalized = removed
+      .map((l) => l.replace(/[\u2014\u2013]/g, '-'))
+      .sort();
+    const sortedAdded = [...added].sort();
+    if (normalized.every((l, i) => l === sortedAdded[i])) {
+      result.add(header[2].trim());
+    }
+  }
+  return result;
+}
+
 // ---------------------------------------------------------------- scope guard
 
 test('dashboard files are untouched by this branch', () => {
@@ -142,7 +184,7 @@ test('dashboard files are untouched by this branch', () => {
       .map((s) => s.trim())
       .filter(Boolean);
   } catch {
-    // No git available (or not a git checkout) — the manual diff audit
+    // No git available (or not a git checkout) - the manual diff audit
     // in the PR body is the backstop; do not fail the suite here.
     return;
   }
@@ -172,24 +214,24 @@ test('dashboard files are untouched by this branch', () => {
     'codebettle/components/layout/PortalLayout.tsx',
   ];
   // View-as extension (16 Nov 2026): exactly TWO dashboard files
-  // change, both as view-as ENTRY POINTS only — the Switch on each
+  // change, both as view-as ENTRY POINTS only - the Switch on each
   // ambassador row (admin/ambassadors) and the targeted
   // /student/ambassador exception in the student layout. Nothing
   // else in any dashboard changes; the guard still fails on any
   // other dashboard file. (The guard compares committed state, so
-  // it only sees these once the branch is committed — uncommitted
+  // it only sees these once the branch is committed - uncommitted
   // edits never trip it.)
   // Team view-as (17 Nov 2026): the admin Team list gains the same
-  // Switch — one per granted member row — as the third view-as
+  // Switch - one per granted member row - as the third view-as
   // entry point. Same pattern, same allowlist.
   const VIEW_AS_ALLOWLIST = [
     'codebettle/app/admin/ambassadors/ambassadors-client.tsx',
     'codebettle/app/admin/team/team-client.tsx',
     'codebettle/app/student/layout.tsx',
   ];
-  // Ambassador flow (Eman, 16 Nov 2026 — register-first apply,
+  // Ambassador flow (Eman, 16 Nov 2026 - register-first apply,
   // dashboard switcher, login-form link): these 5 dashboard files
-  // ARE the feature — the instructor layout gains the Ambassador nav
+  // ARE the feature - the instructor layout gains the Ambassador nav
   // item, the student layout exempts the ambassador page for
   // teacher-capable sessions, the ambassador dashboard gains the
   // switcher, and /ambassador/login hides the self-link. They are
@@ -203,20 +245,25 @@ test('dashboard files are untouched by this branch', () => {
     'codebettle/app/student/ambassador/page.tsx',
     'codebettle/app/student/layout.tsx',
     // Team-card socials (PR #65, 16 Nov 2026): the "Show on card (pick
-    // up to 2)" picker lives in the admin Team form — it IS the feature.
+    // up to 2)" picker lives in the admin Team form - it IS the feature.
     // The branch touches codebettle/components/sections/ (TeamSection)
     // so this guard applies; only this one admin file is allowed.
     'codebettle/app/admin/success-stories-management/management-client.tsx',
-  ]);
+      // Audit H2 (25 Dec 2026): layout area guards fail closed
+    // without x-pathname; the proxy no longer exempts prefetch.
+    'codebettle/app/admin/layout.tsx',
+]);
+  const dashOnly = dashOnlyFiles();
   const offending = changed.filter(
     (f) =>
       dashboardPrefixes.some((p) => f.startsWith(p)) &&
       !VIEW_AS_ALLOWLIST.includes(f) &&
-      !allowedDashboardChanges.has(f),
+      !allowedDashboardChanges.has(f) &&
+      !dashOnly.has(f),
   );
   assert.deepEqual(offending, [], `dashboard files must not change: ${offending.join(', ')}`);
   // Stats section (Step 2, 17 Nov 2026): the stat CARDS may gain the
-  // TiltCard wrap — Eman's explicit Step 2 order — but the numbers,
+  // TiltCard wrap - Eman's explicit Step 2 order - but the numbers,
   // labels and Counter must stay untouched. The numbers are confirmed
   // real by Eman (17 Nov), so the old byte-identical rule (written
   // when the numbers were unverified) is now a content rule: the
@@ -254,10 +301,10 @@ test('dashboard files are untouched by this branch', () => {
 });
 
 // ---------------------------------------------------------------- BlogPreview 500
-// (16 Nov 2026 — landing page 500, digest 3155688011, the day PR #60
+// (16 Nov 2026 - landing page 500, digest 3155688011, the day PR #60
 // merged): BlogPreview is an async SERVER component. PR #60 wrapped its
 // cards in framer-motion's <motion.div> directly, and motion components
-// are client-only — rendering one inside a server component throws
+// are client-only - rendering one inside a server component throws
 // during SSR and takes the whole page down. The flight stream proved
 // it: every other home section rendered and BlogPreview was the error.
 // The animation must live in a 'use client' wrapper (<FadeIn>, the
@@ -276,7 +323,7 @@ test('server components never render framer-motion directly (BlogPreview 500 reg
   for (const rel of SERVER_COMPONENT_FILES) {
     const src = read(rel);
     assert.ok(!src.startsWith("'use client'"), `${rel} must stay a server component for this check`);
-    assert.ok(!/<motion\.[a-zA-Z]+[\s>]/.test(src), `${rel} must not render <motion.*> directly — use a 'use client' wrapper like <FadeIn>`);
+    assert.ok(!/<motion\.[a-zA-Z]+[\s>]/.test(src), `${rel} must not render <motion.*> directly - use a 'use client' wrapper like <FadeIn>`);
     assert.ok(!src.includes('from \'framer-motion\''), `${rel} must not import framer-motion directly`);
   }
 });
@@ -291,33 +338,33 @@ test('BlogPreview animates through FadeIn, keeping its stagger', () => {
 });
 
 // ---------------------------------------------------------------- Hero headline two lines
-// (16 Nov 2026 — Eman: the typewriter headline wrapped to two lines
+// (16 Nov 2026 - Eman: the typewriter headline wrapped to two lines
 // for the longest words, e.g. "Become a DevOps Engineer", and every
-// wrap pushed the whole section below — subtext, CTAs, code window —
+// wrap pushed the whole section below - subtext, CTAs, code window -
 // down, then back up on the next word. A layout shift on each
 // typewriter cycle.)
-// (17 Nov 2026 — screenshot redesign, Eman, with a correction the
-// same day: the headline is now TWO lines BY DESIGN — line 1 the
-// static "Become a", line 2 the typewriter role — and it must NEVER
+// (17 Nov 2026 - screenshot redesign, Eman, with a correction the
+// same day: the headline is now TWO lines BY DESIGN - line 1 the
+// static "Become a", line 2 the typewriter role - and it must NEVER
 // wrap to a third line. The old PR #62 one-line rule is therefore
 // SUPERSEDED, not deleted: the same mechanism (whitespace-nowrap +
 // fluid clamp) now guards each line instead of the whole phrase. The
 // clamp is re-sized for the narrower left column (1.9rem floor →
 // 3.1rem cap, the preview's own sizing) because the old 4.5rem cap
 // was measured for the old centred full-width container. The
-// typewriter itself is untouched — it still cycles the same role
+// typewriter itself is untouched - it still cycles the same role
 // phrases with the same timing.)
 test('hero headline is two lines and never a third (no wrap, no layout shift)', () => {
   const hero = read('components/sections/HeroSection.tsx');
   assert.ok(hero.includes('whitespace-nowrap'), 'hero h1 must be whitespace-nowrap so no line ever wraps');
   assert.ok(hero.includes('text-[clamp(1.9rem,4.6vw,3.1rem)]'), 'hero h1 must use a fluid clamp size (1.9rem -> 3.1rem) so the longest role fits its line in the left column');
   assert.ok(hero.includes('max-w-7xl'), 'hero container must be max-w-7xl so the longest role fits at the 3.1rem cap');
-  assert.ok(!hero.includes('text-4xl sm:text-5xl lg:text-7xl'), 'old fixed breakpoint headline sizes must be gone — they wrapped on long words');
+  assert.ok(!hero.includes('text-4xl sm:text-5xl lg:text-7xl'), 'old fixed breakpoint headline sizes must be gone - they wrapped on long words');
   assert.ok(hero.includes('h-[0.75em]'), 'typewriter cursor must scale with the fluid font (em-relative), not a fixed 40px');
   // Two lines by design: line 1 is the static "Become a", line 2 is
-  // the typewriter role — exactly two block lines in the h1.
+  // the typewriter role - exactly two block lines in the h1.
   const h1 = hero.slice(hero.indexOf('<motion.h1'), hero.indexOf('</motion.h1>'));
   assert.ok(h1.includes('<span className="block text-foreground">Become a</span>'), 'headline line 1 must be the static "Become a"');
   assert.ok(h1.includes('{displayed}'), 'headline line 2 must be the typewriter role');
-  assert.equal((h1.match(/className="block/g) || []).length, 2, 'headline must have exactly two lines — never a third');
+  assert.equal((h1.match(/className="block/g) || []).length, 2, 'headline must have exactly two lines - never a third');
 });

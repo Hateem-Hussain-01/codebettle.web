@@ -12,8 +12,8 @@ import { GET as getBatches } from '../app/api/courses/[slug]/batches/route';
 
 /**
  * Course route merge (Eman, 7 Dec 2026): app/api/courses had TWO
- * dynamic segments at the same level — [id] (only the batches route)
- * and [slug] (the single-course route) — and Next.js refuses that
+ * dynamic segments at the same level - [id] (only the batches route)
+ * and [slug] (the single-course route) - and Next.js refuses that
  * ("You cannot use different slug names for the same dynamic path"),
  * 500ing every page on the Oracle deploy. There is now ONE segment,
  * [slug]; both handlers resolve the value as a slug first, then as a

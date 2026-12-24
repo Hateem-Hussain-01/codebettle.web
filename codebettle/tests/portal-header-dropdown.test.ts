@@ -2,7 +2,7 @@
 //
 // The ThemeToggle and UserMenu dropdowns are absolutely positioned
 // inside the PortalLayout <header>. The header has backdrop-blur,
-// which creates a stacking context with z-index auto — so it paints
+// which creates a stacking context with z-index auto - so it paints
 // in DOM order, and the <main> element (which comes after it) used to
 // paint OVER the open menu, clipping it mid-way (only the top option
 // was visible). The header must carry an explicit z-index above the

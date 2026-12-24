@@ -1,9 +1,9 @@
-// Phase 6 — selective neon accents + subtle 3D styling.
+// Phase 6 - selective neon accents + subtle 3D styling.
 //
 // These are static design tests: they verify the wiring of the Phase 6
 // design system (tokens, neon effect, elevation, reduced-motion rules,
 // and the restraint rule that neon is used on exactly five high-value
-// actions). They do not render pixels — see RUNBOOK.md Phase 6 for the
+// actions). They do not render pixels - see RUNBOOK.md Phase 6 for the
 // screenshot verification done against the real rendered pages.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -59,7 +59,7 @@ test('3D styling: elevation tokens and lift utility exist', () => {
   assert.match(c, /\.card-lift\s*\{[^}]*transition:[^}]*transform/);
   assert.match(c, /\.card-lift:hover\s*\{[^}]*transform:\s*translateY\(-2px\)/);
   assert.match(c, /\.card-lift:hover\s*\{[^}]*box-shadow:\s*var\(--shadow-elev-2\)/);
-  // Press state returns the card to rest — no stuck lift.
+  // Press state returns the card to rest - no stuck lift.
   assert.match(c, /\.card-lift:active\s*\{[^}]*transform:\s*translateY\(0\)/);
 });
 
@@ -92,7 +92,7 @@ test('Button exposes an opt-in neon prop that adds the neon-btn class', () => {
 });
 
 // The restraint rule: neon is allowed on exactly these five high-value
-// actions. If a sixth appears, this test fails on purpose — adding neon
+// actions. If a sixth appears, this test fails on purpose - adding neon
 // is a deliberate design decision, not a drive-by.
 const NEON_BUTTONS: Array<[string, string]> = [
   ['components/sections/HeroSection.tsx', 'Explore Courses'],

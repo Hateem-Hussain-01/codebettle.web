@@ -123,7 +123,7 @@ test('category field is stored; important notices bypass the per-event prefs tog
   assert.ok(special.ok && 'notification' in special && special.notification, JSON.stringify(special));
 
   // But inApp off still blocks even an important notice (bypass is
-  // the event toggle only — see notification-service.ts).
+  // the event toggle only - see notification-service.ts).
   fake.seed('User', [
     {
       id: 'stu-2', name: 'Sara', email: 'sara@example.com', passwordHash: '$2b$12$hash', role: 'student',
@@ -147,7 +147,7 @@ test('list filters: ?type=, ?category= and ?pending=true (requiresAcknowledge + 
   await createNotification({ userId: 'stu-1', type: 'announcement', title: 'A2', body: 'b', category: 'important', requiresAcknowledge: true });
   await createNotification({ userId: 'stu-1', type: 'enrollment', title: 'E1', body: 'b', category: 'general', requiresAcknowledge: true });
   const read = await createNotification({ userId: 'stu-1', type: 'announcement', title: 'A3', body: 'b', category: 'warning', requiresAcknowledge: true });
-  // Mark A3 read — Phase 7: the pending feed keys on acknowledgedAt,
+  // Mark A3 read - Phase 7: the pending feed keys on acknowledgedAt,
   // NOT readAt, so a read-but-unacknowledged item STAYS pending.
   await markNotificationRead('stu-1', read.id);
 
@@ -345,7 +345,7 @@ test('receipts aggregate read/acknowledged counts per recipient; missing announc
 
 test('admin user search: role filter returns instructors/admins when asked (default stays students-only)', async () => {
   const { GET } = await import('../app/api/admin/users/route');
-  // A teacher+admin: primary role 'admin' with the isTeacher flag —
+  // A teacher+admin: primary role 'admin' with the isTeacher flag -
   // a primary-role filter would miss them from the instructor list.
   fake.seed('User', [
     { id: 'admin-2', name: 'Zara Admin', email: 'zara@codebettle.com', passwordHash: '$2b$12$hash', role: 'admin', isAdmin: true, isTeacher: true, status: 'active', joinedAt: D('2024-01-05') },
@@ -404,7 +404,7 @@ test('support-request create is scoped to the session student; another student s
   form.append('subject', 'Video will not play');
   form.append('message', 'Lesson 3 video buffers forever.');
   form.append('courseId', 'course-1');
-  form.append('studentId', 'stu-2'); // must be ignored — never from the body
+  form.append('studentId', 'stu-2'); // must be ignored - never from the body
   const created = await POST(formReq('http://localhost/api/student/requests', form));
   assert.equal(created.status, 201);
   const createdBody = await created.json();
@@ -453,19 +453,19 @@ test('support-request status transitions stamp/clear resolution and notify the s
   // Admin moves it to resolved with a reply.
   const resolved = await updateSupportRequestService(ADMIN, id, {
     status: 'resolved',
-    adminReply: 'Fixed — please try again.',
+    adminReply: 'Fixed - please try again.',
   });
   assert.ok(!('error' in resolved), JSON.stringify(resolved));
   assert.equal(resolved.request.status, 'resolved');
   assert.equal(resolved.request.resolvedBy, 'admin-1');
   assert.ok(resolved.request.resolvedAt, 'resolvedAt must be set');
-  assert.equal(resolved.request.adminReply, 'Fixed — please try again.');
+  assert.equal(resolved.request.adminReply, 'Fixed - please try again.');
 
   // The student was notified of the update.
   const studentNotes = await listNotificationsForUser('stu-1', { type: 'request_update' });
   assert.equal(studentNotes.total, 1);
   assert.match(studentNotes.items[0].body, /resolved/);
-  assert.match(studentNotes.items[0].body, /Fixed — please try again/);
+  assert.match(studentNotes.items[0].body, /Fixed - please try again/);
 
   // Reopening clears the resolution stamp.
   const reopened = await updateSupportRequestService(ADMIN, id, { status: 'in_progress' });
@@ -538,7 +538,7 @@ test('attachment validation: wrong type and oversize are rejected before any upl
   const client = mockStorageClient();
   const calls = (client as unknown as { __calls: { bucket: string }[] }).__calls;
 
-  // Wrong type — rejected without touching storage.
+  // Wrong type - rejected without touching storage.
   await assert.rejects(
     uploadSupportRequestAttachment(
       { name: 'notes.txt', type: 'text/plain', size: 10, arrayBuffer: new TextEncoder().encode('hello').buffer as ArrayBuffer },
@@ -548,7 +548,7 @@ test('attachment validation: wrong type and oversize are rejected before any upl
   );
   assert.equal(calls.length, 0);
 
-  // Oversize — rejected without touching storage.
+  // Oversize - rejected without touching storage.
   await assert.rejects(
     uploadSupportRequestAttachment(
       { name: 'big.pdf', type: 'application/pdf', size: 6 * 1024 * 1024, arrayBuffer: new TextEncoder().encode('x').buffer as ArrayBuffer },

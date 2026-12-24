@@ -1,5 +1,5 @@
 /**
- * Premium animated collapsible sidebar (Eman, 18 Nov 2026 — "Glassy
+ * Premium animated collapsible sidebar (Eman, 18 Nov 2026 - "Glassy
  * SideBar V5" video). One shared component
  * (components/layout/CollapsibleSidebar.tsx) renders every portal's
  * sidebar; the four server layouts pass their own permission-filtered
@@ -7,7 +7,7 @@
  * only owns the width + the toggle's cookie write.
  *
  * The interaction is asserted by source inspection (the component
- * needs a browser session to render — see the PR's screenshots);
+ * needs a browser session to render - see the PR's screenshots);
  * the cookie helpers are unit-tested directly. The no-nav-mixing
  * tests pin the rule that each portal's sidebar shows only its own
  * routes: a student nav never contains an admin href and vice versa.
@@ -34,7 +34,7 @@ const teamLayout = read('app/team/layout.tsx');
 const adminLayout = read('app/admin/layout.tsx');
 
 // ---------------------------------------------------------------------------
-// 1. Cookie persistence (lib/sidebar.ts) — unit tests
+// 1. Cookie persistence (lib/sidebar.ts) - unit tests
 // ---------------------------------------------------------------------------
 
 test('cookie: only the exact value "1" means collapsed', () => {
@@ -57,7 +57,7 @@ test('cookie: the toggle writes a named, long-lived, SameSite cookie', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 2. Collapse / expand — both states render, labels fade, rail widths
+// 2. Collapse / expand - both states render, labels fade, rail widths
 // ---------------------------------------------------------------------------
 
 test('toggle: a dedicated button at the top flips the arrow and reports aria-expanded', () => {
@@ -74,11 +74,11 @@ test('toggle: a dedicated button at the top flips the arrow and reports aria-exp
 
 test('widths: expanded rail is w-64, collapsed rail is w-20, width transitions', () => {
   assert.match(portalLayout, /collapsed \? 'w-20' : 'w-64'/);
-  // CodeBettle motion (Eman, 18 Nov 2026 — motion correction): the
+  // CodeBettle motion (Eman, 18 Nov 2026 - motion correction): the
   // width moves on FadeIn's house timing (0.45s ease-out), not the
   // video's fast expo glide.
   assert.match(portalLayout, /transition-\[width\] duration-450 ease-out/);
-  // The flex content area follows the rail — no fixed margin that
+  // The flex content area follows the rail - no fixed margin that
   // would leave a gap or overlap when the rail shrinks.
   assert.doesNotMatch(portalLayout, /ml-64/);
   assert.doesNotMatch(portalLayout, /pl-64/);
@@ -116,16 +116,16 @@ test('persistence: the toggle writes the cookie; the server layouts seed from it
 });
 
 // ---------------------------------------------------------------------------
-// 3. Search — filters the passed navItems, keyboard, collapsed icon
+// 3. Search - filters the passed navItems, keyboard, collapsed icon
 // ---------------------------------------------------------------------------
 
 test('search: filters the passed navItems (real routes only), with an empty state', () => {
   assert.match(sidebar, /placeholder="Search pages"/);
-  // The scope is the navItems prop — the permission-filtered routes
-  // the server layout passed — never a hardcoded dummy list. The
+  // The scope is the navItems prop - the permission-filtered routes
+  // the server layout passed - never a hardcoded dummy list. The
   // matching lives in lib/nav-search.ts, SHARED with the top-bar
   // search (dashboard follow-up, 18 Nov 2026): one index, one
-  // matcher, two surfaces — see tests/dashboard-followup.test.ts
+  // matcher, two surfaces - see tests/dashboard-followup.test.ts
   // for the matching unit tests.
   assert.match(sidebar, /const hits = searchNavItems\(navItems, query\);/);
   assert.match(sidebar, /import \{ searchNavItems, type NavItemNode \} from '@\/lib\/nav-search';/);
@@ -138,7 +138,7 @@ test('search: filters the passed navItems (real routes only), with an empty stat
   );
 });
 
-test('search: keyboard — arrows move, Enter navigates, Esc clears/closes (⌘K lives in PortalLayout)', () => {
+test('search: keyboard - arrows move, Enter navigates, Esc clears/closes (⌘K lives in PortalLayout)', () => {
   assert.match(sidebar, /e\.key === 'ArrowDown'/);
   assert.match(sidebar, /e\.key === 'ArrowUp'/);
   assert.match(sidebar, /e\.key === 'Enter'/);
@@ -147,7 +147,7 @@ test('search: keyboard — arrows move, Enter navigates, Esc clears/closes (⌘K
   assert.match(sidebar, /⌘K/);
   assert.match(sidebar, /aria-activedescendant/);
   // ⌘K moved to PortalLayout (dashboard follow-up, 18 Nov 2026):
-  // one owner for the two search surfaces — the sidebar answers via
+  // one owner for the two search surfaces - the sidebar answers via
   // the focusSearchSignal prop instead of listening itself.
   assert.doesNotMatch(sidebar, /\(e\.metaKey \|\| e\.ctrlKey\) && e\.key\.toLowerCase\(\) === 'k'/);
   assert.match(sidebar, /focusSearchSignal\?: number;/);
@@ -161,7 +161,7 @@ test('search: the collapsed search icon expands the rail and focuses the input',
 });
 
 // ---------------------------------------------------------------------------
-// 4. Effects — gliding highlight, tooltips, badges, reduced motion
+// 4. Effects - gliding highlight, tooltips, badges, reduced motion
 // ---------------------------------------------------------------------------
 
 test('highlight: a single layoutId pill rests on the active row and glides to the hovered row', () => {
@@ -171,18 +171,18 @@ test('highlight: a single layoutId pill rests on the active row and glides to th
   // result while searching.
   assert.match(sidebar, /hoveredHref \?\? \(isSearching/);
   assert.match(sidebar, /activeItem\?\.href/);
-  // CodeBettle motion (Eman, 20 Nov 2026 — the pill lagged a full
+  // CodeBettle motion (Eman, 20 Nov 2026 - the pill lagged a full
   // row behind the cursor while it moved down the list): the glide
   // is a FAST critically damped spring (stiffness 800, damping 40,
-  // mass 0.5 — damping ratio ~1.0, settles in ~0.1s without
+  // mass 0.5 - damping ratio ~1.0, settles in ~0.1s without
   // overshoot), so the pill sits on the hovered row at every step.
-  // Still no bounce, no expo curve — fast, not snappy.
+  // Still no bounce, no expo curve - fast, not snappy.
   assert.match(sidebar, /stiffness: 800, damping: 40, mass: 0\.5/);
 });
 
 test('highlight: the hovered row lights up instantly, before the pill arrives', () => {
   // The row under the cursor carries its own instant hover
-  // background (Eman, 20 Nov 2026 — the hover must read as
+  // background (Eman, 20 Nov 2026 - the hover must read as
   // responsive even while the pill is still gliding). The pill
   // (absolute inset-0) covers it once it arrives.
   assert.match(sidebar, /hover:bg-dark-border\/40/);
@@ -231,7 +231,7 @@ test('mobile: the drawer is always expanded, has a close button, and auto-closes
   assert.match(sidebar, /mobile \? false : collapsed/);
   assert.match(sidebar, /aria-label="Close menu"/);
   assert.match(sidebar, /if \(mobile\) onClose\(\)/);
-  // The collapse toggle is desktop-only — the mobile branch renders
+  // The collapse toggle is desktop-only - the mobile branch renders
   // the logo + close button, never the toggle.
   const mobileBranch = sidebar.slice(
     sidebar.indexOf('{mobile ? ('),
@@ -256,7 +256,7 @@ test('no loss: Sign Out, portal switcher, bell, UserMenu, BackButton and view-as
 });
 
 // ---------------------------------------------------------------------------
-// 5b. Dark+gold sidebar revision (Eman, 21 Nov 2026 — after the
+// 5b. Dark+gold sidebar revision (Eman, 21 Nov 2026 - after the
 // V32-exact orange/wood preview was rejected: no orange, dashboards
 // stay CodeBettle dark+gold; greeting kept as-is)
 // ---------------------------------------------------------------------------
@@ -277,7 +277,7 @@ test('dark+gold header: the actual CodeBettle logo (not the text), shorter heade
   assert.doesNotMatch(sidebar, /<Link href="\/" className="text-xl font-black gradient-text">\s*CodeBettle\s*<\/Link>/);
   assert.match(sidebar, /<span className="text-xl font-black gradient-text">CodeBettle<\/span>/);
   // The header area is shorter (py-3, was py-5); the collapsed rail
-  // keeps its "C" badge — no logo there.
+  // keeps its "C" badge - no logo there.
   assert.match(sidebar, /'flex items-center border-b border-dark-border py-3',/);
   assert.doesNotMatch(sidebar, /'flex items-center border-b border-dark-border py-5',/);
   assert.match(sidebar, /className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary text-base font-black text-ink"/);
@@ -307,7 +307,7 @@ test('dark+gold sign out: shorter HEIGHT only, width unchanged', () => {
 
 test('dark+gold: no orange, no wood anywhere in the dashboard shell', () => {
   // The V32-exact palette was rejected 21 Nov ("ye orange color nh
-  // chahy") — the dashboard stays CodeBettle dark+gold. No .v32
+  // chahy") - the dashboard stays CodeBettle dark+gold. No .v32
   // scope class, no video orange, no wood gradient.
   assert.doesNotMatch(portalLayout, /v32/);
   assert.doesNotMatch(sidebar, /v32/);
@@ -317,7 +317,7 @@ test('dark+gold: no orange, no wood anywhere in the dashboard shell', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 6. No nav mixing — each portal renders only its own routes
+// 6. No nav mixing - each portal renders only its own routes
 // ---------------------------------------------------------------------------
 
 function hrefsIn(source: string): string[] {
@@ -368,7 +368,7 @@ test('no nav mixing: admin nav is built from ADMIN_AREAS with the permission fil
 });
 
 test('one implementation: no second sidebar component exists anywhere', () => {
-  // PortalLayout no longer defines its own Sidebar — the only
+  // PortalLayout no longer defines its own Sidebar - the only
   // sidebar implementation is CollapsibleSidebar.
   assert.doesNotMatch(portalLayout, /function Sidebar\(/);
   assert.match(portalLayout, /import CollapsibleSidebar from '@\/components\/layout\/CollapsibleSidebar'/);

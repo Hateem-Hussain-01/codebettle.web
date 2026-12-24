@@ -1,5 +1,5 @@
 /**
- * Module 3 (Phase 2) — teacher application form hardening.
+ * Module 3 (Phase 2) - teacher application form hardening.
  *
  * Covers: client validity (Submit disabled until valid), the zod
  * schema's new required fields + email format, the service's
@@ -27,7 +27,7 @@ const D = (s: string) => new Date(s);
 
 const ADMIN: Actor = { id: 'admin-1', role: 'admin', name: 'Admin' };
 
-/** A complete, valid application — the shape the hardened form submits. */
+/** A complete, valid application - the shape the hardened form submits. */
 const VALID = {
   name: 'Nadia Teacher',
   email: 'nadia@example.com',
@@ -73,7 +73,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// Client validity — Submit disabled until valid
+// Client validity - Submit disabled until valid
 // ---------------------------------------------------------------------------
 
 test('client validity: a complete form is valid; each missing required field disables submit', () => {
@@ -116,7 +116,7 @@ test('client validity helpers: email and profile URLs', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Zod schema — new required fields + email format
+// Zod schema - new required fields + email format
 // ---------------------------------------------------------------------------
 
 test('schema: a complete application parses; message/additionalInfo/phone stay optional', () => {
@@ -153,7 +153,7 @@ test('schema: rejects a missing LinkedIn/CV/demo/whyGoodFit and an invalid email
 });
 
 // ---------------------------------------------------------------------------
-// Service — server-side enforcement + duplicate rule
+// Service - server-side enforcement + duplicate rule
 // ---------------------------------------------------------------------------
 
 test('service: rejects a missing LinkedIn/CV/demo/whyGoodFit and an invalid email', async () => {
@@ -209,7 +209,7 @@ test('service: a complete application stores the new fields and phone', async ()
 });
 
 // ---------------------------------------------------------------------------
-// Orphan cleanup — helper + DELETE route path guard
+// Orphan cleanup - helper + DELETE route path guard
 // ---------------------------------------------------------------------------
 
 test('cleanup helper: DELETEs each uploaded path; a failed delete never throws', async () => {

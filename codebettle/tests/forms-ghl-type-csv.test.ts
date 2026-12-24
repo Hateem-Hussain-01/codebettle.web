@@ -24,8 +24,8 @@ import type { FormSchema } from '../lib/db/types';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Forms Builder GHL upgrade, items 1–3 (Worker A):
- * 1. `type` is now a free-text purpose — any non-empty string up to
+ * Forms Builder GHL upgrade, items 1-3 (Worker A):
+ * 1. `type` is now a free-text purpose - any non-empty string up to
  *    50 chars; the registration/survey-only restriction is gone.
  * 2. The form name (and submissions count) in the admin list links
  *    to the submissions page; the row still opens the builder.
@@ -33,7 +33,7 @@ import type { SessionUser } from '../lib/services/auth-service';
  *    and the button labels its scope.
  *
  * Client behaviour (which rows link where, button labels) is
- * asserted by source inspection — there is no jsdom in this repo,
+ * asserted by source inspection - there is no jsdom in this repo,
  * following the admin-profile / portal-switch test pattern.
  */
 
@@ -208,7 +208,7 @@ test('forms list: name and submissions count link to submissions; row still open
 
   // The name is a button that stops the row click and navigates to
   // the submissions page (through the admin URL hook, so it follows
-  // the secret admin base path — a hardcoded /admin/... link would
+  // the secret admin base path - a hardcoded /admin/... link would
   // redirect home, see tests/admin-links.test.ts).
   assert.match(src, /<button[^>]*\n?\s*type="button"[\s\S]*?e\.stopPropagation\(\);\s*router\.push\(adminUrl\(`\/forms\/\$\{form\.id\}\/submissions`\)\)/);
   assert.ok(src.includes('{form.name}'), 'name button renders the form name');

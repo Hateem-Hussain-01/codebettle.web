@@ -61,7 +61,7 @@ test('admin creates an enrollment; duplicate is rejected', async () => {
 });
 
 // Phase 2 (paid-with-no-proof fix): an admin creating an enrolment directly
-// may not set it to 'paid' — a new enrolment has no linked approved payment
+// may not set it to 'paid' - a new enrolment has no linked approved payment
 // submission yet. 'paid' is only reachable through the payment verification
 // flow (approve a submitted payment, or PATCH with an approved submission).
 test('admin cannot create an enrollment directly as paid', async () => {

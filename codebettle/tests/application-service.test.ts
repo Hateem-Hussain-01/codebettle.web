@@ -12,8 +12,8 @@ const ADMIN: Actor = { id: 'admin-1', role: 'admin', name: 'Admin' };
 const STUDENT: Actor = { id: 'stu-1', role: 'student', name: 'Ali' };
 
 // Module 3: submitApplication requires LinkedIn/CV/demo/whyGoodFit now;
-// existing tests below carry them via this spread (their intent —
-// review flow, listing, validation — is unchanged).
+// existing tests below carry them via this spread (their intent -
+// review flow, listing, validation - is unchanged).
 const REQUIRED_FIELDS = {
   linkedinUrl: 'https://linkedin.com/in/teacher',
   cvUrl: 'cvs/11111111-1111-1111-1111-111111111111.pdf',

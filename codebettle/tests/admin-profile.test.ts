@@ -1,5 +1,5 @@
 /**
- * Admin profile page (Worker B) — /admin/profile.
+ * Admin profile page (Worker B) - /admin/profile.
  *
  * The page is a 'use client' component copied from the student profile
  * page pattern (same APIs, same cards, same validation/toasts), with the
@@ -7,7 +7,7 @@
  * render check uses renderToStaticMarkup: effects never run, so the page
  * renders its loading state. The page calls useRouter() during render,
  * which throws without a mounted App Router, so the render is wrapped in
- * Next's AppRouterContext with a stub router (refresh only — the only
+ * Next's AppRouterContext with a stub router (refresh only - the only
  * router method the page's handlers call, and handlers never run here).
  * Behaviour wiring (API paths, validation, nav item, gate) is asserted by
  * source inspection, following the Phase 6 / portal-switch test pattern.
@@ -29,7 +29,7 @@ const pageSrc = read('app/admin/profile/page.tsx');
 const layoutSrc = read('app/admin/layout.tsx');
 
 // ---------------------------------------------------------------------------
-// Render — loading state, no hardcoded user data
+// Render - loading state, no hardcoded user data
 // ---------------------------------------------------------------------------
 
 test('render: admin profile page renders the loading state with no hardcoded user data', () => {
@@ -57,7 +57,7 @@ test('render: admin profile page renders the loading state with no hardcoded use
 });
 
 // ---------------------------------------------------------------------------
-// Source guards — the page reuses the existing profile APIs only
+// Source guards - the page reuses the existing profile APIs only
 // ---------------------------------------------------------------------------
 
 test('page: loads and saves via GET + PATCH /api/profile, avatar via POST /api/profile/avatar', () => {
@@ -108,7 +108,7 @@ test('page: no invented fields, no hardcoded user data', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Source guards — admin sidebar nav item + unchanged gate
+// Source guards - admin sidebar nav item + unchanged gate
 // ---------------------------------------------------------------------------
 
 test('layout: sidebar navItems include a Profile item pointing at /admin/profile', () => {
@@ -118,7 +118,7 @@ test('layout: sidebar navItems include a Profile item pointing at /admin/profile
   assert.match(layoutSrc, /import \{[^}]*\bUser\b[^}]*\} from 'lucide-react'/);
   assert.match(layoutSrc, /icon: <User className="w-5 h-5" \/>/);
   // The item is pushed after the ADMIN_AREAS-built list (next to
-  // Settings, the last area) — it is NOT a grantable area.
+  // Settings, the last area) - it is NOT a grantable area.
   const builtAt = layoutSrc.indexOf('ADMIN_AREAS.filter');
   const profileAt = layoutSrc.indexOf("href: adminUrl('/profile')");
   const auditAt = layoutSrc.indexOf('if (showAuditNav)');

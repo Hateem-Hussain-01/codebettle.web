@@ -16,10 +16,10 @@ import {
  * The download worked locally (real Chromium in this VM) but failed
  * on Vercel with "Could not generate the certificate PDF. Please try
  * again." Two runtime causes, both fixed here:
- * 1. TIMEOUT — a cold start extracts ~70 MB of Chromium archives,
+ * 1. TIMEOUT - a cold start extracts ~70 MB of Chromium archives,
  *    launches and renders, easily over Vercel's Hobby 10s default.
  *    The route sets maxDuration = 60 (the Hobby maximum).
- * 2. BUNDLING — Next's file tracer cannot see the Chromium .br
+ * 2. BUNDLING - Next's file tracer cannot see the Chromium .br
  *    archives (read off disk through a dynamically computed path),
  *    so the function deployed WITHOUT the binary and threw at launch.
  *    next.config.ts keeps @sparticuz/chromium external and names the
@@ -41,7 +41,7 @@ test('config: @sparticuz/chromium stays external (bundler must not relocate it)'
 
 test('config: the Chromium bin archives are traced into the download route', () => {
   const includes = nextConfig.outputFileTracingIncludes ?? {};
-  // The key is the route path with the dynamic segment escaped —
+  // The key is the route path with the dynamic segment escaped -
   // picomatch would read a bare [id] as a character class.
   const key = '/api/certificates/\\[id\\]/download';
   assert.ok(

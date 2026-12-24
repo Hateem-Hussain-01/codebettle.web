@@ -1,12 +1,12 @@
 /**
- * Ambassador Redemption (Eman, 21 Nov 2026) — ambassadors redeem
+ * Ambassador Redemption (Eman, 21 Nov 2026) - ambassadors redeem
  * their credits for goodies, the SAME catalogue + prices as the team
  * system (branded bottle, diary, ballpoint pen, keychain; prices set
  * by the admin in Credits Management, never hard-coded).
  *
- * - A request holds the credits immediately (ledger hold entry) —
+ * - A request holds the credits immediately (ledger hold entry) -
  *   no double-spend; approve keeps the hold as the deduction,
- *   reject releases it back. The ledger is append-only — the balance
+ *   reject releases it back. The ledger is append-only - the balance
  *   is SUM(amount), never a stored column.
  * - Prices come from the live admin setting (getTeamCreditSettings),
  *   so one price change serves team members and ambassadors alike.
@@ -15,7 +15,7 @@
  *   decides team ones.
  * - Fail-safe: until Eman runs
  *   codebettle-ambassador-redemption-migration.sql, reads return
- *   empty and requests/decisions refuse with that file named —
+ *   empty and requests/decisions refuse with that file named -
  *   while credit earning keeps working.
  *
  * Repo/service tests run against the fake DB; wiring is asserted by
@@ -94,7 +94,7 @@ async function setupBalance(amount = 100) {
 }
 
 // ---------------------------------------------------------------------------
-// (a) Redemptions — hold / approve / reject / no double-spend
+// (a) Redemptions - hold / approve / reject / no double-spend
 // ---------------------------------------------------------------------------
 
 test('redemption: a request holds the credits; a second request that exceeds the rest is refused', async () => {
@@ -104,7 +104,7 @@ test('redemption: a request holds the credits; a second request that exceeds the
   assert.equal(first.redemption.status, 'pending');
   assert.equal(first.redemption.creditsSpent, 80);
   assert.equal(await getAmbassadorCreditBalance(ambassador.id), 20);
-  // 80-credit bottle again: only 20 left — refused (no double-spend).
+  // 80-credit bottle again: only 20 left - refused (no double-spend).
   const second = await requestAmbassadorRedemption(ambassador.id, 'bottle');
   assert.ok('error' in second);
   assert.match(second.error, /Not enough credits/);
@@ -120,7 +120,7 @@ test('redemption: approve keeps the hold as the permanent deduction', async () =
   const decided = await decideAmbassadorRedemption(redemption.id, 'approved', 'admin-1');
   assert.equal(decided?.status, 'approved');
   assert.equal(await getAmbassadorCreditBalance(ambassador.id), 70);
-  // No new ledger entry on approve — the hold IS the deduction.
+  // No new ledger entry on approve - the hold IS the deduction.
   assert.equal((await listAmbassadorCreditLedgerForAmbassador(ambassador.id)).length, before.length);
   // Deciding again is a no-op (null).
   assert.equal(await decideAmbassadorRedemption(redemption.id, 'approved', 'admin-1'), null);
@@ -171,7 +171,7 @@ test('redemption: a non-ambassador or inactive ambassador cannot request', async
 });
 
 // ---------------------------------------------------------------------------
-// (b) API routes — redeem, admin decisions
+// (b) API routes - redeem, admin decisions
 // ---------------------------------------------------------------------------
 
 test('route: an ambassador redeems; a non-ambassador is refused; view-as is view-only', async () => {
@@ -248,7 +248,7 @@ test('fail-safe: on a fresh database the redemption reads return empty, never th
 });
 
 // ---------------------------------------------------------------------------
-// (d) Design checks — wiring + no hard-coded credit numbers in the UI
+// (d) Design checks - wiring + no hard-coded credit numbers in the UI
 // ---------------------------------------------------------------------------
 
 test('design: the ambassador dashboard reads prices from settings and posts to the redeem route', () => {
@@ -263,7 +263,7 @@ test('design: the ambassador dashboard reads prices from settings and posts to t
   assert.match(client, /My redemptions/);
   // No hard-coded placeholder prices anywhere in the client.
   assert.doesNotMatch(client, /bottle:\s*80|diary:\s*50|pen:\s*30|keychain:\s*20/);
-  // The old "more on that soon" copy is gone — redemption is live.
+  // The old "more on that soon" copy is gone - redemption is live.
   assert.doesNotMatch(client, /more on that soon/);
 });
 
@@ -283,7 +283,7 @@ test('design: the migration creates the redemption table and widens the ledger k
   assert.match(migration, /'earn', 'hold', 'release'/);
   // The SQL twin for Eman (codebettle-ambassador-redemption-migration.sql)
   // is hand-written from this same DDL and lives outside the repo, so
-  // this test asserts the DDL here — never a path outside the checkout
+  // this test asserts the DDL here - never a path outside the checkout
   // (CI has no your_files directory).
   assert.match(migration, /AmbassadorRedemption_goody_check_667d0f96/);
   assert.match(migration, /AmbassadorRedemption_status_check_19a2b525/);

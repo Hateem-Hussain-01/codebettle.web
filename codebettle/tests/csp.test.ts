@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
-import { buildCspHeader, generateNonce, isHttpsRequest } from '../lib/security';
+import { buildCspHeader, generateNonce, isHttpsRequest, isSameOriginRequest } from '../lib/security';
 import { proxy } from '../proxy';
 
 /**
- * Phase 7 — nonce Content-Security-Policy (SEC-09 fix).
+ * Phase 7 - nonce Content-Security-Policy (SEC-09 fix).
  * Before Phase 7 there was no CSP at all. Now every page request gets
  * a fresh nonce and a CSP header; Next.js stamps the nonce on its own
  * inline scripts during server rendering.
@@ -44,7 +44,7 @@ test('the header locks down the rest: no objects, no framing, self-only forms', 
   assert.ok(csp.includes("form-action 'self'"), csp);
   assert.ok(csp.includes("frame-ancestors 'none'"), csp);
   // upgrade-insecure-requests is HTTPS-only (Oracle plain-HTTP
-  // rendering, 11 Dec 2026): the default header must NOT carry it —
+  // rendering, 11 Dec 2026): the default header must NOT carry it -
   // on plain HTTP it makes browsers upgrade CSS/JS/images to HTTPS,
   // which fails against a plaintext port.
   assert.equal(csp.includes('upgrade-insecure-requests'), false, csp);
@@ -84,7 +84,7 @@ test('proxy: a public page gets a CSP header with a fresh nonce per request', as
   assert.equal(first.status, 200);
 });
 
-test('proxy: the portal gate still works — no cookie redirects, cookie passes with CSP', async () => {
+test('proxy: the portal gate still works - no cookie redirects, cookie passes with CSP', async () => {
   const anon = await proxy(new NextRequest('http://localhost/student/dashboard'));
   assert.equal(anon.status, 307);
   assert.equal(anon.headers.get('location'), 'http://localhost/auth/login');
@@ -100,7 +100,7 @@ test('proxy: the portal gate still works — no cookie redirects, cookie passes 
 });
 
 // ---------------------------------------------------------------------------
-// isHttpsRequest — decides whether the CSP may carry
+// isHttpsRequest - decides whether the CSP may carry
 // upgrade-insecure-requests (HTTPS-only, Oracle plain-HTTP fix).
 // ---------------------------------------------------------------------------
 
@@ -128,7 +128,7 @@ test('isHttpsRequest: x-forwarded-proto https wins, http loses, first of a list 
 });
 
 test('isHttpsRequest: no header falls back to the request URL protocol', () => {
-  assert.equal(isHttpsRequest(httpsReq('https://codebettle-web.vercel.app/')), true);
+  assert.equal(isHttpsRequest(httpsReq('https://codebettle.com/')), true);
   assert.equal(isHttpsRequest(httpsReq('http://137.23.48.167:8082/')), false);
   assert.equal(isHttpsRequest(httpsReq('http://localhost:3000/')), false);
 });
@@ -153,4 +153,92 @@ test('proxy: plain-HTTP page response omits upgrade-insecure-requests; x-forward
   );
   const httpsCsp = https.headers.get('Content-Security-Policy') ?? '';
   assert.ok(httpsCsp.includes('upgrade-insecure-requests'), httpsCsp);
+});
+
+
+// ---------------------------------------------------------------------------
+// isSameOriginRequest behind the TLS-terminating proxy (25 Dec 2026).
+// Caddy terminates HTTPS for codebettle.com and proxies plain HTTP to
+// the app, so request.url says http:// while the browser Origin says
+// https:// - login was rejected as cross-origin until the check
+// learned to rebuild the effective origin from forwarded headers.
+// ---------------------------------------------------------------------------
+
+function originReq(url: string, headers: Record<string, string>) {
+  return {
+    url,
+    headers: { get: (name: string) => headers[name.toLowerCase()] ?? null },
+  };
+}
+
+test('same-origin: https Origin + forwarded https/host matches internal http request.url', () => {
+  assert.equal(
+    isSameOriginRequest(
+      originReq('http://127.0.0.1:3002/api/auth/login', {
+        origin: 'https://codebettle.com',
+        'x-forwarded-proto': 'https',
+        'x-forwarded-host': 'codebettle.com',
+      }),
+    ),
+    true,
+  );
+  // Host header fallback when x-forwarded-host is absent.
+  assert.equal(
+    isSameOriginRequest(
+      originReq('http://127.0.0.1:3002/api/auth/login', {
+        origin: 'https://codebettle.com',
+        'x-forwarded-proto': 'https',
+        host: 'codebettle.com',
+      }),
+    ),
+    true,
+  );
+});
+
+test('same-origin: a foreign Origin is still rejected behind the proxy', () => {
+  assert.equal(
+    isSameOriginRequest(
+      originReq('http://127.0.0.1:3002/api/auth/login', {
+        origin: 'https://evil.example',
+        'x-forwarded-proto': 'https',
+        'x-forwarded-host': 'codebettle.com',
+      }),
+    ),
+    false,
+  );
+});
+
+test('same-origin: no forwarded headers keeps the request.url behaviour', () => {
+  assert.equal(
+    isSameOriginRequest(originReq('https://codebettle.com/api/auth/login', { origin: 'https://codebettle.com' })),
+    true,
+  );
+  assert.equal(
+    isSameOriginRequest(originReq('http://localhost:3000/api/auth/login', { origin: 'http://localhost:3000' })),
+    true,
+  );
+  assert.equal(
+    isSameOriginRequest(originReq('https://codebettle.com/api/auth/login', { origin: 'https://evil.example' })),
+    false,
+  );
+});
+
+test('same-origin: http Origin against forwarded https is rejected (scheme must match)', () => {
+  assert.equal(
+    isSameOriginRequest(
+      originReq('http://127.0.0.1:3002/api/auth/login', {
+        origin: 'http://codebettle.com',
+        'x-forwarded-proto': 'https',
+        'x-forwarded-host': 'codebettle.com',
+      }),
+    ),
+    false,
+  );
+});
+
+test('same-origin: null/unparseable candidates and no candidate keep old behaviour', () => {
+  const forwarded = { 'x-forwarded-proto': 'https', 'x-forwarded-host': 'codebettle.com' };
+  assert.equal(isSameOriginRequest(originReq('http://127.0.0.1:3002/x', { origin: 'null', ...forwarded })), false);
+  assert.equal(isSameOriginRequest(originReq('http://127.0.0.1:3002/x', { origin: 'not a url', ...forwarded })), false);
+  assert.equal(isSameOriginRequest(originReq('http://127.0.0.1:3002/x', { ...forwarded })), true);
 });

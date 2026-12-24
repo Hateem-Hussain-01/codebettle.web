@@ -32,7 +32,7 @@ import type { SessionUser } from '../lib/services/auth-service';
 /**
  * Assignments & Grading.
  *
- * A submission is a Google Colab LINK only — the student pastes the
+ * A submission is a Google Colab LINK only - the student pastes the
  * notebook URL, no file is ever uploaded, so this feature uses
  * (nearly) no storage. Server-side validation accepts ONLY
  * https://colab.research.google.com URLs.

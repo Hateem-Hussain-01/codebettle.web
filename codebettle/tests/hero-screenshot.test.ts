@@ -1,13 +1,13 @@
-// Hero screenshot redesign (Eman, 17 Nov 2026 — from his screenshot
+// Hero screenshot redesign (Eman, 17 Nov 2026 - from his screenshot
 // of the calm-vs-3D preview).
 //
 // The landing-page hero matches the screenshot: two columns (left:
 // badge, two-line typewriter headline, subtext, two CTAs; right: the
 // student.py code window). The three hero stats along the bottom were
-// REMOVED (Eman, 20 Nov 2026 — the same numbers appeared twice); the
+// REMOVED (Eman, 20 Nov 2026 - the same numbers appeared twice); the
 // stats live only in the StatsSection below the hero. The 3D scene
 // behind the content, the Mac-window frame, the StatsSection below
-// the hero and the navbar are untouched — see the premium-3D guard
+// the hero and the navbar are untouched - see the premium-3D guard
 // for those.
 //
 // A correction the same day OVERRIDES the original brief's "static
@@ -16,7 +16,7 @@
 // These tests pin that: TYPEWRITER_WORDS unchanged, the typing effect
 // wired up, line 1 static "Become a", line 2 the rotating role, and
 // the headline never wrapping to a third line. Do NOT write a test
-// asserting a static headline — Eman corrected that.
+// asserting a static headline - Eman corrected that.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -31,13 +31,13 @@ const hero = () => read('components/sections/HeroSection.tsx');
 
 test('hero badge is the admissions pill', () => {
   const src = hero();
-  assert.ok(src.includes('ADMISSIONS OPEN — NEW BATCHES'), 'badge must read "ADMISSIONS OPEN — NEW BATCHES"');
+  assert.ok(src.includes('ADMISSIONS OPEN - NEW BATCHES'), 'badge must read "ADMISSIONS OPEN - NEW BATCHES"');
   assert.ok(!src.includes("Pakistan's #1 Digital Institute"), 'old badge must be gone');
 });
 
 test('hero badge background is opaque so 3D shapes cannot show through it', () => {
   const src = hero();
-  // 17 Nov 2026 — badge legibility: the pill was bg-primary/10 and the
+  // 17 Nov 2026 - badge legibility: the pill was bg-primary/10 and the
   // gold 3D icosahedron drifting behind the hero showed through it on
   // the live page, hiding the pill's left border and partly obscuring
   // the "A" in "ADMISSIONS". The pill must be solid bg-background
@@ -49,7 +49,7 @@ test('hero badge background is opaque so 3D shapes cannot show through it', () =
   assert.ok(pill.includes('text-primary-text'), 'badge pill keeps its gold text');
 });
 
-test('hero headline is two lines: static "Become a", typewriter role — never a third', () => {
+test('hero headline is two lines: static "Become a", typewriter role - never a third', () => {
   const src = hero();
   // Line 1: static.
   assert.ok(
@@ -60,7 +60,7 @@ test('hero headline is two lines: static "Become a", typewriter role — never a
   assert.ok(src.includes('{displayed}'), 'headline line 2 must render the typewriter word');
   assert.ok(src.includes('gradient-text'), 'the role must be gold (gradient-text)');
   assert.ok(src.includes('h-[0.75em]'), 'typewriter cursor must stay em-relative');
-  // Exactly two lines in the h1 — never a third.
+  // Exactly two lines in the h1 - never a third.
   const h1 = src.slice(src.indexOf('<motion.h1'), src.indexOf('</motion.h1>'));
   assert.equal((h1.match(/className="block/g) || []).length, 2, 'headline must have exactly two block lines');
   // The PR #62 mechanism, re-sized for the left column: nowrap +
@@ -68,7 +68,7 @@ test('hero headline is two lines: static "Become a", typewriter role — never a
   // ("Mobile Developer") fits its line at every viewport.
   assert.ok(src.includes('whitespace-nowrap'), 'headline lines must be whitespace-nowrap');
   assert.ok(src.includes('text-[clamp(1.9rem,4.6vw,3.1rem)]'), 'headline must use the preview clamp size');
-  assert.ok(!src.includes('text-[clamp(1.25rem,5.2vw,4.5rem)]'), 'old full-width clamp must be gone — it was sized for the centred layout');
+  assert.ok(!src.includes('text-[clamp(1.25rem,5.2vw,4.5rem)]'), 'old full-width clamp must be gone - it was sized for the centred layout');
 });
 
 test('typewriter is intact: same words, same timing', () => {
@@ -90,7 +90,7 @@ test('typewriter is intact: same words, same timing', () => {
 test('hero subtext is the exact screenshot copy', () => {
   const src = hero();
   assert.ok(
-    src.includes('Learn by building real projects, with mentors who review your work — from your first line of code to your first job.'),
+    src.includes('Learn by building real projects, with mentors who review your work - from your first line of code to your first job.'),
     'subtext must match the screenshot exactly',
   );
   assert.ok(!src.includes('Expert-led courses in web development'), 'old subtext must be gone');
@@ -115,7 +115,7 @@ test('hero code window is student.py with the exact Developer code', () => {
   assert.ok(!src.includes('hello.py'), 'old hello.py filename must be gone');
   assert.ok(!src.includes('become_developer'), 'old become_developer snippet must be gone');
   // The exact code from the preview, token by token (JSX splits the
-  // lines across spans, so tokens — not whole lines — are asserted).
+  // lines across spans, so tokens - not whole lines - are asserted).
   for (const token of [
     'Developer',
     '__init__',
@@ -129,7 +129,7 @@ test('hero code window is student.py with the exact Developer code', () => {
   ]) {
     assert.ok(src.includes(token), `code window must contain '${token}'`);
   }
-  // Twelve numbered lines, like the preview — the rows are mapped
+  // Twelve numbered lines, like the preview - the rows are mapped
   // from CODE_LINES (28 Nov 2026, code typewriter), so the numbers
   // render from the index instead of twelve hardcoded spans.
   assert.ok(src.includes('CODE_LINES'), 'code window must map its 12 lines from CODE_LINES');
@@ -161,9 +161,9 @@ test('hero is two columns on desktop, stacked on mobile', () => {
 
 // ---------------------------------------------------------------- hero stats: REMOVED (20 Nov 2026)
 
-// (Eman, 20 Nov 2026 — "upper walay stats ko remove kr do"): the
+// (Eman, 20 Nov 2026 - "upper walay stats ko remove kr do"): the
 // three hero stats (1500+ Students trained / 300+ Reviews / 4.8/5
-// Average rating) are REMOVED from the bottom of the hero — the same
+// Average rating) are REMOVED from the bottom of the hero - the same
 // numbers appeared twice (hero row + StatsSection below) and it did
 // not look good. The StatsSection below keeps its four stats and its
 // scroll-gated Counter, untouched (see the test below).

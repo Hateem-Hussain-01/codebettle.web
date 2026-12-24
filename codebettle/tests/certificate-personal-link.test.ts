@@ -1,5 +1,5 @@
 // Personal certificate link (temporary, Eman, 28 Nov 2026): one link
-// per student — /certificates/<verificationToken> — sent to them
+// per student - /certificates/<verificationToken> - sent to them
 // directly. No login, no dashboard, no form. The name on the
 // certificate comes from the database record, never from user input,
 // so forwarding the link cannot change the name: whoever opens it
@@ -8,7 +8,7 @@
 // These tests pin the three pieces: the token resolves to the issued
 // certificate (and to nothing for an unknown token), the download
 // route serves a real PDF to the token with no session (the happy
-// path the form tests never covered — wrong token is the same 404,
+// path the form tests never covered - wrong token is the same 404,
 // STU-02), and the page itself is a no-login, no-input page (name
 // from the record, Download button, revoked + not-found states,
 // noindex) with a Copy link button in the admin certificates list.
@@ -81,7 +81,7 @@ test('the token resolves to the issued certificate (id + batch), null for an unk
 });
 
 test('download: no session + the right token gets a real PDF with the certificate filename', async () => {
-  // Force "no session" through the test seam — the real getSession()
+  // Force "no session" through the test seam - the real getSession()
   // reads cookies(), which throws outside a Next request scope.
   __setTestSession(null);
   const res = await downloadGet(
@@ -101,15 +101,15 @@ test('download: no session + the right token gets a real PDF with the certificat
 test('the personal link page shows the stored name + Download, never asks for a name or a login', () => {
   const pageSrc = read('app/certificates/[token]/page.tsx');
   // The name comes from the database record, looked up by the token,
-  // and is passed to the card — never typed in by the visitor.
+  // and is passed to the card - never typed in by the visitor.
   assert.ok(pageSrc.includes('getCertificateByToken'), 'the page must resolve the token to the issued certificate');
   assert.ok(pageSrc.includes('student?.name'), 'the name shown must be the stored student name');
   assert.ok(pageSrc.includes('<PersonalCertificateCard'), 'the valid state must render the personal certificate card');
   // The Download button hits the existing ?token= route with the
-  // certificate's own id + token — no session needed.
+  // certificate's own id + token - no session needed.
   assert.ok(pageSrc.includes('/download?token=${certificate.verificationToken}'), 'the Download URL must use the token route');
   // No inputs of any kind: no name field, no email field, no login.
-  assert.ok(!pageSrc.includes('<input'), 'the personal link page must have no inputs — the name is not typed in');
+  assert.ok(!pageSrc.includes('<input'), 'the personal link page must have no inputs - the name is not typed in');
   assert.ok(!pageSrc.includes('/auth/login'), 'the personal link page must not ask for a login');
   assert.ok(!pageSrc.includes('getRequestSession'), 'the personal link page must never require a session');
   // Revoked shows as revoked with no download; unknown token is a
@@ -118,7 +118,7 @@ test('the personal link page shows the stored name + Download, never asks for a 
   assert.ok(pageSrc.includes('isn&apos;t valid'), 'an unknown token must show a generic not-found');
   assert.ok(pageSrc.includes('index: false'), 'token URLs must be noindex');
   // The card itself carries the Download button and nothing else
-  // interactive — no inputs, no login.
+  // interactive - no inputs, no login.
   const cardSrc = read('components/certificates/PersonalCertificateCard.tsx');
   assert.ok(cardSrc.includes('Download your certificate'), 'the button must say Download your certificate');
   assert.ok(!cardSrc.includes('<input'), 'the card must have no inputs');

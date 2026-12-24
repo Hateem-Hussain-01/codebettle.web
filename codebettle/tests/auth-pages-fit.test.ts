@@ -3,7 +3,7 @@
 // /auth/register overflowed on 1366x768 laptops: the card + social
 // nav needed ~739px against a 768px viewport, so one error line or
 // a real laptop viewport (~700px after browser chrome) pushed it
-// over — on phones (390x844) a single referral error already cut
+// over - on phones (390x844) a single referral error already cut
 // the social nav off by 18px. The fix compresses vertical space
 // instead of changing anything visible: the optional referral field
 // hides behind a toggle (collapsed by default), shell/form spacing
@@ -27,7 +27,7 @@ test('register fit: the referral field hides behind a toggle, collapsed by defau
   assert.ok(src.includes('(showReferral || errors.referralCode)'), 'a referral error must force the section open, never hidden');
   assert.ok(src.includes('type="button"'), 'the toggle must not submit the form');
   // A referral error replaces the hint (the error text itself explains
-  // the format) instead of stacking under it — otherwise the error
+  // the format) instead of stacking under it - otherwise the error
   // state re-opens the whole section and the page overflows again.
   assert.ok(src.includes('!errors.referralCode'), 'the hint must hide while a referral error is shown');
 });
@@ -35,7 +35,7 @@ test('register fit: the referral field hides behind a toggle, collapsed by defau
 test('register fit: the referral wording and validation are unchanged', () => {
   const src = read('components/auth/RegisterForm.tsx');
   assert.ok(src.includes('Referral code (optional)'), 'the field label must stay');
-  assert.ok(src.includes('Have a code from a CodeBettle ambassador? Enter it here — you get Rs 200 off your first course, and they earn credits for bringing you in.'), 'the hint text must stay word-for-word');
+  assert.ok(src.includes('Have a code from a CodeBettle ambassador? Enter it here - you get Rs 200 off your first course, and they earn credits for bringing you in.'), 'the hint text must stay word-for-word');
   assert.ok(src.includes('/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/'), 'the code-shape check must stay');
   assert.ok(src.includes('Create Account'), 'the submit button must stay');
 });

@@ -5,12 +5,12 @@
  *   created/repaired by ensureAmbassadorCoupon; a drifted coupon is
  *   repaired, a changed-away/deactivated code's coupon is deactivated.
  * - 100 credits per referred student, awarded on the referred
- *   student's FIRST enrollment, exactly once — one student enrolling
+ *   student's FIRST enrollment, exactly once - one student enrolling
  *   in five courses still earns 100, once. Ledger-based (append-only),
  *   idempotent via (kind, referenceId=userId).
  * - The referred student gets Rs 200 off server-side at enrollment
  *   creation (resolveAmbassadorCouponForStudent + the enrollment
- *   service auto-set) — never a client value.
+ *   service auto-set) - never a client value.
  *
  * Repo/service tests run against the fake DB; wiring is asserted by
  * source inspection, following the Phase 6 design-test pattern.
@@ -72,9 +72,16 @@ async function seedAmbassadorA() {
   return createAmbassador({ email: 'ayesha@example.com', userId: 'amb-user-a', referralCode: 'FG2SZU' });
 }
 
-function seedEnrollment(id: string, studentId: string, courseId = 'course-1', couponUsed: string | null = null) {
+function seedEnrollment(
+  id: string,
+  studentId: string,
+  courseId = 'course-1',
+  couponUsed: string | null = null,
+  paymentStatus = 'paid',
+  isCompleted = false,
+) {
   fake.seed('Enrollment', [
-    { id, studentId, courseId, batchId: null, enrolledAt: D('2026-02-02'), isCompleted: false, completedAt: null, paymentStatus: 'pending', amountPaid: 0, couponUsed, deletedAt: null },
+    { id, studentId, courseId, batchId: null, enrolledAt: D('2026-02-02'), isCompleted, completedAt: isCompleted ? D('2026-02-20') : null, paymentStatus, amountPaid: paymentStatus === 'paid' ? 1500 : 0, couponUsed, deletedAt: null },
   ]);
 }
 
@@ -128,7 +135,7 @@ test('deactivateAmbassadorCoupon deactivates; the backfill syncs every code', as
 // 100 credits per referred student, exactly once
 // ---------------------------------------------------------------------------
 
-test('first enrollment awards 100 credits; a second call awards nothing', async () => {
+test('first PAID enrollment awards 100 credits; a second call awards nothing (audit H4)', async () => {
   seedUsers();
   const ambassador = await seedAmbassadorA();
   assert.equal(await attributeSignupToAmbassador(ambassador.id, 'user-b'), true);

@@ -1,13 +1,13 @@
-// Dashboard follow-up (Eman, 18 Nov 2026 — "page transitions, expandable
+// Dashboard follow-up (Eman, 18 Nov 2026 - "page transitions, expandable
 // submenus, top-bar search" after PR #77 V32 + PR #78 sidebar merged).
 //
 // MOTION (same correction as V32/sidebar, 18 Nov 2026): the reference
-// videos are ONLY a reference — the motion is CodeBettle's own: FadeIn's
+// videos are ONLY a reference - the motion is CodeBettle's own: FadeIn's
 // 0.45s ease-out, TiltCard's critically damped spring (stiffness 200,
 // damping 22, mass 0.6), dark + gold only. No copied easing curves,
 // no literal video values.
 //
-// SCOPE: this PR touches ONLY the portal chrome — PortalLayout, the
+// SCOPE: this PR touches ONLY the portal chrome - PortalLayout, the
 // shared CollapsibleSidebar, the admin layout's submenu data, the new
 // shared search lib, the transition + top-bar-search components, and
 // tests. No public pages, no hero/intro files (PR #79 owns those), no
@@ -17,7 +17,7 @@
 //
 // These tests pin the wiring (source-level, like the other guard
 // tests) plus unit tests for the pure search lib. They do not render
-// pixels — visual verification against a rendered repro page is in
+// pixels - visual verification against a rendered repro page is in
 // the PR body.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -44,7 +44,7 @@ const topBarSearch = read('components/layout/TopBarSearch.tsx');
 const adminLayout = read('app/admin/layout.tsx');
 
 // ---------------------------------------------------------------------------
-// 1. lib/nav-search — one shared index for both search surfaces (unit tests)
+// 1. lib/nav-search - one shared index for both search surfaces (unit tests)
 // ---------------------------------------------------------------------------
 
 const SAMPLE_NAV: NavItemNode[] = [
@@ -95,7 +95,7 @@ test('nav-search: search returns only matches, in nav order, never an invented h
 });
 
 // ---------------------------------------------------------------------------
-// 2. Page transitions — enter-only, house timing, reduced-motion instant
+// 2. Page transitions - enter-only, house timing, reduced-motion instant
 // ---------------------------------------------------------------------------
 
 test('page transition: keyed by pathname, enter-only crossfade + rise, house timing', () => {
@@ -109,15 +109,15 @@ test('page transition: keyed by pathname, enter-only crossfade + rise, house tim
     'FadeIn house timing (0.45s ease-out), never a copied video curve',
   );
   assert.doesNotMatch(pageTransition, /AnimatePresence/, 'enter-only: no exit hold, navigation never waits on animation');
-  assert.doesNotMatch(pageTransition, /mode="wait"/, 'no mode="wait" — the new page must not wait for an exit');
+  assert.doesNotMatch(pageTransition, /mode="wait"/, 'no mode="wait" - the new page must not wait for an exit');
 });
 
 test('page transition: reduced-motion renders a plain div, no animation', () => {
   // The preference is read in a post-mount effect, NOT during render:
   // the first-load render must agree with SSR (which has no window and
-  // always renders the motion.div). Reading it during render — or via
+  // always renders the motion.div). Reading it during render - or via
   // framer-motion's useReducedMotion(), which freezes its first value
-  // in useState — leaves the SSR motion.div's inline opacity 0 in
+  // in useState - leaves the SSR motion.div's inline opacity 0 in
   // place through hydration, blanking the portal main under reduced
   // motion until the next navigation (proven in headless Chromium).
   assert.match(pageTransition, /useEffect\(\(\) => \{/);
@@ -131,7 +131,7 @@ test('page transition: children pass through (server components are never wrappe
   // PR #60 lesson: motion.div around an async server component 500s
   // the page. PageTransition receives server-rendered children as
   // props (the FadeIn passthrough pattern) and renders them inside
-  // the motion.div — it never imports a page itself.
+  // the motion.div - it never imports a page itself.
   assert.match(pageTransition, /export default function PageTransition\(\{ children \}/);
   assert.match(pageTransition, /<motion\.div[^>]*>\s*\{children\}\s*<\/motion\.div>/);
   assert.doesNotMatch(pageTransition, /import.*from '@\/app\//, 'the transition must not import any page');
@@ -151,7 +151,7 @@ test('portal layout: the transition wraps the page content; sidebar + topbar sta
 });
 
 // ---------------------------------------------------------------------------
-// 3. Expandable submenus — real sub-pages only, inline + collapsed flyout
+// 3. Expandable submenus - real sub-pages only, inline + collapsed flyout
 // ---------------------------------------------------------------------------
 
 test('submenu data: ADMIN_SUB_PAGES lists only real static sub-pages, each mapping to its parent area', () => {
@@ -159,7 +159,7 @@ test('submenu data: ADMIN_SUB_PAGES lists only real static sub-pages, each mappi
   assert.ok(subPages.length > 0, 'at least one area must have a submenu');
   for (const [areaKey, pages] of subPages) {
     for (const page of pages ?? []) {
-      // The page file must exist — a submenu link to a 404 is a bug.
+      // The page file must exist - a submenu link to a 404 is a bug.
       const pageFile = join(root, 'app', ...page.href.split('/').filter(Boolean), 'page.tsx');
       assert.ok(existsSync(pageFile), `submenu ${page.href} must be a real page (${pageFile})`);
       // The guard already maps the sub-page to its parent area.
@@ -184,7 +184,7 @@ test('submenu data: no dynamic detail pages are listed as submenu children', () 
 test('admin layout: children attach only to granted areas, through the secret-path mapper', () => {
   assert.match(adminLayout, /ADMIN_SUB_PAGES\[area\.key\]/);
   assert.match(adminLayout, /toExternalAdminPath\(sub\.href\)/, 'child hrefs must use the secret admin path, like parents');
-  // The children map sits inside the hasAdminArea filter — a
+  // The children map sits inside the hasAdminArea filter - a
   // restricted admin never sees a submenu for an ungranted area.
   const filteredMap = adminLayout.slice(
     adminLayout.indexOf('ADMIN_AREAS.filter'),
@@ -277,7 +277,7 @@ test('top-bar search: same shared index as the sidebar, dropdown palette, keyboa
   assert.doesNotMatch(topBarSearch, /fixed inset-0/, 'no fixed overlay: the header backdrop-blur would clip it to the header');
 });
 
-test('portal layout: one ⌘K owner — it focuses the visible search, sidebar or top-bar', () => {
+test('portal layout: one ⌘K owner - it focuses the visible search, sidebar or top-bar', () => {
   // PortalLayout owns ⌘K now: top-bar input when visible, otherwise
   // the sidebar signal. The sidebar must NOT also listen for ⌘K
   // (two handlers would double-fire).
@@ -345,7 +345,7 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/tests/website-intro.test.ts',
   // Sidebar hover-polish (Eman, 20 Nov 2026): the same PR that fixes
   // the sidebar pill tracking also polishes the V32 dashboard cards
-  // — the shared primitives + the student dashboard page are in
+  // - the shared primitives + the student dashboard page are in
   // scope here, same pattern as the guard fixes in PR #79/#81.
   'codebettle/components/ui/Card.tsx',
   'codebettle/components/ui/StatCard.tsx',
@@ -377,7 +377,7 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/app/team/credits/page.tsx',
   'codebettle/components/auth/RegisterForm.tsx',
   // Auth pages fit one screen (Eman, 28 Nov 2026): sign-in / sign-up
-  // must not scroll — compact Input density + tighter auth spacing.
+  // must not scroll - compact Input density + tighter auth spacing.
   // This branch touches RegisterForm (an allowlisted file), so every
   // file it changes is listed here, same pattern as PR #79/#81.
   'codebettle/components/auth/AuthShell.tsx',
@@ -449,13 +449,13 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/tests/certificate-request-approve-claim.test.ts',
   'codebettle/tests/fake-db.ts',
   // Auth slider shape + animation (Eman, 29 Nov 2026): the sliding
-  // panel copies the reference video exactly — 150px curve on the
+  // panel copies the reference video exactly - 150px curve on the
   // inner edge, flipping sides with the slide, 0.6s ease-in-out.
   // This branch touches AuthShell (an allowlisted file), so every
   // file it changes is listed here, same pattern as PR #79/#81.
   'codebettle/tests/auth-slider-video-shape.test.ts',
   // Smart login (Eman, 5 Dec 2026): one sign-in page, no Student |
-  // Instructor tabs, no portal dropdown — the account's own role
+  // Instructor tabs, no portal dropdown - the account's own role
   // decides the landing, and the in-portal switcher (extended with
   // the Ambassador Dashboard) moves between held portals. This
   // branch touches LoginForm + the auth route + PortalLayout (all
@@ -470,7 +470,7 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/tests/smart-login.test.ts',
   'codebettle/tests/ambassador-flow-register-switcher.test.ts',
   // Register page fits without scrolling (Eman, 5 Dec 2026): the
-  // sign-up card overflowed on 1366x768 laptops — the referral field
+  // sign-up card overflowed on 1366x768 laptops - the referral field
   // is collapsed behind a toggle by default and shell/form spacing
   // is tightened. This branch touches AuthShell + the auth forms
   // (allowlisted files), so every file it changes is listed here,
@@ -484,7 +484,102 @@ const FOLLOWUP_ALLOWLIST = [
   // PR #79/#81.
   'codebettle/lib/security.ts',
   'codebettle/tests/csp.test.ts',
+  // Domain + favicon + em-dash sweep (25 Dec 2026): site URL moves
+  // to https://codebettle.com, the bee favicon replaces the generic
+  // icon, and every em/en dash becomes a hyphen (owner rule). Files
+  // whose diff is dash substitutions only are exempt via
+  // dashOnlyFiles(); these entries are the files whose diffs carry
+  // more than that, plus the guard files coordinating scope.
+  'codebettle/.env.example',
+  'codebettle/README.md',
+  'codebettle/app/apple-icon.png',
+  'codebettle/app/favicon.ico',
+  'codebettle/app/icon.png',
+  'codebettle/app/layout.tsx',
+  'codebettle/app/robots.ts',
+  'codebettle/app/sitemap.ts',
+  'codebettle/lib/certificates/assets/default-template.json',
+  'codebettle/lib/certificates/qr.ts',
+  'codebettle/lib/certificates/template.ts',
+  'codebettle/lib/email/resend.ts',
+  'codebettle/lib/email/templates.ts',
+  'codebettle/lib/links.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/certificate-qr.test.ts',
+  'codebettle/tests/certificate-template.test.ts',
+  'codebettle/tests/email-service.test.ts',
+  'codebettle/tests/email-templates.test.ts',
+  'codebettle/tests/email-verification.test.ts',
+  'codebettle/tests/footer-bookcall.test.ts',
+  'codebettle/tests/links-page.test.ts',
+  'codebettle/tests/no-em-dash.test.ts',
+  'codebettle/tests/premium-3d-public-pages.test.ts',
+  'codebettle/tests/rich-text-sanitize.test.ts',
+  'codebettle/tests/security-group-b.test.ts',
+  'codebettle/tests/security-phase3-auth.test.ts',
+  'codebettle/tests/seo.test.ts',
+  // Security audit fixes C2 + H1-H4 (25 Dec 2026): view-as admin
+  // targets refused + guards reject viewAs, restricted admins
+  // cannot manage admin accounts, layout guards fail closed,
+  // certificate lookup stops leaking the download token, referral
+  // credits earn on paid / free+completed only.
+  'codebettle/app/api/certificates/[id]/download/route.ts',
+  'codebettle/app/api/certificates/lookup/route.ts',
+  'codebettle/app/certificates/page.tsx',
+  'codebettle/lib/api-helpers.ts',
+  'codebettle/lib/auth.ts',
+  'codebettle/lib/db/team-credits.ts',
+  'codebettle/lib/rbac.ts',
+  'codebettle/lib/services/admin-service.ts',
+  'codebettle/lib/services/payment-service.ts',
+  'codebettle/lib/services/recruitment-service.ts',
+  'codebettle/next.config.ts',
+  'codebettle/tests/certificate-email-form.test.ts',
+  'codebettle/tests/security-audit-c2-h1-h4.test.ts',
+  'codebettle/tests/security-phase3-ratelimit.test.ts',
 ];
+
+
+// Mechanical em/en-dash sweep exemption (25 Dec 2026 - owner rule:
+// no em dash anywhere on the web). A changed file is exempt from
+// this scope guard when its entire diff vs origin/main consists
+// only of em/en-dash-to-hyphen substitutions. Any other change in
+// the file still trips the guard.
+function dashOnlyFiles(): Set<string> {
+  let diff: string;
+  try {
+    diff = execSync('git diff origin/main', {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return new Set();
+  }
+  const result = new Set<string>();
+  for (const section of diff.split(/^diff --git /m).slice(1)) {
+    const header = section.match(/^a\/(.+?) b\/(.+)$/m);
+    if (!header || /^Binary files/m.test(section)) continue;
+    const removed: string[] = [];
+    const added: string[] = [];
+    for (const line of section.split('\n')) {
+      if (line.startsWith('---') || line.startsWith('+++')) continue;
+      if (line.startsWith('-')) removed.push(line.slice(1));
+      else if (line.startsWith('+')) added.push(line.slice(1));
+    }
+    if (removed.length === 0 || removed.length !== added.length) continue;
+    if (!removed.some((l) => l.includes('\u2014') || l.includes('\u2013'))) continue;
+    const normalized = removed
+      .map((l) => l.replace(/[\u2014\u2013]/g, '-'))
+      .sort();
+    const sortedAdded = [...added].sort();
+    if (normalized.every((l, i) => l === sortedAdded[i])) {
+      result.add(header[2].trim());
+    }
+  }
+  return result;
+}
 
 function changedFiles(): string[] {
   const cmds = [
@@ -501,7 +596,7 @@ function changedFiles(): string[] {
         if (f) out.add(f);
       }
     } catch {
-      // No git available (or not a git checkout) — the manual diff
+      // No git available (or not a git checkout) - the manual diff
       // audit in the PR body is the backstop; do not fail the suite.
       return [];
     }
@@ -513,7 +608,7 @@ test('follow-up scope: only the portal chrome + shared search + tests change', (
   const changed = changedFiles();
   if (changed.length === 0) return; // Merged state (empty diff) passes trivially.
   // The guard only applies to a branch that touches follow-up SOURCE
-  // files — later branches (e.g. the intro PR) must not trip it. Test
+  // files - later branches (e.g. the intro PR) must not trip it. Test
   // files in the allowlist do not arm it: editing a guard must not
   // arm that guard (same rule as the intro guard, PR #81). A branch
   // that touches website-intro.test.ts (a guard fix, not a follow-up
@@ -522,7 +617,10 @@ test('follow-up scope: only the portal chrome + shared search + tests change', (
     (f) => !f.startsWith('codebettle/tests/'),
   );
   if (!changed.some((f) => followupSource.includes(f))) return;
-  const outside = changed.filter((f) => !FOLLOWUP_ALLOWLIST.includes(f));
+  const dashOnly = dashOnlyFiles();
+  const outside = changed.filter(
+    (f) => !FOLLOWUP_ALLOWLIST.includes(f) && !dashOnly.has(f),
+  );
   assert.equal(
     outside.length,
     0,
