@@ -21,7 +21,7 @@ import {
 } from '../lib/social';
 
 /**
- * Phase 4, Module 7 — admin-managed footer social icons.
+ * Phase 4, Module 7 - admin-managed footer social icons.
  * DB-backed SocialLink CRUD under Settings (requireAdminArea('settings')
  * + manageSettings capability), a public enabled-only read for the
  * footer, and the shared-source resolution rules (defaults when no
@@ -281,7 +281,7 @@ test('Footer: real links from the shared source, 305 phone, no dead links, no X/
   assert.doesNotMatch(footer, /300 1234567/);
   assert.match(footer, /SocialPlatformIcon/);
   // aria-label uses the admin-managed site name (falls back to
-  // 'CodeBettle' when no settings exist) — Settings fix.
+  // 'CodeBettle' when no settings exist) - Settings fix.
   assert.match(footer, /aria-label=\{`\$\{siteName\} on \$\{link\.label\}`\}/);
 });
 

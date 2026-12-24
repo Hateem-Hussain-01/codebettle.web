@@ -1,16 +1,16 @@
 /**
- * Team Credit System (PR B, Eman 16 Nov 2026) — credits live ONLY in
+ * Team Credit System (PR B, Eman 16 Nov 2026) - credits live ONLY in
  * the Team Portal, earned ONLY on student referral enrollment.
  *
  * - Referral codes are random 6-char, checked against ambassador
  *   codes too (one code, one referrer).
  * - Attribution at registration: the student types the team code
- *   into the register form (Eman, 20 Nov 2026 — no ?ref= link, no
+ *   into the register form (Eman, 20 Nov 2026 - no ?ref= link, no
  *   track endpoint, no cookie any more).
  * - Credit awards are idempotent (one earn per enrollment, ever) and
  *   honour the admin setting for WHEN the credit is earned.
  * - Redemptions hold credits (no double-spend); approve keeps the
- *   hold, reject releases it. The ledger is append-only — the balance
+ *   hold, reject releases it. The ledger is append-only - the balance
  *   is SUM(amount), never a stored column.
  * - Every earn rate / goody price reads the live admin setting.
  * - Fail-safe: until Eman runs codebettle-team-credits-migration.sql,
@@ -139,7 +139,7 @@ test('minting: a team code is 6 chars from the 32-char alphabet, and two members
   assert.equal(code1.teamAccessId, grant1.id);
 });
 
-test('minting: ensure is idempotent — the same member keeps the same code', async () => {
+test('minting: ensure is idempotent - the same member keeps the same code', async () => {
   const grant = await grantTeamAccess({ email: 'maryam@codebettle.com', grantedBy: 'admin-1' });
   const first = await ensureTeamReferralCode(grant.id);
   const second = await ensureTeamReferralCode(grant.id);
@@ -149,7 +149,7 @@ test('minting: ensure is idempotent — the same member keeps the same code', as
 
 test('minting: a code that an ambassador already holds is skipped (one code, one referrer)', async () => {
   // An ambassador holds AAAAAA. The first random draw spells AAAAAA,
-  // the second spells BBBBBB — the team mint must skip the collision.
+  // the second spells BBBBBB - the team mint must skip the collision.
   fake.seed('Ambassador', [
     { id: 'amb-1', email: 'amb@example.com', referralCode: 'AAAAAA', status: 'active', applicationId: null, userId: null },
   ]);
@@ -193,7 +193,7 @@ test('attribution: resolve returns the team access id for a valid code, null oth
   assert.equal(await resolveTeamReferralForSignup(code.code, 'ali@example.com'), null);
 });
 
-test('attribution: one user, one referrer — second attribution refused, ambassador wins', async () => {
+test('attribution: one user, one referrer - second attribution refused, ambassador wins', async () => {
   const grant = await grantTeamAccess({ email: 'maryam@codebettle.com', grantedBy: 'admin-1' });
   assert.equal(await attributeSignupToTeamMember(grant.id, 'stu-1'), true);
   assert.equal(await attributeSignupToTeamMember(grant.id, 'stu-1'), false);
@@ -202,14 +202,14 @@ test('attribution: one user, one referrer — second attribution refused, ambass
   assert.equal(await attributeSignupToTeamMember(grant.id, 'stu-2'), false);
 });
 
-test('attribution: a team code validates through the register form field — no track endpoint, no cookie', async () => {
+test('attribution: a team code validates through the register form field - no track endpoint, no cookie', async () => {
   const grant = await grantTeamAccess({ email: 'maryam@codebettle.com', grantedBy: 'admin-1' });
   const code = await ensureTeamReferralCode(grant.id);
   // The code resolves at signup from the form field.
   assert.equal(await resolveTeamReferralForSignup(code.code, 'ali@example.com'), grant.id);
   assert.equal(await resolveTeamReferralForSignup('ZZZZZZ', 'ali@example.com'), null);
   // Wiring: the register route resolves team codes from the
-  // referralCode field, and the track endpoint is gone — no ?ref=
+  // referralCode field, and the track endpoint is gone - no ?ref=
   // capture, no cookie, no click tracking left anywhere on the path.
   const route = read('app/api/auth/route.ts');
   assert.ok(route.includes('resolveTeamReferralForSignup'));
@@ -219,7 +219,7 @@ test('attribution: a team code validates through the register form field — no 
 });
 
 // ---------------------------------------------------------------------------
-// (c) Credit awards — idempotent, setting-driven
+// (c) Credit awards - idempotent, setting-driven
 // ---------------------------------------------------------------------------
 
 async function setupReferredStudent(paymentStatus = 'pending', courseId = 'course-1') {
@@ -230,18 +230,30 @@ async function setupReferredStudent(paymentStatus = 'pending', courseId = 'cours
   return grant;
 }
 
-test('award: enrollment trigger awards the default 10 credits, exactly once', async () => {
-  const grant = await setupReferredStudent('pending');
-  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'enrollment'), true);
+test('award: PAID enrollment awards the default 10 credits, exactly once per student (audit H4)', async () => {
+  const grant = await setupReferredStudent('paid');
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'payment'), true);
   assert.equal(await getTeamCreditBalance(grant.id), 10);
   // Second call (re-processed enrollment) awards nothing.
-  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'enrollment'), false);
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'payment'), false);
+  // A second PAID enrollment for the same student also awards
+  // nothing - once per referred student, not per enrollment.
+  seedEnrollment('enr-2', 'stu-1', 'course-1', 'paid');
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-2', 'payment'), false);
+  assert.equal(await getTeamCreditBalance(grant.id), 10);
   const entries = await listTeamCreditLedgerForMember(grant.id);
   assert.equal(entries.length, 1);
   assert.equal(entries[0].kind, 'earn');
   assert.equal(entries[0].amount, 10);
-  assert.equal(entries[0].referenceId, 'enr-1');
+  assert.equal(entries[0].referenceId, 'stu-1');
   assert.match(entries[0].note ?? '', /Ali enrolled in Web 101/);
+});
+
+test('award: UNPAID enrollment awards nothing, whatever the trigger (audit H4)', async () => {
+  const grant = await setupReferredStudent('pending');
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'enrollment'), false);
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'payment'), false);
+  assert.equal(await getTeamCreditBalance(grant.id), 0);
 });
 
 test('award: no attribution means no award; no enrollment means no award', async () => {
@@ -259,7 +271,7 @@ test('award: earn-on-approved-payment waits for the payment, then awards once', 
   // Still pending when the payment trigger fires: nothing.
   assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'payment'), false);
   // A second enrollment for the same referred student, now paid
-  // (approved payment) — the payment trigger awards.
+  // (approved payment) - the payment trigger awards.
   seedEnrollment('enr-2', 'stu-1', 'course-1', 'paid');
   assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-2', 'payment'), true);
   assert.equal(await getTeamCreditBalance(grant.id), 10);
@@ -268,10 +280,20 @@ test('award: earn-on-approved-payment waits for the payment, then awards once', 
   assert.equal(await getTeamCreditBalance(grant.id), 10);
 });
 
-test('award: a FREE course still awards at enrollment when earn-on is approved_payment', async () => {
-  fake.seed('SiteSetting', [{ key: 'teamCredits.earnOn', value: 'approved_payment' }]);
+test('award: a FREE course awards on COMPLETION, not at enrollment (audit H4)', async () => {
   const grant = await setupReferredStudent('free', 'course-free');
-  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'enrollment'), true);
+  // Enrolled but not completed: nothing yet.
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'enrollment'), false);
+  assert.equal(await getTeamCreditBalance(grant.id), 0);
+  // Completed free enrollment: awards.
+  fake.seed('Enrollment', [
+    {
+      id: 'enr-2', studentId: 'stu-1', courseId: 'course-free', enrolledAt: D('2024-05-01'),
+      isCompleted: true, completedAt: D('2024-06-01'), paymentStatus: 'free', amountPaid: 0,
+      couponUsed: null, deletedAt: null,
+    },
+  ]);
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-2', 'enrollment'), true);
   assert.equal(await getTeamCreditBalance(grant.id), 10);
 });
 
@@ -279,13 +301,13 @@ test('award: the amount comes from the live setting, not a hard-coded number', a
   fake.seed('SiteSetting', [{ key: 'teamCredits.perEnrollment', value: '25' }]);
   const settings = await getTeamCreditSettings();
   assert.equal(settings.creditsPerEnrollment, 25);
-  const grant = await setupReferredStudent('pending');
-  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'enrollment'), true);
+  const grant = await setupReferredStudent('paid');
+  assert.equal(await maybeAwardTeamCreditsForEnrollment('enr-1', 'payment'), true);
   assert.equal(await getTeamCreditBalance(grant.id), 25);
 });
 
 // ---------------------------------------------------------------------------
-// (d) Redemptions — hold / approve / reject / no double-spend
+// (d) Redemptions - hold / approve / reject / no double-spend
 // ---------------------------------------------------------------------------
 
 async function setupBalance(grantEmail = 'maryam@codebettle.com', amount = 100) {
@@ -307,7 +329,7 @@ test('redemption: a request holds the credits; a second request that exceeds the
   assert.equal(summary.balance, 20);
   assert.equal(summary.held, 80);
   assert.equal(summary.earned, 100);
-  // 80-credit bottle again: only 20 left — refused (no double-spend).
+  // 80-credit bottle again: only 20 left - refused (no double-spend).
   const second = await requestTeamRedemption(grant.id, 'bottle');
   assert.ok('error' in second);
   assert.match(second.error, /Not enough credits/);
@@ -323,7 +345,7 @@ test('redemption: approve keeps the hold as the permanent deduction', async () =
   const decided = await decideTeamRedemption(redemption.id, 'approved', 'admin-1');
   assert.equal(decided?.status, 'approved');
   assert.equal(await getTeamCreditBalance(grant.id), 70);
-  // No new ledger entry on approve — the hold IS the deduction.
+  // No new ledger entry on approve - the hold IS the deduction.
   assert.equal((await listTeamCreditLedgerForMember(grant.id)).length, before.length);
   // Deciding again is a no-op (null).
   assert.equal(await decideTeamRedemption(redemption.id, 'approved', 'admin-1'), null);
@@ -362,7 +384,7 @@ test('redemption: balances are derived from the ledger (admin view)', async () =
 });
 
 // ---------------------------------------------------------------------------
-// (e) Settings — defaults, stored overrides, validation
+// (e) Settings - defaults, stored overrides, validation
 // ---------------------------------------------------------------------------
 
 test('settings: defaults are the placeholders (10 / enrollment / 80-50-30-20)', async () => {
@@ -412,7 +434,7 @@ test('settings: update validates numbers and the earn-on mode', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// (f) API routes — redeem, admin settings, admin decisions
+// (f) API routes - redeem, admin settings, admin decisions
 // ---------------------------------------------------------------------------
 
 test('route: a team member redeems; a non-member is refused; view-as is view-only', async () => {
@@ -527,7 +549,7 @@ test('fail-safe: on a fresh database the credit reads return empty, never throw'
 });
 
 // ---------------------------------------------------------------------------
-// (h) Design checks — no hard-coded credit numbers in the UI
+// (h) Design checks - no hard-coded credit numbers in the UI
 // ---------------------------------------------------------------------------
 
 test('design: the team credits page and dashboard strip read every number from settings', () => {
@@ -553,7 +575,7 @@ test('design: the admin credits area exists and is separate from the team area',
   assert.match(access, /not folded into 'team'/);
   const teamPage = read('app/admin/team/page.tsx');
   assert.match(teamPage, /Credits live in their own section/);
-  // The admin layout renders one icon per ADMIN_AREAS key — the
+  // The admin layout renders one icon per ADMIN_AREAS key - the
   // credits entry must exist or tsc fails on the index (regression
   // caught by tsc during PR B).
   assert.match(read('app/admin/layout.tsx'), /credits: <Coins className="w-5 h-5" \/>/);

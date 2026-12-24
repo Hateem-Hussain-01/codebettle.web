@@ -29,7 +29,7 @@ import { POST as teamPhotoPost } from '../app/api/admin/success-stories-manageme
 import { POST as videoSavePost } from '../app/api/admin/success-stories-management/video/route';
 
 /**
- * Security Phase 3 — uploads group (U-5, U-6, U-7, U-3 upload part).
+ * Security Phase 3 - uploads group (U-5, U-6, U-7, U-3 upload part).
  * Every test proves the attack is blocked AND legitimate use still works.
  */
 
@@ -43,7 +43,7 @@ const ADMIN: SessionUser = { id: 'admin-1', name: 'Admin', email: 'admin@codebet
 const STU1: SessionUser = { id: 'stu-1', name: 'Ali', email: 'ali@example.com', role: 'student' };
 const STU2: SessionUser = { id: 'stu-2', name: 'Sara', email: 'sara@example.com', role: 'student' };
 
-/** Plain-text bytes declared as a PNG — the U-6 live probe file. */
+/** Plain-text bytes declared as a PNG - the U-6 live probe file. */
 function textAsPngForm(field: string): FormData {
   const form = new FormData();
   form.append(field, new File([TEXT_BYTES], 'fake.png', { type: 'image/png' }));
@@ -160,7 +160,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// U-7 — verifySuccessStoryFileContents fails closed on a missing MIME.
+// U-7 - verifySuccessStoryFileContents fails closed on a missing MIME.
 // ---------------------------------------------------------------------------
 
 test('U-7: verifySuccessStoryFileContents with an undefined MIME is rejected (fail-closed)', async () => {
@@ -199,7 +199,7 @@ test('U-7: text bytes claimed as video/mp4 are a mismatch', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// U-5 — admin page-video save runs the NEW-2 byte verification.
+// U-5 - admin page-video save runs the NEW-2 byte verification.
 // ---------------------------------------------------------------------------
 
 test('U-5: admin video save rejects a renamed file (text bytes as video/mp4) and deletes it', async () => {
@@ -241,11 +241,11 @@ test('U-5: admin video save accepts a genuine video (legitimate flow unbroken)',
 });
 
 // ---------------------------------------------------------------------------
-// U-6 — magic-byte mismatch is a 400 with the validation message, not a 500.
+// U-6 - magic-byte mismatch is a 400 with the validation message, not a 500.
 // ---------------------------------------------------------------------------
 
 test('U-6: isUploadValidationError matches the validation messages and nothing else', () => {
-  assert.equal(isUploadValidationError('The file contents do not match its type (image/png) — a renamed file is not accepted'), true);
+  assert.equal(isUploadValidationError('The file contents do not match its type (image/png) - a renamed file is not accepted'), true);
   assert.equal(isUploadValidationError('The file is empty'), true);
   assert.equal(isUploadValidationError('The file could not be read'), true);
   assert.equal(isUploadValidationError('The file size could not be read'), true);
@@ -386,7 +386,7 @@ test('U-6: text-as-PNG team member photo upload is 400 with the validation messa
 });
 
 // ---------------------------------------------------------------------------
-// U-3 — logged-in uploads are rate-limited per user.
+// U-3 - logged-in uploads are rate-limited per user.
 // ---------------------------------------------------------------------------
 
 test('U-3: 11th rapid avatar upload by one user is 429; another user is unaffected', async () => {

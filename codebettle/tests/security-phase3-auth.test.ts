@@ -40,7 +40,7 @@ import { GET as setupGet } from '../app/api/auth/setup/route';
 const DAY = 24 * 60 * 60 * 1000;
 const suffix = () => `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 const testEmail = (tag: string) => `sec3-${tag}-${suffix()}@example.com`;
-const BASE_URL = 'https://codebettle-web.vercel.app';
+const BASE_URL = 'https://codebettle.com';
 
 let fake: FakeDb;
 let ipCounter = 100;
@@ -95,7 +95,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// HIGH-A1 — DUMMY_HASH is a real bcrypt hash (cost 12), not a 62-char fake
+// HIGH-A1 - DUMMY_HASH is a real bcrypt hash (cost 12), not a 62-char fake
 // ---------------------------------------------------------------------------
 
 test('HIGH-A1: DUMMY_HASH is a valid 60-char bcrypt hash; wrong passwords take real bcrypt time, never match', async () => {
@@ -109,7 +109,7 @@ test('HIGH-A1: DUMMY_HASH is a valid 60-char bcrypt hash; wrong passwords take r
 });
 
 // ---------------------------------------------------------------------------
-// MEDIUM-A1 — duplicate registration is indistinguishable from success
+// MEDIUM-A1 - duplicate registration is indistinguishable from success
 // ---------------------------------------------------------------------------
 
 test('MEDIUM-A1: duplicate registration returns { duplicate: true }, creates no second account', async () => {
@@ -148,8 +148,8 @@ test('MEDIUM-A1 (route): duplicate register returns the same generic 201 as a fr
 });
 
 // ---------------------------------------------------------------------------
-// HIGH-A2 — register rate limit (route-level; change-password is
-// per-user in the route and needs a live session to exercise — see report)
+// HIGH-A2 - register rate limit (route-level; change-password is
+// per-user in the route and needs a live session to exercise - see report)
 // ---------------------------------------------------------------------------
 
 test('HIGH-A2 (route): the 6th registration from one IP in 15 minutes is 429', async () => {
@@ -169,7 +169,7 @@ test('HIGH-A2 (route): the 6th registration from one IP in 15 minutes is 429', a
 });
 
 // ---------------------------------------------------------------------------
-// MEDIUM-A2 — email-verification enforcement, gated behind the setting
+// MEDIUM-A2 - email-verification enforcement, gated behind the setting
 // ---------------------------------------------------------------------------
 
 test('MEDIUM-A2: enforcement is OFF by default; enabling it blocks unverified login with a 403 + resend path', async () => {
@@ -228,7 +228,7 @@ test('MEDIUM-A2: with enforcement ON, a fresh signup gets no session until verif
 });
 
 // ---------------------------------------------------------------------------
-// MEDIUM-A3 — idle timeout, absolute lifetime, revoke-other-sessions
+// MEDIUM-A3 - idle timeout, absolute lifetime, revoke-other-sessions
 // ---------------------------------------------------------------------------
 
 test('MEDIUM-A3: a session idle for >72h is dead; 2 idle days still validate; absolute lifetime stays 7 days', async () => {
@@ -242,7 +242,7 @@ test('MEDIUM-A3: a session idle for >72h is dead; 2 idle days still validate; ab
 
   // Active use keeps a session alive inside its 7-day absolute life:
   // validating every 2 days refreshes lastSeenAt, so no 72h idle gap
-  // ever opens — until the absolute expiry at creation + 7 days.
+  // ever opens - until the absolute expiry at creation + 7 days.
   const { token: fresh } = await createSessionRecord('user-1', { now });
   assert.ok(await validateSessionToken(fresh, now + 2 * DAY));
   assert.ok(await validateSessionToken(fresh, now + 4 * DAY));
@@ -265,7 +265,7 @@ test('MEDIUM-A3: revokeOtherSessionsForUser keeps the current session and revoke
 });
 
 // ---------------------------------------------------------------------------
-// LOW-A1 — new password must differ from the current one
+// LOW-A1 - new password must differ from the current one
 // ---------------------------------------------------------------------------
 
 test('LOW-A1: changePassword refuses the current password as the new one', async () => {
@@ -280,7 +280,7 @@ test('LOW-A1: changePassword refuses the current password as the new one', async
 });
 
 // ---------------------------------------------------------------------------
-// LOW-A2 removed (16 Nov 2026, Eman) — view-as tokens carry no expiry
+// LOW-A2 removed (16 Nov 2026, Eman) - view-as tokens carry no expiry
 // ---------------------------------------------------------------------------
 
 test('LOW-A2 removed: a view-as token carries no expiry and verifies; a pre-removal-format token is rejected', () => {
@@ -289,7 +289,7 @@ test('LOW-A2 removed: a view-as token carries no expiry and verifies; a pre-remo
   assert.ok(verifyViewAsToken(token, secret));
 
   // Pre-removal shape: payload with teacherId + expiry, no kind
-  // (valid HMAC) — rejected: the shape check requires targetUserId
+  // (valid HMAC) - rejected: the shape check requires targetUserId
   // + kind.
   const encoded = Buffer.from(JSON.stringify({ adminId: 'admin-1', teacherId: 'teacher-1', expiresAt: 1_000_000 }), 'utf8').toString('base64url');
   const signature = createHmac('sha256', secret).update(encoded).digest('hex');
@@ -297,7 +297,7 @@ test('LOW-A2 removed: a view-as token carries no expiry and verifies; a pre-remo
 });
 
 // ---------------------------------------------------------------------------
-// LOW-A3 — setup status no longer discloses per-admin claimed flags
+// LOW-A3 - setup status no longer discloses per-admin claimed flags
 // ---------------------------------------------------------------------------
 
 test('LOW-A3: GET /api/auth/setup returns only { complete }, never the per-admin claimed flags', async () => {
@@ -310,7 +310,7 @@ test('LOW-A3: GET /api/auth/setup returns only { complete }, never the per-admin
 });
 
 // ---------------------------------------------------------------------------
-// LOW-B3 — user-management services re-check admin capability
+// LOW-B3 - user-management services re-check admin capability
 // ---------------------------------------------------------------------------
 
 test('LOW-B3: a non-admin actor cannot call user-management services directly', async () => {
@@ -340,7 +340,7 @@ test('LOW-B3: an unknown actor id cannot call user-management services either', 
 });
 
 // ---------------------------------------------------------------------------
-// CRITICAL-A2 — email-change takeover guards + verification-gated change
+// CRITICAL-A2 - email-change takeover guards + verification-gated change
 // ---------------------------------------------------------------------------
 
 test('CRITICAL-A2: a restricted admin cannot change an email TO or FROM an official-admin email', async () => {
@@ -368,7 +368,7 @@ test('CRITICAL-A2: a restricted admin cannot change an email TO or FROM an offic
   assert.equal((await getUserById('official-1'))?.email, 'mhateemjutt1412@gmail.com');
 
   // The super-admin exception (CRITICAL-A2 (a)): Eman himself MAY
-  // initiate a TO-official change — it still goes through the
+  // initiate a TO-official change - it still goes through the
   // verification flow and never applies directly.
   seedAdmin('super-1', 'mhateemjutt1412@gmail.com');
   const superSwap = await updateManagedUser('super-1', studentId, { email: 'ahmad.hassan.hnd@gmail.com' });
@@ -416,7 +416,7 @@ test('CRITICAL-A2: createManagedUser never creates an account with an official-a
   assert.equal(await getUserByEmail('ahmad.hassan.hnd@gmail.com'), null);
 });
 
-test('CRITICAL-A2: an email change never applies directly — it stays pending until the new address confirms', async () => {
+test('CRITICAL-A2: an email change never applies directly - it stays pending until the new address confirms', async () => {
   // Super-admin actor (Eman) changing a student's email.
   seedAdmin('super-1', 'mhateemjutt1412@gmail.com');
   const { id: studentId, email: oldEmail } = await makeStudent('pending-change');
@@ -442,7 +442,7 @@ test('CRITICAL-A2: self-email change also goes through the verification flow, ne
   assert.equal(result.emailChangePending, true);
 });
 
-test('CRITICAL-A2: confirmEmailChange round-trips — applies, verifies, revokes all sessions, single-use, address-bound', async () => {
+test('CRITICAL-A2: confirmEmailChange round-trips - applies, verifies, revokes all sessions, single-use, address-bound', async () => {
   const { id: userId, email: oldEmail } = await makeStudent('confirm-roundtrip');
   const newEmail = testEmail('confirm-new');
   const { token } = await createSessionRecord(userId);

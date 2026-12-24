@@ -247,9 +247,11 @@ test('proxy matcher: the /api/:path* entry has no prefetch exemption', () => {
   );
   assert.ok(apiEntry, 'expected a /api/:path* matcher entry');
   assert.ok(typeof apiEntry === 'object' && !('missing' in apiEntry), 'api entry must not skip prefetch requests');
-  // The page matcher still skips prefetch requests (by design).
+  // Audit H2 (25 Dec 2026): the page matcher must NOT skip prefetch
+  // requests - the layout area guards read x-pathname from the
+  // proxy, and the exemption left them failing open on prefetch/RSC.
   const pageEntry = proxyConfig.matcher.find(
     (entry) => typeof entry === 'object' && entry.source.startsWith('/((')
   );
-  assert.ok(pageEntry && typeof pageEntry === 'object' && 'missing' in pageEntry);
+  assert.ok(pageEntry && typeof pageEntry === 'object' && !('missing' in pageEntry), 'page entry must not skip prefetch requests');
 });

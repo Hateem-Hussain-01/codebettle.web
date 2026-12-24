@@ -1,7 +1,7 @@
 // Team view-as (Eman, 17 Nov 2026): admin opens a team member's
 // portal in view-as mode, no time limit, view-only.
 //
-// (a) The view-as token kind 'team' — mint + verify, no expiry, and
+// (a) The view-as token kind 'team' - mint + verify, no expiry, and
 //     startTeamViewAs mints only for members holding ACTIVE team
 //     access (refusing non-admins, self-view, unknown/inactive users,
 //     and users without a grant).
@@ -10,19 +10,19 @@
 //     instructor dashboard), keeps the teacher bounce to
 //     /instructor/dashboard, and renders the banner returning to
 //     /admin/team.
-// (c) Team write APIs refuse mutations in view-as mode (403) — task
-//     status, file upload, file delete, credit redemption — while
+// (c) Team write APIs refuse mutations in view-as mode (403) - task
+//     status, file upload, file delete, credit redemption - while
 //     legitimate use still works.
 // (d) The admin Team list renders one Switch per LINKED active grant
-//     row (source assertions — the client uses useRouter, which has
+//     row (source assertions - the client uses useRouter, which has
 //     no router context under renderToStaticMarkup).
 // (e) The portal switcher is suppressed while viewing, in EVERY
-//     portal — the banner is the only way back.
+//     portal - the banner is the only way back.
 //
 // Handler tests run on the fake db + direct route-handler invocation
 // (same pattern as tests/view-as-extension.test.ts). Layout and
 // client-flow assertions are source/static, like
-// tests/view-as-instructors.test.ts — there is no jsdom here.
+// tests/view-as-instructors.test.ts - there is no jsdom here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
@@ -65,9 +65,9 @@ async function seedBase() {
     { id: 'member-inactive', name: 'Ina Ctive', email: 'inactive@codebettle.com', passwordHash: 'x', role: 'student', status: 'suspended', joinedAt: D('2026-01-01') },
     { id: 'plain-1', name: 'Plain User', email: 'plain@codebettle.com', passwordHash: 'x', role: 'student', status: 'active', joinedAt: D('2026-01-01') },
   ]);
-  // Active grant for the member (links userId — the user exists),
+  // Active grant for the member (links userId - the user exists),
   // a grant that is then revoked, and a grant for the suspended user
-  // (active grant, inactive account — the mint must still refuse).
+  // (active grant, inactive account - the mint must still refuse).
   await grantTeamAccess({ email: MEMBER.email, grantedBy: ADMIN_ACTOR.id });
   await grantTeamAccess({ email: 'revoked@codebettle.com', grantedBy: ADMIN_ACTOR.id });
   await revokeTeamAccess('revoked@codebettle.com');
@@ -170,7 +170,7 @@ test('(a) startTeamViewAs mints for an active member, refuses everyone else, ret
 
 test("(b) team layout admits kind 'team', bounces ambassador to /student/ambassador, teacher to /instructor/dashboard", () => {
   const src = read('app/team/layout.tsx');
-  // The old blanket bounce is gone — no view-as kind is bounced
+  // The old blanket bounce is gone - no view-as kind is bounced
   // unconditionally any more.
   assert.ok(!src.includes("if (session.viewAs) redirect('/instructor/dashboard');"));
   // Ambassador view-as belongs on the ambassador dashboard.
@@ -188,7 +188,7 @@ test("(b) team layout admits kind 'team', bounces ambassador to /student/ambassa
 });
 
 // ---------------------------------------------------------------------------
-// (c) View-only enforcement — team mutations refuse a view-as session
+// (c) View-only enforcement - team mutations refuse a view-as session
 // ---------------------------------------------------------------------------
 
 test('(c) team task status + file upload + file delete are 403 in view-as, work normally otherwise', async () => {
@@ -201,7 +201,7 @@ test('(c) team task status + file upload + file delete are 403 in view-as, work 
     uploadedBy: MEMBER.id,
   });
 
-  // View-as: all three mutations refuse, before any DB/storage work —
+  // View-as: all three mutations refuse, before any DB/storage work -
   // even a bogus task id gets the view-only 403, not a 404.
   __setTestSession(MEMBER_VIEWAS_SESSION);
   const taskBlocked = await patchTask(
@@ -229,7 +229,7 @@ test('(c) team task status + file upload + file delete are 403 in view-as, work 
   const movedBody = (await moved.json()) as { task: { status: string } };
   assert.equal(movedBody.task.status, 'doing');
   // Upload passes the gate and fails on storage config (no Supabase
-  // in tests) — 503, not 403.
+  // in tests) - 503, not 403.
   const uploaded = await postFileUpload(multipartReq('http://localhost/api/team/files'));
   assert.equal(uploaded.status, 503);
   const deleted = await deleteFile(new NextRequest(`http://localhost/api/team/files/${file.id}`, { method: 'DELETE' }), {
@@ -245,7 +245,7 @@ test('(c) credit redemption is 403 in view-as (already guarded in PR #66) and re
   assert.match(await readError(blocked), /viewing/i);
 
   // Normal session: passes the gate, then the balance check refuses
-  // (0 credits < the placeholder price) — 400, not 403.
+  // (0 credits < the placeholder price) - 400, not 403.
   __setTestSession(MEMBER);
   const refused = await postRedeem(jsonReq('http://localhost/api/team/credits/redeem', 'POST', { goody: 'pen' }));
   assert.equal(refused.status, 400);
@@ -261,7 +261,7 @@ test('(d) team list Switch mints via the team view-as route and lands on the tea
   assert.ok(src.includes("fetch('/api/admin/view-as/team'"));
   assert.ok(src.includes("window.location.href = '/team/dashboard'"));
   assert.ok(src.includes('Switch to Team Portal'));
-  // Only linked (userId) active grants get the button — an unlinked
+  // Only linked (userId) active grants get the button - an unlinked
   // grant has no account to view, a revoked grant is refused.
   assert.ok(src.includes('g.userId && g.status === \'active\''));
 });
@@ -272,7 +272,7 @@ test('(d) team list Switch mints via the team view-as route and lands on the tea
 
 test('(e) getPortalSwitch returns null for a viewing session from every portal', () => {
   // A dual-role user (teacher + admin) would normally be offered a
-  // switch from every portal — while viewing, nothing.
+  // switch from every portal - while viewing, nothing.
   const viewing: SessionUser = {
     id: 'teacher-1',
     name: 'Tea Cher',
@@ -287,7 +287,7 @@ test('(e) getPortalSwitch returns null for a viewing session from every portal',
   }
   // The sharpest case: a team member in their own portal is ALWAYS
   // offered "Switch to Student Portal" normally (unconditional
-  // branch) — while viewing as them, that offer must disappear too.
+  // branch) - while viewing as them, that offer must disappear too.
   const teamViewing: SessionUser = {
     ...MEMBER,
     viewAs: { adminId: 'admin-1', adminName: 'Admin', kind: 'team' },

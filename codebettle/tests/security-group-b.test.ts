@@ -62,7 +62,7 @@ const D = (s: string) => new Date(s);
 const COLAB = 'https://colab.research.google.com/drive/1AbC2dEf3GhI4jKl5MnOp';
 
 const FULL_ADMIN: SessionUser = { id: 'admin-1', name: 'Admin', email: 'admin@codebettle.com', role: 'admin', isAdmin: true };
-// Restricted admin: assignments area only — NOT a full admin.
+// Restricted admin: assignments area only - NOT a full admin.
 const RESTRICTED_ADMIN: SessionUser = {
   id: 'admin-restricted', name: 'Restricted', email: 'r@codebettle.com', role: 'admin', isAdmin: true,
   adminPermissions: { assignments: true },
@@ -113,7 +113,7 @@ function file(name: string, type: string, bytes: ArrayBuffer) {
 }
 
 // ---------------------------------------------------------------------------
-// UPLOAD-01 / NEW-4 — magic-byte validation on every upload helper.
+// UPLOAD-01 / NEW-4 - magic-byte validation on every upload helper.
 // ---------------------------------------------------------------------------
 
 test('UPLOAD-01: text bytes claimed as image/jpeg are rejected on every upload helper', async () => {
@@ -181,7 +181,7 @@ test('UPLOAD-01: validateUploadedBytes rejects a MIME/extension mismatch and an 
 });
 
 // ---------------------------------------------------------------------------
-// NEW-2 — success-story signed uploads: bytes verified at submit time.
+// NEW-2 - success-story signed uploads: bytes verified at submit time.
 // ---------------------------------------------------------------------------
 
 const STORY_FILES: Record<string, { name: string; size: number; mimetype: string }[]> = {
@@ -244,7 +244,7 @@ function storyPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
     howHelped: 'The projects and mentor support made the difference.',
     achievementsAfter: 'Got an internship, then a full-time offer.',
     biggestAchievement: 'Landing my first software job.',
-    advice: 'Be consistent — one hour a day adds up.',
+    advice: 'Be consistent - one hour a day adds up.',
     consentPublication: true,
     consentMedia: true,
     consentAccuracy: true,
@@ -319,7 +319,7 @@ test('NEW-2: a genuine JPEG profile picture + PDF evidence still submits', async
 });
 
 // ---------------------------------------------------------------------------
-// NEW-5 — CSRF: same-origin check on state-changing API requests.
+// NEW-5 - CSRF: same-origin check on state-changing API requests.
 // ---------------------------------------------------------------------------
 
 function originReq(url: string, origin?: string | null, referer?: string | null) {
@@ -336,14 +336,14 @@ function originReq(url: string, origin?: string | null, referer?: string | null)
 }
 
 test('NEW-5: isSameOriginRequest allows same-origin and header-less requests, blocks cross-origin and "null"', () => {
-  const api = 'https://codebettle-web.vercel.app/api/admin/assignments/x';
-  assert.equal(isSameOriginRequest(originReq(api, 'https://codebettle-web.vercel.app')), true);
+  const api = 'https://codebettle.com/api/admin/assignments/x';
+  assert.equal(isSameOriginRequest(originReq(api, 'https://codebettle.com')), true);
   assert.equal(isSameOriginRequest(originReq(api, 'https://evil.example.com')), false);
-  assert.equal(isSameOriginRequest(originReq(api, 'https://codebettle-web.vercel.app.evil.example.com')), false);
+  assert.equal(isSameOriginRequest(originReq(api, 'https://codebettle.com.evil.example.com')), false);
   assert.equal(isSameOriginRequest(originReq(api)), true); // curl / server fetch
   assert.equal(isSameOriginRequest(originReq(api, 'null')), false);
   // Referer fallback when Origin is absent.
-  assert.equal(isSameOriginRequest(originReq(api, undefined, 'https://codebettle-web.vercel.app/admin')), true);
+  assert.equal(isSameOriginRequest(originReq(api, undefined, 'https://codebettle.com/admin')), true);
   assert.equal(isSameOriginRequest(originReq(api, undefined, 'https://evil.example.com/x')), false);
   // Preview deployments: the app's own preview origin passes.
   assert.equal(
@@ -393,12 +393,12 @@ test('NEW-5 + NEW-10: the proxy rejects a cross-origin API mutation with CSP hea
   assert.match(staticRes.headers.get('Content-Security-Policy') ?? '', /default-src 'none'/);
 });
 
-test('NEW-10: the API CSP is restrictive — nothing loads, nothing frames, sandboxed', () => {
+test('NEW-10: the API CSP is restrictive - nothing loads, nothing frames, sandboxed', () => {
   assert.equal(API_CSP, "default-src 'none'; frame-ancestors 'none'; sandbox");
 });
 
 // ---------------------------------------------------------------------------
-// NEW-7 — assignment grading is audit-logged, re-grades included.
+// NEW-7 - assignment grading is audit-logged, re-grades included.
 // ---------------------------------------------------------------------------
 
 let fake: FakeDb;
@@ -466,7 +466,7 @@ test('NEW-7: grade then re-grade writes both audit entries with old vs new marks
 });
 
 // ---------------------------------------------------------------------------
-// NEW-8 — assignment delete needs a FULL admin.
+// NEW-8 - assignment delete needs a FULL admin.
 // ---------------------------------------------------------------------------
 
 test('NEW-8: a restricted admin (assignments area only) cannot delete an assignment; a full admin can', async () => {
@@ -488,7 +488,7 @@ test('NEW-8: a restricted admin (assignments area only) cannot delete an assignm
 });
 
 // ---------------------------------------------------------------------------
-// NEW-9 — storage-key segments are allowlisted.
+// NEW-9 - storage-key segments are allowlisted.
 // ---------------------------------------------------------------------------
 
 test('NEW-9: pageId ../../x is rejected at the route (400) and in the storage layer; a clean pageId uploads', async () => {
@@ -517,7 +517,7 @@ test('NEW-9: pageId ../../x is rejected at the route (400) and in the storage la
 });
 
 // ---------------------------------------------------------------------------
-// NEW-12 — pure admins can read instructor assignment endpoints.
+// NEW-12 - pure admins can read instructor assignment endpoints.
 // ---------------------------------------------------------------------------
 
 test('NEW-12: a pure admin lists ALL courses assignments; an instructor sees only their own', async () => {
@@ -547,7 +547,7 @@ test('NEW-12: a pure admin lists ALL courses assignments; an instructor sees onl
 });
 
 // ---------------------------------------------------------------------------
-// NEW-14 — Colab validation pins the path, not just the host.
+// NEW-14 - Colab validation pins the path, not just the host.
 // ---------------------------------------------------------------------------
 
 test('NEW-14: a bare colab.research.google.com URL is rejected; /drive/ and /github/ pass', () => {

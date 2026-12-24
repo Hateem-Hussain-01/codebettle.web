@@ -10,13 +10,13 @@ import { POST } from '../app/api/student/enrollments/route';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 7 — student self-enrolment.
+ * Phase 7 - student self-enrolment.
  * Before Phase 7 the enrol button was fake (toast + redirect to login)
  * and no student enrolment route existed. Now: free courses enrol as
- * 'free', paid courses enrol as 'pending' (no payment gateway — an
+ * 'free', paid courses enrol as 'pending' (no payment gateway - an
  * admin confirms payment later), duplicates are 409, draft/archived
  * courses reject, coupons are re-validated server-side, and only
- * students can enrol themselves (the actor IS the student — nobody
+ * students can enrol themselves (the actor IS the student - nobody
  * can enrol anyone else through this path).
  */
 

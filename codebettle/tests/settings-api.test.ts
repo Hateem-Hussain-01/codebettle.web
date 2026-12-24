@@ -10,7 +10,7 @@ import { DEFAULT_SETTINGS } from '../lib/services/settings-service';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Settings fix (API layer) — GET/PATCH /api/admin/settings and
+ * Settings fix (API layer) - GET/PATCH /api/admin/settings and
  * GET /api/settings/public.
  *
  * Guards under test: requireAdminArea('settings') on the admin
@@ -31,7 +31,7 @@ const STUDENT: SessionUser = { id: 'student-1', name: 'Student', email: 's@examp
 
 let fake: FakeDb;
 
-/** A client whose every query throws — simulates the table missing
+/** A client whose every query throws - simulates the table missing
  * (migration not run yet) or the database being unreachable. */
 function throwingClient(): DbClient {
   const fail = (): never => {
@@ -61,7 +61,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// GET /api/admin/settings — auth gate + defaults
+// GET /api/admin/settings - auth gate + defaults
 // ---------------------------------------------------------------------------
 
 test('settings API: signed-out user gets 401, student gets 403', async () => {
@@ -99,7 +99,7 @@ test('settings API: PATCH requires admin too', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// PATCH /api/admin/settings — persist + validate
+// PATCH /api/admin/settings - persist + validate
 // ---------------------------------------------------------------------------
 
 test('settings API: PATCH persists a change and returns the updated settings', async () => {
@@ -135,7 +135,7 @@ test('settings API: PATCH with a bad email returns 400 and persists nothing', as
   const body = (await res.json()) as { error: string };
   assert.match(body.error, /email/i);
 
-  // Nothing was written — not even the valid fields of a mixed patch.
+  // Nothing was written - not even the valid fields of a mixed patch.
   const badMixed = await settingsPatch(
     jsonReq('http://localhost/api/admin/settings', 'PATCH', {
       siteName: 'Good Name',
@@ -230,7 +230,7 @@ test('settings API: PATCH accepts Success Stories rich text, and clearing them b
 });
 
 // ---------------------------------------------------------------------------
-// GET /api/settings/public — no auth, fail-open
+// GET /api/settings/public - no auth, fail-open
 // ---------------------------------------------------------------------------
 
 test('public settings: no auth needed, returns maintenanceMode false by default', async () => {

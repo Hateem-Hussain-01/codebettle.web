@@ -5,7 +5,7 @@
  * BOTTOM-RIGHT, in the order Eman picks per member in admin ("Show on
  * card"). Nothing picked = the first 2 filled links in GitHub,
  * LinkedIn, X, Website order. Fewer than 2 filled links = show what
- * exists (1 or 0) — with 0 the icons row is not rendered at all.
+ * exists (1 or 0) - with 0 the icons row is not rendered at all.
  *
  * These tests cover the pure selection logic, the API validation, the
  * mapper, the repository round-trip on the fake DB, the card/admin
@@ -212,7 +212,7 @@ test('admin form caps the "Show on card" choice at 2 and prefills the stored cho
     'once 2 are picked the remaining boxes are disabled',
   );
   assert.ok(form.includes('disabled={disabled}'), 'the disabled state is wired to the checkbox');
-  assert.ok(form.includes('2 picked — unpick one'), 'a hint explains the cap');
+  assert.ok(form.includes('2 picked - unpick one'), 'a hint explains the cap');
   assert.ok(
     form.includes('visibleSocials: parseVisibleSocials(member.visibleSocials)'),
     'editing a member prefills the stored choice',
@@ -258,7 +258,7 @@ test('migration adds the nullable visibleSocials column (twin verified by read-b
   // NOTE: the SQL twin for Eman (~/workspace/your_files/
   // codebettle-team-visible-socials-migration.sql) carries the same
   // ALTER with IF NOT EXISTS for idempotency. It lives OUTSIDE the
-  // repo by convention, so this test deliberately does NOT read it —
+  // repo by convention, so this test deliberately does NOT read it -
   // a test that reads it would pass locally and fail in CI (ENOENT),
   // where the file does not exist. The twin was verified by read-back
   // against this ops SQL before handoff; keep the two in sync by hand.

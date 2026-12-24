@@ -6,16 +6,16 @@ import sitemap from '../app/sitemap';
 import robots from '../app/robots';
 
 /**
- * Phase 7 — SEO (CB-16 fix): sitemap, robots and per-page metadata.
+ * Phase 7 - SEO (CB-16 fix): sitemap, robots and per-page metadata.
  * Before Phase 7 there was no sitemap, no robots.txt and no
- * generateMetadata anywhere — every page shared the generic site
+ * generateMetadata anywhere - every page shared the generic site
  * title. The sitemap lists public pages + published courses/posts
  * only; robots keeps portals, auth, API routes and /verify (whose
  * URLs carry certificate tokens) out of search indexes.
  */
 
 const D = (s: string) => new Date(s);
-const SITE = 'https://codebettle-web.vercel.app';
+const SITE = 'https://codebettle.com';
 
 let fake: FakeDb;
 

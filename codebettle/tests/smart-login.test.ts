@@ -8,7 +8,7 @@
  * requestedRole 'admin' and stays admin-only.
  *
  * Source-inspection pins (the form is a client component and the
- * layouts are server components — neither renders in node), plus the
+ * layouts are server components - neither renders in node), plus the
  * route-level guard rule.
  */
 import test from 'node:test';
@@ -22,7 +22,7 @@ const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 
 test('smart login: LoginForm has no role tabs and sends no requestedRole', () => {
   const form = read('components/auth/LoginForm.tsx');
-  // No tab UI at all — neither the Student | Instructor tabs nor a
+  // No tab UI at all - neither the Student | Instructor tabs nor a
   // tablist of any kind. The secret admin page keeps a static "Admin"
   // label, which is a plain <p>, not a tab.
   assert.doesNotMatch(form, /role="tablist"/);
@@ -34,7 +34,7 @@ test('smart login: LoginForm has no role tabs and sends no requestedRole', () =>
   // file is the admin page's literal 'admin'.
   assert.doesNotMatch(form, /requestedRole: role/);
   assert.match(form, /requestedRole: 'admin'/);
-  // No separate ambassador sign-in any more — ambassadors use this
+  // No separate ambassador sign-in any more - ambassadors use this
   // same form and switch from inside.
   assert.doesNotMatch(form, /Login as Ambassador/);
   assert.doesNotMatch(form, /showAmbassadorLink/);
@@ -48,7 +48,7 @@ test('smart login: LoginForm has no role tabs and sends no requestedRole', () =>
 test('smart login: the auth route only guards an explicitly requested portal', () => {
   const route = read('app/api/auth/route.ts');
   assert.match(route, /if \(requestedRole !== undefined && !matchesLoginPortal\(user, requestedRole\)\)/);
-  // The old default-tab fallback is gone — omitting the role must not
+  // The old default-tab fallback is gone - omitting the role must not
   // silently become a Student-tab sign-in.
   assert.doesNotMatch(route, /requestedRole \?\? 'student'/);
   // The mismatch messages name no tabs any more.

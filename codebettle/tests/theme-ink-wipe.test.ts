@@ -1,22 +1,22 @@
-// Theme ink-wipe v2 (Eman, 21 Nov 2026 — EXACT COPY of the Codemure
+// Theme ink-wipe v2 (Eman, 21 Nov 2026 - EXACT COPY of the Codemure
 // reference video, after he rejected the v1 gold-edge adaptation
 // ("bilkul fazol hay", 10:45 PKT): the new theme spreads as an organic
 // ink blob with smoky/feathery tendril edges from the toggle button,
-// ~3s (slowed from the video's ~1.2s on Eman's order, 28 Nov 2026: 2s, then 4s, then 3s) — the video's own black/white ink, NO gold edge, no ring, no
+// ~3s (slowed from the video's ~1.2s on Eman's order, 28 Nov 2026: 2s, then 4s, then 3s) - the video's own black/white ink, NO gold edge, no ring, no
 // glow.
 //
 // These tests pin the pure helpers (unit) and the wiring
 // (source-level, like the other guard tests). They do not render
-// pixels — visual verification against a rendered repro page is in
+// pixels - visual verification against a rendered repro page is in
 // the PR body. The video's bottom-left settings/sliders panel is the
-// creator's dev panel and is NOT part of the feature — nothing here
+// creator's dev panel and is NOT part of the feature - nothing here
 // builds it.
 //
 // v1 lesson pinned here: a filter runs BEFORE clip-path, so a clip
-// edge can never be wobbled — v1's blob was a clean circle with a
+// edge can never be wobbled - v1's blob was a clean circle with a
 // gold outline. v2 reveals through an SVG blob MASK (the displaced
 // circle IS the edge), so the tests forbid clip-path, the gold ring,
-// the popover, and the #ink-blob filter — all of which are gone.
+// the popover, and the #ink-blob filter - all of which are gone.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -70,7 +70,7 @@ test('wipe duration is 3s (Eman, 28 Nov 2026: 4s was too slow, video\u2019s 1.2s
   assert.equal(THEME_WIPE_EASE, 'cubic-bezier(0.33, 0.66, 0.66, 1)', 'the mask must use the steady-spread ease (v1 slow-out covered the viewport in ~200ms)');
   const css = read('public/theme-ink-wipe.css');
   assert.ok(css.includes('animation: theme-ink-wipe 3s'), 'the CSS animation must run the same 3s');
-  assert.ok(!css.includes('theme-ink-wipe 0.9s'), 'v1 ran 0.9s — v2 is the video timing, slowed to 3s');
+  assert.ok(!css.includes('theme-ink-wipe 0.9s'), 'v1 ran 0.9s - v2 is the video timing, slowed to 3s');
 });
 
 // ---------------------------------------------------------------------------
@@ -84,19 +84,19 @@ test('theme-wipe helper: view transition with instant fallback + stale-var clean
   assert.ok(src.includes('--wipe-x') && src.includes('--wipe-y') && src.includes('--wipe-r'), 'the origin + radius must reach the CSS as variables');
   assert.ok(src.includes('removeProperty'), 'the CSS variables must be cleaned up after the transition');
   assert.ok(src.includes('wipeToken'), 'a second tap mid-wipe must not let the older wipe remove the new wipe variables early');
-  assert.ok(!src.includes('showPopover') && !src.includes('hidePopover'), 'v2 has no gold ring popover (Eman rejected it) — no popover code');
+  assert.ok(!src.includes('showPopover') && !src.includes('hidePopover'), 'v2 has no gold ring popover (Eman rejected it) - no popover code');
   assert.ok(!src.includes('ring.animate') && !src.includes('getRingElements'), 'v2 has no ring to animate');
   assert.ok(src.includes('THEME_WIPE_DURATION_MS = 3000'), 'the duration constant must be 3s');
 });
 
-test('theme-ink-wipe.css: ink-wipe keyframes — SVG blob MASK, no clip-path, no gold', () => {
+test('theme-ink-wipe.css: ink-wipe keyframes - SVG blob MASK, no clip-path, no gold', () => {
   // The wipe CSS lives in public/theme-ink-wipe.css (plain file,
-  // served raw) — Tailwind v4's CSS pipeline drops
+  // served raw) - Tailwind v4's CSS pipeline drops
   // ::view-transition-* rules, so they must NOT live in globals.css
   // (21 Nov 2026: the wipe silently fell back to the browser's
   // default 0.25s fade while the block was there). The selectors use
   // the CURRENT functional syntax ::view-transition-old(root) /
-  // ::view-transition-new(root) — the old -root form was removed from
+  // ::view-transition-new(root) - the old -root form was removed from
   // Chromium and fails to parse (CSS.supports false, insertRule
   // throws); never "fix" them back.
   const css = read('public/theme-ink-wipe.css');
@@ -108,31 +108,31 @@ test('theme-ink-wipe.css: ink-wipe keyframes — SVG blob MASK, no clip-path, no
   assert.ok(css.includes('data:image/svg+xml'), 'the mask must be an inline SVG blob');
   assert.ok(css.includes('feTurbulence'), 'the blob mask must use fractal noise for the tendril edge');
   assert.ok(css.includes('feDisplacementMap'), 'the blob mask must displace the circle with the noise');
-  assert.ok(css.includes("scale='120'"), 'the blob mask must displace hard (scale 120) — scale 45 gave a tame wobbly circle (21 Nov)');
-  assert.ok(css.includes('* 4.6'), 'the mask must overshoot to 4.6x the covering radius (min edge reach 1.03x with scale 120 — see the CSS overshoot note)');
+  assert.ok(css.includes("scale='120'"), 'the blob mask must displace hard (scale 120) - scale 45 gave a tame wobbly circle (21 Nov)');
+  assert.ok(css.includes('* 4.6'), 'the mask must overshoot to 4.6x the covering radius (min edge reach 1.03x with scale 120 - see the CSS overshoot note)');
   assert.ok(css.includes('* 2.3'), 'the mask must stay centred on the clicked button at the overshoot size');
   assert.ok(css.includes('mask-position:'), 'the mask must stay centred on the clicked button (mask-position)');
   assert.ok(css.includes('mask-repeat: no-repeat'), 'the mask must not tile');
-  assert.ok(!css.includes('clip-path'), 'v1 clip-path is GONE — a filter runs before clip-path, so a clip edge can never be wobbled (proven 21 Nov)');
-  assert.ok(!css.includes('url(#ink-blob)'), 'the v1 displacement filter is GONE — the mask carries the edge now');
+  assert.ok(!css.includes('clip-path'), 'v1 clip-path is GONE - a filter runs before clip-path, so a clip edge can never be wobbled (proven 21 Nov)');
+  assert.ok(!css.includes('url(#ink-blob)'), 'the v1 displacement filter is GONE - the mask carries the edge now');
   assert.ok(!css.includes('drop-shadow'), 'a shadow filter does NOT paint on view-transition snapshots in Chromium (proven 21 Nov)');
   assert.ok(!css.includes('.theme-wipe-ring'), 'the gold ring is GONE (Eman rejected it)');
-  assert.ok(!css.includes('var(--color-primary)'), 'no gold anywhere in the wipe — the ink is the incoming theme surface itself');
+  assert.ok(!css.includes('var(--color-primary)'), 'no gold anywhere in the wipe - the ink is the incoming theme surface itself');
   assert.ok(!css.includes('theme-ink-wipe 1.5s') && !css.includes('theme-ink-wipe 0.25s'), 'the wipe must not copy the video 1.5s or the UA 0.25s default');
   assert.ok(css.includes('cubic-bezier(0.33, 0.66, 0.66, 1)'), 'the wipe must use the steady-spread ease');
 });
 
 test('globals.css must NOT hold view-transition rules (the pipeline drops them)', () => {
   const css = read('app/globals.css');
-  assert.ok(!css.includes('::view-transition-new(root)') && !css.includes('::view-transition-new-root'), 'view-transition rules in globals.css are dropped by Tailwind — they belong in public/theme-ink-wipe.css');
-  assert.ok(!css.includes('::view-transition-old(root)') && !css.includes('::view-transition-old-root'), 'view-transition rules in globals.css are dropped by Tailwind — they belong in public/theme-ink-wipe.css');
+  assert.ok(!css.includes('::view-transition-new(root)') && !css.includes('::view-transition-new-root'), 'view-transition rules in globals.css are dropped by Tailwind - they belong in public/theme-ink-wipe.css');
+  assert.ok(!css.includes('::view-transition-old(root)') && !css.includes('::view-transition-old-root'), 'view-transition rules in globals.css are dropped by Tailwind - they belong in public/theme-ink-wipe.css');
   assert.ok(!css.includes('@keyframes theme-ink-wipe'), 'the wipe keyframes belong with the rules in public/theme-ink-wipe.css');
 });
 
 test('root layout loads the plain wipe stylesheet and carries NO ink-blob filter', () => {
   const layout = read('app/layout.tsx');
   assert.ok(layout.includes('href="/theme-ink-wipe.css"'), 'the root layout must load the plain wipe stylesheet (same-origin, allowed by style-src self)');
-  assert.ok(!layout.includes('id="ink-blob"'), 'the v1 displacement filter is GONE — the mask is a data-URI in the CSS, nothing in the DOM');
+  assert.ok(!layout.includes('id="ink-blob"'), 'the v1 displacement filter is GONE - the mask is a data-URI in the CSS, nothing in the DOM');
   assert.ok(!layout.includes('feTurbulence') && !layout.includes('feDisplacementMap'), 'no SVG filter defs remain in the layout');
 });
 

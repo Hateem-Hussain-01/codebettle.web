@@ -1,4 +1,4 @@
-// Invisible stats strip (Eman, 17 Nov 2026 — found by a desktop
+// Invisible stats strip (Eman, 17 Nov 2026 - found by a desktop
 // browser check: the home stats 1,500+ / 8+ / 300+ / 4.8 and the
 // testimonial cards rendered as empty space, while their counters
 // ran and the values sat in the DOM).
@@ -8,7 +8,7 @@
 // tilt wrapper after hydration (fine-pointer check). When the direct
 // child is itself a motion.div with `initial={{ opacity: 0 }}` (the
 // stats fade, the testimonial fade), React REUSES that child instance
-// as the tilt wrapper (same type, same position) — and framer-motion
+// as the tilt wrapper (same type, same position) - and framer-motion
 // keeps the child's stale `initial` values on it. Observed computed
 // values before the fix: the TiltCard wrapper sat at
 // `opacity: 0; transform: perspective(1000px) translateY(20px)` for
@@ -37,7 +37,7 @@ test('TiltCard: the tilt wrapper is keyed so it mounts fresh on the enabled flip
   // The inner motion.div (the one with the rotateX/rotateY springs)
   // must carry a key. Without it, React reuses a motion.div child as
   // this wrapper on the flip and the child's stale initial opacity 0
-  // sticks to the wrapper forever — the stats strip and the
+  // sticks to the wrapper forever - the stats strip and the
   // testimonial cards go invisible.
   assert.ok(
     tilt.includes('key="tilt-enabled"'),

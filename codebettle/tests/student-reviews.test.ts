@@ -11,7 +11,7 @@ import { DELETE } from '../app/api/student/reviews/[id]/route';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 7 — real student reviews + rating recompute (CB-12 fix).
+ * Phase 7 - real student reviews + rating recompute (CB-12 fix).
  * Before Phase 7 submit/delete were local-only fakes and
  * Course.rating/reviewCount never moved from their seed values.
  * Now: only enrolled students may review, once per course, and the
@@ -82,7 +82,7 @@ test('create starts pending: the rating only counts it once approved', async () 
   assert.ok('review' in res, JSON.stringify(res));
   assert.equal(res.review.rating, 5);
   assert.equal(res.review.status, 'pending');
-  // Pending: only the approved rev-1 (4 stars) counts — the stale seed
+  // Pending: only the approved rev-1 (4 stars) counts - the stale seed
   // stats (4.5/2) are replaced by real ones (4/1).
   const before = await getCourseById('course-1');
   assert.equal(before?.rating, 4);

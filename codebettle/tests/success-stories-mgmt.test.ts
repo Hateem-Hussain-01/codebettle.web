@@ -128,7 +128,7 @@ test('stats: defaults are the home page numbers; blank stored values fall back',
 // Team flat order + Load More + reorder (pure)
 // ---------------------------------------------------------------------------
 
-test('team sorting: flat sortOrder only — level and department do NOT order the list', () => {
+test('team sorting: flat sortOrder only - level and department do NOT order the list', () => {
   // A trainer with sortOrder 0 comes before a manager with sortOrder 1:
   // the About page shows one flat list in the admin-set order, no
   // hierarchy grouping (Eman's 14 Nov 2026 change).
@@ -298,7 +298,7 @@ test('team: CRUD + enabled visibility (disabled stays in admin, hidden publicly)
   );
 
   // The admin arrows swap sortOrder between two adjacent members
-  // (the whole flat list, not just within a level) — the public
+  // (the whole flat list, not just within a level) - the public
   // About page order flips with it.
   await updateTeamMember(member.id, { sortOrder: 1 });
   await updateTeamMember(designer.id, { sortOrder: 0 });
@@ -434,7 +434,7 @@ test('settings defaults: no video yet, home page stats, navbar logo URL', () => 
 });
 
 // ---------------------------------------------------------------------------
-// Seed data (lib/seed-data.ts — same rows as the migration + SQL twin)
+// Seed data (lib/seed-data.ts - same rows as the migration + SQL twin)
 // ---------------------------------------------------------------------------
 
 test('seed data: exact placeholder names, one team member per level, no placeholder word', () => {
@@ -467,7 +467,7 @@ test('seeded team: fixed ids land in the DB and the About page shows them flat i
     'TeamMember',
     TEAM_SEED_MEMBERS.map((m) => ({ ...m, photoUrl: null, enabled: true, createdAt: now, updatedAt: now })),
   );
-  // Flat list, admin-set order (sortOrder 0, 1, 2) — no grouping.
+  // Flat list, admin-set order (sortOrder 0, 1, 2) - no grouping.
   assert.deepEqual(
     (await listEnabledTeamMembers()).map((m) => m.fullName),
     ['Ali Raza', 'Fatima Khan', 'Usman Ali'],
@@ -510,7 +510,7 @@ test('seeded stories: approved + enabled, so the public page shows all five in o
 });
 
 // ---------------------------------------------------------------------------
-// Real delete — stories (row gone, not just hidden)
+// Real delete - stories (row gone, not just hidden)
 // ---------------------------------------------------------------------------
 
 test('story delete is a real DB delete: row gone, public list empty', async () => {
@@ -531,7 +531,7 @@ test('story delete is a real DB delete: row gone, public list empty', async () =
 });
 
 // ---------------------------------------------------------------------------
-// Photo file delete (mock storage client — same pattern as
+// Photo file delete (mock storage client - same pattern as
 // tests/course-thumbnail.test.ts)
 // ---------------------------------------------------------------------------
 

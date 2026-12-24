@@ -80,7 +80,7 @@ test('confirm imports only valid rows, with unusable passwords', async () => {
   const eve = await getUserByEmail('eve@example.com');
   assert.ok(eve);
   assert.equal(eve.role, 'student');
-  // A bcrypt hash of a random value — not empty, not a known password.
+  // A bcrypt hash of a random value - not empty, not a known password.
   assert.match(eve.passwordHash, /^\$2b\$12\$/);
   const bob = await getUserByEmail('bad-email');
   assert.equal(bob, null);

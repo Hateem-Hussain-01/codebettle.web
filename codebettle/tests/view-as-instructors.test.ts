@@ -1,15 +1,15 @@
 // View-as moved: "Switch to Teacher Portal" lives on the Instructors
 // page (one Switch button per teacher card), NOT on the Applications
-// page — and there is NO time limit (Eman, 16 Nov 2026: the ADM-02
+// page - and there is NO time limit (Eman, 16 Nov 2026: the ADM-02
 // 30-minute TTL is removed).
 //
 // Tested with renderToStaticMarkup (InstructorsClient uses hooks, so it
-// is rendered via createElement, not called as a plain function — same
+// is rendered via createElement, not called as a plain function - same
 // pattern as tests/user-menu.test.ts). There is NO jsdom here, so the
 // click-to-open flow is not DOM-tested: the POST to /api/admin/view-as
 // and the redirect to /instructor/dashboard are asserted from source
 // below. A live-browser check of the Switch button is still to be done
-// separately — static markup proves the structure, not the interaction.
+// separately - static markup proves the structure, not the interaction.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
@@ -65,7 +65,7 @@ test('instructors page: one Switch button per ACTIVE teacher card, none for susp
   // Both teachers render.
   assert.ok(markup.includes('Tea Cher'));
   assert.ok(markup.includes('Sus Pended'));
-  // Exactly one Switch button — the active teacher's card. The
+  // Exactly one Switch button - the active teacher's card. The
   // suspended teacher has no button (the service refuses suspended
   // teachers, so a button there would only ever error).
   assert.equal(countOccurrences(markup, 'Switch to Teacher Portal'), 1);
@@ -89,7 +89,7 @@ test('applications page no longer has any view-as button or code', () => {
   assert.ok(!src.includes('loadOnboardedState'));
 });
 
-test('view-as has NO time limit (Eman, 16 Nov 2026 — ADM-02 TTL removed): no expiry constant, session cookie (no maxAge)', () => {
+test('view-as has NO time limit (Eman, 16 Nov 2026 - ADM-02 TTL removed): no expiry constant, session cookie (no maxAge)', () => {
   const libSrc = read('lib/view-as.ts');
   assert.ok(!libSrc.includes('VIEW_AS_TTL_MS'));
   assert.ok(!libSrc.includes('30 * 60 * 1000'));

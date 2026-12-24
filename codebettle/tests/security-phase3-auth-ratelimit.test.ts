@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 // FIRST import: sets globalThis.AsyncLocalStorage before any Next
-// module loads (see tests/next-request-store.ts) — required for the
+// module loads (see tests/next-request-store.ts) - required for the
 // change-password tests, which call getSession() via next/headers.
 import { withRequestCookies } from './next-request-store';
 import { NextRequest } from 'next/server';
@@ -25,7 +25,7 @@ import { POST as setupPost } from '../app/api/auth/setup/route';
 // Auth routes on the shared async rate limiter (HIGH-A3 / U-1 / U-2 /
 // HIGH-A2 follow-up). Before this change each auth route defined its own
 // local clientIp() trusting the FIRST X-Forwarded-For entry and called
-// the SYNC in-memory limiter — so a spoofed first entry bought a fresh
+// the SYNC in-memory limiter - so a spoofed first entry bought a fresh
 // bucket per request and the limits never fired across Vercel instances
 // (Phase 4 live: 6 failed logins → all 401, 8 registers → all 201).
 //
@@ -34,7 +34,7 @@ import { POST as setupPost } from '../app/api/auth/setup/route';
 // ever fires) and PASSES on the migrated code (getClientIp takes the
 // LAST hop, so all six attempts share one bucket). The Upstash tests
 // prove the routes actually consult the async store: with Redis
-// reporting a count over the limit, the FIRST attempt is 429 — the
+// reporting a count over the limit, the FIRST attempt is 429 - the
 // old code would return 401/400 without ever calling fetch.
 // ---------------------------------------------------------------------------
 
@@ -55,7 +55,7 @@ function nextLastHop(): string {
 /**
  * Headers for one attempt of a spoofed burst: the first X-Forwarded-For
  * entry rotates (whatever the attacker sends), the LAST hop is constant
- * (the hop closest to our edge — the one getClientIp trusts). No
+ * (the hop closest to our edge - the one getClientIp trusts). No
  * x-real-ip, so the last-hop rule is what decides the bucket.
  */
 function spoofedHeaders(lastHop: string): Record<string, string> {
@@ -114,7 +114,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// Key builders — the rate-limit KEYS are unchanged by the migration, so
+// Key builders - the rate-limit KEYS are unchanged by the migration, so
 // windows (and any keys already in Redis) keep working. These pin the
 // exact legacy strings.
 // ---------------------------------------------------------------------------
@@ -131,7 +131,7 @@ test('auth rate-limit keys: new helpers produce the exact legacy key strings', (
 
 // ---------------------------------------------------------------------------
 // Spoofing: rotating the FIRST X-Forwarded-For entry must not buy a
-// fresh bucket — all six attempts share the last hop's bucket.
+// fresh bucket - all six attempts share the last hop's bucket.
 // ---------------------------------------------------------------------------
 
 test('login: 6 failed logins with a rotating spoofed first XFF entry (same last hop) → 6th is 429', async () => {
@@ -203,7 +203,7 @@ test('setup: 6 setup claims with a rotating spoofed first XFF entry (same last h
   const lastHop = nextLastHop();
   // A non-approved email: the claim itself fails 400 AFTER the limit
   // check, so the first five attempts reach the service and the sixth
-  // is stopped by the limiter — without creating any account.
+  // is stopped by the limiter - without creating any account.
   for (let i = 0; i < 5; i += 1) {
     const res = await postJson(
       setupPost,
@@ -247,7 +247,7 @@ test('resend-verification: 6 resends with a rotating spoofed first XFF entry (sa
 
 // ---------------------------------------------------------------------------
 // Upstash: with the vars set, the routes consult the async store. A Redis
-// count over the limit blocks the FIRST attempt — the old sync code
+// count over the limit blocks the FIRST attempt - the old sync code
 // would never call fetch and would return 401/400 instead.
 // ---------------------------------------------------------------------------
 
@@ -274,7 +274,7 @@ test('change-password consults Upstash: a Redis count over the limit 429s the fi
   const { token } = await createSessionRecord(created.user.id);
   const { calls } = mockUpstashFetch(6);
   // change-password reads the session via getSession() (next/headers),
-  // which needs a request store — see tests/next-request-store.ts.
+  // which needs a request store - see tests/next-request-store.ts.
   const res = await withRequestCookies(
     `${SESSION_COOKIE}=${token}`,
     () =>

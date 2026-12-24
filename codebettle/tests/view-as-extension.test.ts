@@ -1,21 +1,21 @@
 // View-as extension (Eman, 16 Nov 2026): no time limit + ambassador
 // view-as + server-side view-only enforcement.
 //
-// (a) The ADM-02 30-minute TTL is REMOVED — a minted token carries no
+// (a) The ADM-02 30-minute TTL is REMOVED - a minted token carries no
 //     expiry, and startViewAs / startAmbassadorViewAs return none.
 // (b) The student layout admits a view-as session to exactly ONE
-//     route — /student/ambassador — and bounces every other
+//     route - /student/ambassador - and bounces every other
 //     /student/* route back to the dashboard; teacher view-as still
 //     goes to /instructor/dashboard.
-// (c) Write APIs reject mutations in view-as mode (403) — teacher +
-//     ambassador mutations — while legitimate use still works.
+// (c) Write APIs reject mutations in view-as mode (403) - teacher +
+//     ambassador mutations - while legitimate use still works.
 // (d) The admin Ambassadors list renders one Switch per linked,
 //     active ambassador row.
 //
 // Handler tests run on the fake db + direct route-handler invocation
 // (same pattern as tests/security-group-a.test.ts). The layout and
 // client-flow assertions are source/static-markup, like
-// tests/view-as-instructors.test.ts — there is no jsdom here.
+// tests/view-as-instructors.test.ts - there is no jsdom here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
@@ -103,7 +103,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// (a) No time limit — the ADM-02 TTL is gone
+// (a) No time limit - the ADM-02 TTL is gone
 // ---------------------------------------------------------------------------
 
 test('(a) view-as tokens carry no expiry: mint + verify, no expiresAt anywhere in the code', () => {
@@ -177,13 +177,15 @@ test('(b) student layout admits ambassador view-as to /student/ambassador only; 
   // Ambassador view-as sees only the Ambassador nav item.
   assert.ok(src.includes("item.href === '/student/ambassador'"));
   // The path comes from the proxy's x-pathname header (same seam as
-  // the admin layout), with a missing header treated as "cannot tell".
+  // the admin layout). Audit H2 (25 Dec 2026): a missing header fails
+  // CLOSED - ambassador view-as bounces to /student/ambassador instead
+  // of rendering the full student portal.
   assert.ok(src.includes("get('x-pathname')"));
-  assert.ok(src.includes('pathname !== null'));
+  assert.ok(!src.includes('pathname !== null'));
 });
 
 // ---------------------------------------------------------------------------
-// (c) View-only enforcement — mutations refuse a view-as session (403)
+// (c) View-only enforcement - mutations refuse a view-as session (403)
 // ---------------------------------------------------------------------------
 
 test('(c) ambassador dashboard mutations: PATCH group + POST message are 403 in view-as, work normally otherwise', async () => {
@@ -208,7 +210,7 @@ test('(c) ambassador dashboard mutations: PATCH group + POST message are 403 in 
 
 test('(c) student progress + notification mutations are 403 in view-as', async () => {
   __setTestSession(AMB_VIEWAS_SESSION);
-  // Progress: refused before the enrollment lookup — even a
+  // Progress: refused before the enrollment lookup - even a
   // non-enrolled student gets the view-only 403, not a 404.
   const progress = await postProgress(
     jsonReq('http://localhost/api/student/courses/course-1/progress', 'POST', { lessonId: 'lesson-1', completed: true }),
@@ -302,7 +304,7 @@ test('(d) ambassadors list: one Switch button per LINKED active ambassador row, 
   assert.ok(markup.includes('Ayesha'));
   assert.ok(markup.includes('Bilal'));
   assert.ok(markup.includes('Chanda'));
-  // Exactly one Switch button — the linked active ambassador's row.
+  // Exactly one Switch button - the linked active ambassador's row.
   // The unlinked ambassador has no student account to view, and the
   // inactive one is refused by the service, so a button there would
   // only ever error.
