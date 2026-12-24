@@ -59,8 +59,8 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   },
   {
     key: 'enrollment',
-    name: 'Enrollment confirmed',
-    purpose: 'Sent when a student enrols in a course - confirms the enrolment.',
+    name: 'Enrollment received',
+    purpose: 'Dedicated Enrollment Received template: sent when a student enrols - summary of submitted details, what happens next, 48-hour confirmation note.',
     trigger: 'Enrollment created',
     recipient: 'Student',
     active: true,
@@ -95,7 +95,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   },
   {
     key: 'payment-approved',
-    name: 'Payment approved',
+    name: 'Payment verified',
     purpose: 'Sent when a student’s payment is verified - unlocks recordings and materials.',
     trigger: 'Payment submission approved',
     recipient: 'Student',

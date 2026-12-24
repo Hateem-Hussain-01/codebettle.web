@@ -2484,6 +2484,13 @@
                     "precision": 3
                   }
                 }
+              },
+              "whatsappGroupUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -2596,6 +2603,9 @@
                 },
                 "updatedAt": {
                   "column": "updatedAt"
+                },
+                "whatsappGroupUrl": {
+                  "column": "whatsappGroupUrl"
                 }
               },
               "namespaceId": "public",
@@ -12999,6 +13009,11 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "whatsappGroupUrl": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 }
               },
               "foreignKeys": [
@@ -20314,7 +20329,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4"
+    "storageHash": "16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0"
   },
   "execution": {
     "executionHash": "46c6a2226d68884856e48d19ef8dc77c14ee344ea27cd2951b0ab048cfa48170",

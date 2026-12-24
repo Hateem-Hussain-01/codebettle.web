@@ -334,6 +334,10 @@ model Batch {
   capacity     Int?
   instructorId String?
   instructor   User?       @relation("BatchInstructor", fields: [instructorId], references: [id])
+  // Official WhatsApp group invite link for this batch, sent in the
+  // payment-verified email. Null until an admin sets it in the batch
+  // form; the email then omits the join button instead of guessing.
+  whatsappGroupUrl String?
   createdAt    DateTime    @default(now()) @onCreate(now())
   updatedAt    temporal.UpdatedAt
 

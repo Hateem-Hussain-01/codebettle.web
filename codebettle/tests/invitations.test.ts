@@ -116,7 +116,9 @@ test('invitation created with hash-only token, 7-day expiry, and no email claim 
   );
   assert.ok(!('error' in created));
   assert.equal(created.emailSent, false);
-  assert.ok(created.inviteUrl.startsWith('http://localhost:3000/auth/accept-invitation?token='));
+  // Internal origins never reach an emailed link (25 Dec 2026
+  // localhost bug): the invite URL is canonicalised to production.
+  assert.ok(created.inviteUrl.startsWith('https://codebettle.com/auth/accept-invitation?token='));
   assert.equal('tokenHash' in created.invitation, false);
   assert.deepEqual(created.invitation.grants, { isAdmin: true, adminPermissions: null });
   assert.equal(created.invitation.status, 'pending');

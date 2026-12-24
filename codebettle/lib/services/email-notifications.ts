@@ -16,7 +16,8 @@
  * It never throws, and a failed/unsent email never blocks the in-app
  * notification - the caller treats the result as informational.
  */
-import { sendNotificationEmail } from '../email/resend';
+import { sendEmail, sendNotificationEmail } from '../email/resend';
+import type { EmailTemplate } from '../email/templates';
 
 export interface EmailNotificationInput {
   /** Recipient address. */
@@ -27,6 +28,13 @@ export interface EmailNotificationInput {
   type: string;
   /** Prefs event key (e.g. 'certificate'). */
   event: string;
+  /**
+   * Prebuilt dedicated template (enrollment received / payment
+   * verified). When set, it is sent as-is instead of the generic
+   * notification email; subject/body above still describe the
+   * in-app notification.
+   */
+  template?: EmailTemplate;
 }
 
 export interface EmailDeliveryResult {
@@ -51,7 +59,14 @@ export async function deliverEmailNotification(
       }
       return { delivered: false, reason: 'email-not-configured' };
     }
-    const result = await sendNotificationEmail(input.to, input.subject, input.body);
+    const result = input.template
+      ? await sendEmail({
+          to: input.to,
+          subject: input.template.subject,
+          html: input.template.html,
+          text: input.template.text,
+        })
+      : await sendNotificationEmail(input.to, input.subject, input.body);
     return result.sent
       ? { delivered: true, reason: 'sent' }
       : { delivered: false, reason: result.reason };

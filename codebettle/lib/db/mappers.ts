@@ -451,6 +451,7 @@ export function mapBatchRow(row: BatchRow, enrolledCount?: number): Batch {
     endDate: row.endDate ? dateToString(row.endDate) : undefined,
     capacity: row.capacity ?? undefined,
     instructorId: row.instructorId ?? undefined,
+    whatsappGroupUrl: row.whatsappGroupUrl ?? undefined,
     createdAt: dateToString(row.createdAt),
     updatedAt: dateToString(row.updatedAt),
     enrolledCount,

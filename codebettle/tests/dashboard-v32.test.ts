@@ -445,6 +445,26 @@ const V32_ALLOWLIST = [
   'codebettle/tests/certificate-email-form.test.ts',
   'codebettle/tests/security-audit-c2-h1-h4.test.ts',
   'codebettle/tests/security-phase3-ratelimit.test.ts',
+  // Email templates rebuild (25 Dec 2026): dedicated Enrollment
+  // Received + Payment Verified templates, Batch.whatsappGroupUrl
+  // (contract + migration + admin input), beetle-only favicon on
+  // pure black, INITIAL_CREDENTIALS.txt removed from the repo.
+  'codebettle/INITIAL_CREDENTIALS.txt',
+  'codebettle/app/admin/courses/[id]/course-batches-client.tsx',
+  'codebettle/lib/api-schemas.ts',
+  'codebettle/lib/db/batches.ts',
+  'codebettle/lib/email/assets/social-icons.ts',
+  'codebettle/lib/email/registry.ts',
+  'codebettle/lib/services/batch-service.ts',
+  'codebettle/lib/services/email-notifications.ts',
+  'codebettle/lib/services/notification-service.ts',
+  'codebettle/migrations/app/20261224T2030_add_batch_whatsapp_group_url/migration.json',
+  'codebettle/migrations/app/20261224T2030_add_batch_whatsapp_group_url/migration.ts',
+  'codebettle/migrations/app/20261224T2030_add_batch_whatsapp_group_url/ops.json',
+  'codebettle/migrations/snapshots/16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0/contract.d.ts',
+  'codebettle/migrations/snapshots/16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0/contract.json',
+  'codebettle/tests/email-enrollment-payment.test.ts',
+  'codebettle/tests/invitations.test.ts',
 ];
 
 

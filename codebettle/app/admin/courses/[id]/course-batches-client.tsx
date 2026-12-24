@@ -56,12 +56,14 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
   const [endDate, setEndDate] = useState('');
   const [capacity, setCapacity] = useState('');
   const [instructorId, setInstructorId] = useState('');
+  const [whatsappGroupUrl, setWhatsappGroupUrl] = useState('');
   // Edit form (per expanded batch)
   const [editStatus, setEditStatus] = useState<BatchStatus>('upcoming');
   const [editStartDate, setEditStartDate] = useState('');
   const [editEndDate, setEditEndDate] = useState('');
   const [editCapacity, setEditCapacity] = useState('');
   const [editInstructorId, setEditInstructorId] = useState('');
+  const [editWhatsappGroupUrl, setEditWhatsappGroupUrl] = useState('');
 
   const load = async () => {
     try {
@@ -100,13 +102,14 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
           endDate: endDate || null,
           capacity: capacity.trim() ? Number(capacity) : null,
           instructorId: instructorId || null,
+          whatsappGroupUrl: whatsappGroupUrl.trim() || null,
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) { toast.error(data.error || 'Could not create the batch'); return; }
       toast.success(`Batch ${data.batch.batchNumber} created`);
       setShowCreate(false);
-      setBatchNumber(''); setStartDate(''); setEndDate(''); setCapacity(''); setInstructorId('');
+      setBatchNumber(''); setStartDate(''); setEndDate(''); setCapacity(''); setInstructorId(''); setWhatsappGroupUrl('');
       setStatus('upcoming');
       await load();
       router.refresh();
@@ -122,6 +125,7 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
     setEditEndDate(batch.endDate ? batch.endDate.slice(0, 10) : '');
     setEditCapacity(batch.capacity ? String(batch.capacity) : '');
     setEditInstructorId(batch.instructorId ?? '');
+    setEditWhatsappGroupUrl(batch.whatsappGroupUrl ?? '');
   };
 
   const saveEdit = async (batch: Batch) => {
@@ -136,6 +140,7 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
           endDate: editEndDate || null,
           capacity: editCapacity.trim() ? Number(editCapacity) : null,
           instructorId: editInstructorId || null,
+          whatsappGroupUrl: editWhatsappGroupUrl.trim() || null,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -249,6 +254,7 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
                 ))}
               </select>
             </label>
+            <Input label="WhatsApp group invite link (sent in the payment-verified email)" type="url" value={whatsappGroupUrl} onChange={e => setWhatsappGroupUrl(e.target.value)} placeholder="https://chat.whatsapp.com/..." />
             <Button size="sm" onClick={create} loading={creating}>Create Batch</Button>
           </div>
         )}
@@ -298,6 +304,7 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
                           </select>
                         </label>
                       </div>
+                      <Input label="WhatsApp group invite link (sent in the payment-verified email)" type="url" value={editWhatsappGroupUrl} onChange={e => setEditWhatsappGroupUrl(e.target.value)} placeholder="https://chat.whatsapp.com/..." />
                       <div className="flex gap-2">
                         <Button size="sm" onClick={() => saveEdit(batch)} loading={savingId === batch.id}>Save Batch</Button>
                         <Button size="sm" variant="secondary" onClick={() => remove(batch)} loading={savingId === batch.id}>Delete Batch</Button>
