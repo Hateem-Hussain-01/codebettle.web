@@ -9,16 +9,16 @@ import { searchNavItems, type NavItemNode } from '@/lib/nav-search';
 interface TopBarSearchProps {
   /** The same permission-filtered navItems the sidebar renders. */
   navItems: NavItemNode[];
-  /** PortalLayout's ref — ⌘K focuses this input (see PortalLayout). */
+  /** PortalLayout's ref - ⌘K focuses this input (see PortalLayout). */
   inputRef: React.RefObject<HTMLInputElement | null>;
 }
 
 /**
- * Top-bar search (Eman, 18 Nov 2026 — dashboard follow-up).
+ * Top-bar search (Eman, 18 Nov 2026 - dashboard follow-up).
  *
  * The header's quick-jump palette. It searches the SAME index as
- * the sidebar search — lib/nav-search.ts, the permission-filtered
- * navItems including submenu children — so the two surfaces can
+ * the sidebar search - lib/nav-search.ts, the permission-filtered
+ * navItems including submenu children - so the two surfaces can
  * never disagree about what exists. The split is placement only:
  * this one lives in the header (always visible on desktop); the
  * sidebar one lives below the profile (mobile drawer, collapsed
@@ -28,7 +28,7 @@ interface TopBarSearchProps {
  * typing filters by label, href, or parent label; ↑/↓ move,
  * Enter navigates, Esc closes (and clears a query first). The
  * dropdown closes on navigation, on an outside click, or on Esc.
- * Results are real routes only — never a hardcoded list, never
+ * Results are real routes only - never a hardcoded list, never
  * another role's pages.
  */
 export default function TopBarSearch({ navItems, inputRef }: TopBarSearchProps) {
@@ -43,7 +43,7 @@ export default function TopBarSearch({ navItems, inputRef }: TopBarSearchProps) 
   const results = searchNavItems(navItems, query);
   const isSearching = query.trim().length > 0;
 
-  // Close + reset on navigation — the layout stays mounted across
+  // Close + reset on navigation - the layout stays mounted across
   // SPA navigation, so a stale query would otherwise keep the
   // dropdown open on the page the user already left.
   useEffect(() => {

@@ -26,8 +26,8 @@ interface TeamCreditsClientProps {
 
 const KIND_LABEL: Record<TeamCreditLedgerEntry['kind'], string> = {
   earn: 'Earned',
-  hold: 'Held — pending redemption',
-  release: 'Released — redemption rejected',
+  hold: 'Held - pending redemption',
+  release: 'Released - redemption rejected',
 };
 
 const REDEMPTION_BADGE: Record<TeamRedemption['status'], 'info' | 'success' | 'muted'> = {
@@ -40,8 +40,8 @@ const REDEMPTION_BADGE: Record<TeamRedemption['status'], 'info' | 'success' | 'm
  * Team Credits client (PR B, Eman 16 Nov 2026; referral-code
  * redesign 20 Nov 2026): referral CODE copy, goody redemption
  * requests, and the credit history. Every price and the earn rate
- * come from props (live admin settings) — this file never hard-codes
- * a credit number. There is no referral link any more — students
+ * come from props (live admin settings) - this file never hard-codes
+ * a credit number. There is no referral link any more - students
  * join with the code typed into the register form.
  */
 export default function TeamCreditsClient(props: TeamCreditsClientProps) {
@@ -55,7 +55,7 @@ export default function TeamCreditsClient(props: TeamCreditsClientProps) {
     try {
       await navigator.clipboard.writeText(referralCode);
     } catch {
-      // Clipboard unavailable — the code is still visible to copy by hand.
+      // Clipboard unavailable - the code is still visible to copy by hand.
     }
     setCopied(true);
     toast.success('Referral code copied');
@@ -75,7 +75,7 @@ export default function TeamCreditsClient(props: TeamCreditsClientProps) {
         toast.error((data as { error?: string } | null)?.error ?? 'Could not request this goody');
         return;
       }
-      toast.success('Request sent — an admin will review it');
+      toast.success('Request sent - an admin will review it');
       router.refresh();
     } catch {
       toast.error('Could not request this goody');
@@ -111,14 +111,14 @@ export default function TeamCreditsClient(props: TeamCreditsClientProps) {
         </Card>
       </FadeIn>
 
-      {/* Referral code (Eman, 20 Nov 2026): no link any more — the
+      {/* Referral code (Eman, 20 Nov 2026): no link any more - the
           student types this code into the register form. */}
       <Card className="p-6">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <Link2 className="w-5 h-5 text-primary-text" /> Your referral code
         </h2>
         <p className="text-sm text-muted mt-1">
-          Share this code — you earn <strong className="text-foreground">{earnRate} credits</strong> for every student
+          Share this code - you earn <strong className="text-foreground">{earnRate} credits</strong> for every student
           who enrolls with it
           {earnOn === 'approved_payment'
             ? ' once their payment is approved'
@@ -138,7 +138,7 @@ export default function TeamCreditsClient(props: TeamCreditsClientProps) {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-muted mt-4">Your referral code is being set up — check back in a moment.</p>
+          <p className="text-sm text-muted mt-4">Your referral code is being set up - check back in a moment.</p>
         )}
       </Card>
 
@@ -148,7 +148,7 @@ export default function TeamCreditsClient(props: TeamCreditsClientProps) {
           <Gift className="w-5 h-5 text-primary-text" /> Redeem for goodies
         </h2>
         <p className="text-sm text-muted mt-1">
-          Request a goody and an admin approves it — the credits are held while your request is pending, so they
+          Request a goody and an admin approves it - the credits are held while your request is pending, so they
           cannot be spent twice.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
@@ -176,7 +176,7 @@ export default function TeamCreditsClient(props: TeamCreditsClientProps) {
       <Card className="p-6">
         <h2 className="text-lg font-bold text-foreground">My redemptions</h2>
         {redemptions.length === 0 ? (
-          <p className="text-sm text-muted mt-3">No redemption requests yet — pick a goody above to request one.</p>
+          <p className="text-sm text-muted mt-3">No redemption requests yet - pick a goody above to request one.</p>
         ) : (
           <ul className="space-y-3 mt-4">
             {redemptions.map((r) => (
@@ -200,7 +200,7 @@ export default function TeamCreditsClient(props: TeamCreditsClientProps) {
         <h2 className="text-lg font-bold text-foreground">Credit history</h2>
         {ledger.length === 0 ? (
           <p className="text-sm text-muted mt-3">
-            No credits yet — share your referral link and you will earn {earnRate} credits for every student who
+            No credits yet - share your referral link and you will earn {earnRate} credits for every student who
             enrolls through it.
           </p>
         ) : (

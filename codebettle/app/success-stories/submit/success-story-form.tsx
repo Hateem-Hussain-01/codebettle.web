@@ -140,7 +140,7 @@ function checkFile(
     return `${label}: this file type is not supported. Please choose a supported file.`;
   }
   if (file.size > maxBytes) {
-    return `${label}: the file is ${formatBytes(file.size)} — the limit is ${formatBytes(maxBytes)}.`;
+    return `${label}: the file is ${formatBytes(file.size)} - the limit is ${formatBytes(maxBytes)}.`;
   }
   if (!extensionForMime(file.type, kind)) {
     return `${label}: this file type is not supported.`;
@@ -175,7 +175,7 @@ export default function SuccessStoryForm() {
     fetch('/api/success-stories/options')
       .then((r) => r.json())
       .then((j) => setOptions((j.courses ?? []) as CourseOption[]))
-      .catch(() => setOptionsError('Could not load the course list — please type your course name instead.'));
+      .catch(() => setOptionsError('Could not load the course list - please type your course name instead.'));
   }, []);
 
   // Confirm before leaving with unsaved input.
@@ -465,7 +465,7 @@ export default function SuccessStoryForm() {
             </div>
           </div>
           <p className="text-xs text-muted mt-6">
-            Keep your Submission ID safe — you can quote it if you ever contact us about this story.
+            Keep your Submission ID safe - you can quote it if you ever contact us about this story.
           </p>
           <div className="mt-8">
             <Link href="/">
@@ -494,7 +494,7 @@ export default function SuccessStoryForm() {
         </h1>
         <p className="text-muted max-w-xl mx-auto">
           Got a job, won a hackathon, started freelancing or launched a business after learning
-          with CodeBettle? Tell us — your story can inspire the next student.
+          with CodeBettle? Tell us - your story can inspire the next student.
         </p>
       </div>
 
@@ -502,7 +502,7 @@ export default function SuccessStoryForm() {
       <div className="mb-8">
         <div className="flex items-center justify-between text-xs font-medium text-muted mb-2">
           <span>
-            Step {step + 1} of {STEPS.length} — {STEPS[step].title}
+            Step {step + 1} of {STEPS.length} - {STEPS[step].title}
           </span>
           <span>{Math.round(((step + 1) / STEPS.length) * 100)}%</span>
         </div>
@@ -587,7 +587,7 @@ export default function SuccessStoryForm() {
 
             <div>
               <label className="text-sm font-medium text-foreground/80 block mb-1.5">
-                Profile Picture * <span className="text-muted font-normal">(JPG, PNG or WebP — max 5 MB)</span>
+                Profile Picture * <span className="text-muted font-normal">(JPG, PNG or WebP - max 5 MB)</span>
               </label>
               <div className="flex items-center gap-4">
                 {profilePreview ? (
@@ -720,7 +720,7 @@ export default function SuccessStoryForm() {
                   />
                 ) : (
                   <p className="text-sm text-muted bg-background border border-dark-border rounded-lg px-4 py-3">
-                    This course has no batches recorded yet — you can continue without choosing one.
+                    This course has no batches recorded yet - you can continue without choosing one.
                   </p>
                 )}
               </>
@@ -744,14 +744,14 @@ export default function SuccessStoryForm() {
               label="Skills Learned *"
               value={data.skillsLearned ?? ''}
               onChange={(e) => setField('skillsLearned', e.target.value)}
-              placeholder="e.g. Python, Django, React, PostgreSQL — separate with commas"
+              placeholder="e.g. Python, Django, React, PostgreSQL - separate with commas"
             />
             <Textarea
               label="Learning Experience *"
               rows={5}
               value={data.experience ?? ''}
               onChange={(e) => setField('experience', e.target.value)}
-              placeholder="How was your learning experience at CodeBettle? What stood out — the teaching, the projects, the community?"
+              placeholder="How was your learning experience at CodeBettle? What stood out - the teaching, the projects, the community?"
             />
           </div>
         )}
@@ -764,7 +764,7 @@ export default function SuccessStoryForm() {
               rows={7}
               value={data.story ?? ''}
               onChange={(e) => setField('story', e.target.value)}
-              placeholder="Tell your story from start to finish — where you started, what you learned at CodeBettle, and where you are now. (This is the main story shown on the website.)"
+              placeholder="Tell your story from start to finish - where you started, what you learned at CodeBettle, and where you are now. (This is the main story shown on the website.)"
             />
             <Textarea
               label="Before Joining CodeBettle"
@@ -807,7 +807,7 @@ export default function SuccessStoryForm() {
                 rows={3}
                 value={data.advice ?? ''}
                 onChange={(e) => setField('advice', e.target.value)}
-                placeholder="e.g. 'Be consistent — even one hour a day adds up.'"
+                placeholder="e.g. 'Be consistent - even one hour a day adds up.'"
               />
             </div>
           </div>
@@ -818,7 +818,7 @@ export default function SuccessStoryForm() {
           <div className="space-y-6">
             <p className="text-sm text-muted">
               Add the achievements you are proud of. Each achievement picks one of the 10 success
-              categories — add as many as you like. This step is optional, but achievements with
+              categories - add as many as you like. This step is optional, but achievements with
               evidence make your story much stronger.
             </p>
             {achievements.map((a, i) => (
@@ -838,7 +838,7 @@ export default function SuccessStoryForm() {
                   value={a.category}
                   options={[
                     { value: '', label: 'Choose a category' },
-                    ...SUCCESS_STORY_CATEGORIES.map((c) => ({ value: c.value, label: `${c.label} — ${c.hint}` })),
+                    ...SUCCESS_STORY_CATEGORIES.map((c) => ({ value: c.value, label: `${c.label} - ${c.hint}` })),
                   ]}
                   onChange={(e) => updateAchievement(i, { category: e.target.value })}
                 />
@@ -927,7 +927,7 @@ export default function SuccessStoryForm() {
             </Button>
             {achievements.length === 0 && (
               <p className="text-sm text-muted">
-                No achievements added yet — you can skip this step, or add at least one to make
+                No achievements added yet - you can skip this step, or add at least one to make
                 your story stand out.
               </p>
             )}
@@ -938,7 +938,7 @@ export default function SuccessStoryForm() {
         {step === 4 && (
           <div className="space-y-5">
             <p className="text-sm text-muted">
-              All fields are optional. Add the profiles you want shown publicly with your story —
+              All fields are optional. Add the profiles you want shown publicly with your story -
               leave the rest blank.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -960,9 +960,9 @@ export default function SuccessStoryForm() {
           <div className="space-y-5">
             <h3 className="text-base font-bold text-foreground">Share Your Experience With CodeBettle</h3>
             <p className="text-sm text-muted">
-              Optional — upload a short video testimonial <strong className="text-foreground">or</strong> paste
-              a YouTube link. Recommended length: <strong className="text-foreground">30–90 seconds</strong>.
-              Supported formats: MP4, WebM, MOV — max 100 MB.
+              Optional - upload a short video testimonial <strong className="text-foreground">or</strong> paste
+              a YouTube link. Recommended length: <strong className="text-foreground">30-90 seconds</strong>.
+              Supported formats: MP4, WebM, MOV - max 100 MB.
             </p>
             <div>
               <label className="text-sm font-medium text-foreground/80 block mb-1.5">Upload a Video</label>
@@ -994,7 +994,7 @@ export default function SuccessStoryForm() {
                         }}
                       />
                     </label>
-                    <p className="text-xs text-muted mt-2">MP4, WebM or MOV — max 100 MB</p>
+                    <p className="text-xs text-muted mt-2">MP4, WebM or MOV - max 100 MB</p>
                   </>
                 )}
                 {videoUpload.progress !== null && (

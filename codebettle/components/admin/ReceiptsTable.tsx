@@ -6,8 +6,8 @@ import { TICK_LABELS, receiptStatusOf, type DeliveryStatus, type ReceiptRecipien
  * Read receipts table (Phase 3, Module 14).
  *
  * One row per recipient: name, email, delivery status. The tick visuals
- * follow the spec's language — single tick = delivered, double tick =
- * read, yellow double tick = acknowledged — shown as both icon and text
+ * follow the spec's language - single tick = delivered, double tick =
+ * read, yellow double tick = acknowledged - shown as both icon and text
  * so the state never depends on colour alone. Name/email are null for
  * recipients deleted after fan-out (the receipts endpoint keeps their
  * rows so totals reconcile); those render as "Deleted user".
@@ -53,7 +53,7 @@ export default function ReceiptsTable({ recipients, loading, unavailable }: Rece
         <p className="text-foreground font-semibold text-sm mb-1">Read receipts are not available yet</p>
         <p className="text-muted text-xs">
           The per-announcement receipts endpoint (GET /api/admin/announcements/[id]/receipts) is still being built, or
-          the signed-in admin lacks the announcements area that endpoint requires — this table will fill in
+          the signed-in admin lacks the announcements area that endpoint requires - this table will fill in
           automatically once it lands. Recipient counts above come from enrolments, not receipts.
         </p>
       </Card>
@@ -76,7 +76,7 @@ export default function ReceiptsTable({ recipients, loading, unavailable }: Rece
           {recipients.map((recipient) => (
             <tr key={recipient.userId} className="border-b border-dark-border/50 last:border-0">
               <td className="py-2 pr-3 text-foreground">{recipient.name ?? 'Deleted user'}</td>
-              <td className="py-2 pr-3 text-muted">{recipient.email ?? '—'}</td>
+              <td className="py-2 pr-3 text-muted">{recipient.email ?? '-'}</td>
               <td className="py-2">
                 <ReceiptStatusTick status={receiptStatusOf(recipient)} />
               </td>

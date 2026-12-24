@@ -13,9 +13,9 @@ import { getBatchesByCourse } from '@/lib/db/batches';
 type Params = { params: Promise<{ id: string }> };
 
 /**
- * GET /api/instructor/assignments/[id] — one assignment with its
- * submissions (enriched with student names). PATCH — edit the
- * assignment. DELETE — delete the assignment and its submissions.
+ * GET /api/instructor/assignments/[id] - one assignment with its
+ * submissions (enriched with student names). PATCH - edit the
+ * assignment. DELETE - delete the assignment and its submissions.
  * Guard: requireRoles(['instructor', 'admin']); the teacher must teach the
  * assignment's course (admins may manage any assignment).
  */

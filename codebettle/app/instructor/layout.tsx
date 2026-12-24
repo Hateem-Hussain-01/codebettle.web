@@ -28,11 +28,11 @@ export default async function InstructorLayout({ children }: { children: React.R
   const session = await getSession();
   // Collapsed sidebar (Eman, 18 Nov 2026): read the persisted
   // preference from the cookie so the rail renders collapsed on the
-  // first paint — no flash or width jump.
+  // first paint - no flash or width jump.
   const defaultCollapsed = parseSidebarCollapsed((await cookies()).get(SIDEBAR_COLLAPSED_COOKIE)?.value);
   // Phase 2: teacher capability is the isTeacher flag (legacy primary
   // role 'instructor' still counts). A PURE admin (isAdmin only, no
-  // teacher flag) is still redirected — unchanged from before; admins
+  // teacher flag) is still redirected - unchanged from before; admins
   // use the admin portal and the quiz APIs that already allow admins,
   // not the instructor portal. An admin WITH the teacher flag passes
   // here and uses the teacher portal.
@@ -48,12 +48,12 @@ export default async function InstructorLayout({ children }: { children: React.R
     hasTeam = false;
   }
 
-  // Ambassador Dashboard (Eman, 16 Nov 2026 — dashboard switcher):
-  // the same check as the student layout — the "Ambassador" nav item
+  // Ambassador Dashboard (Eman, 16 Nov 2026 - dashboard switcher):
+  // the same check as the student layout - the "Ambassador" nav item
   // shows ONLY for approved ambassadors (active Ambassador row linked
   // to this teacher) and points at /student/ambassador, which admits
   // teacher-capable sessions. Fail-safe: if the lookup throws, the
-  // layout renders WITHOUT the item — a missing referral table must
+  // layout renders WITHOUT the item - a missing referral table must
   // never break the sidebar.
   let showAmbassadorNav = false;
   try {

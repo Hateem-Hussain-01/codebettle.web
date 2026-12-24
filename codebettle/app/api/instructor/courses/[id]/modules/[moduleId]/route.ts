@@ -4,7 +4,7 @@ import { moduleUpdateSchema } from '@/lib/api-schemas';
 import { deleteModuleService, loadCourseForEditByUrlKey, updateModuleService } from '@/lib/services/course-service';
 
 /**
- * PATCH/DELETE /api/instructor/courses/[id]/modules/[moduleId] — your own course only.
+ * PATCH/DELETE /api/instructor/courses/[id]/modules/[moduleId] - your own course only.
  * The [id] path param is the course's urlKey (opaque instructor-portal
  * key), never its raw id: a raw id 404s here. Resolved (and ownership
  * checked) before body validation / the delete, so a bad key never

@@ -4,10 +4,10 @@ import { quizSubmitSchema } from '@/lib/api-schemas';
 import { submitAttempt } from '@/lib/services/quiz-service';
 
 /**
- * POST /api/student/quizzes/[id]/attempts/[attemptId]/submit — submit my
+ * POST /api/student/quizzes/[id]/attempts/[attemptId]/submit - submit my
  * answers. Graded server-side; the timer is enforced server-side too
  * (30-second late grace, then flagged submittedLate). Exact-selection
- * counts are enforced here — a bad count is a 400, not a silent 0.
+ * counts are enforced here - a bad count is a 400, not a silent 0.
  */
 export async function POST(
   request: NextRequest,

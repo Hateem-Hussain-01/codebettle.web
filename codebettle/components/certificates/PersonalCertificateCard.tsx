@@ -4,7 +4,7 @@ import { formatDate } from '@/lib/utils';
 
 /**
  * The valid-state card of the personal certificate link page
- * (/certificates/<token>). Presentational only — the page resolves the
+ * (/certificates/<token>). Presentational only - the page resolves the
  * token to the issued certificate and passes the stored facts in.
  * Kept separate so the card can be visually probed with mock data
  * (local dev has no database); the name shown is always the stored

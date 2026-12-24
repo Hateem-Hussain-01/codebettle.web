@@ -2,12 +2,12 @@
  * Notification UI helpers (Phase 3, Worker B).
  *
  * Pure functions shared by the login popup, the notifications list and
- * the admin compose form. No Next.js imports — unit-testable.
+ * the admin compose form. No Next.js imports - unit-testable.
  *
  * Defensive by design: Worker A is adding `category`, `linkUrl`,
  * `requiresAcknowledge`, `acknowledgedAt` and `senderName` to the
  * notification rows/APIs in parallel. Until that lands (or when the
- * migration has not been run), those fields may be missing at runtime —
+ * migration has not been run), those fields may be missing at runtime -
  * every helper here treats a missing category as 'general' and a
  * missing requiresAcknowledge as false, so the UI keeps working on the
  * old shape.
@@ -15,7 +15,7 @@
 
 export type NotificationCategory = 'general' | 'important' | 'warning' | 'special_notice';
 
-/** A notification row as the UI sees it — new fields are optional. */
+/** A notification row as the UI sees it - new fields are optional. */
 export interface PendingNotification {
   id: string;
   type: string;
@@ -122,7 +122,7 @@ export interface ComposeFormState {
   targetType: ComposeTargetType;
   /** For targetType 'role'. */
   role: ComposeRole;
-  /** For targetType 'user' — the picked user's id. */
+  /** For targetType 'user' - the picked user's id. */
   userId: string;
   /** For targetType 'course'. */
   courseId: string;
@@ -147,7 +147,7 @@ export const COMPOSE_CATEGORIES: { value: NotificationCategory; label: string }[
 /**
  * Validate a compose form and build the POST /api/admin/notifications
  * body. Returns { ok: false, error } with a human-readable message when
- * the form is incomplete — the server still validates everything again;
+ * the form is incomplete - the server still validates everything again;
  * this is only the client-side check.
  */
 export function buildComposePayload(
@@ -155,7 +155,7 @@ export function buildComposePayload(
 ): { ok: true; body: Record<string, unknown> } | { ok: false; error: string } {
   const title = form.title.trim();
   const body = form.body.trim();
-  // With a template picked, title/body are only the preview — the
+  // With a template picked, title/body are only the preview - the
   // server sends the stored template instead.
   if (!form.templateId) {
     if (!title) return { ok: false, error: 'Title is required' };

@@ -3,9 +3,9 @@ import { serviceError } from '@/lib/api-helpers';
 import { getPublishedFormBySlugService } from '@/lib/services/form-service';
 
 /**
- * GET /api/forms/[slug] — the public shape of a published form
+ * GET /api/forms/[slug] - the public shape of a published form
  * (Phase 6): { id, name, description, type, schema }. Draft forms
- * and unknown slugs both 404 — a draft must never leak its fields.
+ * and unknown slugs both 404 - a draft must never leak its fields.
  * Public: no auth.
  */
 export async function GET(

@@ -34,7 +34,7 @@ export default async function InstructorCoursesPage() {
   // SECURITY (opaque course key): instructor course links carry the
   // urlKey, never the raw course id. Before
   // codebettle-course-urlkey-migration.sql runs, rows read from the DB
-  // carry no urlKey (fail-safe: mapper returns null) — show an honest
+  // carry no urlKey (fail-safe: mapper returns null) - show an honest
   // banner and no dead Manage link for those courses.
   const keysMissing = coursesWithStats.some((c) => !c.urlKey);
 
@@ -88,8 +88,8 @@ export default async function InstructorCoursesPage() {
                 <div className={`flex items-center gap-2 text-xs px-3 py-2 rounded-lg mb-3 ${course.zoomLink ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
                   <Video className="w-3.5 h-3.5 flex-shrink-0" />
                   {course.zoomLink
-                    ? <span>Zoom link active — students can join live classes</span>
-                    : <span>No Zoom link — contact admin to add one</span>
+                    ? <span>Zoom link active - students can join live classes</span>
+                    : <span>No Zoom link - contact admin to add one</span>
                   }
                 </div>
 
@@ -103,7 +103,7 @@ export default async function InstructorCoursesPage() {
                   </span>
                 </div>
 
-                {/* Batches — the teacher's batches for this course. */}
+                {/* Batches - the teacher's batches for this course. */}
                 {course.batches.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {course.batches.map(b => (

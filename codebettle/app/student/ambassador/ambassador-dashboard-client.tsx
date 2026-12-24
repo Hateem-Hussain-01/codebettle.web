@@ -39,16 +39,16 @@ import { TEAM_GOODIES, TEAM_GOODY_LABELS } from '@/lib/db/types';
 interface AmbassadorDashboardClientProps {
   ambassador: Ambassador;
   stats: ReferralStats;
-  /** Credits available to spend (balance = SUM(ledger) — holds
+  /** Credits available to spend (balance = SUM(ledger) - holds
    * already deducted). Pending requests hold credits separately
    * (see `redemptions`). */
   creditBalance: number;
   /** The goody prices from the live admin setting (Credits
-   * Management) — the app never hard-codes a credit number. */
+   * Management) - the app never hard-codes a credit number. */
   goodyPrices: Record<TeamGoody, number>;
   /** The ambassador's redemption requests, newest first. */
   redemptions: AmbassadorRedemption[];
-  /** False until Eman runs the redemption SQL — the redeem card
+  /** False until Eman runs the redemption SQL - the redeem card
    * then shows a "not set up yet" note instead of the goodies. */
   redemptionReady: boolean;
   teamLevel1: ReferralTeamMember[];
@@ -120,7 +120,7 @@ export default function AmbassadorDashboardClient({
   const [requesting, setRequesting] = useState<TeamGoody | null>(null);
 
   // Credits held in pending redemption requests (the hold is already
-  // deducted from creditBalance — this is just the display split).
+  // deducted from creditBalance - this is just the display split).
   const heldCredits = redemptions
     .filter((r) => r.status === 'pending')
     .reduce((sum, r) => sum + r.creditsSpent, 0);
@@ -138,7 +138,7 @@ export default function AmbassadorDashboardClient({
         toast.error((data as { error?: string } | null)?.error ?? 'Could not request this goody');
         return;
       }
-      toast.success('Request sent — an admin will review it');
+      toast.success('Request sent - an admin will review it');
       router.refresh();
     } catch {
       toast.error('Could not request this goody');
@@ -149,7 +149,7 @@ export default function AmbassadorDashboardClient({
 
   // Group link + daily member count (Eman, 16 Nov 2026): the
   // ambassador types their own campus-group link and the member
-  // count, and updates the count DAILY by hand — there is no
+  // count, and updates the count DAILY by hand - there is no
   // WhatsApp API to fetch it automatically.
   const [groupLink, setGroupLink] = useState(ambassador.groupLink ?? '');
   const [memberCount, setMemberCount] = useState(
@@ -273,11 +273,11 @@ export default function AmbassadorDashboardClient({
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">Ambassador Dashboard</h1>
         <p className="text-muted text-sm mt-1">
-          Share your referral code — everyone who types it when they register joins your team.
+          Share your referral code - everyone who types it when they register joins your team.
         </p>
       </FadeIn>
 
-      {/* Referral code — the ONLY way a student joins your team
+      {/* Referral code - the ONLY way a student joins your team
           (Eman, 20 Nov 2026): there is no link tracking any more.
           New students type this code in the "Referral code" box on
           the register form; you earn 100 credits when they enrol,
@@ -286,7 +286,7 @@ export default function AmbassadorDashboardClient({
         <Card glass>
           <p className="text-foreground font-semibold mb-1">Your referral code</p>
           <p className="text-muted text-sm mb-4">
-            Your code is <span className="text-primary-text font-mono font-bold">{ambassador.referralCode}</span> —
+            Your code is <span className="text-primary-text font-mono font-bold">{ambassador.referralCode}</span> -
             anyone who types it when they register counts as your referral.
           </p>
           <div className="flex gap-2">
@@ -305,7 +305,7 @@ export default function AmbassadorDashboardClient({
         </Card>
       </FadeIn>
 
-      {/* 3-stage stats — the canonical StatCard (V32): count-up values,
+      {/* 3-stage stats - the canonical StatCard (V32): count-up values,
           staggered entrance, glass surface. Same real stage numbers;
           the stagger comes from StatCard's own entrance delay, so no
           FadeIn wrapper is needed around each card (that would fade
@@ -317,7 +317,7 @@ export default function AmbassadorDashboardClient({
       </div>
 
       {/* My Credits (Eman, 20 Nov 2026): 100 credits for every
-          referred student on their FIRST enrollment — never for
+          referred student on their FIRST enrollment - never for
           signups alone, never per enrollment. Redemption landed
           21 Nov 2026 (Eman): credits redeem for goodies below, at
           the admin's prices. */}
@@ -331,7 +331,7 @@ export default function AmbassadorDashboardClient({
               <h2 className="text-lg font-bold text-foreground">My Credits</h2>
               <p className="text-muted text-sm mt-1">
                 You earn <span className="text-foreground font-semibold">100 credits</span> for every student who
-                enrols with your code — and they get Rs 200 off their course.
+                enrols with your code - and they get Rs 200 off their course.
               </p>
               <p className="mt-3">
                 <span className="text-3xl font-bold text-foreground">{creditBalance}</span>
@@ -354,12 +354,12 @@ export default function AmbassadorDashboardClient({
             <Gift className="w-5 h-5 text-primary-text" /> Redeem for goodies
           </h2>
           <p className="text-muted text-sm mt-1">
-            Request a goody and an admin approves it — the credits are held while your request is pending, so they
+            Request a goody and an admin approves it - the credits are held while your request is pending, so they
             cannot be spent twice.
           </p>
           {!redemptionReady ? (
             <p className="text-sm text-muted mt-4">
-              Goodies are not set up yet — the admin still has to run the redemption setup. Your credits are safe
+              Goodies are not set up yet - the admin still has to run the redemption setup. Your credits are safe
               and keep earning meanwhile.
             </p>
           ) : (
@@ -372,7 +372,7 @@ export default function AmbassadorDashboardClient({
                   <div key={goody} className="border border-dark-border rounded-xl p-4 flex flex-col">
                     <p className="font-bold text-foreground">{TEAM_GOODY_LABELS[goody]}</p>
                     <p className="text-2xl font-black text-primary-text mt-2">
-                      {priced ? price : '—'} <span className="text-sm font-medium text-muted">credits</span>
+                      {priced ? price : '-'} <span className="text-sm font-medium text-muted">credits</span>
                     </p>
                     <Button
                       onClick={() => requestGoody(goody)}
@@ -422,7 +422,7 @@ export default function AmbassadorDashboardClient({
             </div>
             <div className="flex-1">
               <p className="text-foreground font-bold text-sm">Ambassador Meeting</p>
-              <p className="text-muted text-xs mt-0.5">Join the ambassador meeting — the link is set by the admin.</p>
+              <p className="text-muted text-xs mt-0.5">Join the ambassador meeting - the link is set by the admin.</p>
             </div>
             <a href={meetingLink} target="_blank" rel="noopener noreferrer">
               <Button className="bg-blue-600 hover:bg-blue-700 text-white border-0 flex-shrink-0">
@@ -440,10 +440,10 @@ export default function AmbassadorDashboardClient({
           <p className="text-muted text-sm mb-4">
             People who joined with your code (level 1), and people who joined with their codes (level 2).
           </p>
-          <h3 className="text-foreground font-semibold text-sm mb-2">Level 1 — direct referrals ({teamLevel1.length})</h3>
-          <TeamList members={teamLevel1} emptyText="No one has joined with your code yet — share it with your campus." />
-          <h3 className="text-foreground font-semibold text-sm mt-6 mb-2">Level 2 — referrals of your referrals ({teamLevel2.length})</h3>
-          <TeamList members={teamLevel2} emptyText="No level-2 referrals yet — when your team members bring people in, they show up here." />
+          <h3 className="text-foreground font-semibold text-sm mb-2">Level 1 - direct referrals ({teamLevel1.length})</h3>
+          <TeamList members={teamLevel1} emptyText="No one has joined with your code yet - share it with your campus." />
+          <h3 className="text-foreground font-semibold text-sm mt-6 mb-2">Level 2 - referrals of your referrals ({teamLevel2.length})</h3>
+          <TeamList members={teamLevel2} emptyText="No level-2 referrals yet - when your team members bring people in, they show up here." />
         </Card>
       </FadeIn>
 
@@ -454,7 +454,7 @@ export default function AmbassadorDashboardClient({
             <Link2 className="w-5 h-5 text-primary-text" /> My Campus Group
           </h2>
           <p className="text-muted text-sm mb-4">
-            Your WhatsApp / campus group link, and how many members it has — update the count every day by hand.
+            Your WhatsApp / campus group link, and how many members it has - update the count every day by hand.
           </p>
           <div className="space-y-3">
             <div>
@@ -494,7 +494,7 @@ export default function AmbassadorDashboardClient({
             <MessageSquare className="w-5 h-5 text-primary-text" /> Message the Admin
           </h2>
           <p className="text-muted text-sm mb-4">
-            Facing an issue? Send a message to the admin — they will see it on the Ambassadors page.
+            Facing an issue? Send a message to the admin - they will see it on the Ambassadors page.
           </p>
           <textarea
             value={messageText}
@@ -526,7 +526,7 @@ export default function AmbassadorDashboardClient({
       </FadeIn>
 
       <p className="text-muted text-xs">
-        More ambassador tools are coming — this dashboard will grow with the programme.{' '}
+        More ambassador tools are coming - this dashboard will grow with the programme.{' '}
         <Link href="/become-ambassador" className="text-primary-text hover:underline">About the programme</Link>
       </p>
     </div>

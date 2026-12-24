@@ -5,10 +5,10 @@ import { createBookACall, BOOK_A_CALL_TABLE_MISSING_MESSAGE } from '@/lib/db/boo
 import { sendBookACallEmail } from '@/lib/email/resend';
 
 /**
- * POST /api/book-a-call — free career-guidance call request (PR #33).
+ * POST /api/book-a-call - free career-guidance call request (PR #33).
  *
  * Public: no auth, rate-limited (5 per 15 minutes per IP). Asks
- * student questions only — no budget question, the call is free.
+ * student questions only - no budget question, the call is free.
  * The booking is saved FIRST; the email to the 3 recipients (Ahmad
  * Hassan, Zohad Ijaz, Eman) is best-effort and never blocks the save:
  * when Resend is not configured the booking is still saved and listed

@@ -45,7 +45,7 @@ async function safeRecordLoginEvent(input: Parameters<typeof recordLoginEvent>[0
 }
 
 /**
- * POST /api/auth — login / register / logout / change-password /
+ * POST /api/auth - login / register / logout / change-password /
  * resend-verification / revoke-other-sessions.
  *
  * Security rules enforced here (not only in the UI):
@@ -54,13 +54,13 @@ async function safeRecordLoginEvent(input: Parameters<typeof recordLoginEvent>[0
  * - Login errors are generic: the same message for unknown email, wrong
  *   password, or suspended account.
  * - Login is rate-limited (5 attempts / 15 min per IP + email, via
- *   the shared async limiter — Upstash Redis when configured, the
+ *   the shared async limiter - Upstash Redis when configured, the
  *   in-memory fallback otherwise; see lib/rate-limit.ts).
  * - Registration and change-password are rate-limited too (HIGH-A2):
  *   5 attempts / 15 min per IP (register) / per user (change-password),
  *   through the same async limiter.
  * - Duplicate registration returns the same generic 201 success as a
- *   fresh signup (MEDIUM-A1) — no "already exists" distinction.
+ *   fresh signup (MEDIUM-A1) - no "already exists" distinction.
  * - When email-verification enforcement is enabled
  *   (security.requireEmailVerification, default OFF), login refuses
  *   unverified accounts with a "verify your email" response and a
@@ -73,7 +73,7 @@ const loginSchema = z.object({
   email: z.string().min(1),
   password: z.string().min(1),
   // Smart login (Eman, 5 Dec 2026): the public sign-in page sends NO
-  // role — the account's own capabilities decide the landing (see
+  // role - the account's own capabilities decide the landing (see
   // landingDashboardUrl below). Only the secret admin sign-in page
   // sends a role ('admin'), and the guard below still applies to an
   // explicitly requested portal. Optional so older callers keep
@@ -84,7 +84,7 @@ const loginSchema = z.object({
 /**
  * Role-mismatch messages, keyed by the portal the caller explicitly
  * requested. Only a crafted request (or the secret admin sign-in
- * page) ever requests a portal now — the public form sends none, so
+ * page) ever requests a portal now - the public form sends none, so
  * a normal user never sees these. The wording names no tabs: there
  * is one sign-in page, and the account's own role decides the portal.
  */
@@ -104,7 +104,7 @@ const registerSchema = z.object({
   phone: z.string().optional(),
   password: z.string().min(1),
   confirmPassword: z.string().optional(),
-  // Referral code (Eman, 20 Nov 2026 — redesigned): the optional
+  // Referral code (Eman, 20 Nov 2026 - redesigned): the optional
   // code the student TYPED on the register form. Server-validated
   // below; never trusted as an id.
   referralCode: z.string().optional(),
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
     }
     const { email, password, requestedRole } = parsed.data;
     // Trusted IP (HIGH-A3 / U-2): x-real-ip first, else the LAST
-    // X-Forwarded-For hop — the first entry is client-forged. The
+    // X-Forwarded-For hop - the first entry is client-forged. The
     // same value is recorded on the login event and the session.
     const ip = getClientIp(request);
     const limit = await checkRateLimitAsync(
@@ -162,7 +162,7 @@ export async function POST(request: NextRequest) {
       // MEDIUM-A2: when verification enforcement is on, an existing
       // but unverified account gets a distinct "verify your email"
       // response (with the resend path) instead of the generic 401.
-      // Unknown emails still get the generic 401 — no oracle.
+      // Unknown emails still get the generic 401 - no oracle.
       if (await isEmailVerificationRequired()) {
         const status = await getEmailVerificationStatus(email);
         if (status === 'unverified') {
@@ -182,7 +182,7 @@ export async function POST(request: NextRequest) {
           );
         }
       }
-      // Generic on purpose — never reveal whether the email exists.
+      // Generic on purpose - never reveal whether the email exists.
       await safeRecordLoginEvent({
         email,
         success: false,
@@ -191,13 +191,13 @@ export async function POST(request: NextRequest) {
       });
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
-    // Role-mismatch guard — ONLY when a portal was explicitly
+    // Role-mismatch guard - ONLY when a portal was explicitly
     // requested (today: only the secret admin sign-in page sends
     // 'admin'), and ONLY after the password is verified, so a wrong
     // password still returns the generic error above and the message
     // cannot be used to enumerate accounts. On mismatch NO session
     // is created. A smart login (no requestedRole) never mismatches:
-    // there is no tab to be wrong about — the landing below follows
+    // there is no tab to be wrong about - the landing below follows
     // the account's own capabilities.
     if (requestedRole !== undefined && !matchesLoginPortal(user, requestedRole)) {
       await safeRecordLoginEvent({
@@ -227,7 +227,7 @@ export async function POST(request: NextRequest) {
     // build an admin URL: for admins it is the secret admin dashboard
     // (PR #33), which the browser cannot derive from the env var.
     // Team Portal (Eman, 16 Nov 2026): the landing follows the role
-    // priority admin > teacher > team > student — a pure team member
+    // priority admin > teacher > team > student - a pure team member
     // lands on /team/dashboard. The team check is fail-safe (false
     // until the team tables exist) and skipped for admins/teachers,
     // who land on their own portal anyway.
@@ -262,7 +262,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Passwords do not match' }, { status: 400 });
     }
     // HIGH-A2: registration is rate-limited like login (5 / 15 min
-    // per IP) — without this, anyone could create unlimited accounts.
+    // per IP) - without this, anyone could create unlimited accounts.
     const registerLimit = await checkRateLimitAsync(registerRateLimitKey(getClientIp(request)), 5, 15 * 60 * 1000);
     if (!registerLimit.allowed) {
       return NextResponse.json(
@@ -270,13 +270,13 @@ export async function POST(request: NextRequest) {
         { status: 429 },
       );
     }
-    // Ambassador referral (Eman, 20 Nov 2026 — redesigned): the
+    // Ambassador referral (Eman, 20 Nov 2026 - redesigned): the
     // student TYPES an ambassador's (or a team member's) code in the
     // "Referral code" box on the register form. The code is only a
-    // lookup key — resolved server-side here (exists / active / not
+    // lookup key - resolved server-side here (exists / active / not
     // self-referral), never trusted as an id. An invalid code is a
     // 400 with a clear message (the student can fix a typo or leave
-    // the box blank) — silently dropping it would cost the ambassador
+    // the box blank) - silently dropping it would cost the ambassador
     // their 100 credits and the student their Rs 200 discount
     // without either of them knowing.
     const rawReferralCode = referralCode?.trim() ? normalizeReferralCode(referralCode) : '';
@@ -284,7 +284,7 @@ export async function POST(request: NextRequest) {
       ? await resolveReferralForSignup(rawReferralCode, email)
       : null;
     // Team referral (PR B, Eman 16 Nov 2026): the SAME code box may
-    // hold a TEAM member's code instead of an ambassador's — resolved
+    // hold a TEAM member's code instead of an ambassador's - resolved
     // server-side the same way. Exactly one of the two can match:
     // minting checks both namespaces, so a code belongs to one
     // referrer only.
@@ -307,7 +307,7 @@ export async function POST(request: NextRequest) {
       referredByTeamAccessId: referredByTeamAccessId ?? undefined,
     });
     if ('duplicate' in result) {
-      // MEDIUM-A1: the same generic 201 success as a fresh signup —
+      // MEDIUM-A1: the same generic 201 success as a fresh signup -
       // no second account is created and nothing reveals that the
       // email is already registered. No session is minted: the caller
       // has not proven they own the existing account.
@@ -339,7 +339,7 @@ export async function POST(request: NextRequest) {
     const created = await login(email, password);
     if (!created) {
       // MEDIUM-A2: with enforcement on, a fresh (unverified) account
-      // cannot auto-log-in — the user must verify first. Without
+      // cannot auto-log-in - the user must verify first. Without
       // enforcement this stays the old "please sign in" fallback.
       if (await isEmailVerificationRequired()) {
         return NextResponse.json(
@@ -396,7 +396,7 @@ export async function POST(request: NextRequest) {
     }
     // Phase 2, Module 21.4: while viewing a teacher's portal, logout
     // would revoke the ADMIN's own session (the cookie holds the
-    // admin's token) — refuse it and send the admin back via the
+    // admin's token) - refuse it and send the admin back via the
     // banner's Return to Admin Panel instead.
     const viewingSession = await getSession();
     if (viewingSession?.viewAs) {
@@ -422,7 +422,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
     }
     // Phase 2, Module 21.4: while viewing, the session is the
-    // teacher's — changing the teacher's password from the viewing
+    // teacher's - changing the teacher's password from the viewing
     // session must be refused (the admin must return to their own
     // session first).
     if (session.viewAs) {
@@ -433,7 +433,7 @@ export async function POST(request: NextRequest) {
     }
     const { currentPassword, newPassword } = parsed.data;
     // HIGH-A2: change-password is rate-limited (5 / 15 min per user)
-    // — an authenticated session must not allow unlimited guessing
+    // - an authenticated session must not allow unlimited guessing
     // of the current password.
     const changeLimit = await checkRateLimitAsync(changePasswordRateLimitKey(session.id), 5, 15 * 60 * 1000);
     if (!changeLimit.allowed) {
@@ -469,7 +469,7 @@ export async function POST(request: NextRequest) {
         { status: 429 },
       );
     }
-    // Generic on purpose — never reveal whether the email has an
+    // Generic on purpose - never reveal whether the email has an
     // account or is already verified (no enumeration oracle). Only an
     // existing, still-unverified account gets a new link.
     const user = await getUserByEmail(normalizeEmail(email));
@@ -491,7 +491,7 @@ export async function POST(request: NextRequest) {
     if (!session) {
       return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
     }
-    // While viewing, the session is the teacher's — revoking the
+    // While viewing, the session is the teacher's - revoking the
     // teacher's other sessions from the viewing session is refused.
     if (session.viewAs) {
       return NextResponse.json(

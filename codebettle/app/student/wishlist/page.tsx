@@ -6,7 +6,7 @@ import { listWishlistForUser } from '@/lib/db/wishlist';
 import StudentWishlistClient from './student-wishlist-client';
 
 /**
- * Student wishlist — server wrapper (Phase 0d, Module 4).
+ * Student wishlist - server wrapper (Phase 0d, Module 4).
  * The wishlist is the signed-in student's own rows from the Wishlist
  * table (no hardcoded ids). The server fetches the initial entries +
  * course details; the client keeps them in sync with

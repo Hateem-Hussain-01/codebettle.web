@@ -4,11 +4,11 @@ import { quizQuestionsSchema } from '@/lib/api-schemas';
 import { saveQuizQuestions } from '@/lib/services/quiz-service';
 
 /**
- * POST /api/instructor/quizzes/[id]/questions — save the teacher's
+ * POST /api/instructor/quizzes/[id]/questions - save the teacher's
  * edited questions for a draft quiz (manual add/edit, or fixes to
  * imported questions). Draft only. Questions whose answer key is
  * missing or wrong come back flagged, so the teacher can see what
- * still needs fixing — the flag never blocks publishing by itself.
+ * still needs fixing - the flag never blocks publishing by itself.
  */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireRoles(['admin', 'instructor']);

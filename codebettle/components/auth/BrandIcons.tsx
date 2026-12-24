@@ -3,12 +3,12 @@
 /**
  * Real brand icons as inline SVGs.
  *
- * NOTE: the installed lucide-react (1.17.0) no longer ships brand icons —
- * `Facebook`, `Instagram` and `Linkedin` are all `undefined` there — so the
+ * NOTE: the installed lucide-react (1.17.0) no longer ships brand icons -
+ * `Facebook`, `Instagram` and `Linkedin` are all `undefined` there - so the
  * social marks are drawn here instead. WhatsApp / Facebook / LinkedIn use
  * the standard Simple Icons paths (CC0); Instagram is the classic
  * rounded-square + lens + dot mark drawn with basic shapes; GitHub is
- * the Octicons mark-github path (MIT, by GitHub — verified against the
+ * the Octicons mark-github path (MIT, by GitHub - verified against the
  * Octicons icon page, shadcn.io/icon/octicon-mark-github-24).
  * All icons inherit `currentColor` via `fill` / `stroke` so they pick up
  * the surrounding text colour.
@@ -73,7 +73,7 @@ export function GithubIcon({ className }: BrandIconProps) {
  * The icon for a footer platform, by key (see lib/social.ts
  * resolvePlatformKey). Email uses the lucide Mail mark; unknown names
  * (including X/Twitter, deliberately not a known platform) get a
- * generic globe — never an X/Twitter brand mark.
+ * generic globe - never an X/Twitter brand mark.
  */
 import { Globe, Mail } from 'lucide-react';
 import type { SocialPlatformKey } from '@/lib/social';

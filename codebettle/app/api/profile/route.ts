@@ -4,8 +4,8 @@ import { getUserById, updateUser } from '@/lib/db/users';
 import { assertNotViewAs, invalidBody, readJson, requireSession } from '@/lib/api-helpers';
 
 /**
- * GET /api/profile — the signed-in user's own profile (safe fields only,
- * never the password hash). PATCH /api/profile — update the signed-in
+ * GET /api/profile - the signed-in user's own profile (safe fields only,
+ * never the password hash). PATCH /api/profile - update the signed-in
  * user's name, bio, phone, expertise tags and social links.
  *
  * Email is identity, not editable here: it is the login credential, so

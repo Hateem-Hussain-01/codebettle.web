@@ -26,7 +26,7 @@ interface EnrolledCourse {
 }
 
 /**
- * Student notes — backed by /api/student/notes (Phase 0d). Notes are
+ * Student notes - backed by /api/student/notes (Phase 0d). Notes are
  * the signed-in student's own, persist across reloads, and a note can
  * optionally be linked to one of their enrolled courses.
  */

@@ -3,7 +3,7 @@ import { assertNotViewAs, invalidBody, readJson, requireRoles, serviceError } fr
 import { quizCreateSchema } from '@/lib/api-schemas';
 import { createQuizForTeacher, listQuizzesForTeacher } from '@/lib/services/quiz-service';
 
-/** GET /api/instructor/quizzes — list my quizzes (admin: all, instructor: own courses). */
+/** GET /api/instructor/quizzes - list my quizzes (admin: all, instructor: own courses). */
 export async function GET() {
   const auth = await requireRoles(['admin', 'instructor']);
   if ('error' in auth) return auth.error;
@@ -12,7 +12,7 @@ export async function GET() {
   return NextResponse.json({ quizzes: result.quizzes });
 }
 
-/** POST /api/instructor/quizzes — create a draft quiz for my own course. */
+/** POST /api/instructor/quizzes - create a draft quiz for my own course. */
 export async function POST(request: NextRequest) {
   const auth = await requireRoles(['admin', 'instructor']);
   if ('error' in auth) return auth.error;

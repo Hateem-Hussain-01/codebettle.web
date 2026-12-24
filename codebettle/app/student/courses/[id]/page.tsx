@@ -33,11 +33,11 @@ export default async function StudentCourseViewPage({ params }: { params: Promis
   const myBatch = enrollment.batchId ? await getBatchById(enrollment.batchId) : null;
   // Paid courses enrol as 'pending' until an admin confirms the payment
   // (Phase 7 self-enrolment). Until then the Zoom link, recordings and
-  // materials stay locked — the student can see the course exists and
+  // materials stay locked - the student can see the course exists and
   // read announcements, but cannot join or watch anything.
   const paymentPending = enrollment.paymentStatus === 'pending';
   // Phase 1b: whether a payment submission is already awaiting review
-  // decides the banner — "Waiting for Approval" instead of the
+  // decides the banner - "Waiting for Approval" instead of the
   // "Complete Payment" button, so no duplicate submission is possible.
   const pendingSubmission = paymentPending
     ? await getPendingSubmissionForEnrollment(enrollment.id)
@@ -60,7 +60,7 @@ export default async function StudentCourseViewPage({ params }: { params: Promis
     if (author) authorNames[authorId] = author.name;
   }
   const totalSessions = course.modules.reduce((a, m) => a + m.lessons.length, 0);
-  // SECURITY (P-5): count only ACCESSIBLE recordings — lessons this
+  // SECURITY (P-5): count only ACCESSIBLE recordings - lessons this
   // student can actually watch (verified payment: all; pending: only
   // the first 2 preview lessons), and never count a seed placeholder
   // URL (e.g. https://www.youtube.com/watch?v=example) as a recording.
@@ -137,10 +137,10 @@ export default async function StudentCourseViewPage({ params }: { params: Promis
       )}
 
       {/* ── (Instructor class review was removed in Phase 7: the field was
-           never populated — no review data exists for it.) ── */}
+           never populated - no review data exists for it.) ── */}
 
       {/* Zoom link, recordings and materials come from the gated
-          GET /api/student/courses/[id]/content endpoint (Phase 0a) —
+          GET /api/student/courses/[id]/content endpoint (Phase 0a) -
           this page only ever renders the public course shape, so no
           recording/materials/Zoom URL reaches the browser for a
           non-enrolled visitor or a pending-payment enrolment. */}
@@ -165,8 +165,8 @@ export default async function StudentCourseViewPage({ params }: { params: Promis
               <p>Level: <span className="text-foreground capitalize">{course.level}</span></p>
               {myBatch && (
                 <p>Your Batch: <span className="text-foreground">Batch {myBatch.batchNumber}
-                  {myBatch.startDate ? ` — starts ${formatDate(myBatch.startDate)}` : ''}
-                  {myBatch.endDate ? ` — ends ${formatDate(myBatch.endDate)}` : ''}</span></p>
+                  {myBatch.startDate ? ` - starts ${formatDate(myBatch.startDate)}` : ''}
+                  {myBatch.endDate ? ` - ends ${formatDate(myBatch.endDate)}` : ''}</span></p>
               )}
               <p>Total Classes: <span className="text-foreground">{totalSessions}</span></p>
               <p>Recordings: {paymentPending ? <span className="text-yellow-400 font-medium">Locked until payment is confirmed</span> : <span className="text-green-400 font-medium">{uploadedCount} available</span>}</p>
@@ -185,7 +185,7 @@ export default async function StudentCourseViewPage({ params }: { params: Promis
               </div>
             </Card>
           )}
-          {/* Phase 3: teacher announcements — title, content, author, date. */}
+          {/* Phase 3: teacher announcements - title, content, author, date. */}
           <TeacherAnnouncementsPanel announcements={announcements} authorNames={authorNames} />
         </FadeIn>
       </StudentCourseContent>

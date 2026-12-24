@@ -8,20 +8,20 @@ import * as THREE from 'three';
 import { isHeroScenePaused, scrollCameraZ, scrollGroupRotationY } from '@/lib/scroll-3d';
 
 /**
- * Home hero 3D scene — fully-3D public site, Step 1 (Eman, 17 Nov
+ * Home hero 3D scene - fully-3D public site, Step 1 (Eman, 17 Nov
  * 2026). React Three Fiber: floating gold shapes + a gold particle
  * field behind the hero content, with a slow mouse-move camera
  * parallax. Replaces the hero's old PR #60 motion (framer-motion
  * parallax layer, floating icons, TiltCard on the code window,
- * floating chips) — the typewriter headline, copy, CTAs and code
+ * floating chips) - the typewriter headline, copy, CTAs and code
  * window are untouched.
  *
  * Professional, not busy: everything drifts slowly (Float speed
- * 0.5–0.8, particles at 0.25), the camera only leans ±0.7 / ±0.45,
+ * 0.5-0.8, particles at 0.25), the camera only leans ±0.7 / ±0.45,
  * no flashing, no fast spins. Dark + gold only (#F5C518 / #FDE68A
  * theme tokens).
  *
- * Step 2 (17 Nov 2026): the camera is scroll-driven — as the hero
+ * Step 2 (17 Nov 2026): the camera is scroll-driven - as the hero
  * scrolls away it dollies gently into the scene (z 10 → 7.5) and
  * the shape group turns slowly (lib/scroll-3d.ts maps the scroll
  * progress). When the hero is fully out of view the render loop
@@ -98,7 +98,7 @@ function usePointerTarget() {
  * and eases back, so the scene has depth without ever feeling busy.
  * Step 2 (17 Nov 2026): the camera also dollies gently INTO the
  * scene as the hero scrolls away (z 10 → 7.5) and the shape group
- * turns slowly — the scroll drives the scene, never the other way
+ * turns slowly - the scroll drives the scene, never the other way
  * round. All targets go through THREE.MathUtils.damp so a fast
  * scroll can never snap the camera. */
 function CameraRig({
@@ -133,7 +133,7 @@ export default function HeroScene({ scrollYProgress }: { scrollYProgress: Motion
   const pointerTarget = usePointerTarget();
   const sceneGroup = useRef<THREE.Group>(null);
   // Step 2: once the hero has scrolled fully out of view the render
-  // loop stops (Canvas frameloop 'never') — no GPU on a scene nobody
+  // loop stops (Canvas frameloop 'never') - no GPU on a scene nobody
   // can see. Scrolling back up resumes it; the subscription lives
   // outside the canvas loop, so it still fires while paused.
   const [paused, setPaused] = useState(false);

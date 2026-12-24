@@ -11,27 +11,27 @@ import type { Notification } from '@/lib/db/types';
  * REAL STATE (verified against the tree, not the brief):
  * - Worker B's LoginNotificationPopup EXISTS and is mounted once in
  *   PortalLayout (all portals). It fetches GET /api/notifications?
- *   pending=true — unread + requiresAcknowledge=true, oldest first —
+ *   pending=true - unread + requiresAcknowledge=true, oldest first -
  *   and shows every pending notification, teacher ones included,
  *   with a CATEGORY heading ("Important Notice" / "Special
  *   Notification" / "Warning"). It accepts no heading override.
  * - The Notification model (Worker A) has NO teacher marker field:
  *   no senderRole, no senderName, no 'teacher_message' type. The only
  *   teacher signal is `linkUrl` pointing at a course
- *   (contains '/student/courses/') — admin compose validates linkUrl
+ *   (contains '/student/courses/') - admin compose validates linkUrl
  *   as an absolute http(s) URL, so a course link looks like
  *   https://<host>/student/courses/<id>.
  * - Therefore this popup shows ONLY the teacher messages Worker B's
  *   popup does NOT show: unread, course-linked, requiresAcknowledge
  *   === false. The two popups render DISJOINT sets, so they can never
- *   double-fire — no DOM marker, no second fetch of the same rows.
+ *   double-fire - no DOM marker, no second fetch of the same rows.
  *   It fetches the plain list (GET /api/notifications?limit=50) and
  *   filters client-side; it never fetches ?pending=true.
  *
  * KNOWN GAP (for the coordinator): a teacher message composed WITH
  * requiresAcknowledge=true surfaces in Worker B's shared popup with
  * the category heading ("Important Notice"), NOT "Message from Your
- * Teacher" — Worker B's component takes no heading override, and
+ * Teacher" - Worker B's component takes no heading override, and
  * this file must not edit it. If the teacher heading is wanted for
  * ack-required messages too, Worker B needs to add a heading
  * override for course-linked notifications (or teachers compose
@@ -40,10 +40,10 @@ import type { Notification } from '@/lib/db/types';
  * - Dismissal: non-acknowledge messages get Close / "Got it", which
  *   marks the row read via POST /api/notifications/[id]/read so it
  *   never pops again. If a message IS passed in with
- *   requiresAcknowledge=true (only via the `messages` prop seam —
+ *   requiresAcknowledge=true (only via the `messages` prop seam -
  *   the fetch path never yields one), the Close button is hidden and
  *   "Acknowledge" posts to /api/notifications/[id]/acknowledge.
- * - A failed fetch renders NOTHING — the user is never trapped.
+ * - A failed fetch renders NOTHING - the user is never trapped.
  */
 export type TeacherMessage = Notification & {
   /** May be added by API serialisation; not on the stored row. */
@@ -54,8 +54,8 @@ export type TeacherMessage = Notification & {
  * True when a notification is a targeted message from a teacher:
  * an explicit 'teacher_message' type (reserved, not used today) or a
  * course deep-link. A bare category ('important'/'general') is NOT
- * enough — any admin broadcast can be important.
- * Pure — unit-tested in tests/phase3-worker-c-requests.test.ts.
+ * enough - any admin broadcast can be important.
+ * Pure - unit-tested in tests/phase3-worker-c-requests.test.ts.
  */
 export function isTeacherMessage(n: TeacherMessage): boolean {
   if (n.type === 'teacher_message') return true;
@@ -72,7 +72,7 @@ interface PendingTeacherMessages {
 
 /**
  * Fetch the signed-in user's unread, NON-acknowledge teacher
- * messages — the set Worker B's pending popup never shows.
+ * messages - the set Worker B's pending popup never shows.
  * Never throws; a failure just yields `failed: true` (render nothing).
  */
 export function usePendingTeacherMessages(): PendingTeacherMessages {
@@ -116,7 +116,7 @@ interface TeacherMessagePopupProps {
    * standalone host.
    */
   messages?: TeacherMessage[];
-  /** Heading override — defaults to "Message from Your Teacher". */
+  /** Heading override - defaults to "Message from Your Teacher". */
   heading?: string;
 }
 
@@ -182,7 +182,7 @@ export default function TeacherMessagePopup({ messages: propMessages, heading = 
         aria-label={heading}
         data-teacher-message-popup
       >
-        {/* Theme audit: dark scrim behind the popup — stays dark in both themes. */}
+        {/* Theme audit: dark scrim behind the popup - stays dark in both themes. */}
         <div
           className="absolute inset-0 bg-black/70 backdrop-blur-sm"
           onClick={() => {

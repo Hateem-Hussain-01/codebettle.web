@@ -35,7 +35,7 @@ interface EnrolledStudent {
 interface InstructorCourseManageClientProps {
   course: Course;
   enrolledStudents: EnrolledStudent[];
-  /** Batches of this course, by id — so each student row can show their batch. */
+  /** Batches of this course, by id - so each student row can show their batch. */
   batches: Batch[];
 }
 
@@ -57,7 +57,7 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
     ...m,
     lessons: m.lessons.map(l => ({ ...l })),
   })));
-  // Last server-confirmed curriculum — the save diffs local state against this.
+  // Last server-confirmed curriculum - the save diffs local state against this.
   const savedModulesRef = useRef<Module[]>(course.modules.map(m => ({
     ...m,
     lessons: m.lessons.map(l => ({ ...l })),
@@ -79,7 +79,7 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
   // urlKey, never the raw course id. The page only renders this client
   // after resolving the course by its urlKey, so course.urlKey is set
   // here; the '' fallback fails closed (every call 404s) if it somehow
-  // is not — a raw id is never sent.
+  // is not - a raw id is never sent.
   const apiBase = `/api/instructor/courses/${course.urlKey ?? ''}`;
 
   async function api(path: string, method: string, body?: Record<string, unknown>): Promise<{ ok: boolean; data: any }> {
@@ -141,7 +141,7 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
 
   // Per-lesson resources (name + link, e.g. a PDF/PPT on Google Drive).
   // Staged in the builder like the other lesson fields; saved with the
-  // curriculum — see handleSaveCurriculum / createLesson.
+  // curriculum - see handleSaveCurriculum / createLesson.
   const updateMaterial = (mid: string, sid: string, index: number, field: 'name' | 'url', val: string) =>
     setModules(ms => ms.map(m => m.id === mid ? { ...m, lessons: m.lessons.map(l => l.id === sid ? { ...l, materials: updateMaterialRow(l.materials, index, field, val) } : l) } : m));
   const addMaterial = (mid: string, sid: string) =>
@@ -159,7 +159,7 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
    */
   const handleSaveCurriculum = async () => {
     if (modules.length === 0) { toast.error('Add at least one module'); return; }
-    // Incomplete resource rows block the save — a row needs both a name
+    // Incomplete resource rows block the save - a row needs both a name
     // and an http(s) link. Fully-empty rows are ignored (dropped on save).
     for (const mod of modules) {
       for (const lesson of mod.lessons) {
@@ -220,7 +220,7 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
           if (lesson.driveRecordingUrl !== savedLesson.driveRecordingUrl) patch.recordingUrl = lesson.driveRecordingUrl || null;
           if (lesson.duration !== savedLesson.duration) patch.duration = lesson.duration || null;
           if (lesson.date !== savedLesson.date) patch.date = lesson.date || null;
-          // Materials are links only — send them only when the list changed.
+          // Materials are links only - send them only when the list changed.
           Object.assign(patch, materialsPatchFragment(lesson.materials, savedLesson.materials));
           if (Object.keys(patch).length > 0) {
             const { ok, data } = await api(`${apiBase}/modules/${mod.id}/lessons/${lesson.id}`, 'PATCH', patch);
@@ -303,7 +303,7 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
   const scheduleLabel = () => {
     if (!course.schedule) return null;
     const s = course.schedule;
-    const days = s.scheduleType === 'custom' ? (s.customDays || []) : { weekdays: ['Mon–Fri'], weekends: ['Sat–Sun'], 'whole-week': ['All 7 days'] }[s.scheduleType] || [];
+    const days = s.scheduleType === 'custom' ? (s.customDays || []) : { weekdays: ['Mon-Fri'], weekends: ['Sat-Sun'], 'whole-week': ['All 7 days'] }[s.scheduleType] || [];
     return `${days.join(', ')} at ${s.classTime}${s.classDuration ? ` · ${s.classDuration}` : ''}`;
   };
 
@@ -424,7 +424,7 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
           <div className="flex items-center justify-between">
             <div>
               <p className="text-muted text-sm">Design the course curriculum. Once saved, the admin will be able to publish the course.</p>
-              {curriculumSaved && <p className="text-green-400 text-xs mt-1 flex items-center gap-1"><CheckCircle className="w-3 h-3" />Curriculum saved — admin can now publish</p>}
+              {curriculumSaved && <p className="text-green-400 text-xs mt-1 flex items-center gap-1"><CheckCircle className="w-3 h-3" />Curriculum saved - admin can now publish</p>}
             </div>
             <div className="flex gap-2">
               <Button size="sm" variant="secondary" onClick={addModule}><Plus className="w-3.5 h-3.5" />Add Module</Button>
@@ -465,9 +465,9 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
                             <Input value={ses.duration} onChange={e => updateSession(mod.id, ses.id, 'duration', e.target.value)} placeholder="e.g. 1h 30min" />
                           </div>
                           <Input value={ses.description} onChange={e => updateSession(mod.id, ses.id, 'description', e.target.value)} placeholder="Topics covered in this class" />
-                          {/* Resources — PDFs / slides shared as links per class */}
+                          {/* Resources - PDFs / slides shared as links per class */}
                           <div className="pt-1">
-                            <p className="text-muted text-xs font-medium mb-2">Resources <span className="font-normal">(PDFs, slides — shared as links)</span></p>
+                            <p className="text-muted text-xs font-medium mb-2">Resources <span className="font-normal">(PDFs, slides - shared as links)</span></p>
                             {(ses.materials ?? []).map((mat, mi) => (
                               <div key={mi} className="flex items-center gap-2 mb-2">
                                 <Input value={mat.name} onChange={e => updateMaterial(mod.id, ses.id, mi, 'name', e.target.value)} placeholder="Resource name, e.g. Week 1 Slides" className="flex-1 text-xs" />
@@ -505,21 +505,21 @@ export default function InstructorCourseManageClient({ course, enrolledStudents,
                     <Clock className="w-4 h-4 text-primary-text" />
                     <div>
                       <p className="text-muted text-xs">Class Time</p>
-                      <p className="text-foreground font-medium">{course.schedule.classTime || '—'}</p>
+                      <p className="text-foreground font-medium">{course.schedule.classTime || '-'}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 bg-dark-border/30 rounded-lg px-4 py-3">
                     <BookOpen className="w-4 h-4 text-primary-text" />
                     <div>
                       <p className="text-muted text-xs">Duration per Class</p>
-                      <p className="text-foreground font-medium">{course.schedule.classDuration || '—'}</p>
+                      <p className="text-foreground font-medium">{course.schedule.classDuration || '-'}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 bg-dark-border/30 rounded-lg px-4 py-3">
                     <Calendar className="w-4 h-4 text-primary-text" />
                     <div>
                       <p className="text-muted text-xs">Start Date</p>
-                      <p className="text-foreground font-medium">{course.schedule.startDate ? formatDateShort(course.schedule.startDate) : '—'}</p>
+                      <p className="text-foreground font-medium">{course.schedule.startDate ? formatDateShort(course.schedule.startDate) : '-'}</p>
                     </div>
                   </div>
                 </div>

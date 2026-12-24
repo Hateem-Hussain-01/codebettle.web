@@ -60,12 +60,12 @@ function stripTemplateHtml(html: string): string {
  * Admin notification compose form (Phase 3, Worker B).
  *
  * Sends via POST /api/admin/notifications (Worker A). The server
- * enforces the admin gate and validates the target — this form only
+ * enforces the admin gate and validates the target - this form only
  * mirrors those checks for a better error message.
  *
  * Specific-user search reuses the existing admin user-search endpoint
  * (GET /api/admin/users?search=&role=all). The picker searches ALL
- * roles — students, instructors and admins — so a specific user of
+ * roles - students, instructors and admins - so a specific user of
  * any role can be targeted. A 403 there means the admin lacks the
  * students area, and the picker explains that instead of failing
  * silently.
@@ -107,7 +107,7 @@ export default function AdminNotificationComposeForm({ courses }: ComposeFormPro
   const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Email-builder templates for the picker. A 403 (admin lacks the
-  // email-templates area) or a missing table just hides the picker —
+  // email-templates area) or a missing table just hides the picker -
   // the compose form still works with typed text.
   useEffect(() => {
     let cancelled = false;
@@ -244,7 +244,7 @@ export default function AdminNotificationComposeForm({ courses }: ComposeFormPro
       toast.success(`Notification sent to ${created} user${created !== 1 ? 's' : ''}`);
       resetForm();
     } catch {
-      toast.error('Could not send the notification — please try again');
+      toast.error('Could not send the notification - please try again');
     } finally {
       setSending(false);
     }
@@ -273,7 +273,7 @@ export default function AdminNotificationComposeForm({ courses }: ComposeFormPro
               value={form.templateId}
               onChange={(e) => pickTemplate(e.target.value)}
               options={[
-                { value: '', label: 'No template — write your own text' },
+                { value: '', label: 'No template - write your own text' },
                 ...templates.map((t) => ({ value: t.id, label: t.name })),
               ]}
             />
@@ -366,7 +366,7 @@ export default function AdminNotificationComposeForm({ courses }: ComposeFormPro
                 )}
                 {userSearchState === 'done' && userResults.length === 0 && userQuery.trim().length >= 2 && (
                   <p className="text-muted text-xs">
-                    No matching user found. The search covers all users — students, instructors and admins.
+                    No matching user found. The search covers all users - students, instructors and admins.
                   </p>
                 )}
                 {userResults.length > 0 && (

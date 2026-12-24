@@ -14,7 +14,7 @@ export default async function InstructorStudentsPage() {
   const session = await getSession();
   const myCourses = await getCoursesByInstructor(session!.id);
   const courseIds = myCourses.map(c => c.id);
-  // Enrolments for all my courses in ONE query (Phase 7 perf — was one
+  // Enrolments for all my courses in ONE query (Phase 7 perf - was one
   // query per course).
   const myEnrollments = await getEnrollmentsByCourseIds(courseIds);
 

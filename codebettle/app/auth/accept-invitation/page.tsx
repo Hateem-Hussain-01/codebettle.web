@@ -20,7 +20,7 @@ import toast from 'react-hot-toast';
  * On accept (POST /api/auth/accept-invitation) the invitee's own
  * password is set, the stored grants are applied, and the token is
  * consumed. Success shows a message, then redirects to /auth/login
- * to sign in — no session is created here.
+ * to sign in - no session is created here.
  */
 function AcceptInvitationForm() {
   const searchParams = useSearchParams();
@@ -34,7 +34,7 @@ function AcceptInvitationForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [accepted, setAccepted] = useState(false);
-  // Secret admin sign-in URL (PR #33), returned by the accept API —
+  // Secret admin sign-in URL (PR #33), returned by the accept API -
   // the invitee signs in there, not at the public /auth/login.
   const [portalUrl, setPortalUrl] = useState('');
 
@@ -133,7 +133,7 @@ function AcceptInvitationForm() {
             disabled
           />
           <p className="text-muted text-xs -mt-2">
-            Invited as {preview.firstName} {preview.lastName}. Your password is yours alone — nobody at CodeBettle sets it for you.
+            Invited as {preview.firstName} {preview.lastName}. Your password is yours alone - nobody at CodeBettle sets it for you.
           </p>
           <div className="relative">
             <Input
@@ -176,7 +176,7 @@ function AcceptInvitationForm() {
             <div className="mt-4 rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-left">
               <p className="text-sm font-semibold text-foreground">Your admin sign-in link</p>
               <p className="text-xs text-muted mt-1">
-                This is a private link — it is not on the public website and cannot be found by searching. Save it now.
+                This is a private link - it is not on the public website and cannot be found by searching. Save it now.
               </p>
               <p className="text-xs text-primary-text mt-2 break-all">{portalUrl}</p>
               <Button
@@ -184,7 +184,7 @@ function AcceptInvitationForm() {
                 size="sm"
                 className="mt-3"
                 onClick={() => {
-                  const text = `CodeBettle admin sign-in link\n${portalUrl}\n\nSave this link — you cannot find it by searching.\n`;
+                  const text = `CodeBettle admin sign-in link\n${portalUrl}\n\nSave this link - you cannot find it by searching.\n`;
                   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
                   const url = URL.createObjectURL(blob);
                   const a = document.createElement('a');

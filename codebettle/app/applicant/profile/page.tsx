@@ -9,10 +9,10 @@ import { Camera, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 /**
- * Applicant profile: first/last name, email (read-only — it is the
+ * Applicant profile: first/last name, email (read-only - it is the
  * login identity), contact number, profile picture and basic info.
  * Backed by the same /api/profile endpoints the instructor profile
- * uses — one profile, one source of truth, shared across portals.
+ * uses - one profile, one source of truth, shared across portals.
  * The account name is stored as a single `name`; first/last are
  * split on the first space for editing and joined on save.
  */
@@ -82,7 +82,7 @@ export default function ApplicantProfilePage() {
       }
       toast.success('Profile updated!');
     } catch {
-      toast.error('Could not save your profile — please try again');
+      toast.error('Could not save your profile - please try again');
     } finally {
       setSaving(false);
     }
@@ -105,7 +105,7 @@ export default function ApplicantProfilePage() {
       setAvatar(data.user.avatar ?? avatar);
       toast.success('Profile photo updated!');
     } catch {
-      toast.error('Could not upload your photo — please try again');
+      toast.error('Could not upload your photo - please try again');
     } finally {
       setUploading(false);
     }
@@ -123,7 +123,7 @@ export default function ApplicantProfilePage() {
     <div className="space-y-6 max-w-2xl">
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">My Profile</h1>
-        <p className="text-muted text-sm mt-1">Your applicant profile — the same details travel with you when you are onboarded as a teacher.</p>
+        <p className="text-muted text-sm mt-1">Your applicant profile - the same details travel with you when you are onboarded as a teacher.</p>
       </FadeIn>
 
       <Card>

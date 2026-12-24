@@ -13,7 +13,7 @@ export default async function InstructorReviewsPage() {
   const session = await getSession();
   const myCourses = await getCoursesByInstructor(session!.id);
 
-  // Reviews for all my courses in ONE query (Phase 7 perf — was one
+  // Reviews for all my courses in ONE query (Phase 7 perf - was one
   // query per course).
   const allCourseReviews = await getReviewsByCourseIds(myCourses.map((c) => c.id));
   const reviewsByCourse = myCourses.map((course) => ({

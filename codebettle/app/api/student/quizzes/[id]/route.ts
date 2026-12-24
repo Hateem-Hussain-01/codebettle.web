@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireRoles, serviceError } from '@/lib/api-helpers';
 import { listMyAttempts } from '@/lib/services/quiz-service';
 
-/** GET /api/student/quizzes/[id] — my attempts for this quiz. */
+/** GET /api/student/quizzes/[id] - my attempts for this quiz. */
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireRoles(['student']);
   if ('error' in auth) return auth.error;

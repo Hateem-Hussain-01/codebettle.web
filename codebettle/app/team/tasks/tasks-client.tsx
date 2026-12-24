@@ -21,7 +21,7 @@ const NEXT_ACTION: Partial<Record<TeamTaskStatus, { next: TeamTaskStatus; label:
 
 /**
  * Team tasks list (client). The move button shows only for the
- * assignee, only one step forward — the server re-checks both, so a
+ * assignee, only one step forward - the server re-checks both, so a
  * forged request still gets a 403.
  */
 export default function TeamTasksClient({ tasks, myEmail }: { tasks: TeamTask[]; myEmail: string }) {
@@ -49,7 +49,7 @@ export default function TeamTasksClient({ tasks, myEmail }: { tasks: TeamTask[];
   }
 
   if (tasks.length === 0) {
-    return <p className="text-sm text-muted">No tasks yet — the admin will assign tasks here.</p>;
+    return <p className="text-sm text-muted">No tasks yet - the admin will assign tasks here.</p>;
   }
 
   return (

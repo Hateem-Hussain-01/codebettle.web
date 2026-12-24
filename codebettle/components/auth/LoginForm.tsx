@@ -10,16 +10,16 @@ import { getSafeRedirect } from '@/lib/security';
 import toast from 'react-hot-toast';
 
 /**
- * Sign In form — the left half of the sliding auth card.
+ * Sign In form - the left half of the sliding auth card.
  *
  * Smart login (Eman, 5 Dec 2026): ONE sign-in page, no Student |
  * Instructor tabs, no portal dropdown. The form posts to /api/auth
- * with action 'login' and NO requestedRole — the server lands the
+ * with action 'login' and NO requestedRole - the server lands the
  * user on their own portal by the account's capabilities (admin >
  * teacher > team > student; an ambassador reaches the Ambassador
  * Dashboard from the in-portal switcher). There is no wrong tab to
  * pick, so there is no role-mismatch case on this page at all.
- * Ambassadors sign in here too — the separate ambassador sign-in
+ * Ambassadors sign in here too - the separate ambassador sign-in
  * link is gone; the ambassador login page still exists as an entry
  * point and redirects to the ambassador dashboard after sign-in via
  * ?redirect=. The Become an Instructor link is kept (shown to
@@ -27,7 +27,7 @@ import toast from 'react-hot-toast';
  *
  * `adminOnly` (secret admin sign-in page only): the form sends
  * requestedRole 'admin' and the server only lets accounts with admin
- * capability through. A static "Admin" label marks the page — it is
+ * capability through. A static "Admin" label marks the page - it is
  * not a tab and cannot be switched. The admin portal is never
  * offered on the public page.
  */

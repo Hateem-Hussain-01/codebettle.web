@@ -6,11 +6,11 @@ import { getCourseById, getCoursesByIds } from '@/lib/db/courses';
 import { getEnrollmentByStudentAndCourse, getEnrollmentsByStudent } from '@/lib/db/enrollments';
 
 /**
- * GET /api/student/notes — your own notes, newest first (Phase 0d,
+ * GET /api/student/notes - your own notes, newest first (Phase 0d,
  * Module 4). Each note carries the linked course's title (when linked)
  * so the UI can show it without a second lookup. `courses` is the
  * student's enrolled courses, for the create/edit course picker.
- * POST /api/student/notes — create a note. Body: { title, content,
+ * POST /api/student/notes - create a note. Body: { title, content,
  * courseId? }. The userId always comes from the session, never the body.
  */
 const noteSchema = z.object({

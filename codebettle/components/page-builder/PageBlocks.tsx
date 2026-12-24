@@ -2,12 +2,12 @@
  * Shared block renderer for Page Builder pages.
  *
  * Plain React components (no 'use client', no hooks, no browser APIs),
- * so the SAME rendering is used by the public page (server component —
+ * so the SAME rendering is used by the public page (server component -
  * no extra client JS) and by the admin preview pane (imported into the
  * editor client component). Changing a block's look here changes it in
  * both places at once.
  *
- * All styling uses theme tokens only (dark + gold) — no hardcoded
+ * All styling uses theme tokens only (dark + gold) - no hardcoded
  * colours, so the light-theme audit stays green.
  */
 import Link from 'next/link';
@@ -36,7 +36,7 @@ const RICH_TEXT_CLASS =
 const GOLD_BUTTON_CLASS =
   'inline-flex items-center justify-center gap-2 bg-primary text-ink font-bold px-6 py-3 rounded-lg hover:bg-primary-dark transition-colors';
 
-/** Stats grid columns by item count (2–4 across on desktop). */
+/** Stats grid columns by item count (2-4 across on desktop). */
 function statsGridClass(count: number): string {
   if (count <= 1) return 'grid grid-cols-1 gap-6';
   if (count === 2) return 'grid grid-cols-1 sm:grid-cols-2 gap-6';
@@ -134,7 +134,7 @@ function CtaBlockView({ content }: { content: CtaBlockContent }) {
 }
 
 export function PageBlockView({ block }: { block: PageBlock }) {
-  // Empty blocks render nothing at all — not even the section shell —
+  // Empty blocks render nothing at all - not even the section shell -
   // so a saved-but-unfilled block never leaves a gap on the live page.
   if (isBlockEmpty(block)) return null;
   return (

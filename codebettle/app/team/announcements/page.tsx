@@ -5,7 +5,7 @@ import Card from '@/components/ui/Card';
 import FadeIn from '@/components/ui/FadeIn';
 
 /**
- * Team Announcements — newest first (Eman, 16 Nov 2026). Read-only
+ * Team Announcements - newest first (Eman, 16 Nov 2026). Read-only
  * for members; only admins post (admin Team section).
  */
 export default async function TeamAnnouncementsPage() {

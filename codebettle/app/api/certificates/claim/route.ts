@@ -11,11 +11,11 @@ import { getCertificateById, getCertificatesByStudent } from '@/lib/db/certifica
 import { getSafeUserByEmail } from '@/lib/db/users';
 
 /**
- * POST /api/certificates/claim — public certificate claim (temporary, Eman, 28 Nov 2026).
+ * POST /api/certificates/claim - public certificate claim (temporary, Eman, 28 Nov 2026).
  *
  * ONE shared link for every Batch 08 student (/certificates/claim):
  * they type the same first name, last name and email they used in the
- * request form. The name + email must match an APPROVED request — a
+ * request form. The name + email must match an APPROVED request - a
  * wrong name or email gets the same generic not_found as no request at
  * all (the lookup never confirms which part was wrong, and never
  * confirms an email is registered). The certificate itself is issued
@@ -25,7 +25,7 @@ import { getSafeUserByEmail } from '@/lib/db/users';
  * wait for approval.
  *
  * Fallback: students whose certificate was already issued the old way
- * (admin Issue form, no request) can claim it here too — the lookup
+ * (admin Issue form, no request) can claim it here too - the lookup
  * falls back to their certificates by email, matched on the account
  * name. The claim never issues a certificate itself; only the admin
  * approval does.

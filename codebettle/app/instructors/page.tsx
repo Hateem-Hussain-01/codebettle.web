@@ -97,7 +97,7 @@ export default async function InstructorsPage() {
             <Users className="w-8 h-8 text-primary-text mx-auto mb-3" />
             <h2 className="text-2xl font-black text-foreground">Want to teach with us?</h2>
             <p className="text-muted text-sm mt-2 mb-5">
-              {published.length} published courses and growing — join the instructor team.
+              {published.length} published courses and growing - join the instructor team.
             </p>
             <Link
               href="/become-instructor"

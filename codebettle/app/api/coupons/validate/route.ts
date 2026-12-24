@@ -3,9 +3,9 @@ import { z } from 'zod';
 import { validateCoupon } from '@/lib/db/coupons';
 
 /**
- * POST /api/coupons/validate — check a coupon code (public).
+ * POST /api/coupons/validate - check a coupon code (public).
  * Body: { code: string }. Returns { valid: true, coupon } or
- * { valid: false }. The coupon list must never ship to the browser —
+ * { valid: false }. The coupon list must never ship to the browser -
  * the old client-side validateCoupon imported the whole array.
  */
 const schema = z.object({ code: z.string().min(1) });

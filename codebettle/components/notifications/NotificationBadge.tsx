@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 /**
  * Unread-count badge for the portal bell (Phase 3, Worker B).
  *
- * Badge only — the bell link itself stays in PortalLayout (the
+ * Badge only - the bell link itself stays in PortalLayout (the
  * portal-switch tests assert the `/${portalSlug}/notifications` link
  * lives there, and that PortalLayout keeps only its logout fetch, so
  * this read lives here, not in the layout). Fetches
@@ -27,7 +27,7 @@ export default function NotificationBadge() {
         const data = await res.json().catch(() => null);
         if (!cancelled && typeof data?.unreadCount === 'number') setUnreadCount(data.unreadCount);
       } catch {
-        // Notifications unavailable — badge stays hidden, layout unaffected.
+        // Notifications unavailable - badge stays hidden, layout unaffected.
       }
     })();
     return () => {

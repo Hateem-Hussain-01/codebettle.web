@@ -6,11 +6,11 @@ import { getEnrollmentById } from '@/lib/db/enrollments';
 import { setCertificateEligibility } from '@/lib/services/enrollment-service';
 
 /**
- * PATCH /api/instructor/enrollments/[id] — set certificate eligibility
- * for one enrolment (instructor only, own courses only — enforced in the
+ * PATCH /api/instructor/enrollments/[id] - set certificate eligibility
+ * for one enrolment (instructor only, own courses only - enforced in the
  * service). Admins use PATCH /api/admin/enrollments/[id] instead.
  *
- * INST-03: the ownership check runs BEFORE body validation — the
+ * INST-03: the ownership check runs BEFORE body validation - the
  * enrolment + its course are loaded first, so a caller who does not own
  * the course gets 403 even with an invalid body (the service re-checks
  * after validation).

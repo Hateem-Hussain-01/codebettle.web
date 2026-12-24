@@ -8,7 +8,7 @@ import { getEnrollmentsByStudent } from '@/lib/db/enrollments';
  * payment is verified (Phase 1d).
  *
  * PRODUCT DECISION (Eman can adjust): pre-verification access is the
- * FIRST 2 lessons in curriculum order — not a per-course setting.
+ * FIRST 2 lessons in curriculum order - not a per-course setting.
  * A later change could make this a per-course intro-lesson count
  * (e.g. `Course.introLessonCount`); until then the number lives here
  * in one place so the endpoint and the student page agree.
@@ -18,7 +18,7 @@ const PRE_VERIFICATION_LESSON_LIMIT = 2;
 
 /**
  * Known seed placeholder recording URLs (P-5). These are not real
- * recordings — a lesson whose stored URL is one of these has no
+ * recordings - a lesson whose stored URL is one of these has no
  * recording yet, so it must be served blank, never as if it were a
  * real link. Narrow by design: only these exact placeholder values
  * are blanked; every other URL passes through untouched.
@@ -30,30 +30,30 @@ function isPlaceholderRecordingUrl(url: string): boolean {
 }
 
 /**
- * GET /api/student/courses/[id]/content — the gated course content for
+ * GET /api/student/courses/[id]/content - the gated course content for
  * one enrolled student (Phase 0a recording-leak fix, extended in
  * Phase 1d for pre-verification access).
  *
  * The public course payload (GET /api/courses, GET /api/courses/[slug],
  * /courses pages) carries NO Zoom link, recording URL or materials URL
- * — those are bearer links, so they must never leak to anonymous
+ * - those are bearer links, so they must never leak to anonymous
  * visitors. An enrolled student fetches them here instead. Checks, in
  * order:
  *   1. signed in as a student (401 / 403),
  *   2. the course exists (404),
- *   3. the student is enrolled in it (404 — same as the student course
+ *   3. the student is enrolled in it (404 - same as the student course
  *      page, which notFound()s for non-enrolled students).
  * Then, by paymentStatus:
- *   - 'paid' / 'free' — everything: Zoom link, every lesson's
+ *   - 'paid' / 'free' - everything: Zoom link, every lesson's
  *     recording URL and materials.
- *   - 'pending' — ONLY the first PRE_VERIFICATION_LESSON_LIMIT
+ *   - 'pending' - ONLY the first PRE_VERIFICATION_LESSON_LIMIT
  *     lessons (in curriculum order) with their recording/materials
  *     URLs; the rest are returned locked (`locked: true`, no URLs)
  *     and the Zoom link is withheld (empty string). The student page
  *     renders the locked lessons with a lock icon.
  * Response: { courseId, paymentStatus, zoomLink, lessons:
  * [{ lessonId, recordingUrl, materials: [{ name, url }], locked }] }
- * — one entry per lesson, so the client can map content onto the
+ * - one entry per lesson, so the client can map content onto the
  * public curriculum by lesson id.
  */
 export async function GET(

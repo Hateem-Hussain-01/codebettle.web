@@ -39,7 +39,7 @@ interface EditableQuestion {
   correctText?: string;
   acceptedAnswers?: string[];
   explanation?: string;
-  /** Parser flag, shown as a warning — the teacher cannot set it, and it never blocks publishing. */
+  /** Parser flag, shown as a warning - the teacher cannot set it, and it never blocks publishing. */
   needsReview?: boolean;
   reviewNote?: string;
   options: { text: string; isCorrect?: boolean }[];
@@ -130,7 +130,7 @@ export default function QuizDetailClient({ quiz: initial }: { quiz: Quiz }) {
       await navigator.clipboard.writeText(text);
       toast.success(`${label} copied`);
     } catch {
-      toast.error('Could not copy — select the text and copy it manually');
+      toast.error('Could not copy - select the text and copy it manually');
     }
   };
 
@@ -156,7 +156,7 @@ export default function QuizDetailClient({ quiz: initial }: { quiz: Quiz }) {
       setImportText('');
       if (data.parsed.warnings > 0) {
         toast.success(
-          `Imported ${data.parsed.questions} questions with ${data.parsed.warnings} warnings — check the flagged questions below.`,
+          `Imported ${data.parsed.questions} questions with ${data.parsed.warnings} warnings - check the flagged questions below.`,
         );
       } else {
         toast.success(`Imported ${data.parsed.questions} questions. Publish when ready.`);
@@ -248,7 +248,7 @@ export default function QuizDetailClient({ quiz: initial }: { quiz: Quiz }) {
           <h1 className="text-2xl font-black text-foreground">{quiz.title}</h1>
           <p className="text-muted text-sm mt-1">
             {questions.length} question{questions.length !== 1 ? 's' : ''}
-            {flaggedCount > 0 && ` · ${flaggedCount} flagged — check the notes on those questions`}
+            {flaggedCount > 0 && ` · ${flaggedCount} flagged - check the notes on those questions`}
           </p>
         </div>
         <div className="flex gap-2">
@@ -298,8 +298,8 @@ export default function QuizDetailClient({ quiz: initial }: { quiz: Quiz }) {
             value={meta.scoringPolicy}
             onChange={(e) => setMeta({ ...meta, scoringPolicy: e.target.value as 'exact' | 'partial' })}
             options={[
-              { value: 'exact', label: 'Exact — all-or-nothing per question' },
-              { value: 'partial', label: 'Partial — proportional credit for multi-select' },
+              { value: 'exact', label: 'Exact - all-or-nothing per question' },
+              { value: 'partial', label: 'Partial - proportional credit for multi-select' },
             ]}
           />
           <div className="flex items-center gap-6 pt-6">
@@ -341,7 +341,7 @@ export default function QuizDetailClient({ quiz: initial }: { quiz: Quiz }) {
           <h2 className="text-foreground font-bold mb-2">Import from text</h2>
           <p className="text-muted text-sm mb-4">
             Copy the prompt below, fill in the [BRACKETS], and give it to any AI tool (ChatGPT, Claude, Gemini…).
-            Paste the text it gives you into the box below and import it — the quiz is created from that text.
+            Paste the text it gives you into the box below and import it - the quiz is created from that text.
             Anything unclear is flagged below instead of guessed.
           </p>
 
@@ -593,7 +593,7 @@ export default function QuizDetailClient({ quiz: initial }: { quiz: Quiz }) {
       )}
       {isDraft && flaggedCount > 0 && (
         <p className="text-amber-400 text-sm">
-          {flaggedCount} question{flaggedCount !== 1 ? 's' : ''} flagged above — fix the notes before publishing so
+          {flaggedCount} question{flaggedCount !== 1 ? 's' : ''} flagged above - fix the notes before publishing so
           every question can be graded.
         </p>
       )}

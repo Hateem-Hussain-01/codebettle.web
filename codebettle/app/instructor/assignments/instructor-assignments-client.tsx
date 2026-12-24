@@ -14,11 +14,11 @@ import type { Course } from '@/lib/db/types';
 import { AlertTriangle, ClipboardList, Pencil, Plus, Trash2 } from 'lucide-react';
 
 /**
- * Instructor > Assignments — create, edit and delete assignments for
+ * Instructor > Assignments - create, edit and delete assignments for
  * the teacher's own courses (optionally one batch), and open each
  * assignment to grade its Colab link submissions.
  *
- * Submissions are Google Colab LINKS only — students never upload a
+ * Submissions are Google Colab LINKS only - students never upload a
  * file, so this feature uses (nearly) no storage.
  */
 
@@ -173,7 +173,7 @@ export default function InstructorAssignmentsClient() {
         <div>
           <h1 className="text-2xl font-black text-foreground">Assignments</h1>
           <p className="text-muted text-sm mt-1">
-            Set assignments for your courses. Students submit a Google Colab link — no files, no uploads.
+            Set assignments for your courses. Students submit a Google Colab link - no files, no uploads.
           </p>
         </div>
         <Button
@@ -194,7 +194,7 @@ export default function InstructorAssignmentsClient() {
         <Card className="p-4 flex items-start gap-3 border-yellow-500/40">
           <AlertTriangle className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
           <p className="text-sm text-foreground/80">
-            Assignments are not set up yet — run <code className="font-mono">codebettle-assignments-migration.sql</code> in
+            Assignments are not set up yet - run <code className="font-mono">codebettle-assignments-migration.sql</code> in
             the Supabase SQL Editor first.
           </p>
         </Card>
@@ -225,7 +225,7 @@ export default function InstructorAssignmentsClient() {
               ]}
             />
             <Select
-              label="Batch (optional — whole course when empty)"
+              label="Batch (optional - whole course when empty)"
               value={form.batchId}
               onChange={(e) => setForm({ ...form, batchId: e.target.value })}
               options={[
@@ -273,7 +273,7 @@ export default function InstructorAssignmentsClient() {
         <Card className="py-16 text-center">
           <ClipboardList className="w-12 h-12 text-muted mx-auto mb-4" />
           <p className="text-foreground font-semibold mb-2">No assignments yet</p>
-          <p className="text-muted text-sm">Create your first assignment above — students submit a Colab link.</p>
+          <p className="text-muted text-sm">Create your first assignment above - students submit a Colab link.</p>
         </Card>
       ) : (
         <div className="space-y-4">

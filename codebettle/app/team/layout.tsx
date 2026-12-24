@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { LayoutDashboard, ClipboardList, Megaphone, CalendarCheck, FolderOpen, Bell, Coins } from 'lucide-react';
 
 /**
- * Team Portal — hidden by design (Eman, 16 Nov 2026). No link to
+ * Team Portal - hidden by design (Eman, 16 Nov 2026). No link to
  * /team exists in the navbar, footer, or sitemap; these pages carry
  * noindex as well, so Google never lists them even if the URL is
  * discovered. Access is enforced by role on the server: an
@@ -35,14 +35,14 @@ export default async function TeamLayout({ children }: { children: React.ReactNo
   const session = await getSession();
   // Collapsed sidebar (Eman, 18 Nov 2026): read the persisted
   // preference from the cookie so the rail renders collapsed on the
-  // first paint — no flash or width jump.
+  // first paint - no flash or width jump.
   const defaultCollapsed = parseSidebarCollapsed((await cookies()).get(SIDEBAR_COLLAPSED_COOKIE)?.value);
   if (!session) redirect('/auth/login');
   // View-as routing (team view-as, 17 Nov 2026): a team view-as
-  // session (kind 'team') is ADMITTED — the admin is viewing this
+  // session (kind 'team') is ADMITTED - the admin is viewing this
   // member's portal, and getSession already re-checked the member
   // still holds active team access. An ambassador view-as session
-  // belongs on the ambassador dashboard — the old blanket bounce to
+  // belongs on the ambassador dashboard - the old blanket bounce to
   // /instructor/dashboard was wrong for ambassadors (there is no
   // teacher portal in an ambassador viewing session). A teacher
   // view-as session keeps the existing bounce to the teacher portal
@@ -55,7 +55,7 @@ export default async function TeamLayout({ children }: { children: React.ReactNo
 
   // Fail-safe: until Eman runs codebettle-team-portal-migration.sql,
   // the team tables do not exist. Show a friendly "not set up yet"
-  // page — never a 500, never a redirect loop to login for a signed-in
+  // page - never a 500, never a redirect loop to login for a signed-in
   // user whose access simply cannot be checked yet.
   let ready = false;
   try {
@@ -69,7 +69,7 @@ export default async function TeamLayout({ children }: { children: React.ReactNo
         {/* Team view-as banner (same Exit as the teacher/ambassador
             portals, returning to /admin/team instead): the banner is
             the way back even when the portal itself is not set up
-            yet — without it a viewing admin would have no Exit. */}
+            yet - without it a viewing admin would have no Exit. */}
         {isTeamViewAs && (
           <ViewAsBanner
             adminName={session.viewAs!.adminName}
@@ -83,7 +83,7 @@ export default async function TeamLayout({ children }: { children: React.ReactNo
             <h1 className="text-xl font-black text-foreground">Team Portal is not set up yet</h1>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               The team portal tables have not been created yet. An admin needs to run the team portal SQL file in the
-              Supabase SQL Editor first — after that, this page will open automatically.
+              Supabase SQL Editor first - after that, this page will open automatically.
             </p>
             <Link href="/" className="mt-6 inline-block rounded-lg bg-primary px-4 py-2 text-sm font-bold text-ink">
               Back to home
@@ -95,7 +95,7 @@ export default async function TeamLayout({ children }: { children: React.ReactNo
   }
 
   // Team access is a separate grant (TeamAccess row, by linked userId
-  // or by email) — admins do NOT pass by virtue of being admins.
+  // or by email) - admins do NOT pass by virtue of being admins.
   let allowed = false;
   try {
     allowed = await hasTeamAccess(session);

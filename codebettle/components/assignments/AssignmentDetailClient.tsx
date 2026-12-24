@@ -17,7 +17,7 @@ import { ArrowLeft, Clock, ExternalLink, FileText } from 'lucide-react';
  * through the shared /api/instructor/submissions/[id]/grade endpoint,
  * which accepts teachers (own courses) and admins.
  *
- * Submissions are Google Colab LINKS only — the teacher opens the
+ * Submissions are Google Colab LINKS only - the teacher opens the
  * link to review the student's notebook. There is no file download.
  */
 
@@ -37,9 +37,9 @@ async function readError(res: Response, fallback: string): Promise<string> {
 }
 
 function formatDateTime(iso: string | null): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
+  if (Number.isNaN(d.getTime())) return '-';
   return d.toLocaleString();
 }
 
@@ -209,7 +209,7 @@ export default function AssignmentDetailClient({
               ) : gradingId === s.id ? (
                 <div className="mt-3 space-y-3 rounded-lg bg-background border border-dark-border p-3">
                   <Input
-                    label={`Marks (0–${assignment.maxMarks}) *`}
+                    label={`Marks (0-${assignment.maxMarks}) *`}
                     type="number"
                     min={0}
                     max={assignment.maxMarks}

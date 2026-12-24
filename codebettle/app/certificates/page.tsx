@@ -13,12 +13,14 @@ import toast from 'react-hot-toast';
 /**
  * Temporary certificate form (Eman, 28 Nov 2026): Batch 08 students
  * submit their first name, last name and the email they enrolled with.
- * There is NO download on this form — as soon as they submit, they are
+ * There is NO download on this form - as soon as they submit, they are
  * told to login after a few minutes and download the certificate from
  * their student dashboard. One link for every student: /certificates.
- * The lookup only answers for a matching email (see
+ * Audit H3 (25 Dec 2026): the lookup answer is generic - it never
+ * confirms whether a certificate exists for the email, and the
+ * personal download link is emailed to that inbox instead (see
  * app/api/certificates/lookup/route.ts). The name is only used to
- * address the student by first name — it is not checked against the
+ * address the student by first name - it is not checked against the
  * account, because spellings vary.
  */
 export default function CertificatesPage() {
@@ -27,7 +29,6 @@ export default function CertificatesPage() {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [found, setFound] = useState(false);
   const [submittedFirstName, setSubmittedFirstName] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -50,7 +51,6 @@ export default function CertificatesPage() {
         return;
       }
       setSubmittedFirstName(firstName.trim());
-      setFound((data as { status?: string } | null)?.status === 'found');
       setSubmitted(true);
     } catch {
       toast.error('Could not submit. Please try again.');
@@ -106,11 +106,12 @@ export default function CertificatesPage() {
             </Card>
           </FadeIn>
 
-          {submitted && found && (
+          {submitted && (
             <FadeIn delay={0.1} className="mt-6">
               <Card className="border-primary/30">
                 <p className="text-foreground font-semibold">Thanks, {submittedFirstName}!</p>
                 <p className="text-muted text-sm mt-1">
+                  If a certificate exists for this email, we have sent the download link to it.
                   Please login after a few minutes to download your certificate.
                 </p>
                 <div className="mt-5">
@@ -118,18 +119,6 @@ export default function CertificatesPage() {
                     <Button>Login</Button>
                   </Link>
                 </div>
-              </Card>
-            </FadeIn>
-          )}
-
-          {submitted && !found && (
-            <FadeIn delay={0.1} className="mt-6">
-              <Card>
-                <p className="text-foreground font-semibold">No certificate was found for this email.</p>
-                <p className="text-muted text-sm mt-1">
-                  Check the email and try again — use the email you enrolled with. If your course is complete
-                  and you still can&apos;t find it, contact CodeBettle.
-                </p>
               </Card>
             </FadeIn>
           )}

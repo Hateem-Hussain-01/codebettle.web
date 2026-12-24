@@ -8,7 +8,7 @@ import Textarea from '@/components/ui/Textarea';
 import { CalendarCheck } from 'lucide-react';
 
 /**
- * Book-a-call form (PR #33). Student questions only — no budget
+ * Book-a-call form (PR #33). Student questions only - no budget
  * question, the call is free. Compact: name + email and phone +
  * status sit side by side so the page fits without scrolling on
  * desktop. On submit the request is saved (POST /api/book-a-call)
@@ -62,7 +62,7 @@ export default function BookACallForm() {
         <div className="w-16 h-16 mx-auto rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mb-4">
           <CalendarCheck className="w-8 h-8 text-primary-text" />
         </div>
-        <h2 className="text-xl font-bold text-foreground mb-2">Your call is booked in — almost.</h2>
+        <h2 className="text-xl font-bold text-foreground mb-2">Your call is booked in - almost.</h2>
         <p className="text-muted text-sm leading-relaxed">
           Thank you, {form.fullName.split(' ')[0] || 'friend'}. Your request is saved and our team will reply to you
           directly to fix a time for your free career-guidance call.

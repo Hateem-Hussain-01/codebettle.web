@@ -32,7 +32,7 @@ export default function InstructorProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  // Phase 2, Module 21: My Applications — the recruitment record that
+  // Phase 2, Module 21: My Applications - the recruitment record that
   // brought this teacher here (status, current stage, recruitment
   // progress, onboarding information). Read from the same applicant
   // tracking API the applicant portal uses (own applications only).
@@ -50,7 +50,7 @@ export default function InstructorProfilePage() {
         if (cancelled) return;
         if (res.ok) setMyApps(data.applications ?? []);
       } catch {
-        // The applications section is secondary — profile editing is the priority.
+        // The applications section is secondary - profile editing is the priority.
       } finally {
         if (!cancelled) setAppsLoading(false);
       }
@@ -81,7 +81,7 @@ export default function InstructorProfilePage() {
     }
   };
 
-  // Load the real signed-in user — never a hardcoded demo user.
+  // Load the real signed-in user - never a hardcoded demo user.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -108,7 +108,7 @@ export default function InstructorProfilePage() {
         });
         setExpertise(u.expertise ?? []);
       } catch {
-        if (!cancelled) toast.error('Could not load your profile — please try again');
+        if (!cancelled) toast.error('Could not load your profile - please try again');
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -166,7 +166,7 @@ export default function InstructorProfilePage() {
       toast.success('Profile updated!');
       router.refresh();
     } catch {
-      toast.error('Could not save your profile — please try again');
+      toast.error('Could not save your profile - please try again');
     } finally {
       setSaving(false);
     }
@@ -191,7 +191,7 @@ export default function InstructorProfilePage() {
       toast.success('Profile photo updated!');
       router.refresh();
     } catch {
-      toast.error('Could not upload your photo — please try again');
+      toast.error('Could not upload your photo - please try again');
     } finally {
       setUploading(false);
     }
@@ -226,7 +226,7 @@ export default function InstructorProfilePage() {
       toast.success('Password changed!');
       setPasswords({ current: '', new: '', confirm: '' });
     } catch {
-      toast.error('Could not change your password — please try again');
+      toast.error('Could not change your password - please try again');
     } finally {
       setSaving(false);
     }
@@ -287,7 +287,7 @@ export default function InstructorProfilePage() {
         <div className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <Input label="Full Name" value={profile.name} onChange={e => setProfile(p => ({ ...p, name: e.target.value }))} icon={<User className="w-4 h-4" />} />
-            <Input label="Email" type="email" value={profile.email} disabled title="Email is your login — it cannot be changed here" icon={<Mail className="w-4 h-4" />} />
+            <Input label="Email" type="email" value={profile.email} disabled title="Email is your login - it cannot be changed here" icon={<Mail className="w-4 h-4" />} />
           </div>
           <Input label="Phone Number" value={profile.phone} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} icon={<Phone className="w-4 h-4" />} />
           <Textarea label="Bio" value={profile.bio} onChange={e => setProfile(p => ({ ...p, bio: e.target.value }))} rows={4} placeholder="Tell students about yourself..." />
@@ -331,13 +331,13 @@ export default function InstructorProfilePage() {
         </form>
       </Card>
 
-      {/* My Applications — recruitment history (Phase 2, Module 21). */}
+      {/* My Applications - recruitment history (Phase 2, Module 21). */}
       <Card>
         <h2 className="text-foreground font-bold mb-1">My Applications</h2>
         <p className="text-muted text-sm mb-4">Your instructor application(s), recruitment progress and onboarding information.</p>
         {appsLoading && <p className="text-muted text-sm">Loading your applications…</p>}
         {!appsLoading && myApps.length === 0 && (
-          <p className="text-muted text-sm">No applications on file — your account was created another way (invitation or admin setup).</p>
+          <p className="text-muted text-sm">No applications on file - your account was created another way (invitation or admin setup).</p>
         )}
         {!appsLoading && myApps.length > 0 && (
           <div className="space-y-3">
@@ -348,7 +348,7 @@ export default function InstructorProfilePage() {
                     <p className="text-foreground text-sm font-mono truncate">{app.id}</p>
                     <p className="text-muted text-xs mt-1">
                       Submitted {formatDateShort(app.createdAt)} · Current stage: <span className="text-foreground">{app.currentStageName}</span>
-                      {app.currentStageName === 'Successfully Onboarded' ? ' — onboarding complete' : ''}
+                      {app.currentStageName === 'Successfully Onboarded' ? ' - onboarding complete' : ''}
                       {app.nextStageName ? <> · Next: <span className="text-foreground">{app.nextStageName}</span></> : ''}
                     </p>
                   </div>

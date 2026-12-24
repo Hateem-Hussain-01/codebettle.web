@@ -27,7 +27,7 @@ interface CourseDetailClientProps {
   enrolled: boolean;
   /** Lessons the enrolled student has marked complete (LessonProgress). Empty for visitors / non-enrolled students. */
   completedLessonIds: string[];
-  /** The open batch (latest upcoming/ongoing) — what new students enrol in. Null when no batches exist yet. */
+  /** The open batch (latest upcoming/ongoing) - what new students enrol in. Null when no batches exist yet. */
   openBatch: Batch | null;
   /** All batches, newest first (open batch + history). */
   batches: Batch[];
@@ -79,7 +79,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
   /**
    * Real enrolment (Phase 7). POSTs to /api/student/enrollments: free
    * courses enrol immediately, paid courses enrol as payment-pending
-   * (no payment gateway — an admin confirms the payment). Not signed
+   * (no payment gateway - an admin confirms the payment). Not signed
    * in → login with a redirect back here. Already enrolled (409) →
    * straight to the student course page.
    */
@@ -111,17 +111,17 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
         return;
       }
       if (!res.ok) {
-        toast.error(data.error || 'Enrolment failed — please try again');
+        toast.error(data.error || 'Enrolment failed - please try again');
         return;
       }
       toast.success(
         data.enrollment?.paymentStatus === 'pending'
-          ? 'Enrolled! Your payment is pending — an admin will confirm it.'
+          ? 'Enrolled! Your payment is pending - an admin will confirm it.'
           : 'Enrolled! Welcome to the course.',
       );
       setTimeout(() => window.location.href = `/student/courses/${course.id}`, 800);
     } catch {
-      toast.error('Enrolment failed — please try again');
+      toast.error('Enrolment failed - please try again');
     } finally {
       setEnrolling(false);
     }
@@ -184,7 +184,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                     <Button fullWidth size="lg" neon onClick={handleEnroll} disabled={enrolling} className="mb-3">
                       {enrolled ? 'Continue Learning' : enrolling ? 'Enrolling…' : course.isFree ? 'Enroll for Free' : 'Enroll Now'}
                     </Button>
-                    {/* Your progress — Student Progress Tracking. Only for an
+                    {/* Your progress - Student Progress Tracking. Only for an
                         enrolled student: bar + % + next lesson (or complete). */}
                     {enrolled && progress && (
                       <div className="mb-3">
@@ -201,12 +201,12 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                         ) : null}
                       </div>
                     )}
-                    {/* Open batch — the batch the Enroll button enrols into. */}
+                    {/* Open batch - the batch the Enroll button enrols into. */}
                     {openBatch && (
                       <p className="flex items-center justify-center gap-1.5 text-xs text-muted mb-3">
                         <CalendarDays className="w-3.5 h-3.5 text-primary-text" />
                         Batch {openBatch.batchNumber}
-                        {openBatch.status === 'ongoing' ? ' — in progress' : openBatch.startDate ? ` — starts ${formatDate(openBatch.startDate)}` : ' — enrolment open'}
+                        {openBatch.status === 'ongoing' ? ' - in progress' : openBatch.startDate ? ` - starts ${formatDate(openBatch.startDate)}` : ' - enrolment open'}
                       </p>
                     )}
                     {signedIn && loaded && (
@@ -221,7 +221,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                       <p className="flex items-center gap-2"><CheckCircle className="w-3.5 h-3.5 text-primary-text" />Downloadable materials</p>
                       <p className="flex items-center gap-2"><Award className="w-3.5 h-3.5 text-primary-text" />Certificate of completion</p>
                     </div>
-                    {/* Course outline PDF — visible to everyone (prospective
+                    {/* Course outline PDF - visible to everyone (prospective
                         students need it to decide), not gated to enrolled
                         students. Shown only when the course has one. */}
                     {course.outlineUrl && (
@@ -297,7 +297,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
               </section>
               </FadeIn>
 
-              {/* Batches — the open batch plus past batches as history. */}
+              {/* Batches - the open batch plus past batches as history. */}
               {batches.length > 0 && (
                 <FadeIn delay={0.05}>
                 <section>
@@ -313,7 +313,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                         {batch.endDate && <span className="text-xs text-muted">Ends {formatDate(batch.endDate)}</span>}
                         {batch.enrolledCount !== undefined && <span className="text-xs text-muted">{batch.enrolledCount} enrolled</span>}
                         {openBatch?.id === batch.id && !enrolled && (
-                          <span className="text-xs text-primary-text ml-auto">Enrol in this batch — use the Enroll button above</span>
+                          <span className="text-xs text-primary-text ml-auto">Enrol in this batch - use the Enroll button above</span>
                         )}
                       </div>
                     ))}
@@ -322,7 +322,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                 </FadeIn>
               )}
 
-              {/* Reviews — approved student reviews only (pending/rejected never reach this page) */}
+              {/* Reviews - approved student reviews only (pending/rejected never reach this page) */}
               {(reviews.length > 0 || enrolled) && (
                 <FadeIn delay={0.05}>
                 <section>
@@ -380,7 +380,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                     </>
                   ) : (
                     <p className="text-sm text-muted bg-dark-card border border-dark-border rounded-xl p-4">
-                      No reviews yet — be the first to share your experience with this course.
+                      No reviews yet - be the first to share your experience with this course.
                     </p>
                   )}
                 </section>

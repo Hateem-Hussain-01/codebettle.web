@@ -4,7 +4,7 @@ import { instructorCourseUpdateSchema } from '@/lib/api-schemas';
 import { loadCourseForEditByUrlKey, updateCourseService } from '@/lib/services/course-service';
 
 /**
- * PATCH /api/instructor/courses/[id] — edit a course the instructor teaches.
+ * PATCH /api/instructor/courses/[id] - edit a course the instructor teaches.
  * The [id] path param is the course's urlKey (opaque instructor-portal
  * key), never its raw id: a raw id 404s here. Status and instructorId
  * changes are rejected with 403 (admin-only); the schema accepts them
@@ -13,7 +13,7 @@ import { loadCourseForEditByUrlKey, updateCourseService } from '@/lib/services/c
  * schema at all (ADM-03): only admins may set the certificate
  * template, so the field is dropped at the boundary.
  *
- * INST-03: the ownership check runs BEFORE body validation — an
+ * INST-03: the ownership check runs BEFORE body validation - an
  * instructor PATCHing someone else's course gets 403 even with an empty
  * body, instead of a 400 ("Nothing to update") that leaks behaviour.
  */

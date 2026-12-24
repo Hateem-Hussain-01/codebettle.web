@@ -3,7 +3,7 @@ import { requireSession } from '@/lib/api-helpers';
 import { getUnreadCount, listNotificationsForUser } from '@/lib/db/notifications';
 
 /**
- * GET /api/notifications — the signed-in user's own notifications,
+ * GET /api/notifications - the signed-in user's own notifications,
  * newest first, paginated. Query params: page, limit, type, category,
  * pending.
  *
@@ -13,8 +13,8 @@ import { getUnreadCount, listNotificationsForUser } from '@/lib/db/notifications
  * - ?pending=true returns ONLY notifications with
  *   requiresAcknowledge=true that have NOT been acknowledged yet,
  *   oldest first (the login acknowledge popup). Read state does NOT
- *   discharge them — a read-but-unacknowledged item stays pending
- *   until acknowledgedAt is set. unreadCount is unaffected — it
+ *   discharge them - a read-but-unacknowledged item stays pending
+ *   until acknowledgedAt is set. unreadCount is unaffected - it
  *   still counts all unread.
  * Session auth required; userId always comes from the session, never
  * from the request.

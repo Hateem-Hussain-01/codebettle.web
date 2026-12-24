@@ -17,7 +17,7 @@ import type { PublicCourse } from '@/lib/db/types';
 const CATEGORIES = ['All', 'Web Development', 'Mobile Development', 'Data Science', 'UI/UX Design', 'DevOps', 'Programming'];
 const LEVELS = ['All', 'beginner', 'intermediate', 'advanced'];
 
-// Icons for the hero's 3D category chips (decorative only — the
+// Icons for the hero's 3D category chips (decorative only - the
 // filter bar below stays the only way to filter).
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   'Web Development': Globe,
@@ -63,7 +63,7 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
     <>
       <Navbar />
       <main className="min-h-screen bg-background pt-16">
-        {/* Hero — the same 3D treatment as the other public pages
+        {/* Hero - the same 3D treatment as the other public pages
             (About / Success Stories, PR #72; Eman, 22 Nov 2026):
             shared backdrop + floating gold orbs + accent scene
             (gold 3D shapes at the hero edge) + 3D-tilted glass
@@ -74,10 +74,10 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
           {/* Shared public-page backdrop: static grid + glows, plus
               a slow gold particle field on desktop/WebGL. */}
           <PublicPageBackdrop variant="hero" />
-          {/* Floating gold orbs — pure decoration, slow drift. */}
+          {/* Floating gold orbs - pure decoration, slow drift. */}
           <div aria-hidden="true" className="absolute top-10 left-[12%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
           <div aria-hidden="true" className="absolute bottom-8 right-[10%] w-28 h-28 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
-          {/* Floating gold shapes at the left edge — the same world
+          {/* Floating gold shapes at the left edge - the same world
               as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="left" />
           <FadeIn className="relative max-w-3xl mx-auto px-4">

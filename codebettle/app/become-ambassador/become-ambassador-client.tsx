@@ -8,7 +8,7 @@ import { Users } from 'lucide-react';
 
 /**
  * Ambassador application form (PR #33). EXACT fields from Eman's
- * Google Form 'CodeBettle Ambassador' (13 Nov 2026 ~22:19 PKT) — all
+ * Google Form 'CodeBettle Ambassador' (13 Nov 2026 ~22:19 PKT) - all
  * 8 required: Name, WhatsApp, Email, University / Institute Name,
  * Department & Semester (ONE field), leadership position (radio),
  * promotion plan (long text), prior ambassador experience (Yes/No).
@@ -17,7 +17,7 @@ import { Users } from 'lucide-react';
  *
  * Register-first (Eman, 16 Nov 2026): the page only renders this
  * for signed-in users, passes the account email, and the email field
- * is prefilled AND locked to it — the API refuses any other email.
+ * is prefilled AND locked to it - the API refuses any other email.
  * When the user already has an application, the form is replaced by
  * its status (pending / approved / rejected) instead of a second
  * blank form; a rejected application may be filed again (the API
@@ -57,7 +57,7 @@ export default function AmbassadorForm({
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
   // A rejected applicant starts on the status notice and opts into a
-  // fresh application — pending/approved applicants never see a form.
+  // fresh application - pending/approved applicants never see a form.
   const [reapplying, setReapplying] = useState(false);
 
   function set<K extends keyof typeof form>(key: K, value: string) {
@@ -116,7 +116,7 @@ export default function AmbassadorForm({
         </h2>
         <p className="text-muted text-sm leading-relaxed">
           {approved
-            ? 'Your ambassador application was approved — your referral link and dashboard are ready.'
+            ? 'Your ambassador application was approved - your referral link and dashboard are ready.'
             : `You applied on ${new Date(existingApplication.createdAt).toLocaleDateString()}. Our team is reviewing your application and will get back to you.`}
         </p>
         {approved && (
@@ -139,7 +139,7 @@ export default function AmbassadorForm({
         </div>
         <h2 className="text-xl font-bold text-foreground mb-2">Application not approved</h2>
         <p className="text-muted text-sm leading-relaxed">
-          Your ambassador application was not approved this time. You can submit a new application — our team reviews
+          Your ambassador application was not approved this time. You can submit a new application - our team reviews
           every one.
         </p>
         <Button type="button" onClick={() => setReapplying(true)} className="mt-6">
@@ -181,7 +181,7 @@ export default function AmbassadorForm({
         />
       </div>
       <p className="-mt-2 text-xs text-muted">
-        Your account email — applications are filed under the email you signed in with.
+        Your account email - applications are filed under the email you signed in with.
       </p>
       <Input
         label="University / Institute Name *"

@@ -5,7 +5,7 @@ import Card from '@/components/ui/Card';
 import FadeIn from '@/components/ui/FadeIn';
 
 /**
- * Team Meetings — upcoming, soonest first (Eman, 16 Nov 2026).
+ * Team Meetings - upcoming, soonest first (Eman, 16 Nov 2026).
  * Read-only for members; only admins schedule (admin Team section).
  */
 export default async function TeamMeetingsPage() {

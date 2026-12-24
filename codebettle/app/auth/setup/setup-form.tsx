@@ -11,7 +11,7 @@ import type { SetupStatusEntry } from '@/lib/services/first-run';
 /**
  * First-run admin setup form. The two official admins (Hateem Hussain,
  * COO, and Ahmad Hassan, CEO) pick their own passwords here. Claimed
- * identities are disabled — an account can only be set up once.
+ * identities are disabled - an account can only be set up once.
  */
 export default function SetupForm({ admins }: { admins: SetupStatusEntry[] }) {
   const router = useRouter();
@@ -102,7 +102,7 @@ export default function SetupForm({ admins }: { admins: SetupStatusEntry[] }) {
                 />
                 <span>
                   <span className="block text-sm font-semibold text-foreground">
-                    {admin.name} — {admin.title}
+                    {admin.name} - {admin.title}
                   </span>
                   <span className="block text-xs text-muted">
                     {admin.email}
@@ -150,7 +150,7 @@ export default function SetupForm({ admins }: { admins: SetupStatusEntry[] }) {
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted mt-6">
         <ShieldCheck className="w-3.5 h-3.5 text-primary-text" />
-        Your password is hashed before it is stored — it is never written to a file or email.
+        Your password is hashed before it is stored - it is never written to a file or email.
       </p>
     </div>
   );

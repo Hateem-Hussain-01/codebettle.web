@@ -28,7 +28,7 @@ export default function InstructorResourcesClient({ courses: myCourses }: Instru
 
   const handleAdd = () => {
     if (!form.name.trim()) { toast.error('File name required'); return; }
-    const res: Resource = { id: Date.now().toString(), ...form, size: '—', uploadedAt: new Date().toISOString().split('T')[0] };
+    const res: Resource = { id: Date.now().toString(), ...form, size: '-', uploadedAt: new Date().toISOString().split('T')[0] };
     setResources(r => [res, ...r]);
     toast.success('Resource added!');
     setIsOpen(false);

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ThemeMenuRow from '@/components/theme/ThemeMenuRow';
 
 /**
- * Shared avatar dropdown menu — used by the portal topbar
+ * Shared avatar dropdown menu - used by the portal topbar
  * (PortalLayout) and the public navbar (Navbar) for logged-in users.
  *
  * The avatar button keeps the exact look PortalLayout had as a plain
@@ -22,7 +22,7 @@ import ThemeMenuRow from '@/components/theme/ThemeMenuRow';
  * the three menu items.
  *
  * Theme: the compact icon row (ThemeMenuRow) sits above Logout
- * (Eman, 20 Nov 2026 — moved out of Profile settings). Picking a
+ * (Eman, 20 Nov 2026 - moved out of Profile settings). Picking a
  * theme does NOT close the menu; the row's buttons are radio items,
  * so the arrow-key handler (plain menu items only) steps over the
  * group.
@@ -136,7 +136,7 @@ export default function UserMenu({ user, profileHref, settingsHref, onLogout, op
                 Settings
               </Link>
               <div className="my-1 border-t border-dark-border" />
-              {/* Theme — compact icon row (Moon / Sun / Monitor), inline
+              {/* Theme - compact icon row (Moon / Sun / Monitor), inline
                   in the menu so nothing floats or overflows. Picking a
                   theme leaves the menu open. */}
               <ThemeMenuRow />

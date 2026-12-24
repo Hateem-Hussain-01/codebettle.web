@@ -3,7 +3,7 @@ import { assertNotViewAs, requireSession } from '@/lib/api-helpers';
 import { acknowledgeNotification } from '@/lib/db/notifications';
 
 /**
- * POST /api/notifications/[id]/acknowledge — acknowledge one of the
+ * POST /api/notifications/[id]/acknowledge - acknowledge one of the
  * signed-in user's own notifications (Phase 3). Sets acknowledgedAt
  * (and readAt when still null). Idempotent: acknowledging again
  * returns the same row with the original acknowledgedAt. An id
@@ -17,7 +17,7 @@ export async function POST(
   const auth = await requireSession();
   if ('error' in auth) return auth.error;
   // View-as is view-only: the notification popups mounted in every
-  // portal shell acknowledge rows on dismiss — a viewing admin must
+  // portal shell acknowledge rows on dismiss - a viewing admin must
   // not acknowledge the viewed person's notifications as them.
   const viewOnly = assertNotViewAs(auth.session);
   if (viewOnly) return viewOnly;

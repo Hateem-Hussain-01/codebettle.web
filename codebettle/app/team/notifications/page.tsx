@@ -3,7 +3,7 @@ import Card from '@/components/ui/Card';
 import FadeIn from '@/components/ui/FadeIn';
 
 /**
- * Team Notifications — a placeholder page for the portal bell (Eman,
+ * Team Notifications - a placeholder page for the portal bell (Eman,
  * 16 Nov 2026). The team portal has no separate notification feed in
  * v1: announcements and meetings are the team's notices, so this page
  * points at them instead of 404ing the bell. A real feed can replace

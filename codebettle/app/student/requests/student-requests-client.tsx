@@ -32,7 +32,7 @@ interface StudentRequestsClientProps {
  * "My requests" lists the student's own requests from
  * GET /api/student/requests, newest first, with the admin reply when
  * present. The API enforces enrolment for the chosen course (403 when
- * not enrolled) and the file rules — the client checks only give
+ * not enrolled) and the file rules - the client checks only give
  * instant feedback.
  */
 export default function StudentRequestsClient({ enrolledCourses }: StudentRequestsClientProps) {
@@ -112,11 +112,11 @@ export default function StudentRequestsClient({ enrolledCourses }: StudentReques
       const res = await fetch('/api/student/requests', { method: 'POST', body: formData });
       const data = await res.json().catch(() => ({}));
       if (res.status === 429) {
-        toast.error('Too many requests — please try again in a few minutes.');
+        toast.error('Too many requests - please try again in a few minutes.');
         return;
       }
       if (res.status === 413) {
-        toast.error('Attachment is too large — it must be 5 MB or smaller.');
+        toast.error('Attachment is too large - it must be 5 MB or smaller.');
         return;
       }
       if (res.status === 403) {
@@ -124,10 +124,10 @@ export default function StudentRequestsClient({ enrolledCourses }: StudentReques
         return;
       }
       if (!res.ok) {
-        toast.error(data.error || 'Could not send your request — please try again.');
+        toast.error(data.error || 'Could not send your request - please try again.');
         return;
       }
-      toast.success('Request sent — the admin team will reply here.');
+      toast.success('Request sent - the admin team will reply here.');
       setSubject('');
       setMessage('');
       setCourseId('');
@@ -141,7 +141,7 @@ export default function StudentRequestsClient({ enrolledCourses }: StudentReques
         void loadPage(1);
       }
     } catch {
-      toast.error('Could not send your request — please try again.');
+      toast.error('Could not send your request - please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -151,7 +151,7 @@ export default function StudentRequestsClient({ enrolledCourses }: StudentReques
     <div className="space-y-6">
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">Student Support</h1>
-        <p className="text-muted text-sm mt-1">Contact the admin team — complaints, feedback, course issues or anything else.</p>
+        <p className="text-muted text-sm mt-1">Contact the admin team - complaints, feedback, course issues or anything else.</p>
       </FadeIn>
 
       <FadeIn delay={0.05}>

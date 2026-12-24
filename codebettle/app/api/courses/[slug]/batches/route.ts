@@ -3,9 +3,9 @@ import { getBatchesByCourse } from '@/lib/db/batches';
 import { getCourseBySlugOrId } from '@/lib/db/courses';
 
 /**
- * GET /api/courses/[slug]/batches — public batch list for a course page.
+ * GET /api/courses/[slug]/batches - public batch list for a course page.
  * The open batch (latest upcoming/ongoing) is what students enrol in;
- * completed batches are shown as history. No student data — only the
+ * completed batches are shown as history. No student data - only the
  * batch's own fields plus the enrolled count.
  * The value resolves as a slug first, then as a course id (the public
  * API has one dynamic segment since the [id]/[slug] merge), so both

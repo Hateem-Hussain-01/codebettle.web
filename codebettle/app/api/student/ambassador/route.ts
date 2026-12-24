@@ -4,12 +4,12 @@ import { assertNotViewAs, invalidBody, readJson, requireRoles } from '@/lib/api-
 import { updateOwnAmbassadorGroup } from '@/lib/db/ambassadors';
 
 /**
- * PATCH /api/student/ambassador — an ambassador updates their OWN
+ * PATCH /api/student/ambassador - an ambassador updates their OWN
  * campus-group link + daily member count.
  *
  * Own-record enforcement is server-side: the ambassador is resolved
  * from the session user id (updateOwnAmbassadorGroup), so a caller
- * can never edit another ambassador's record — there is no
+ * can never edit another ambassador's record - there is no
  * ambassador id in the request at all. Non-ambassadors get 404
  * (same as the dashboard's "not an ambassador" state).
  *

@@ -19,7 +19,7 @@ export default function StudentCertificatesClient({ certificates, coursesById, s
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
   // Download the real certificate PDF (generated on demand by the
-  // server from the course's HTML template — never stored, never HTML).
+  // server from the course's HTML template - never stored, never HTML).
   const handleDownload = async (cert: Certificate) => {
     setDownloadingId(cert.id);
     try {

@@ -4,7 +4,7 @@ import { lessonCreateSchema } from '@/lib/api-schemas';
 import { createLessonService, loadCourseForEditByUrlKey } from '@/lib/services/course-service';
 
 /**
- * POST /api/instructor/courses/[id]/modules/[moduleId]/lessons — add a lesson to your own course.
+ * POST /api/instructor/courses/[id]/modules/[moduleId]/lessons - add a lesson to your own course.
  * The [id] path param is the course's urlKey (opaque instructor-portal
  * key), never its raw id: a raw id 404s here. Resolved (and ownership
  * checked) before body validation, so a bad key never reaches the

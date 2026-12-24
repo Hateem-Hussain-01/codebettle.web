@@ -6,7 +6,7 @@ import { getUserNotificationPrefs } from '@/lib/db/users';
 import StudentNotificationsClient from './student-notifications-client';
 
 /**
- * Student notifications — server wrapper (Phase 4).
+ * Student notifications - server wrapper (Phase 4).
  * Fetches the signed-in student's real notifications (newest first,
  * paginated) plus their unread count and preferences on the server.
  */

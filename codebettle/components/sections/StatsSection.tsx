@@ -41,7 +41,7 @@ export default function StatsSection() {
           {stats.map((stat, i) => (
             // Step 2 (17 Nov 2026): 3D tilt on the stat cards (max 5°,
             // spring-smoothed, reduced-motion + touch safe via
-            // TiltCard) — the numbers, labels and Counter below are
+            // TiltCard) - the numbers, labels and Counter below are
             // untouched; the numbers are confirmed real by Eman.
             <TiltCard key={stat.label} max={5} className="h-full">
               <motion.div

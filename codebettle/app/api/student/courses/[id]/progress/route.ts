@@ -12,12 +12,12 @@ import { summarizeCourseProgress } from '@/lib/services/progress-service';
  * Same preview limit as the gated content endpoint
  * (app/api/student/courses/[id]/content/route.ts): the first N lessons
  * in curriculum order are accessible before payment is verified.
- * Keep the two in sync — both are Eman's deliberate 2-lesson preview.
+ * Keep the two in sync - both are Eman's deliberate 2-lesson preview.
  */
 const PRE_VERIFICATION_LESSON_LIMIT = 2;
 
 /**
- * GET /api/student/courses/[id]/progress — the progress state for one
+ * GET /api/student/courses/[id]/progress - the progress state for one
  * enrolled student in one course (Student Progress Tracking).
  *
  * Checks, in order (same as the gated content endpoint):
@@ -25,7 +25,7 @@ const PRE_VERIFICATION_LESSON_LIMIT = 2;
  *   2. the course exists (404),
  *   3. the student is enrolled in it (404).
  * Response: { enrollmentId, courseId, completedLessonIds, totalLessons,
- * completedCount, percent, nextLesson } — nextLesson is the first
+ * completedCount, percent, nextLesson } - nextLesson is the first
  * incomplete lesson in curriculum order (null when the course is
  * complete). Fail-safe: when the LessonProgress table does not exist
  * yet, the enrolment reads as 0% with no completed lessons instead of
@@ -79,13 +79,13 @@ export async function GET(
 }
 
 /**
- * POST /api/student/courses/[id]/progress — mark or unmark one lesson
+ * POST /api/student/courses/[id]/progress - mark or unmark one lesson
  * complete for the signed-in student. Body: { lessonId, completed }.
  * Same checks as GET, plus: the lesson must belong to this course
  * (a lesson id from another course is rejected). Returns the updated
  * progress state (same shape as GET) so the client can update in place.
  *
- * SECURITY (S-1): the same verified rule as the content endpoint —
+ * SECURITY (S-1): the same verified rule as the content endpoint -
  * a lesson may be marked complete only if the student can access it:
  * payment verified ('paid'/'free'), or the lesson is within the
  * first PRE_VERIFICATION_LESSON_LIMIT lessons (the deliberate

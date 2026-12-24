@@ -11,13 +11,13 @@ import { classifyRenderError, renderCertificatePdf } from '@/lib/certificates/re
  * Vercel Hobby gives serverless functions 10s by default; a cold
  * start extracts the ~70 MB Chromium archive to /tmp, launches the
  * browser and renders the PDF, which easily exceeds that. 60s is the
- * Hobby maximum — the render is a single on-demand download, so the
+ * Hobby maximum - the render is a single on-demand download, so the
  * extra headroom only ever buys the cold start, never a slow page.
  */
 export const maxDuration = 60;
 
 /**
- * GET /api/certificates/[id]/download — on-demand certificate PDF (Phase 2).
+ * GET /api/certificates/[id]/download - on-demand certificate PDF (Phase 2).
  *
  * Generates the PDF from the HTML template at request time and returns
  * it as a download. The PDF is NEVER stored and the student NEVER gets
@@ -29,15 +29,17 @@ export const maxDuration = 60;
  *
  * Access: the certificate's own student, or any admin. Anyone else
  * gets the same 404 as a non-existent id (STU-02: a 403 would confirm
- * the id is real and enable enumeration) — a certificate id is not a
+ * the id is real and enable enumeration) - a certificate id is not a
  * capability. EXCEPTION (28 Nov 2026, temporary certificate form):
  * `?token=<verificationToken>` also grants the download, with no
- * session — the token IS the capability, exactly as on the public
+ * session - the token IS the capability, exactly as on the public
  * verify page, and a wrong token gets the same 404. The form at
  * /certificates only ever hands a student their own token, after an
  * email lookup.
- * A revoked certificate still downloads (the verify page is the source
- * of truth for validity — it shows revoked/invalid for the same token).
+ * Audit H3 (25 Dec 2026): a REVOKED certificate never downloads via
+ * the public token path - it gets the same 404 as a missing one.
+ * The authenticated owner/admin path is unchanged; the verify page
+ * remains the source of truth for validity.
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getRequestSession();
@@ -48,13 +50,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const certificate = await getCertificateById(id);
   if (!certificate) return NextResponse.json({ error: 'Certificate not found' }, { status: 404 });
   // SECURITY (STU-02): an unauthorized certificate returns the SAME 404
-  // as a non-existent one — a 403 would confirm the id is real and let
+  // as a non-existent one - a 403 would confirm the id is real and let
   // an attacker enumerate valid certificate ids (seed ids are sequential).
   if (session) {
     if (session.id !== certificate.studentId && !hasAdminCapability(session)) {
       return NextResponse.json({ error: 'Certificate not found' }, { status: 404 });
     }
-  } else if (token !== certificate.verificationToken) {
+  } else if (token !== certificate.verificationToken || certificate.revokedAt) {
     return NextResponse.json({ error: 'Certificate not found' }, { status: 404 });
   }
 
@@ -67,7 +69,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
   // The enrolment's batch ("BATCH-<n>") is the fallback for
   // certificates issued before batches existed (stored batch null).
-  // A failure here never blocks the download — the stored batch (or
+  // A failure here never blocks the download - the stored batch (or
   // the legacy Python default) still applies.
   const enrollmentBatch = await getEnrollmentBatchLabel(certificate.enrollmentId).catch(() => null);
 
@@ -97,7 +99,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     // why, so the cause can be read from the Vercel dashboard. The
     // student only ever sees the generic message (or the distinct
     // "service unavailable" hint when the Chromium binary itself is
-    // missing) — no stage, token, id or internal path leaks out.
+    // missing) - no stage, token, id or internal path leaks out.
     const { stage, userMessage } = classifyRenderError(error);
     console.error(
       JSON.stringify({

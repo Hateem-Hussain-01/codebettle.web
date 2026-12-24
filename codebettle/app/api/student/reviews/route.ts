@@ -4,10 +4,10 @@ import { assertNotViewAs, invalidBody, readJson, requireRoles, serviceError } fr
 import { createReviewService } from '@/lib/services/review-service';
 
 /**
- * POST /api/student/reviews — write a review (Phase 7, student only).
+ * POST /api/student/reviews - write a review (Phase 7, student only).
  * Body: { courseId: string, rating: 1-5, title?: string, comment: string }.
  * One review per student per course, and only for courses the student
- * is enrolled in. New reviews start `pending` — they show on the public
+ * is enrolled in. New reviews start `pending` - they show on the public
  * course page only after an admin approves them. The course rating +
  * reviewCount are recomputed from the APPROVED reviews only.
  */

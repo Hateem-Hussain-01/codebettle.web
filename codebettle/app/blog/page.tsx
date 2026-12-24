@@ -13,14 +13,14 @@ export default async function BlogPage() {
   const session = await getSession();
   const posts = await getPublishedPosts();
   // The hero's 3D chips show the categories that actually have
-  // posts — real data, decorative only (no filtering behaviour).
+  // posts - real data, decorative only (no filtering behaviour).
   const categories = [...new Set(posts.map((post) => post.category))].slice(0, 6);
 
   return (
     <>
       <Navbar session={session} />
       <main className="min-h-screen bg-background pt-16">
-        {/* Hero — the same 3D treatment as the other public pages
+        {/* Hero - the same 3D treatment as the other public pages
             (About / Success Stories, PR #72; Eman, 22 Nov 2026):
             shared backdrop + floating gold orbs + accent scene
             (gold 3D shapes at the hero edge) + 3D-tilted glass
@@ -30,10 +30,10 @@ export default async function BlogPage() {
           {/* Shared public-page backdrop: static grid + glows, plus
               a slow gold particle field on desktop/WebGL. */}
           <PublicPageBackdrop variant="hero" />
-          {/* Floating gold orbs — pure decoration, slow drift. */}
+          {/* Floating gold orbs - pure decoration, slow drift. */}
           <div aria-hidden="true" className="absolute top-10 left-[12%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
           <div aria-hidden="true" className="absolute bottom-8 right-[10%] w-28 h-28 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
-          {/* Floating gold shapes at the right edge — the same world
+          {/* Floating gold shapes at the right edge - the same world
               as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="right" />
           <FadeIn className="relative max-w-3xl mx-auto px-4">

@@ -7,7 +7,7 @@ import FadeIn from '@/components/ui/FadeIn';
 import { Users, BookOpen, DollarSign, BarChart2, Star } from 'lucide-react';
 
 /**
- * Instructor reports — server-rendered page (Phase 4).
+ * Instructor reports - server-rendered page (Phase 4).
  * Shows the signed-in instructor's own courses only, with enrolments,
  * revenue and completion per course (via getInstructorReport, which
  * enforces the ownership scope itself). The instructor layout already
@@ -100,7 +100,7 @@ export default async function InstructorReportsPage({
                     <td className="py-3 text-foreground">
                       <span className="inline-flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 text-yellow-400" />
-                        {c.averageRating === null ? '—' : `${c.averageRating} (${c.reviewCount})`}
+                        {c.averageRating === null ? '-' : `${c.averageRating} (${c.reviewCount})`}
                       </span>
                     </td>
                   </tr>

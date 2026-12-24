@@ -8,13 +8,13 @@ import {
 } from '@/lib/services/form-service';
 
 /**
- * POST /api/forms/[slug]/submit — submit a published form (Phase 6,
+ * POST /api/forms/[slug]/submit - submit a published form (Phase 6,
  * extended with multipart uploads by the Forms GHL file-upload work).
  * Public: no auth required (anonymous submissions store
  * submitterId null; a signed-in user's id is recorded instead).
  *
  * Two bodies, same validation against the STORED schema:
- * - application/json: { data: { [fieldId]: value } } — the original
+ * - application/json: { data: { [fieldId]: value } } - the original
  *   path, unchanged (forms without file fields).
  * - multipart/form-data: a `data` part holding the same JSON, plus
  *   one `file:<fieldId>` part per uploaded file. Files are uploaded
@@ -61,7 +61,7 @@ export async function POST(
     const files: Record<string, MultipartFileInput> = {};
     for (const [key, value] of form.entries()) {
       // Only `file:<fieldId>` parts are files; anything else (e.g. a
-      // stray field) is ignored — the data JSON is the source of truth
+      // stray field) is ignored - the data JSON is the source of truth
       // for non-file values.
       if (key.startsWith('file:') && value instanceof File) {
         files[key.slice('file:'.length)] = {
@@ -84,7 +84,7 @@ export async function POST(
     return NextResponse.json({ ok: true, submissionId: result.submissionId }, { status: 201 });
   }
 
-  // JSON path (unchanged — forms without file fields).
+  // JSON path (unchanged - forms without file fields).
   const body = await readJson(request);
   if (body === null) return invalidBody();
   const data =

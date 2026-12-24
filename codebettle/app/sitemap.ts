@@ -7,8 +7,8 @@ import { getPublishedPosts } from '@/lib/db/blog';
  * Static public pages plus every published course and published blog
  * post, so search engines can find the content. Portal pages
  * (/admin, /student, /instructor), auth pages and /verify are
- * deliberately absent — they are private or useless to index (robots
- * also disallows them). The canonical host is the live Vercel URL.
+ * deliberately absent - they are private or useless to index (robots
+ * also disallows them). The canonical host is the production domain.
  *
  * force-dynamic: the sitemap reads the database, so it must be
  * generated per request, not prerendered at build time (there is no
@@ -16,7 +16,7 @@ import { getPublishedPosts } from '@/lib/db/blog';
  */
 export const dynamic = 'force-dynamic';
 
-const SITE_URL = 'https://codebettle-web.vercel.app';
+const SITE_URL = 'https://codebettle.com';
 
 const STATIC_PAGES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },

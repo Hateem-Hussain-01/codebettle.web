@@ -13,13 +13,13 @@ import {
 import { listSupportRequestsForStudent } from '@/lib/db/support-requests';
 
 /**
- * Support requests (Phase 3, Module 7) — student side.
+ * Support requests (Phase 3, Module 7) - student side.
  *
- * GET /api/student/requests — the student's own requests, newest
+ * GET /api/student/requests - the student's own requests, newest
  * first, paginated (?page, ?limit). Student only; studentId always
  * comes from the session.
  *
- * POST /api/student/requests — file a request. Student only, own
+ * POST /api/student/requests - file a request. Student only, own
  * only (studentId comes from the session, never the body). Multipart
  * FormData: category, subject, message, courseId? (must be a course
  * the student is enrolled in), attachment file? (≤5 MB, pdf/doc/docx/
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
   if (file !== null && !(file instanceof File)) {
     return invalidBody('attachment must be a file');
   }
-  // An empty file input (no file chosen) arrives as a 0-byte File —
+  // An empty file input (no file chosen) arrives as a 0-byte File -
   // treated as no attachment below (file.size > 0 check).
   const result = await createSupportRequestService(auth.session, {
     category,

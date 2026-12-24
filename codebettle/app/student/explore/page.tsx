@@ -10,13 +10,13 @@ import ExploreEnrollButton from './explore-enroll-button';
 import { Compass, BookOpen, PlayCircle, Star } from 'lucide-react';
 
 /**
- * Explore New Courses (Eman, 15 Nov 2026) — the student portal's own
+ * Explore New Courses (Eman, 15 Nov 2026) - the student portal's own
  * course catalogue. Students who finished their courses had no way to
  * join another one without leaving for the landing page; this page
  * lists EVERY published course, right inside the portal.
  *
  * Enrolment reuses the one existing path (POST /api/student/enrollments
- * via ExploreEnrollButton) — the server picks the open batch and sets
+ * via ExploreEnrollButton) - the server picks the open batch and sets
  * paymentStatus itself. A course the student already has is shown with
  * its enrolled state (Continue) instead of an Enrol button.
  */
@@ -31,7 +31,7 @@ export default async function StudentExplorePage() {
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">Explore New Courses</h1>
         <p className="text-muted text-sm mt-1">
-          {courses.length} course{courses.length !== 1 ? 's' : ''} available — enrol from here, no need to leave the portal
+          {courses.length} course{courses.length !== 1 ? 's' : ''} available - enrol from here, no need to leave the portal
         </p>
       </FadeIn>
 
@@ -39,7 +39,7 @@ export default async function StudentExplorePage() {
         <Card className="py-16 text-center">
           <Compass className="w-12 h-12 text-muted mx-auto mb-4" />
           <p className="text-foreground font-semibold mb-2">No courses available yet</p>
-          <p className="text-muted text-sm">Check back soon — new courses are added regularly.</p>
+          <p className="text-muted text-sm">Check back soon - new courses are added regularly.</p>
         </Card>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

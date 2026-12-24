@@ -12,11 +12,11 @@ import toast from 'react-hot-toast';
  * Forgot / reset password page.
  *
  * Two states, driven by ?token=...:
- * - No token: "Forgot your password?" — enter your email; POSTs
+ * - No token: "Forgot your password?" - enter your email; POSTs
  *   { action: 'request', email } to /api/auth/reset. The API always
  *   returns the same generic success (no enumeration oracle), so the
  *   page shows that message either way.
- * - With token: "Set a new password" — new password + confirm; POSTs
+ * - With token: "Set a new password" - new password + confirm; POSTs
  *   { action: 'reset', token, newPassword, confirmPassword }.
  *   The token is single-use and expires after 60 minutes (server).
  *

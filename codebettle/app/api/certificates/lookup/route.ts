@@ -4,30 +4,27 @@ import { checkRateLimitAsync, getClientIp } from '@/lib/rate-limit';
 import { getCertificatesByStudent } from '@/lib/db/certificates';
 import { getCourseCertificateInfo } from '@/lib/db/courses';
 import { getSafeUserByEmail } from '@/lib/db/users';
+import { getAppBaseUrl, sendNotificationEmail } from '@/lib/email/resend';
 
 /**
- * POST /api/certificates/lookup — public certificate lookup by email.
+ * POST /api/certificates/lookup - public certificate lookup by email.
  *
  * Temporary pre-launch form (Eman, 28 Nov 2026): Batch 08 students get
- * their certificates by entering the email they enrolled with — no
+ * their certificates by entering the email they enrolled with - no
  * login, no password. The page at /certificates posts here.
  *
- * Privacy: the response is deliberately the SAME whether the email has
- * no account or the account has no certificate — `{ status:
- * 'not_found' }` either way. An email on its own must not confirm that
- * the address is registered. Only when certificates exist do we return
- * anything: the student's name + their certificates (number, course,
- * batch, issued date, verification token for the download). The token
- * is the download capability — it is only ever returned for a matching
- * email, exactly like the verify page only answers for a matching
- * token. Revoked certificates are listed too, flagged revoked, and the
- * page offers no download for them (the download route still serves a
- * revoked certificate to its token holder, as today — the verify page
- * is the source of truth for validity).
+ * Audit H3 (25 Dec 2026): this endpoint used to return the student's
+ * name, certificates AND each verificationToken to anyone who typed
+ * the email - and the token is the download capability, so knowing
+ * an email was enough to download that student's PDF (revoked ones
+ * included). Now the response is ALWAYS the same generic
+ * `{ status: 'ok' }` for a valid email, whether or not certificates
+ * exist, and the personal download link is emailed to the mailbox
+ * itself - only whoever controls the inbox ever sees a token.
+ * Revoked certificates are never emailed.
  *
  * Abuse: 10 lookups / 15 min per IP + email (same shape as the login /
- * reset limiters). A wrong email costs one attempt, so guessing
- * addresses one by one is throttled.
+ * reset limiters), which also caps link-email spam to one inbox.
  */
 const lookupSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -47,26 +44,41 @@ export async function POST(request: NextRequest) {
   }
   try {
     const user = await getSafeUserByEmail(email);
-    if (!user) return NextResponse.json({ status: 'not_found' });
-    const certificates = await getCertificatesByStudent(user.id);
-    if (certificates.length === 0) return NextResponse.json({ status: 'not_found' });
-    const items = await Promise.all(
-      certificates.map(async (certificate) => {
-        const course = await getCourseCertificateInfo(certificate.courseId).catch(() => null);
-        return {
-          id: certificate.id,
-          certificateNumber: certificate.certificateNumber,
-          courseTitle: course?.title ?? 'CodeBettle course',
-          batch: certificate.batch ?? null,
-          issuedAt: certificate.issuedAt,
-          revokedAt: certificate.revokedAt ?? null,
-          verificationToken: certificate.verificationToken,
-        };
-      }),
-    );
-    return NextResponse.json({ status: 'found', studentName: user.name, certificates: items });
+    if (user) {
+      const certificates = (await getCertificatesByStudent(user.id)).filter(
+        (certificate) => !certificate.revokedAt,
+      );
+      if (certificates.length > 0) {
+        const baseUrl = getAppBaseUrl(request.nextUrl.origin);
+        const lines = await Promise.all(
+          certificates.map(async (certificate) => {
+            const course = await getCourseCertificateInfo(certificate.courseId).catch(() => null);
+            const courseTitle = course?.title ?? 'CodeBettle course';
+            return `${courseTitle} (${certificate.certificateNumber}): ${baseUrl}/certificates/${certificate.verificationToken}`;
+          }),
+        );
+        // Best-effort: the generic response below must not depend on
+        // the email succeeding, or it would leak existence again.
+        await sendNotificationEmail(
+          email,
+          'Your CodeBettle certificate download link',
+          [
+            `Assalam o Alaikum ${user.name},`,
+            '',
+            'Here is your personal certificate download link:',
+            ...lines,
+            '',
+            'This link is personal to you - please do not share it.',
+          ].join('\n'),
+        ).catch((error) => {
+          console.error('Certificate link email failed:', error);
+        });
+      }
+    }
   } catch (error) {
+    // Still answer generically: a 500 here would distinguish
+    // "email exists, something broke" from "email unknown".
     console.error('Certificate lookup failed:', error);
-    return NextResponse.json({ error: 'Could not look up certificates. Please try again.' }, { status: 500 });
   }
+  return NextResponse.json({ status: 'ok' });
 }

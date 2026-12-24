@@ -21,26 +21,26 @@ import { Trophy, Sparkles, Video, Eye, User, Users, Star, Award } from 'lucide-r
 
 export const metadata = {
   title: 'Success Stories | CodeBettle',
-  description: 'Real stories from CodeBettle students — jobs, internships, hackathons and businesses built after learning with us.',
+  description: 'Real stories from CodeBettle students - jobs, internships, hackathons and businesses built after learning with us.',
 };
 
-// CEO photo URL — NOT hardcoded here: it lives in the settings
+// CEO photo URL - NOT hardcoded here: it lives in the settings
 // (DEFAULT_SETTINGS.ceoPhotoUrl in lib/services/settings-service.ts,
 // Ahmad Hassan's photo uploaded 13 Nov 2026) and is read below from
 // getSiteSettings(), so an admin-uploaded photo shows with no deploy.
 
 // ---------------------------------------------------------------------------
-// PLACEHOLDER TEXTS (RICH TEXT) — shown while no custom text is saved in
+// PLACEHOLDER TEXTS (RICH TEXT) - shown while no custom text is saved in
 // Admin > Settings > Success Stories. Generic wording only: no specific
 // claims, numbers, or quotes attributed to Ahmad Hassan. Replace by
-// saving the real CEO message / vision in Settings — no code deploy
+// saving the real CEO message / vision in Settings - no code deploy
 // needed. Rendered through the same sanitizer as saved values.
 // ---------------------------------------------------------------------------
 const CEO_MESSAGE_PLACEHOLDER =
   '<p>At CodeBettle, we believe every student has the potential to build a <strong>meaningful career in technology</strong>. Our mission is to give learners practical skills, honest guidance, and a community that supports them at every step of the journey.</p>' +
-  '<p>Your success stories inspire us — and the next generation of students — to keep learning, building, and growing together.</p>';
+  '<p>Your success stories inspire us - and the next generation of students - to keep learning, building, and growing together.</p>';
 const VISION_TEXT_PLACEHOLDER =
-  '<p>Our vision is a Pakistan where any student — from any city, background, or starting point — can learn modern technology skills and turn them into <strong>real opportunities</strong>.</p>' +
+  '<p>Our vision is a Pakistan where any student - from any city, background, or starting point - can learn modern technology skills and turn them into <strong>real opportunities</strong>.</p>' +
   '<p>We want CodeBettle graduates to build careers, businesses, and products they are proud of, and to lift others up as they grow.</p>';
 
 // Shared rich-text styles for the rendered CEO message / vision (same
@@ -52,7 +52,7 @@ const RICH_TEXT_CLASS =
   '[&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 ' +
   '[&_a]:text-primary-text [&_a]:underline [&_img]:max-w-full [&_img]:h-auto';
 
-// Portrait video — managed from Admin > Success Stories Management
+// Portrait video - managed from Admin > Success Stories Management
 // (videoUrl setting). No video uploaded yet = placeholder shown.
 
 export default async function SuccessStoriesPage() {
@@ -65,7 +65,7 @@ export default async function SuccessStoriesPage() {
   // with no code deploy.
   const settings = await getSiteSettings();
   // Rich text from Settings; rendered as HTML ONLY through the
-  // sanitizer (same one the email builder uses) — stored HTML is never
+  // sanitizer (same one the email builder uses) - stored HTML is never
   // rendered raw.
   const ceoMessageHtml = sanitizeEmailHtml(
     settings.ceoMessage.trim() ? settings.ceoMessage : CEO_MESSAGE_PLACEHOLDER,
@@ -78,7 +78,7 @@ export default async function SuccessStoriesPage() {
   const ceoPhotoUrl = settings.ceoPhotoUrl;
   // Video + vision layout from Admin > Success Stories Management
   // (invalid stored values fall back to the current side-by-side
-  // portrait behaviour — the public page never breaks on bad config).
+  // portrait behaviour - the public page never breaks on bad config).
   const videoConfig = parseVideoConfig(settings);
   // The three wide stat cards above the stories grid (Eman's 13 Nov
   // 2026 change): the home page numbers, admin-editable from the
@@ -101,7 +101,7 @@ export default async function SuccessStoriesPage() {
           <PublicPageBackdrop variant="hero" />
           <div aria-hidden="true" className="absolute top-8 left-[10%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
           <div aria-hidden="true" className="absolute bottom-6 right-[8%] w-24 h-24 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
-          {/* Step 3: floating gold shapes at the right edge — the
+          {/* Step 3: floating gold shapes at the right edge - the
               same world as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="right" />
           <FadeIn className="relative max-w-2xl mx-auto px-4">
@@ -112,7 +112,7 @@ export default async function SuccessStoriesPage() {
               Success <span className="gradient-text">Stories</span>
             </h1>
             <p className="text-muted max-w-xl mx-auto">
-              Real journeys from CodeBettle students — the jobs they landed, the businesses they
+              Real journeys from CodeBettle students - the jobs they landed, the businesses they
               started, and the skills that changed their lives.
             </p>
             <div className="mt-8">
@@ -128,7 +128,7 @@ export default async function SuccessStoriesPage() {
           </FadeIn>
         </div>
 
-        {/* 1. CEO's Message — photo + message (message from Settings, placeholder fallback) */}
+        {/* 1. CEO's Message - photo + message (message from Settings, placeholder fallback) */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
           <TiltCard max={4}>
           <div className="group rounded-2xl border border-dark-border bg-dark-card p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start hover:border-primary/30 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300">
@@ -141,7 +141,7 @@ export default async function SuccessStoriesPage() {
             ) : (
               <div className="w-36 h-44 sm:w-44 sm:h-56 rounded-xl border border-dashed border-dark-border bg-background shrink-0 flex flex-col items-center justify-center gap-2 text-center px-3">
                 <User className="w-10 h-10 text-muted" />
-                <p className="text-xs text-muted font-medium">CEO photo — coming soon</p>
+                <p className="text-xs text-muted font-medium">CEO photo - coming soon</p>
               </div>
             )}
             <div className="min-w-0">
@@ -154,7 +154,7 @@ export default async function SuccessStoriesPage() {
           </TiltCard>
         </section>
 
-        {/* 2. Video + Vision — layout from Admin > Success Stories
+        {/* 2. Video + Vision - layout from Admin > Success Stories
             Management (side-by-side vs vertical, position swap,
             portrait 9:16 vs landscape 16:9). Video placeholder until
             the admin uploads a video. */}
@@ -187,7 +187,7 @@ export default async function SuccessStoriesPage() {
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-center px-6">
                   <Video className="w-12 h-12 text-muted" />
-                  <p className="text-sm text-muted font-medium">Video — coming soon</p>
+                  <p className="text-sm text-muted font-medium">Video - coming soon</p>
                   <p className="text-xs text-muted/70">(Placeholder: the video will play here once shared.)</p>
                 </div>
               )}
@@ -211,7 +211,7 @@ export default async function SuccessStoriesPage() {
           </div>
         </section>
 
-        {/* 3. Stats — three wide cards where the stories start
+        {/* 3. Stats - three wide cards where the stories start
             (Eman's 13 Nov 2026 change): the home page numbers
             (1500+ Active Students, 300+ Certificates Issued, 4.8
             Average Rating), admin-editable from the management tab.
@@ -220,7 +220,7 @@ export default async function SuccessStoriesPage() {
             Step 3: the stat cells tilt gently on hover (same as the
             Home stats), and the whole row leans toward the viewer as
             it scrolls in (SectionDepth). The numbers and labels are
-            untouched — they are confirmed real by Eman. */}
+            untouched - they are confirmed real by Eman. */}
         <SectionDepth>
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
           <div className="rounded-2xl border border-dark-border bg-dark-card overflow-hidden grid grid-cols-1 sm:grid-cols-3 sm:divide-x sm:divide-dark-border">
@@ -242,7 +242,7 @@ export default async function SuccessStoriesPage() {
         </SectionDepth>
 
 
-        {/* Stories grid — Step 3: the grid leans gently toward the
+        {/* Stories grid - Step 3: the grid leans gently toward the
             viewer as it scrolls in (SectionDepth); the cards
             themselves already tilt on hover. */}
         <SectionDepth>
@@ -254,7 +254,7 @@ export default async function SuccessStoriesPage() {
               </div>
               <h2 className="text-2xl font-bold text-foreground mb-2">No success stories published yet</h2>
               <p className="text-muted max-w-md mx-auto mb-8">
-                Our students are writing their stories right now. Be the first to share yours —
+                Our students are writing their stories right now. Be the first to share yours -
                 your journey could inspire the next student to start.
               </p>
               <Link

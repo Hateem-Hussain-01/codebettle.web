@@ -3,7 +3,7 @@ import { assertNotViewAs, requireSession } from '@/lib/api-helpers';
 import { markAllRead } from '@/lib/db/notifications';
 
 /**
- * POST /api/notifications/read-all — mark all of the signed-in user's
+ * POST /api/notifications/read-all - mark all of the signed-in user's
  * unread notifications read. Only the caller's rows are touched.
  */
 export async function POST() {

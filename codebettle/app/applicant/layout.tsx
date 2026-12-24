@@ -15,7 +15,7 @@ const NAV_ITEMS = [
 /**
  * Applicant portal layout (Phase 2, Modules 19/20).
  *
- * Guard: any signed-in user may enter — being an applicant means
+ * Guard: any signed-in user may enter - being an applicant means
  * having an InstructorApplication with userId = their id, and the
  * portal is also how a first application is filed, so the layout
  * does not require an application to exist. The APIs enforce
@@ -24,7 +24,7 @@ const NAV_ITEMS = [
  *
  * No teacher features live here (no courses, recordings or
  * announcements). Once onboarded, a user holds the teacher flag and
- * is sent to the normal Teacher Portal instead — application history
+ * is sent to the normal Teacher Portal instead - application history
  * then lives under Teacher Portal → My Profile.
  */
 export default async function ApplicantLayout({ children }: { children: React.ReactNode }) {

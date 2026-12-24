@@ -11,7 +11,7 @@ import { Clock, Tag, FileText, Download } from 'lucide-react';
 
 /** A post's `content` is HTML when it was written in the admin rich-text
  * editor, and plain text for older posts. HTML is sanitized before it is
- * rendered (Phase 7, SEC-08 — see lib/sanitize.ts); keep the old
+ * rendered (Phase 7, SEC-08 - see lib/sanitize.ts); keep the old
  * paragraph split for plain-text posts. */
 function isHtml(content: string): boolean {
   return /<[a-z][\s\S]*>/i.test(content);
@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <Download className="w-3.5 h-3.5" /> View / download PDF
                   </a>
                 </div>
-                {/* Theme audit: bg-white is intentional — embedded PDF pages render white. */}
+                {/* Theme audit: bg-white is intentional - embedded PDF pages render white. */}
                 <iframe
                   src={post.pdfUrl}
                   title={`PDF for ${post.title}`}
