@@ -57,7 +57,7 @@ test('smart login: the auth route only guards an explicitly requested portal', (
 
 test('smart login: the ambassador login page renders the same form, with its redirect kept', () => {
   const page = read('app/ambassador/login/page.tsx');
-  assert.match(page, /<LoginForm \/>/);
+  assert.match(page, /<LoginForm googleEnabled=\{googleEnabled\} \/>/);
   assert.doesNotMatch(page, /showAmbassadorLink/);
   // Ambassadors still land on their dashboard from this entry point.
   assert.match(page, /redirect\('\/student\/ambassador'\)/);

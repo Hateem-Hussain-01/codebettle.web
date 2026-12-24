@@ -300,6 +300,25 @@ const BEETLE_ALLOWLIST = [
   'codebettle/tests/dashboard-v32.test.ts',
   'codebettle/tests/website-intro.test.ts',
 
+  // Continue with Google (25 Dec 2026): server-side OAuth
+  // authorization-code flow on the custom session stack - start +
+  // callback routes, id_token verification, account link/create,
+  // referral carry-through, button on the auth forms. This branch
+  // touches allowlisted auth files, so every file it changes is
+  // listed here, same pattern as PR #79/#81.
+  'codebettle/app/ambassador/login/page.tsx',
+  'codebettle/app/api/auth/callback/google/route.ts',
+  'codebettle/app/api/auth/google/route.ts',
+  'codebettle/app/auth/login/page.tsx',
+  'codebettle/app/auth/register/page.tsx',
+  'codebettle/components/auth/GoogleSignInButton.tsx',
+  'codebettle/components/auth/LoginForm.tsx',
+  'codebettle/components/auth/RegisterForm.tsx',
+  'codebettle/lib/google-auth.ts',
+  'codebettle/lib/services/google-auth-service.ts',
+  'codebettle/tests/ambassador-flow-register-switcher.test.ts',
+  'codebettle/tests/google-signin.test.ts',
+  'codebettle/tests/smart-login.test.ts',
 ];
 
 

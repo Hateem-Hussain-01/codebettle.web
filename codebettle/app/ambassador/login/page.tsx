@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSession } from '@/lib/auth';
 import { getAmbassadorByUserId } from '@/lib/db/ambassadors';
 import AuthShell from '@/components/auth/AuthShell';
+import { isGoogleAuthConfigured } from '@/lib/google-auth';
 import LoginForm from '@/components/auth/LoginForm';
 import RegisterForm from '@/components/auth/RegisterForm';
 import Navbar from '@/components/layout/Navbar';
@@ -64,5 +65,12 @@ export default async function AmbassadorLoginPage() {
   // /auth/login - no tabs, no separate ambassador sign-in. After
   // sign-in the `?redirect=` param sends ambassadors to
   // /student/ambassador.
-  return <AuthShell initialMode="login" loginForm={<LoginForm />} registerForm={<RegisterForm />} />;
+  const googleEnabled = isGoogleAuthConfigured();
+  return (
+    <AuthShell
+      initialMode="login"
+      loginForm={<LoginForm googleEnabled={googleEnabled} />}
+      registerForm={<RegisterForm googleEnabled={googleEnabled} />}
+    />
+  );
 }

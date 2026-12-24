@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import { getSafeRedirect } from '@/lib/security';
 import toast from 'react-hot-toast';
 
@@ -33,8 +34,16 @@ import toast from 'react-hot-toast';
  */
 export default function LoginForm({
   adminOnly = false,
+  googleEnabled = false,
 }: {
   adminOnly?: boolean;
+  /**
+   * Google sign-in (25 Dec 2026): true only when the server has
+   * GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET configured. The secret
+   * never reaches the client; this boolean is all the form sees.
+   * Never shown on the secret admin sign-in (adminOnly).
+   */
+  googleEnabled?: boolean;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -108,6 +117,21 @@ export default function LoginForm({
         </div>
       )}
 
+      {searchParams.get('error')?.startsWith('google') && (
+        <div role="alert" className="mb-3 flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2.5 text-sm text-foreground">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" />
+          <span>
+            {searchParams.get('error') === 'google_unverified'
+              ? 'Your Google email address is not verified, so we cannot sign you in with Google. Please sign in with your email and password instead.'
+              : searchParams.get('error') === 'google_cancelled'
+                ? 'Google sign-in was cancelled. You can try again, or sign in with your email and password.'
+                : searchParams.get('error') === 'google_rate_limited'
+                  ? 'Too many Google sign-in attempts. Please wait a few minutes and try again.'
+                  : 'Google sign-in could not be completed. Please try again, or sign in with your email and password.'}
+          </span>
+        </div>
+      )}
+
       {roleMismatch && (
         <div role="alert" className="mb-3 flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2.5 text-sm text-foreground">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" />
@@ -148,6 +172,10 @@ export default function LoginForm({
         </p>
         <Button type="submit" fullWidth size="lg" loading={loading}>Sign In</Button>
       </form>
+
+      {googleEnabled && !adminOnly && (
+        <GoogleSignInButton redirect={searchParams.get('redirect')} />
+      )}
 
       <p className="mt-3 text-center text-sm text-muted">
         Want to teach?{' '}
