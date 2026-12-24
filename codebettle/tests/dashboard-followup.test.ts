@@ -447,6 +447,13 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/migrations/snapshots/8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4/contract.d.ts',
   'codebettle/migrations/snapshots/8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4/contract.json',
   'codebettle/tests/certificate-request-approve-claim.test.ts',
+  // Temporary Batch 08 request/claim flow removed (25 Dec 2026): the
+  // pages, API routes, admin section and service above are deleted;
+  // the [token] page gains a reserved-segment 404 for the old URLs
+  // and a guard test pins the removal. Issued certificates, personal
+  // links, verify/download and the CertificateRequest table stay.
+  'codebettle/app/certificates/[token]/page.tsx',
+  'codebettle/tests/certificate-temp-flow-removed.test.ts',
   'codebettle/tests/fake-db.ts',
   // Auth slider shape + animation (Eman, 29 Nov 2026): the sliding
   // panel copies the reference video exactly - 150px curve on the

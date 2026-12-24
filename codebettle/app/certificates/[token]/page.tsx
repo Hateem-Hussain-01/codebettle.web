@@ -1,4 +1,5 @@
 import { connection } from 'next/server';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
@@ -38,6 +39,12 @@ export const metadata: Metadata = {
 export default async function PersonalCertificatePage({ params }: { params: Promise<{ token: string }> }) {
   await connection();
   const { token } = await params;
+  // The temporary Batch 08 request/claim pages were removed
+  // (25 Dec 2026). Their old URLs land on this dynamic segment, so
+  // answer a real 404 instead of the invalid-link card. Real tokens
+  // are 32 hex chars, never these words, so no issued personal link
+  // is affected.
+  if (token === 'request' || token === 'claim') notFound();
   const certificate = await getCertificateByToken(token);
   const student = certificate ? await getUserById(certificate.studentId) : null;
   const course = certificate ? await getCourseCertificateInfo(certificate.courseId) : null;

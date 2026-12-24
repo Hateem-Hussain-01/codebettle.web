@@ -41,8 +41,6 @@ import type {
   BookACallRow,
   BookACallStatus,
   Certificate,
-  CertificateRequest,
-  CertificateRequestRow,
   CertificateRow,
   CertificateRowLike,
   ContactMessage,
@@ -475,23 +473,6 @@ export function mapCertificateRow(row: CertificateRowLike): Certificate {
     verificationToken: row.verificationToken,
     batch,
     revokedAt: revokedAt ? dateToString(revokedAt) : null,
-  };
-}
-
-export function mapCertificateRequestRow(row: CertificateRequestRow): CertificateRequest {
-  return {
-    id: row.id,
-    studentName: row.studentName,
-    email: row.email,
-    courseId: row.courseId,
-    batch: row.batch ?? null,
-    status: row.status,
-    certificateId: row.certificateId ?? null,
-    requestedAt: dateToString(row.requestedAt),
-    decidedAt: row.decidedAt ? dateToString(row.decidedAt) : null,
-    decidedBy: row.decidedBy ?? null,
-    createdAt: dateToString(row.createdAt),
-    updatedAt: dateToString(row.updatedAt),
   };
 }
 
