@@ -253,6 +253,22 @@ const BEETLE_ALLOWLIST = [
   'codebettle/tests/course-outline.test.ts',
   'codebettle/tests/public-course-dto.test.ts',
   'codebettle/tests/recording-leak.test.ts',
+  // Temporary Batch 08 certificate request/claim flow removed
+  // (25 Dec 2026): pages, API routes, admin section and service
+  // deleted; [token] page 404s the old URLs; guard test pins it.
+  // Issued certificates and the CertificateRequest table stay.
+  'codebettle/app/admin/certificates/certificates-client.tsx',
+  'codebettle/app/api/admin/certificate-requests/[id]/approve/route.ts',
+  'codebettle/app/api/admin/certificate-requests/[id]/reject/route.ts',
+  'codebettle/app/api/admin/certificate-requests/route.ts',
+  'codebettle/app/api/certificates/claim/route.ts',
+  'codebettle/app/api/certificates/requests/route.ts',
+  'codebettle/app/certificates/[token]/page.tsx',
+  'codebettle/app/certificates/claim/page.tsx',
+  'codebettle/app/certificates/request/page.tsx',
+  'codebettle/lib/db/certificate-requests.ts',
+  'codebettle/tests/certificate-request-approve-claim.test.ts',
+  'codebettle/tests/certificate-temp-flow-removed.test.ts',
 ];
 
 
