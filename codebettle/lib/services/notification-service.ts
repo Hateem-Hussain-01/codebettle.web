@@ -50,6 +50,11 @@ import {
   SUPPORT_REQUEST_CATEGORY_LABELS,
 } from '../db/types';
 import { deliverEmailNotification, type EmailDeliveryResult } from './email-notifications';
+import {
+  enrollmentReceivedEmail,
+  paymentVerifiedEmail,
+  type EmailTemplate,
+} from '../email/templates';
 import { renderTemplateForRecipient } from './email-template-service';
 import { getEmailTemplateById, isEmailTemplateTableMissing } from '../db/email-templates';
 import { hasAdminCapability, hasTeacherCapability } from '../rbac';
@@ -68,6 +73,12 @@ export interface NotifyInput {
   linkUrl?: string;
   /** Phase 3: true when the user must acknowledge this notification. */
   requiresAcknowledge?: boolean;
+  /**
+   * Dedicated email template for this event (enrollment received /
+   * payment verified). The in-app notification still uses title/body;
+   * only the email rendering changes. Prefs gating is unchanged.
+   */
+  emailTemplate?: EmailTemplate;
 }
 
 export type NotifyResult =
@@ -139,6 +150,7 @@ export async function notifyUser(userId: string, input: NotifyInput): Promise<No
           body: input.body,
           type: input.type,
           event: input.event,
+          template: input.emailTemplate,
         });
       }
     }
@@ -233,6 +245,7 @@ async function courseTitle(courseId: string): Promise<string | null> {
 export async function onEnrollmentCreated(enrollment: Enrollment): Promise<NotifyResult> {
   try {
     const title = await courseTitle(enrollment.courseId);
+    const student = await getUserById(enrollment.studentId);
     return notifyUser(enrollment.studentId, {
       type: 'enrollment',
       event: 'enrollment',
@@ -240,6 +253,16 @@ export async function onEnrollmentCreated(enrollment: Enrollment): Promise<Notif
       body: title
         ? `Welcome to ${title}! Your enrolment is confirmed - head to your dashboard to start learning.`
         : 'Your enrolment is confirmed - head to your dashboard to start learning.',
+      // Dedicated Enrollment Received email (25 Dec 2026 rebuild).
+      emailTemplate:
+        student && title
+          ? enrollmentReceivedEmail({
+              studentName: student.name,
+              studentEmail: student.email,
+              studentPhone: student.phone,
+              courseTitle: title,
+            })
+          : undefined,
     });
   } catch (error) {
     return failure(error, 'onEnrollmentCreated');
@@ -432,11 +455,24 @@ export async function onPaymentApproved(
   courseTitleText: string,
 ): Promise<NotifyResult> {
   try {
+    const student = await getUserById(enrollment.studentId);
+    // Course WhatsApp group invite comes from the enrolment's batch;
+    // absent batch/link means the email omits the join section.
+    const batch = enrollment.batchId ? await getBatchById(enrollment.batchId) : null;
     return notifyUser(enrollment.studentId, {
       type: 'payment',
       event: 'enrollment',
       title: `Payment confirmed: ${courseTitleText}`,
       body: `Your payment of PKR ${submission.amountPkr} (ref ${submission.transactionRef}) for ${courseTitleText} has been verified. Your recordings and class materials are now unlocked.`,
+      // Dedicated Payment Verified email (25 Dec 2026 rebuild).
+      emailTemplate: student
+        ? paymentVerifiedEmail({
+            studentName: student.name,
+            courseTitle: courseTitleText,
+            studentPhone: student.phone,
+            whatsappGroupUrl: batch?.whatsappGroupUrl,
+          })
+        : undefined,
     });
   } catch (error) {
     return failure(error, 'onPaymentApproved');

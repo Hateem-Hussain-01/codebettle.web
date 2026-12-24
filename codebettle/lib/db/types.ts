@@ -302,6 +302,8 @@ export interface Batch {
   endDate?: string;
   capacity?: number;
   instructorId?: string;
+  /** Official WhatsApp group invite link for this batch (payment-verified email). */
+  whatsappGroupUrl?: string;
   createdAt: string;
   updatedAt: string;
   /** Enrolled-student count (only when the repository was asked to count). */
@@ -1240,6 +1242,7 @@ export type BatchRow = Pick<
   | 'endDate'
   | 'capacity'
   | 'instructorId'
+  | 'whatsappGroupUrl'
   | 'createdAt'
   | 'updatedAt'
 >;

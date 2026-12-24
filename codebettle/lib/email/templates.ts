@@ -32,6 +32,8 @@ export interface EmailTemplate {
  * up automatically.
  */
 import { EMAIL_HEADER_IMAGE_DATA_URI } from './assets/header-image';
+import { INSTAGRAM_ICON_DATA_URI, WHATSAPP_ICON_DATA_URI } from './assets/social-icons';
+import { SOCIAL_PLATFORMS } from '../social';
 
 export { EMAIL_HEADER_IMAGE_DATA_URI };
 
@@ -49,6 +51,17 @@ interface LayoutInput {
   preheader: string;
   heading: string;
   bodyHtml: string;
+  /** Optional green status badge above the heading (enrollment / payment emails). */
+  badge?: string;
+  /** Larger heading for the enrollment / payment emails. */
+  headingSize?: number;
+  /**
+   * Navy "Stay Connected" footer (enrollment / payment emails) instead
+   * of the shared account footer. `footerNote` is the disclaimer line
+   * ("You are receiving this email because ...").
+   */
+  stayConnectedFooter?: boolean;
+  footerNote?: string;
   /** Optional call-to-action button rendered under the body. */
   cta?: { label: string; url: string };
   /** Plain link shown under the button, for clients that strip buttons. */
@@ -94,11 +107,35 @@ export function emailLayout(input: LayoutInput): string {
     ? `<p style="margin: 16px 0 0 0; font-size: 13px; line-height: 1.6; color: #9CA3AF; word-break: break-all;">If the button does not work, copy and paste this link into your browser:<br><a href="${input.fallbackUrl}" style="color: #F5C518; text-decoration: underline;">${input.fallbackUrl}</a></p>`
     : '';
   const year = new Date().getFullYear();
+  const badge = input.badge
+    ? `<p style="margin: 0 0 20px 0;"><span style="display: inline-block; background-color: #14532D; color: #4ADE80; font-size: 13px; font-weight: bold; letter-spacing: 1px; padding: 8px 18px; border-radius: 999px;">&#10003; ${escapeHtml(input.badge)}</span></p>`
+    : '';
+  const headingSize = input.headingSize ?? 22;
   // ONE SHARED FOOTER - every email (system + custom builder
   // templates) gets this same footer through emailLayout. No template
   // defines its own footer. Branding, contact, the preferences note
   // and copyright live here and only here.
-  const footer = `<tr>
+  const instagramUrl =
+    SOCIAL_PLATFORMS.find((platform) => platform.key === 'instagram')?.defaultUrl.split('?')[0] ??
+    'https://www.instagram.com/codebettle';
+  const whatsappUrl =
+    SOCIAL_PLATFORMS.find((platform) => platform.key === 'whatsapp')?.defaultUrl ??
+    'https://wa.me/923055261893';
+  const stayConnectedFooter = `<tr>
+          <td style="padding: 28px 32px; background-color: #0B1F3A; text-align: center;">
+            <p style="margin: 0 0 6px 0; font-size: 18px; font-weight: bold; color: #FFFFFF;">Stay Connected With CodeBettle</p>
+            <p style="margin: 0 0 18px 0; font-size: 13px; line-height: 1.6; color: #C7D2E0;">Follow us and join our learning community.</p>
+            <p style="margin: 0 0 18px 0;">
+              <a href="${instagramUrl}" style="text-decoration: none;"><img src="${INSTAGRAM_ICON_DATA_URI}" alt="Instagram" width="40" height="40" style="display: inline-block; border: 0; border-radius: 8px;"></a>
+              <span style="display: inline-block; width: 16px;"></span>
+              <a href="${whatsappUrl}" style="text-decoration: none;"><img src="${WHATSAPP_ICON_DATA_URI}" alt="WhatsApp" width="40" height="40" style="display: inline-block; border: 0; border-radius: 8px;"></a>
+            </p>
+            <p style="margin: 0 0 18px 0; font-size: 14px;"><a href="${siteUrl}" style="color: #F5C518; font-weight: bold; text-decoration: none;">www.codebettle.com</a></p>
+            <p style="margin: 0 0 8px 0; padding-top: 16px; border-top: 1px solid #1E3A5F; font-size: 12px; line-height: 1.6; color: #93A7C0;">${escapeHtml(input.footerNote ?? 'You are receiving this email because you enrolled in a CodeBettle course.')}</p>
+            <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #93A7C0;">&copy; ${year} CodeBettle. All rights reserved.</p>
+          </td>
+        </tr>`;
+  const footer = input.stayConnectedFooter ? stayConnectedFooter : `<tr>
           <td style="padding: 20px 32px 28px 32px; border-top: 1px solid #333333; text-align: center;">
             <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: bold; color: #F5C518; letter-spacing: 0.5px;">CodeBettle</p>
             <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 1.6; color: #9CA3AF;">Learn. Build. Ship. - <a href="${siteUrl}" style="color: #F5C518; text-decoration: none;">codebettle.com</a></p>
@@ -131,7 +168,8 @@ export function emailLayout(input: LayoutInput): string {
         ${headerRow}
         <tr>
           <td class="email-body" style="padding: 32px;">
-            <h1 style="margin: 0 0 16px 0; font-size: 22px; line-height: 1.3; color: #FFFFFF;">${escapeHtml(input.heading)}</h1>
+            ${badge}
+            <h1 style="margin: 0 0 16px 0; font-size: ${headingSize}px; line-height: 1.3; color: #FFFFFF;">${escapeHtml(input.heading)}</h1>
             ${input.bodyHtml}
             ${cta}
             ${fallback}
@@ -400,4 +438,340 @@ export function notificationEmail(input: NotificationEmailInput): EmailTemplate 
   });
   const text = [`${input.title}`, '', input.body, '', `Open CodeBettle: ${input.siteUrl}`].join('\n');
   return { subject: input.title, html, text };
+}
+
+// ---------------------------------------------------------------------------
+// Enrollment received + payment verified emails (25 Dec 2026 rebuild)
+// ---------------------------------------------------------------------------
+//
+// Dedicated templates reproducing the designs Hateem sent (header
+// banner, green status badge, summary card, note boxes, green
+// WhatsApp buttons, navy Stay Connected footer). Palette stays dark
+// + gold: gold replaces the screenshots' blue accents; green is kept
+// only for the status badge and the WhatsApp buttons. Support and
+// social links come from lib/social.ts (the verified profiles), so
+// they can never drift from the website footer.
+
+/** Verified support WhatsApp link (lib/social.ts), overridable for tests. */
+function supportWhatsappUrl(override?: string): string {
+  if (override) return override;
+  return (
+    SOCIAL_PLATFORMS.find((platform) => platform.key === 'whatsapp')?.defaultUrl ??
+    'https://wa.me/923055261893'
+  );
+}
+
+/** Green WhatsApp call-to-action button, centred. */
+function whatsappButton(label: string, url: string): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+         <tr>
+           <td align="center" style="padding: 8px 0 24px 0;">
+             <a href="${url}" style="display: inline-block; background-color: #22C55E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: bold; line-height: 1; text-decoration: none; padding: 16px 36px; border-radius: 8px;">${escapeHtml(label)} &#8594;</a>
+           </td>
+         </tr>
+       </table>`;
+}
+
+/** Section heading inside the email body. */
+function sectionHeading(text: string): string {
+  return `<h2 style="margin: 8px 0 12px 0; font-size: 20px; line-height: 1.3; color: #FFFFFF;">${escapeHtml(text)}</h2>`;
+}
+
+/**
+ * Bordered summary card: title row, then label/value rows. A row
+ * value may carry `gold` (course name) or `green` (verified status)
+ * emphasis; plain values render white, labels grey.
+ */
+function summaryCard(
+  title: string,
+  rows: Array<{ label: string; value: string; emphasis?: 'gold' | 'green' | 'bold' }>,
+): string {
+  const rowHtml = rows
+    .map((row, index) => {
+      const border = index === 0 ? '' : 'border-top: 1px solid #333333;';
+      const valueStyle =
+        row.emphasis === 'gold'
+          ? 'color: #F5C518; font-weight: bold; font-size: 16px;'
+          : row.emphasis === 'green'
+            ? 'color: #4ADE80; font-weight: bold; text-align: right;'
+            : row.emphasis === 'bold'
+              ? 'color: #FFFFFF; font-weight: bold;'
+              : 'color: #FFFFFF;';
+      return `<tr>
+              <td style="padding: 14px 20px; ${border} font-size: 13px; color: #9CA3AF; vertical-align: top; width: 40%;">${escapeHtml(row.label)}</td>
+              <td style="padding: 14px 20px; ${border} font-size: 15px; line-height: 1.5; vertical-align: top; ${valueStyle}">${escapeHtml(row.value)}</td>
+            </tr>`;
+    })
+    .join('');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 8px 0 24px 0; background-color: #141414; border: 1px solid #333333; border-radius: 12px;">
+          <tr>
+            <td colspan="2" style="padding: 18px 20px; border-bottom: 1px solid #333333; font-size: 17px; font-weight: bold; color: #FFFFFF;">${escapeHtml(title)}</td>
+          </tr>
+          ${rowHtml}
+        </table>`;
+}
+
+/** Dark note box with a gold left border and gold title. */
+function noteBox(title: string, bodyHtml: string): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 8px 0 24px 0; background-color: #1F1A08; border-left: 4px solid #F5C518; border-radius: 8px;">
+          <tr>
+            <td style="padding: 20px 24px;">
+              <p style="margin: 0 0 10px 0; font-size: 16px; font-weight: bold; color: #F5C518;">${escapeHtml(title)}</p>
+              ${bodyHtml}
+            </td>
+          </tr>
+        </table>`;
+}
+
+function noteParagraph(html: string): string {
+  return `<p style="margin: 0 0 12px 0; font-size: 14px; line-height: 1.7; color: #E5E7EB;">${html}</p>`;
+}
+
+/** "Kind regards, Team CodeBettle" sign-off block. */
+function signOff(): string {
+  return `<p style="margin: 24px 0 4px 0; font-size: 15px; line-height: 1.7; color: #E5E7EB;">Kind regards,</p>
+            <p style="margin: 0 0 4px 0; font-size: 16px; font-weight: bold; color: #FFFFFF;">Team CodeBettle</p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #9CA3AF;">Education That Fits in Your Pocket.</p>`;
+}
+
+export interface EnrollmentReceivedEmailInput {
+  studentName: string;
+  studentEmail: string;
+  studentPhone?: string;
+  courseTitle: string;
+  /** Support WhatsApp link override (defaults to the verified profile). */
+  supportWhatsappUrl?: string;
+}
+
+/**
+ * Sent when a student submits an enrollment: confirms the form was
+ * received, summarises the submitted details, and sets the 48-hour
+ * confirmation expectation. Phone row is omitted when no phone is on
+ * record (fail safe, never a blank row).
+ */
+export function enrollmentReceivedEmail(input: EnrollmentReceivedEmailInput): EmailTemplate {
+  const name = input.studentName || 'there';
+  const support = supportWhatsappUrl(input.supportWhatsappUrl);
+  const rows: Array<{ label: string; value: string; emphasis?: 'gold' | 'green' | 'bold' }> = [
+    { label: 'Full Name', value: name, emphasis: 'bold' },
+    { label: 'Email Address', value: input.studentEmail },
+  ];
+  if (input.studentPhone) rows.push({ label: 'Phone Number', value: input.studentPhone });
+  rows.push({ label: 'Course Enrolled', value: input.courseTitle, emphasis: 'gold' });
+
+  const html = emailLayout({
+    preheader: `We have received your enrollment for ${input.courseTitle}.`,
+    badge: 'ENROLLMENT RECEIVED',
+    heading: `Hello ${name},`,
+    headingSize: 28,
+    stayConnectedFooter: true,
+    footerNote: 'You are receiving this email because you submitted an enrollment form at CodeBettle.',
+    bodyHtml:
+      bodyParagraph(
+        'Thank you for choosing <strong style="color: #F5C518;">CodeBettle!</strong> We have successfully ' +
+          'received your enrollment form, and your details have been recorded in our system.',
+      ) +
+      bodyParagraph(
+        'We appreciate your interest in learning with us. Here is a summary of the information you submitted:',
+      ) +
+      summaryCard('Enrollment Summary', rows) +
+      sectionHeading('What Happens Next?') +
+      bodyParagraph(
+        'Our team is now reviewing your enrollment submission and payment details. Once everything has ' +
+          'been verified, you will receive a <strong style="color: #FFFFFF;">confirmation email</strong> ' +
+          'containing your course group access link.',
+      ) +
+      noteBox(
+        'Please Note',
+        noteParagraph(
+          'Please wait for your confirmation email. If you do not receive it within ' +
+            '<strong style="color: #FFFFFF;">48 hours</strong>, kindly contact our support team on WhatsApp.',
+        ),
+      ) +
+      whatsappButton('Contact Us on WhatsApp', support) +
+      bodyParagraph(
+        'If any of the details mentioned above are incorrect, please let us know so we can update your information.',
+      ) +
+      bodyParagraph(
+        'Thank you for choosing CodeBettle. We look forward to having you with us and being part of your learning journey!',
+      ) +
+      signOff(),
+  });
+  const text = [
+    `Hello ${name},`,
+    '',
+    'Thank you for choosing CodeBettle! We have successfully received your enrollment form, and your details have been recorded in our system.',
+    '',
+    'We appreciate your interest in learning with us. Here is a summary of the information you submitted:',
+    '',
+    'Enrollment Summary',
+    `Full Name: ${name}`,
+    `Email Address: ${input.studentEmail}`,
+    ...(input.studentPhone ? [`Phone Number: ${input.studentPhone}`] : []),
+    `Course Enrolled: ${input.courseTitle}`,
+    '',
+    'What Happens Next?',
+    'Our team is now reviewing your enrollment submission and payment details. Once everything has been verified, you will receive a confirmation email containing your course group access link.',
+    '',
+    'Please Note: Please wait for your confirmation email. If you do not receive it within 48 hours, kindly contact our support team on WhatsApp.',
+    '',
+    `Contact Us on WhatsApp: ${support}`,
+    '',
+    'If any of the details mentioned above are incorrect, please let us know so we can update your information.',
+    '',
+    'Thank you for choosing CodeBettle. We look forward to having you with us and being part of your learning journey!',
+    '',
+    'Kind regards,',
+    'Team CodeBettle',
+    'Education That Fits in Your Pocket.',
+    '',
+    'www.codebettle.com',
+  ].join('\n');
+  return { subject: 'Enrollment Received - CodeBettle', html, text };
+}
+
+export interface PaymentVerifiedEmailInput {
+  studentName: string;
+  courseTitle: string;
+  studentPhone?: string;
+  /**
+   * Official WhatsApp group invite link for the student's batch
+   * (Batch.whatsappGroupUrl). When absent, the join section and the
+   * personal-use reminder are omitted and the student is pointed at
+   * WhatsApp support instead - never a guessed link.
+   */
+  whatsappGroupUrl?: string;
+  /** Support WhatsApp link override (defaults to the verified profile). */
+  supportWhatsappUrl?: string;
+}
+
+/**
+ * Sent when an admin verifies a student's payment: confirms the
+ * enrollment and carries the course WhatsApp group invite.
+ */
+export function paymentVerifiedEmail(input: PaymentVerifiedEmailInput): EmailTemplate {
+  const name = input.studentName || 'there';
+  const support = supportWhatsappUrl(input.supportWhatsappUrl);
+  const groupUrl = input.whatsappGroupUrl?.trim() ? input.whatsappGroupUrl.trim() : undefined;
+
+  const joinSection = groupUrl
+    ? sectionHeading('Join Your Course WhatsApp Group') +
+      bodyParagraph(
+        "Click the button below to join your course's official WhatsApp group. After joining, please wait for admin approval.",
+      ) +
+      whatsappButton('Join Course WhatsApp Group', groupUrl)
+    : '';
+
+  const phoneLine = input.studentPhone
+    ? `<br><strong style="color: #FFFFFF; font-size: 16px;">${escapeHtml(input.studentPhone)}</strong>`
+    : '';
+
+  const reminderSection = groupUrl
+    ? sectionHeading('A Quick Reminder') +
+      bodyParagraph(
+        'Please note that this WhatsApp group invitation link is for your ' +
+          '<strong style="color: #FFFFFF;">personal use only</strong>. Do not share it with anyone else.',
+      )
+    : '';
+
+  const html = emailLayout({
+    preheader: `Your payment for ${input.courseTitle} has been verified.`,
+    badge: 'PAYMENT VERIFIED',
+    heading: `Congratulations, ${name}`,
+    headingSize: 28,
+    stayConnectedFooter: true,
+    footerNote: 'You are receiving this email because you enrolled in a CodeBettle course.',
+    bodyHtml:
+      bodyParagraph(
+        'We are pleased to inform you that your payment has been ' +
+          '<strong style="color: #4ADE80;">successfully verified</strong>, and your enrollment in ' +
+          `<strong style="color: #F5C518;">${escapeHtml(input.courseTitle)}</strong> is now officially confirmed!`,
+      ) +
+      bodyParagraph(
+        groupUrl
+          ? "Welcome to CodeBettle! We are delighted to have you on board. You can now join your course's official WhatsApp group using the invitation link below."
+          : 'Welcome to CodeBettle! We are delighted to have you on board. Our support team will share your course group access on WhatsApp shortly.',
+      ) +
+      summaryCard('Enrollment Confirmation', [
+        { label: 'ENROLLED COURSE', value: input.courseTitle, emphasis: 'gold' },
+        { label: 'Payment Status', value: '✓ Verified', emphasis: 'green' },
+        { label: 'Enrollment Status', value: '✓ Confirmed', emphasis: 'green' },
+      ]) +
+      joinSection +
+      noteBox(
+        'Important Instructions',
+        noteParagraph(
+          `&bull; Join the group using the same phone number you provided in your enrollment form:${phoneLine}`,
+        ) +
+          noteParagraph(
+            '&bull; Keep your WhatsApp profile name the same as the name you provided in the enrollment form.',
+          ) +
+          noteParagraph(
+            '&bull; If your WhatsApp name or number is different, please inform us on WhatsApp so we can verify your enrollment without any delay.',
+          ),
+      ) +
+      reminderSection +
+      bodyParagraph(
+        'If you face any issues joining the group, feel free to contact our support team. We will be happy to assist you.',
+      ) +
+      whatsappButton('Contact WhatsApp Support', support) +
+      bodyParagraph(
+        'Welcome to CodeBettle! We look forward to supporting you throughout your course and helping you achieve your learning goals.',
+      ) +
+      signOff() +
+      `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+         <tr>
+           <td align="center" style="padding: 24px 0 8px 0;">
+             <a href="${PRODUCTION_SITE_URL}" style="display: inline-block; background-color: #262626; color: #F5C518; font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; line-height: 1; text-decoration: none; padding: 14px 32px; border-radius: 8px;">Visit Our Website &#8594;</a>
+           </td>
+         </tr>
+       </table>`,
+  });
+  const text = [
+    `Congratulations, ${name}`,
+    '',
+    `We are pleased to inform you that your payment has been successfully verified, and your enrollment in ${input.courseTitle} is now officially confirmed!`,
+    '',
+    groupUrl
+      ? "Welcome to CodeBettle! We are delighted to have you on board. You can now join your course's official WhatsApp group using the invitation link below."
+      : 'Welcome to CodeBettle! We are delighted to have you on board. Our support team will share your course group access on WhatsApp shortly.',
+    '',
+    'Enrollment Confirmation',
+    `Enrolled Course: ${input.courseTitle}`,
+    'Payment Status: Verified',
+    'Enrollment Status: Confirmed',
+    '',
+    ...(groupUrl
+      ? [
+          'Join Your Course WhatsApp Group',
+          "Click the link below to join your course's official WhatsApp group. After joining, please wait for admin approval.",
+          `Join Course WhatsApp Group: ${groupUrl}`,
+          '',
+        ]
+      : []),
+    'Important Instructions',
+    `- Join the group using the same phone number you provided in your enrollment form.${input.studentPhone ? ` ${input.studentPhone}` : ''}`,
+    '- Keep your WhatsApp profile name the same as the name you provided in the enrollment form.',
+    '- If your WhatsApp name or number is different, please inform us on WhatsApp so we can verify your enrollment without any delay.',
+    '',
+    ...(groupUrl
+      ? [
+          'A Quick Reminder',
+          'Please note that this WhatsApp group invitation link is for your personal use only. Do not share it with anyone else.',
+          '',
+        ]
+      : []),
+    'If you face any issues joining the group, feel free to contact our support team. We will be happy to assist you.',
+    '',
+    `Contact WhatsApp Support: ${support}`,
+    '',
+    'Welcome to CodeBettle! We look forward to supporting you throughout your course and helping you achieve your learning goals.',
+    '',
+    'Kind regards,',
+    'Team CodeBettle',
+    'Education That Fits in Your Pocket.',
+    '',
+    `Visit Our Website: ${PRODUCTION_SITE_URL}`,
+  ].join('\n');
+  return { subject: 'Payment Verified - CodeBettle', html, text };
 }

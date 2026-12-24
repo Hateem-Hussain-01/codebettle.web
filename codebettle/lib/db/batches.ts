@@ -146,6 +146,7 @@ export interface CreateBatchInput {
   endDate?: string | null;
   capacity?: number | null;
   instructorId?: string | null;
+  whatsappGroupUrl?: string | null;
 }
 
 /** Create a batch. Fails clearly (not silently) when the migration has not run yet. */
@@ -169,6 +170,7 @@ export async function createBatch(input: CreateBatchInput): Promise<{ batch: Bat
       endDate: stringToDate(input.endDate),
       capacity: input.capacity ?? null,
       instructorId: input.instructorId ?? null,
+      whatsappGroupUrl: input.whatsappGroupUrl ?? null,
     });
     return { batch: mapBatchRow(row, 0) };
   } catch (error) {
@@ -194,6 +196,7 @@ export interface UpdateBatchInput {
   endDate?: string | null;
   capacity?: number | null;
   instructorId?: string | null;
+  whatsappGroupUrl?: string | null;
 }
 
 /** Update a batch (status, dates, capacity, instructor). Returns null when it does not exist. */
@@ -204,6 +207,7 @@ export async function updateBatch(id: string, input: UpdateBatchInput): Promise<
   if (input.endDate !== undefined) data.endDate = stringToDate(input.endDate);
   if (input.capacity !== undefined) data.capacity = input.capacity;
   if (input.instructorId !== undefined) data.instructorId = input.instructorId;
+  if (input.whatsappGroupUrl !== undefined) data.whatsappGroupUrl = input.whatsappGroupUrl;
   const row = await getDb()
     .orm.public.Batch.where({ id })
     .update(stripUndefined(data));

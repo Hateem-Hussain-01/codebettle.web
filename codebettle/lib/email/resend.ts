@@ -25,10 +25,14 @@ import { Resend } from 'resend';
 import {
   adminInvitationEmail,
   bookACallEmail,
+  enrollmentReceivedEmail,
   notificationEmail,
+  paymentVerifiedEmail,
   passwordResetEmail,
   verificationEmail,
   type EmailTemplate,
+  type EnrollmentReceivedEmailInput,
+  type PaymentVerifiedEmailInput,
 } from './templates';
 import { adminUrl } from '../admin-url';
 
@@ -65,16 +69,48 @@ export function getEmailFrom(): string {
   return process.env.EMAIL_FROM ?? 'CodeBettle <noreply@codebettle.com>';
 }
 
+const CANONICAL_SITE_URL = 'https://codebettle.com';
+
 /**
- * Public site URL for links inside emails. An explicit origin (e.g. the
- * request origin in a route handler) wins; otherwise NEXT_PUBLIC_APP_URL;
- * otherwise the production site.
+ * True for origins that must never appear in an emailed link: the
+ * app server's own internal address behind the TLS-terminating
+ * proxy (localhost:3002 on Oracle), loopback, private-network IPs
+ * and bare intranet hostnames. Verification links built from the
+ * internal origin reached students as https://localhost:3002/... and
+ * could never be opened (25 Dec 2026).
+ */
+export function isInternalOrigin(origin: string): boolean {
+  let host: string;
+  try {
+    host = new URL(origin).hostname.toLowerCase();
+  } catch {
+    return true;
+  }
+  if (host === 'localhost' || host.endsWith('.local') || host === '::1') return true;
+  if (!host.includes('.')) return true;
+  const ipv4 = host.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+  if (ipv4) {
+    const [a, b] = [Number(ipv4[1]), Number(ipv4[2])];
+    if (a === 127 || a === 10 || a === 0) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 169 && b === 254) return true;
+  }
+  return false;
+}
+
+/**
+ * Public site URL for links inside emails. NEXT_PUBLIC_APP_URL wins
+ * when set; a public request origin is respected next; internal
+ * origins (localhost / private IPs behind the proxy) are ignored
+ * entirely; the canonical production domain is the fallback. An
+ * emailed link must never point at the server's internal address.
  */
 export function getAppBaseUrl(origin?: string): string {
-  if (origin) return origin.replace(/\/$/, '');
   const envUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '');
-  if (envUrl) return envUrl;
-  return 'https://codebettle.com';
+  if (envUrl && !isInternalOrigin(envUrl)) return envUrl;
+  if (origin && !isInternalOrigin(origin)) return origin.replace(/\/$/, '');
+  return CANONICAL_SITE_URL;
 }
 
 let notConfiguredLogged = false;
@@ -184,6 +220,24 @@ export async function sendNotificationEmail(
     notificationEmail({ title, body, siteUrl: getAppBaseUrl() }),
     opts,
   );
+}
+
+/** Enrollment-received email (enrollment form submitted, under review). */
+export async function sendEnrollmentReceivedEmail(
+  to: string,
+  input: EnrollmentReceivedEmailInput,
+  opts: { transport?: EmailTransport } = {},
+): Promise<SendEmailResult> {
+  return sendTemplatedEmail(to, enrollmentReceivedEmail(input), opts);
+}
+
+/** Payment-verified email (payment approved, course group invite inside). */
+export async function sendPaymentVerifiedEmail(
+  to: string,
+  input: PaymentVerifiedEmailInput,
+  opts: { transport?: EmailTransport } = {},
+): Promise<SendEmailResult> {
+  return sendTemplatedEmail(to, paymentVerifiedEmail(input), opts);
 }
 
 /** Public accept-invitation link for a raw token. The token itself is never stored. */

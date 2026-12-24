@@ -179,11 +179,18 @@ test('sendNotificationEmail mirrors the in-app notification by email', async () 
   assert.equal(capturedSubject, 'Certificate issued');
 });
 
-test('getAppBaseUrl: explicit origin wins, env next, production default last', () => {
+test('getAppBaseUrl: env wins, public origin next, internal origins ignored', () => {
+  // 25 Dec 2026: emailed verification links pointed at
+  // https://localhost:3002 because the request origin behind the
+  // proxy is the app server's internal address. NEXT_PUBLIC_APP_URL
+  // now wins over any origin, and internal origins are ignored.
   process.env.NEXT_PUBLIC_APP_URL = 'https://staging.example.com/';
-  assert.equal(getAppBaseUrl('https://shop.example.com/'), 'https://shop.example.com');
+  assert.equal(getAppBaseUrl('https://shop.example.com/'), 'https://staging.example.com');
+  assert.equal(getAppBaseUrl('https://localhost:3002'), 'https://staging.example.com');
   assert.equal(getAppBaseUrl(), 'https://staging.example.com');
   delete process.env.NEXT_PUBLIC_APP_URL;
+  assert.equal(getAppBaseUrl('https://shop.example.com/'), 'https://shop.example.com');
+  assert.equal(getAppBaseUrl('https://localhost:3002'), 'https://codebettle.com');
   assert.equal(getAppBaseUrl(), 'https://codebettle.com');
 });
 

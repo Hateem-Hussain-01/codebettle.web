@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'8e870e887f68973e6d923bfd7889d9ebbcd3ba5ff0082a59ff63a1868206edb4'>;
+  StorageHashBase<'16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0'>;
 export type ExecutionHash =
   ExecutionHashBase<'46c6a2226d68884856e48d19ef8dc77c14ee344ea27cd2951b0ab048cfa48170'>;
 export type ProfileHash =
@@ -893,6 +893,7 @@ export namespace Models {
     startDate: FieldOutputTypes['public']['Batch']['startDate'];
     status: FieldOutputTypes['public']['Batch']['status'];
     updatedAt: FieldOutputTypes['public']['Batch']['updatedAt'];
+    whatsappGroupUrl: FieldOutputTypes['public']['Batch']['whatsappGroupUrl'];
     assignments: public_Assignment[];
     course: public_Course;
     enrollments: public_Enrollment[];
@@ -3126,6 +3127,12 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
                   readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly whatsappGroupUrl: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
               };
@@ -10236,6 +10243,10 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly whatsappGroupUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
             };
             readonly relations: {
               readonly assignments: {
@@ -10307,6 +10318,7 @@ type ContractBase = Omit<
                 readonly startDate: { readonly column: 'startDate' };
                 readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly whatsappGroupUrl: { readonly column: 'whatsappGroupUrl' };
               };
             };
           };

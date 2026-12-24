@@ -198,6 +198,30 @@ const BEETLE_ALLOWLIST = [
   // Audit H2 (25 Dec 2026): student layout pin updated to the
   // fail-closed ambassador view-as behaviour.
   'codebettle/tests/view-as-extension.test.ts',
+  // Email templates rebuild (25 Dec 2026): dedicated Enrollment
+  // Received + Payment Verified templates, Batch.whatsappGroupUrl
+  // (contract + migration + admin input), beetle-only favicon on
+  // pure black, INITIAL_CREDENTIALS.txt removed from the repo.
+  'codebettle/INITIAL_CREDENTIALS.txt',
+  'codebettle/app/admin/courses/[id]/course-batches-client.tsx',
+  'codebettle/lib/api-schemas.ts',
+  'codebettle/lib/db/batches.ts',
+  'codebettle/lib/db/mappers.ts',
+  'codebettle/lib/db/types.ts',
+  'codebettle/lib/email/assets/social-icons.ts',
+  'codebettle/lib/email/registry.ts',
+  'codebettle/lib/services/batch-service.ts',
+  'codebettle/lib/services/email-notifications.ts',
+  'codebettle/lib/services/notification-service.ts',
+  'codebettle/migrations/app/20261224T2030_add_batch_whatsapp_group_url/migration.json',
+  'codebettle/migrations/app/20261224T2030_add_batch_whatsapp_group_url/migration.ts',
+  'codebettle/migrations/app/20261224T2030_add_batch_whatsapp_group_url/ops.json',
+  'codebettle/migrations/snapshots/16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0/contract.d.ts',
+  'codebettle/migrations/snapshots/16cac6b1fffa764e005dfe73a8784369b14f5e3a3a2365624cd5799e9ad288b0/contract.json',
+  'codebettle/src/prisma/contract.d.ts',
+  'codebettle/src/prisma/contract.json',
+  'codebettle/src/prisma/contract.prisma',
+  'codebettle/tests/email-enrollment-payment.test.ts',
 ];
 
 

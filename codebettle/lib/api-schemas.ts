@@ -186,6 +186,18 @@ export const enrollmentCompSchema = z.object({
   reason: z.string().trim().min(1).max(500),
 });
 
+/** WhatsApp group invite link: chat.whatsapp.com invite or wa.me link, or null to clear. */
+export const whatsappGroupUrlSchema = z
+  .string()
+  .trim()
+  .max(300)
+  .refine(
+    (value) => /^https:\/\/(chat\.whatsapp\.com|wa\.me)\/[A-Za-z0-9_\-/?=&.]+$/.test(value),
+    'Enter a WhatsApp group invite link (https://chat.whatsapp.com/...)',
+  )
+  .nullable()
+  .optional();
+
 export const batchCreateSchema = z.object({
   courseId: z.string().min(1),
   batchNumber: z.number().int().min(1).optional(),
@@ -194,6 +206,7 @@ export const batchCreateSchema = z.object({
   endDate: z.string().nullable().optional(),
   capacity: z.number().int().min(1).nullable().optional(),
   instructorId: z.string().min(1).nullable().optional(),
+  whatsappGroupUrl: whatsappGroupUrlSchema,
 });
 
 export const batchUpdateSchema = z.object({
@@ -202,6 +215,7 @@ export const batchUpdateSchema = z.object({
   endDate: z.string().nullable().optional(),
   capacity: z.number().int().min(1).nullable().optional(),
   instructorId: z.string().min(1).nullable().optional(),
+  whatsappGroupUrl: whatsappGroupUrlSchema,
 });
 
 /**

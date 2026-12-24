@@ -29,6 +29,7 @@ export interface CreateBatchServiceInput {
   endDate?: string | null;
   capacity?: number | null;
   instructorId?: string | null;
+  whatsappGroupUrl?: string | null;
 }
 
 /** Create a batch for a course. batchNumber defaults to next free (max + 1). */
@@ -63,6 +64,7 @@ export async function createBatchService(
     endDate: input.endDate,
     capacity: input.capacity,
     instructorId: input.instructorId,
+    whatsappGroupUrl: input.whatsappGroupUrl,
   });
   if ('error' in created) return badRequest(created.error);
   await logAudit({
@@ -81,6 +83,7 @@ export interface UpdateBatchServiceInput {
   endDate?: string | null;
   capacity?: number | null;
   instructorId?: string | null;
+  whatsappGroupUrl?: string | null;
 }
 
 /** Update a batch (status, dates, capacity, instructor). */
