@@ -6,10 +6,10 @@ import FadeIn from '@/components/ui/FadeIn';
 import TeamFilesClient from './files-client';
 
 /**
- * Team Files — shared files, newest first (Eman, 16 Nov 2026).
+ * Team Files - shared files, newest first (Eman, 16 Nov 2026).
  * Admins and team members can upload; team members and admins can
  * download (signed URL, 1 hour). Files live in the private
- * `team-files` bucket — never a public URL.
+ * `team-files` bucket - never a public URL.
  */
 export default async function TeamFilesPage() {
   await connection();

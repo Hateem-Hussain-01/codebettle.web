@@ -6,9 +6,9 @@ import { readRate, type CommunicationsStats } from '@/app/admin/communications/c
  * Communications dashboard stat cards (Phase 3, Module 14).
  *
  * Every number is computed server-side from real rows (announcements,
- * users, enrolments, targeted Notification rows) — nothing here is
+ * users, enrolments, targeted Notification rows) - nothing here is
  * invented. `openRequests` is null until the requests summary loads in
- * the client; the card then shows "—" rather than a made-up zero.
+ * the client; the card then shows "-" rather than a made-up zero.
  */
 export default function CommunicationsStats({
   stats,
@@ -38,7 +38,7 @@ export default function CommunicationsStats({
       />
       <StatCard
         title="Open requests"
-        value={openRequests ?? '—'}
+        value={openRequests ?? '-'}
         subtitle={openRequests === null || openRequests === undefined ? 'Request queue not loaded' : undefined}
         icon={<CheckCheck className="w-5 h-5" />}
         color="red"

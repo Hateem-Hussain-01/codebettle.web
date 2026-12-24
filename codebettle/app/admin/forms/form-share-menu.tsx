@@ -28,7 +28,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 interface FormShareMenuProps {
-  /** Form name — used as the share title and the embed iframe title. */
+  /** Form name - used as the share title and the embed iframe title. */
   name: string;
   slug: string;
   /** Icon-only button (list row) or a labelled button (builder top bar). */
@@ -37,13 +37,13 @@ interface FormShareMenuProps {
 
 /**
  * Share menu for a PUBLISHED form (GHL-style, Worker B). Rendered only
- * for published forms — the caller gates it on status. Three options:
+ * for published forms - the caller gates it on status. Three options:
  *
  * - Share Link: copies `{origin}/forms/{slug}` to the clipboard.
  * - Share: the Web Share API, with a copy-link fallback when the
  *   device/browser has no share sheet (a cancelled share stays silent).
  * - Embed Code: copies an iframe snippet for `?embed=1` (standalone
- *   form, no Navbar/Footer/hero — frameable by design, see proxy.ts).
+ *   form, no Navbar/Footer/hero - frameable by design, see proxy.ts).
  *
  * The menu is `position: fixed` from the button's bounding rect, so it
  * is never clipped by the list table's `overflow-x-auto` wrapper. A
@@ -55,7 +55,7 @@ export default function FormShareMenu({ name, slug, variant = 'icon' }: FormShar
 
   const openMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    // Anchor the menu to the clicked button (no ref needed — the
+    // Anchor the menu to the clicked button (no ref needed - the
     // shared Button component does not forward one).
     const rect = e.currentTarget.getBoundingClientRect();
     setMenuPos({
@@ -86,13 +86,13 @@ export default function FormShareMenu({ name, slug, variant = 'icon' }: FormShar
         await navigator.share({ title: name, url });
         return;
       } catch (err) {
-        // The user cancelled the share sheet — stay silent. Any other
+        // The user cancelled the share sheet - stay silent. Any other
         // failure falls through to the copy-link fallback below.
         if (err instanceof Error && err.name === 'AbortError') return;
       }
     }
     const ok = await copyText(url);
-    if (ok) toast.success('Sharing is not available here — link copied instead');
+    if (ok) toast.success('Sharing is not available here - link copied instead');
     else toast.error('Could not share or copy the link');
   };
 

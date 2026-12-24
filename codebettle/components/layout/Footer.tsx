@@ -21,14 +21,14 @@ import {
 /**
  * Site footer (Phase 4, Module 7).
  *
- * Social icons come from the ONE shared source in lib/social.ts — the
- * same source the auth navbar reads — so the two can never drift.
+ * Social icons come from the ONE shared source in lib/social.ts - the
+ * same source the auth navbar reads - so the two can never drift.
  * The footer renders the hardcoded defaults first (the platforms
  * CodeBettle actually uses, with verified profile URLs), then fetches
  * the admin-managed links from GET /api/social-links: when at least
  * one admin row exists, ONLY the enabled rows are shown. Before any
- * admin entry exists — or if the fetch fails, or before the Phase 4
- * migration has run — the defaults stay, so the footer never shows a
+ * admin entry exists - or if the fetch fails, or before the Phase 4
+ * migration has run - the defaults stay, so the footer never shows a
  * dead '#' link.
  *
  * This stays a client component on purpose: it is imported by client
@@ -37,21 +37,21 @@ import {
  *
  * Contact details: phone +92 305 5261893 (the 305 number), email
  * info@codebettle.com (the address already in the footer). No
- * X slot and no YouTube link — neither is theirs.
+ * X slot and no YouTube link - neither is theirs.
  *
  * Settings (Settings fix): the footer shows the admin-managed site
  * settings (site name, contact email/phone/address) when they are
  * available, and the lib/social.ts constants above when they are
  * not. The settings arrive through SiteSettingsContext, provided by
  * the root layout (app/layout.tsx), which reads them server-side
- * with getSiteSettings() — the footer itself never touches the
+ * with getSiteSettings() - the footer itself never touches the
  * database, and no page that renders the footer needs to change:
  * the provider sits above every page, so all 15 footer usages get
  * the settings for free. When no provider is present (or a field
  * is missing) the CONTACT_* constants render, so the footer is
  * byte-identical to today until an admin saves a value.
- * (Type-only import of SiteSettings: no service code — and no
- * Prisma — ever reaches the client bundle.)
+ * (Type-only import of SiteSettings: no service code - and no
+ * Prisma - ever reaches the client bundle.)
  */
 const SiteSettingsContext = createContext<SiteSettings | null>(null);
 
@@ -73,7 +73,7 @@ export function useSiteSettings(): SiteSettings | null {
 
 export default function Footer() {
   const settings = useSiteSettings();
-  // Settings values with the verified hardcoded fallbacks — identical
+  // Settings values with the verified hardcoded fallbacks - identical
   // to today until an admin saves a different value.
   const siteName = settings?.siteName ?? 'CodeBettle';
   const contactEmail = settings?.contactEmail ?? CONTACT_EMAIL;
@@ -86,7 +86,7 @@ export default function Footer() {
   const [links, setLinks] = useState<ResolvedSocialLink[]>(() => defaultSocialLinks());
 
   // Footer Subscribe (PR #33): newsletter email input + button, saved
-  // to the Subscriber table via POST /api/subscribe. Idempotent — an
+  // to the Subscriber table via POST /api/subscribe. Idempotent - an
   // already-subscribed email is a success, never an error.
   const [subscribeEmail, setSubscribeEmail] = useState('');
   const [subscribeState, setSubscribeState] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
@@ -110,7 +110,7 @@ export default function Footer() {
         return;
       }
       setSubscribeState('done');
-      setSubscribeMessage('Subscribed — welcome to CodeBettle.');
+      setSubscribeMessage('Subscribed - welcome to CodeBettle.');
       setSubscribeEmail('');
     } catch {
       setSubscribeState('error');
@@ -196,7 +196,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Connect band (PR #33) — Subscribe + Book a Call + Become our
+        {/* Connect band (PR #33) - Subscribe + Book a Call + Become our
             Ambassador, added at the BOTTOM of the existing footer. Not a
             redesign: same dark + gold footer, same spacing, three clean
             columns. No admin link lives here (the admin URL is secret). */}
@@ -207,7 +207,7 @@ export default function Footer() {
               <Mail className="w-4 h-4 text-primary-text" /> Subscribe to our newsletter
             </h4>
             <p className="text-muted text-sm leading-relaxed mb-4">
-              Course updates, new batches and learning tips — straight to your inbox.
+              Course updates, new batches and learning tips - straight to your inbox.
             </p>
             {subscribeState === 'done' ? (
               <p className="text-sm text-primary-text" role="status">{subscribeMessage}</p>

@@ -1,4 +1,4 @@
-// Per-lesson resources (teacher side) — pure helpers for the instructor
+// Per-lesson resources (teacher side) - pure helpers for the instructor
 // curriculum editor.
 //
 // A "material" is a name + URL link (e.g. a PDF/PPT shared on Google

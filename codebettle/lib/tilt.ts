@@ -1,7 +1,7 @@
 /**
  * Pure tilt math for the premium 3D public pages (Eman, 16 Nov 2026).
  *
- * No React, no DOM — unit-testable on its own. TiltCard.tsx is the
+ * No React, no DOM - unit-testable on its own. TiltCard.tsx is the
  * only consumer.
  *
  * The card leans TOWARD the cursor: cursor at the top edge pulls the
@@ -32,7 +32,7 @@ export function computeTilt(
   const y = (clientY - rect.top) / rect.height;
   // Clamp AFTER scaling: a cursor outside the card must never tilt
   // past ±maxDeg (clamping the normalized value first would double
-  // the angle — 2 * maxDeg — at the edges).
+  // the angle - 2 * maxDeg - at the edges).
   const clampDeg = (v: number) => Math.max(-maxDeg, Math.min(maxDeg, v));
   return {
     rotateX: clampDeg((y - 0.5) * 2 * maxDeg),

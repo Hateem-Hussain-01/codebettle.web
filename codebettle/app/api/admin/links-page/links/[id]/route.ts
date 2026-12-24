@@ -4,8 +4,8 @@ import { validateLink } from '@/lib/links';
 import { deleteLink, getLinkById, updateLink } from '@/lib/db/links';
 
 /**
- * PATCH /api/admin/links-page/links/[id] — edit a link (label, URL,
- * icon, order, enable/disable). DELETE — real DB delete. Guard:
+ * PATCH /api/admin/links-page/links/[id] - edit a link (label, URL,
+ * icon, order, enable/disable). DELETE - real DB delete. Guard:
  * requireAdminArea('links-page').
  */
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

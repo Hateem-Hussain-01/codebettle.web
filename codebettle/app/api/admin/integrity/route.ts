@@ -3,7 +3,7 @@ import { requireAdminArea } from '@/lib/api-helpers';
 import { getIntegritySummary } from '@/lib/services/data-integrity-service';
 
 /**
- * GET /api/admin/integrity — data integrity summary (admin only, read-only).
+ * GET /api/admin/integrity - data integrity summary (admin only, read-only).
  * Returns counts + up to 10 example ids for: enrolments whose student or
  * course is soft-deleted; enrolments with amountPaid > 0 but paymentStatus
  * 'free'; certificates whose enrolment is not completed; certificates whose

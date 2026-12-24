@@ -12,7 +12,7 @@ import toast from 'react-hot-toast';
 
 /**
  * Temporary certificate claim (Eman, 28 Nov 2026): ONE shared link for
- * every Batch 08 student — /certificates/claim. They type the same
+ * every Batch 08 student - /certificates/claim. They type the same
  * first name, last name and email they used in the request form. The
  * name + email must match an APPROVED request: a match redirects to
  * their personal link (/certificates/<token>) with the Download button;
@@ -113,7 +113,7 @@ export default function CertificateClaimPage() {
               <Card>
                 <p className="text-foreground font-semibold">Your request is still waiting for approval.</p>
                 <p className="text-muted text-sm mt-1">
-                  The admin has not approved it yet. Please check back later — no need to submit again.
+                  The admin has not approved it yet. Please check back later - no need to submit again.
                 </p>
               </Card>
             </FadeIn>

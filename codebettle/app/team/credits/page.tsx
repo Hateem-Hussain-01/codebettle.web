@@ -17,13 +17,13 @@ import { Coins } from 'lucide-react';
 import TeamCreditsClient from './credits-client';
 
 /**
- * Team Credits (PR B, Eman 16 Nov 2026) — /team/credits.
+ * Team Credits (PR B, Eman 16 Nov 2026) - /team/credits.
  *
  * The member's referral code (copy button), total credits,
  * credit history (which student's enrollment earned what), goodies
  * with their credit prices + redemption requests, and their own
  * redemption history. Every number on this page reads the live admin
- * setting — nothing is hard-coded.
+ * setting - nothing is hard-coded.
  *
  * Fail-safe: until Eman runs codebettle-team-credits-migration.sql
  * the page shows a "not set up yet" notice instead of a 500. The
@@ -40,7 +40,7 @@ export default async function TeamCreditsPage() {
       <div className="space-y-6">
         <h1 className="text-2xl font-black text-foreground">Credits</h1>
         <Card className="p-6">
-          <p className="text-sm text-muted">No team access is linked to this account yet — an admin grants it by email.</p>
+          <p className="text-sm text-muted">No team access is linked to this account yet - an admin grants it by email.</p>
         </Card>
       </div>
     );
@@ -59,7 +59,7 @@ export default async function TeamCreditsPage() {
     );
   }
 
-  // Mint the member's referral code on first visit (idempotent — an
+  // Mint the member's referral code on first visit (idempotent - an
   // existing code is returned, never a second one). A mint failure
   // shows the page without a code, never a 500.
   let referralCode: string | null = null;
@@ -86,7 +86,7 @@ export default async function TeamCreditsPage() {
         id: a.userId,
         name: user.name,
         email: user.email,
-        // The attribution was created at registration — the date this
+        // The attribution was created at registration - the date this
         // student signed up through the member's link.
         joinedAt: a.createdAt.slice(0, 10),
       };

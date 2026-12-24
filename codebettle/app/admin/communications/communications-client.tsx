@@ -24,7 +24,7 @@ import {
 import { SUPPORT_REQUEST_CATEGORY_LABELS } from '@/lib/db/types';
 
 /**
- * Admin communications dashboard — client (Phase 3, Module 14).
+ * Admin communications dashboard - client (Phase 3, Module 14).
  *
  * READ/AGGREGATE ONLY. Every tab reads data Worker A/B/C (or the
  * existing repos) create; nothing here sends, stores or duplicates a
@@ -33,24 +33,24 @@ import { SUPPORT_REQUEST_CATEGORY_LABELS } from '@/lib/db/types';
  * of duplicating the detail UI.
  *
  * Tabs:
- * 1. General — site-wide announcements (admin + teacher authored).
- * 2. Teachers — admin-composed targeted notifications to teachers.
- * 3. Students — admin-composed targeted notifications to students.
- * 4. Teacher announcements — teacher-authored announcements (course +
+ * 1. General - site-wide announcements (admin + teacher authored).
+ * 2. Teachers - admin-composed targeted notifications to teachers.
+ * 3. Students - admin-composed targeted notifications to students.
+ * 4. Teacher announcements - teacher-authored announcements (course +
  *    site-wide) with receipts. This is how an admin monitors
  *    teacher-generated notifications: origin = announcement author.
- * 5. Teacher targeted — teacher-authored COURSE announcements, i.e. the
+ * 5. Teacher targeted - teacher-authored COURSE announcements, i.e. the
  *    teacher's targeted messages to their enrolled students, with
  *    receipts. See the header note in communications-helpers.ts for why
  *    non-announcement teacher-targeted sends cannot be listed: a
  *    Notification row carries no sender.
- * 6. Requests — summary counts by status + category from Worker C's
+ * 6. Requests - summary counts by status + category from Worker C's
  *    GET /api/admin/requests, linking to the full queue. The queue
  *    itself is NOT re-implemented here.
- * 7. Receipts — pick any announcement and see its per-recipient
+ * 7. Receipts - pick any announcement and see its per-recipient
  *    delivered / read / acknowledged table (Worker A's endpoint).
  *
- * All lists are newest first with timestamps — that IS the history view.
+ * All lists are newest first with timestamps - that IS the history view.
  * Receipts and the request summary are fetched lazily and degrade to an
  * explicit "not available yet" state while Workers A/C land their
  * endpoints; the dashboard never invents rows to fill the gap.
@@ -80,8 +80,8 @@ type ReceiptState =
 
 /**
  * One support request as Worker C's GET /api/admin/requests returns it
- * (SupportRequest). The list carries NO student name/email — only
- * studentId — so this tab shows subject/category/status/date and links
+ * (SupportRequest). The list carries NO student name/email - only
+ * studentId - so this tab shows subject/category/status/date and links
  * to the full queue for the detail (including the requester and replies).
  */
 interface RequestRow {
@@ -111,7 +111,7 @@ export default function CommunicationsClient({
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [receiptsPickId, setReceiptsPickId] = useState<string>('');
 
-  // Requests summary (Worker C) — fetched lazily, never faked.
+  // Requests summary (Worker C) - fetched lazily, never faked.
   const [requests, setRequests] = useState<RequestRow[]>([]);
   const [requestsTotal, setRequestsTotal] = useState(0);
   const [requestsState, setRequestsState] = useState<'idle' | 'loading' | 'loaded' | 'unavailable'>('idle');
@@ -356,7 +356,7 @@ export default function CommunicationsClient({
         <div>
           <h1 className="text-2xl font-black text-foreground">Communications</h1>
           <p className="text-muted text-sm mt-1">
-            Announcements, targeted notifications, read receipts and request summaries — newest first (history view).
+            Announcements, targeted notifications, read receipts and request summaries - newest first (history view).
             This dashboard only reads; it never sends.
           </p>
         </div>
@@ -372,7 +372,7 @@ export default function CommunicationsClient({
 
       <CommunicationsStats stats={stats} openRequests={openRequests} />
 
-      {/* Global controls: search + role filter apply to the lists below. Recipient selection is NOT re-implemented here — composing lives on the compose page. */}
+      {/* Global controls: search + role filter apply to the lists below. Recipient selection is NOT re-implemented here - composing lives on the compose page. */}
       <FadeIn className="flex gap-2 flex-wrap items-center">
         <div className="relative flex-1 min-w-52">
           <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -456,7 +456,7 @@ export default function CommunicationsClient({
         <div>
           <p className="text-muted text-xs mb-3">
             Teacher-generated announcements (course + site-wide), identified by the announcement&apos;s author.
-            Expand any row for its read receipts — this is how teacher-generated notifications are monitored.
+            Expand any row for its read receipts - this is how teacher-generated notifications are monitored.
           </p>
           {teacherAnnouncements.length === 0 ? (
             <Card className="py-12 text-center">
@@ -474,7 +474,7 @@ export default function CommunicationsClient({
           <p className="text-muted text-xs mb-3">
             Teacher-generated targeted messages to students = teacher-authored course announcements, delivered to the
             enrolled students of that course. A Notification row carries no sender, and teacher-targeted sends can
-            only be composed by admins — so non-announcement teacher-targeted sends do not exist to list.
+            only be composed by admins - so non-announcement teacher-targeted sends do not exist to list.
           </p>
           {teacherTargeted.length === 0 ? (
             <Card className="py-12 text-center">
@@ -490,7 +490,7 @@ export default function CommunicationsClient({
       {tab === 'requests' && (
         <div className="space-y-4">
           <p className="text-muted text-xs">
-            Student complaints / requests — summary only. The full queue lives on Worker C&apos;s page; this tab never
+            Student complaints / requests - summary only. The full queue lives on Worker C&apos;s page; this tab never
             re-implements it.
           </p>
           {requestsState === 'loading' && <p className="text-muted text-sm">Loading request summary…</p>}
@@ -499,7 +499,7 @@ export default function CommunicationsClient({
               <Inbox className="w-10 h-10 text-muted mx-auto mb-3" />
               <p className="text-foreground font-semibold text-sm mb-1">Request queue is not available yet</p>
               <p className="text-muted text-xs mb-3">
-                GET /api/admin/requests is still being built (Worker C) — this summary will fill in once it lands.
+                GET /api/admin/requests is still being built (Worker C) - this summary will fill in once it lands.
               </p>
               <Link href={adminUrl("/requests")} className="text-xs text-primary-text hover:underline">
                 Open the request queue →
@@ -623,7 +623,7 @@ export default function CommunicationsClient({
             <option value="">Pick an announcement…</option>
             {announcements.map((e) => (
               <option key={e.announcement.id} value={e.announcement.id}>
-                {e.announcement.title} — {formatDateShort(e.announcement.createdAt)}
+                {e.announcement.title} - {formatDateShort(e.announcement.createdAt)}
               </option>
             ))}
           </select>

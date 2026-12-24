@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminArea } from '@/lib/api-helpers';
 import { deleteAnnouncement } from '@/lib/db/announcements';
 
-/** DELETE /api/admin/announcements/[id] — delete any announcement (admin only). */
+/** DELETE /api/admin/announcements/[id] - delete any announcement (admin only). */
 export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireAdminArea('announcements');
   if ('error' in auth) return auth.error;

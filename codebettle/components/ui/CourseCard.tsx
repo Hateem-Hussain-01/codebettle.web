@@ -16,15 +16,15 @@ interface CourseCardProps {
   index?: number;
   /**
    * Show the price in the card footer. Default true. The home-page
-   * featured-courses section passes false — the fee is revealed only
+   * featured-courses section passes false - the fee is revealed only
    * on the course detail page, not on the home page.
    */
   showPrice?: boolean;
   /**
-   * Code-editor header (Eman, 17 Nov 2026 — Mac-window design).
+   * Code-editor header (Eman, 17 Nov 2026 - Mac-window design).
    * When set, the card gains a mini editor title bar at its very
    * top: 3 macOS traffic-light dots + this filename, exactly as the
-   * approved preview. The dots are decorative only — plain spans,
+   * approved preview. The dots are decorative only - plain spans,
    * no click handlers, no hover symbols. Only the home-page
    * featured courses pass this (via courseEditorFilename); the
    * /courses page and the student wishlist keep the plain card.
@@ -45,7 +45,7 @@ export default function CourseCard({ course, instructorName, isWishlisted, onWis
       <Link href={`/courses/${course.slug}`}>
         <div className="card-lift bg-dark-card border border-dark-border rounded-xl overflow-hidden hover:border-primary/40 hover:shadow-[0_0_20px_rgba(245,197,24,0.1)] h-full flex flex-col">
           {/* Code-editor header (Mac-window design, Eman 17 Nov 2026):
-              3 macOS traffic-light dots + filename. Decorative only —
+              3 macOS traffic-light dots + filename. Decorative only -
               plain spans, no handlers. Rendered only when the caller
               passes editorFileName (home featured courses). */}
           {editorFileName && (
@@ -63,7 +63,7 @@ export default function CourseCard({ course, instructorName, isWishlisted, onWis
               alt={course.title}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            {/* Module 6: photo overlays stay dark in BOTH themes — the
+            {/* Module 6: photo overlays stay dark in BOTH themes - the
                 thumbnail is a photo, not a theme surface. bg-black and
                 from-black keep the wishlist heart and the level pill
                 readable in light mode too. */}
@@ -105,7 +105,7 @@ export default function CourseCard({ course, instructorName, isWishlisted, onWis
               <span className="flex items-center gap-1"><BookOpen className="w-3 h-3" />{totalLessons} lessons</span>
             </div>
 
-            {/* Price (hidden when showPrice is false — the home page
+            {/* Price (hidden when showPrice is false - the home page
                 hides the fee; the detail page is where it is revealed).
                 Without the price the Enroll button stays right-aligned. */}
             <div className={`flex items-center ${showPrice ? 'justify-between' : 'justify-end'} mt-auto pt-3 border-t border-dark-border`}>

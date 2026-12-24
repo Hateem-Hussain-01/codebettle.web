@@ -1,9 +1,9 @@
 /**
- * Team email validation regression (17 Nov 2026) — the email regex in
+ * Team email validation regression (17 Nov 2026) - the email regex in
  * `lib/db/team.ts` was `/^[^s@]+@[^s@]+\.[^s@]+$/`: the class `[^s@]`
  * excluded the LETTER `s`, not whitespace (it was meant to be
- * `[^\s@]`). Any email containing an `s` — including Eman's own
- * `mhateemhussain1412@gmail.com` — failed team-grant and task
+ * `[^\s@]`). Any email containing an `s` - including Eman's own
+ * `mhateemhussain1412@gmail.com` - failed team-grant and task
  * validation, so he could not be granted team access at all. Every
  * existing fixture email was `s`-free, which is why the bug slipped
  * through. These tests pin the fix through the real functions, against

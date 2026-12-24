@@ -7,14 +7,14 @@ import type { PaymentSubmissionStatus } from '@/lib/db/types';
 import { listPaymentSubmissionsForAdmin } from '@/lib/services/payment-service';
 
 /**
- * GET /api/admin/payments — the payment-verification queue (Phase 1c).
+ * GET /api/admin/payments - the payment-verification queue (Phase 1c).
  * Admin only, `enrollments` area (the area already covers "Enrolments,
  * payments and completion"). Query param `reviewStatus=submitted |
  * approved | rejected`; without a filter, pending submissions come
  * first (oldest first), then reviewed ones newest first. Each row is
  * enriched with the student name/email, course title/price and the
  * enrolment's coupon, so the review screen never needs a second fetch.
- * The proof itself stays a storage path — an admin mints a signed URL
+ * The proof itself stays a storage path - an admin mints a signed URL
  * per submission via GET /api/admin/payments/[id]/proof.
  */
 const STATUSES: readonly PaymentSubmissionStatus[] = ['submitted', 'approved', 'rejected'];

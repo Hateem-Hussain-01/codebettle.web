@@ -1,8 +1,8 @@
 /**
  * Instructor-application service (Phase 3).
  *
- * submitApplication is PUBLIC (no auth) — the become-instructor form.
- * reviewApplicationService is admin-only. No Next.js imports —
+ * submitApplication is PUBLIC (no auth) - the become-instructor form.
+ * reviewApplicationService is admin-only. No Next.js imports -
  * unit-testable with the fake db. Both paths write an audit entry.
  */
 import { createApplication, getApplicationById, getPendingApplicationByEmail, reviewApplication } from '../db/applications';
@@ -26,7 +26,7 @@ export interface SubmitApplicationInput {
   message?: string;
   /** Phase 2: optional free-text "anything else we should know". */
   additionalInfo?: string;
-  /** Phase 2: "Why are you a good fit for CodeBettle?" — required by the form, nullable in the DB. */
+  /** Phase 2: "Why are you a good fit for CodeBettle?" - required by the form, nullable in the DB. */
   whyGoodFit?: string;
   cvUrl?: string;
   linkedinUrl?: string;
@@ -64,7 +64,7 @@ export async function submitApplication(
   // Module 3: the form's required fields are enforced here too, so a
   // direct API call cannot skip them (the zod schema enforces the same
   // set at the route). expertise/experience/message stay optional here
-  // on purpose — the form UI requires them, the server tolerates their
+  // on purpose - the form UI requires them, the server tolerates their
   // absence (see the schema comment). Host checks above run first so a
   // wrong-host URL still reports the host problem, not "missing".
   const cvUrl = input.cvUrl?.trim() || undefined;
@@ -94,7 +94,7 @@ export async function submitApplication(
     // Phase 2: link to the applicant's account when one exists under
     // this email, so the applicant portal can find their applications.
     // No account yet (or lookup fails) => userId stays null; the
-    // application is still valid — linking is best-effort, never a
+    // application is still valid - linking is best-effort, never a
     // reason to reject a submission.
     userId: (await getUserByEmail(email))?.id,
     cvUrl,
@@ -130,7 +130,7 @@ export async function reviewApplicationService(
     detail: `${status} ${existing.email}`,
   });
   // Phase 2 (Modules 19/20): the review decision is also a pipeline
-  // event — record it in the stage history (history IS the stage
+  // event - record it in the stage history (history IS the stage
   // record; there is no stage column) so the applicant's tracker
   // shows it, and notify the applicant when they have an account.
   await addHistory({
@@ -141,7 +141,7 @@ export async function reviewApplicationService(
     action: status,
   });
   await notifyApplicantReviewed(reviewed, status);
-  // Notify the admins (Phase 4 hook — best-effort, never throws).
+  // Notify the admins (Phase 4 hook - best-effort, never throws).
   await onApplicationReviewed(reviewed, status);
   return { application: reviewed };
 }

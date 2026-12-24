@@ -1,4 +1,4 @@
-// Public-page heroes for Courses + Blog (Eman, 22 Nov 2026 —
+// Public-page heroes for Courses + Blog (Eman, 22 Nov 2026 -
 // voice note: the two navbar tabs without a proper hero section
 // with 3D visuals get one).
 //
@@ -6,8 +6,8 @@
 // pages already have (About / Success Stories, PR #72): shared
 // backdrop + floating gold orbs + accent scene (gold 3D shapes at
 // the hero edge) + 3D-tilted glass chips. The Courses and Blog
-// content below the hero is untouched — search/filter/sort and the
-// course grid on Courses, the posts grid on Blog — and no data or
+// content below the hero is untouched - search/filter/sort and the
+// course grid on Courses, the posts grid on Blog - and no data or
 // functionality changes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -38,7 +38,7 @@ test('Courses hero: 3D treatment, real count, chips are decorative', () => {
   }
   assert.ok(src.includes('<TiltCard'), 'category chips must tilt in 3D');
   assert.ok(src.includes('glass-card'), 'category chips must be glass');
-  assert.ok(!src.includes('onClick'), 'chips must not add behaviour — the filter bar below stays the only way to filter');
+  assert.ok(!src.includes('onClick'), 'chips must not add behaviour - the filter bar below stays the only way to filter');
 });
 
 test('Courses content below the hero is untouched: search, filters, grid', () => {
@@ -60,7 +60,7 @@ test('Blog hero: 3D treatment, title and subtext kept, chips from real categorie
   assert.ok(src.includes('animate-float-slow'), 'blog hero must have the floating gold orbs');
   assert.ok(src.includes('Tech <span className="gradient-text">Insights</span>'), 'blog hero must keep the Tech Insights title');
   assert.ok(src.includes('Articles, tutorials, and tips from our expert instructors.'), 'blog hero must keep its subtext');
-  // Chips come from the posts that actually exist — no invented topics.
+  // Chips come from the posts that actually exist - no invented topics.
   assert.ok(src.includes('new Set(posts.map((post) => post.category))'), 'blog chips must derive from real post categories');
   assert.ok(src.includes('<TiltCard'), 'category chips must tilt in 3D');
   assert.ok(src.includes('glass-card'), 'category chips must be glass');

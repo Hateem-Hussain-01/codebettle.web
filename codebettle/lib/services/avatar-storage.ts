@@ -1,5 +1,5 @@
 /**
- * Avatar storage — Supabase Storage, server-side only.
+ * Avatar storage - Supabase Storage, server-side only.
  *
  * Same pattern as lib/services/blog-storage.ts (blog-pdfs) and
  * lib/services/quiz-storage.ts (quiz-pdfs): the service-role key
@@ -50,7 +50,7 @@ export function getAvatarStorageClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is not set — avatar uploads need the Supabase service-role key (server-only env var)',
+      'SUPABASE_SERVICE_ROLE_KEY is not set - avatar uploads need the Supabase service-role key (server-only env var)',
     );
   }
   return createClient(url, serviceRoleKey, {
@@ -71,7 +71,7 @@ export async function uploadAvatar(
   client?: SupabaseClient,
 ): Promise<{ url: string; path: string }> {
   // Magic-byte validation (UPLOAD-01): the declared MIME is
-  // attacker-controlled — the bytes must match the claimed image type.
+  // attacker-controlled - the bytes must match the claimed image type.
   const body = await readUploadedBytes(file);
   const problem = validateUploadedBytes(
     file.type,

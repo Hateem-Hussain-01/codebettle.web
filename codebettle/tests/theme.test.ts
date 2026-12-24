@@ -1,13 +1,13 @@
-// Module 6 — light/dark theme (Phase 4; three-mode model, theme-selector fix).
+// Module 6 - light/dark theme (Phase 4; three-mode model, theme-selector fix).
 //
 // Static + unit tests for the theme mechanism. They do not render
-// pixels — see RUNBOOK.md Phase 6 for how the live site is checked
+// pixels - see RUNBOOK.md Phase 6 for how the live site is checked
 // visually. The conversion guard at the bottom fails if a new
 // hardcoded dark-only text colour is added to a file Worker A owns.
 //
 // Three modes: 'dark' / 'light' (explicit) and 'system' ("Default",
 // follow the device/OS preference live). The old binary toggle
-// (`toggleTheme`) is gone — the menu's setPreference replaces it,
+// (`toggleTheme`) is gone - the menu's setPreference replaces it,
 // so there is no toggle test to keep.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -49,7 +49,7 @@ test('theme cookie parsing (explicit theme only): system is NOT a theme', () => 
   // Legacy 'dark'/'light' cookies keep working exactly as before.
   assert.equal(parseThemeCookie('light'), 'light');
   assert.equal(parseThemeCookie('dark'), 'dark');
-  // 'system' parses to null — the server layout renders NO data-theme
+  // 'system' parses to null - the server layout renders NO data-theme
   // attribute for it and the pre-hydration script resolves the device.
   assert.equal(parseThemeCookie('system'), null);
   assert.equal(parseThemeCookie('Light'), null);
@@ -110,20 +110,20 @@ test('pre-hydration script behaviour: explicit cookie wins, system/garbage/no co
   assert.deepEqual(runThemeScript('cb-theme=dark', false), { theme: 'dark', colorScheme: 'dark' });
   assert.deepEqual(runThemeScript('cb-theme=light', true), { theme: 'light', colorScheme: 'light' });
   assert.deepEqual(runThemeScript('foo=bar; cb-theme=light', true), { theme: 'light', colorScheme: 'light' });
-  // 'system' cookie: NOT an explicit theme — the device decides.
+  // 'system' cookie: NOT an explicit theme - the device decides.
   assert.deepEqual(runThemeScript('cb-theme=system', true), { theme: 'dark', colorScheme: 'dark' });
   assert.deepEqual(runThemeScript('cb-theme=system', false), { theme: 'light', colorScheme: 'light' });
   assert.deepEqual(runThemeScript('foo=bar; cb-theme=system', false), { theme: 'light', colorScheme: 'light' });
   // No cookie at all: the device decides.
   assert.deepEqual(runThemeScript('', true), { theme: 'dark', colorScheme: 'dark' });
   assert.deepEqual(runThemeScript('', false), { theme: 'light', colorScheme: 'light' });
-  // Garbage cookie: treated as no cookie — the device decides.
+  // Garbage cookie: treated as no cookie - the device decides.
   assert.deepEqual(runThemeScript('cb-theme=bogus', true), { theme: 'dark', colorScheme: 'dark' });
   assert.deepEqual(runThemeScript('cb-theme=bogus', false), { theme: 'light', colorScheme: 'light' });
 });
 
 // ---------------------------------------------------------------------------
-// globals.css — light token set
+// globals.css - light token set
 // ---------------------------------------------------------------------------
 
 test('light tokens: full light set under [data-theme="light"]', () => {
@@ -231,7 +231,7 @@ test('root layout: nonce-carrying pre-hydration script + cookie-driven data-them
   assert.match(layout, /\(await headers\(\)\)\.get\('x-nonce'\)/);
   assert.match(layout, /<ThemeProvider>/);
   // Three-mode model: a 'system' (or missing/invalid) cookie means
-  // NO server-side data-theme — the pre-hydration script resolves
+  // NO server-side data-theme - the pre-hydration script resolves
   // the device theme. parseThemeCookie returns null exactly then.
   assert.match(layout, /parseThemeCookie returns null for 'system'/);
   // Phase 6 behaviour preserved.
@@ -253,7 +253,7 @@ test('theme provider: preference state, setPreference writes data-theme + cookie
   assert.match(provider, /theme: Theme;/);
   assert.match(provider, /setPreference: \(preference: ThemePreference\) => void;/);
   assert.match(provider, /export function useTheme/);
-  // First render reads the cookie (the source of truth — data-theme
+  // First render reads the cookie (the source of truth - data-theme
   // only ever holds the EFFECTIVE theme) and falls back to 'system'.
   assert.match(provider, /document\.cookie\.match\(\/\(\?:\^\|;\\s\*\)cb-theme=\(light\|dark\|system\)\//);
   assert.match(provider, /parseThemePreference\(match\?\.\[1\]\) \?\? 'system'/);
@@ -288,7 +288,7 @@ test('theme menu: three options (Dark / Light / Default (system)), active one ma
   assert.match(toggle, /aria-checked=\{isActive\}/);
   assert.match(toggle, /<Check className="w-4 h-4 ml-auto"/);
   assert.match(toggle, /const isActive = preference === option;/);
-  // Choosing an option applies it and closes the menu — the end of
+  // Choosing an option applies it and closes the menu - the end of
   // the flow: menu click -> ink wipe (Eman, 21 Nov 2026: the new theme
   // spreads as an ink blob from the clicked item) -> setPreference ->
   // cookie + data-theme. The menu closes as part of the same
@@ -329,7 +329,7 @@ test('email templates stay dark-only (out of scope for the theme)', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Conversion guard — no hardcoded dark-only text colours in owned files
+// Conversion guard - no hardcoded dark-only text colours in owned files
 // ---------------------------------------------------------------------------
 
 // Files owned by other Phase 4 workers: the theme conversion does not

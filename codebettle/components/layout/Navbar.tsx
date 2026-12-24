@@ -23,7 +23,7 @@ interface NavbarProps {
    * so the navbar renders the SAVED items on its first paint (no
    * fetch flash). When a caller passes navItems explicitly those win
    * and no fetch happens. When neither is available, the navbar
-   * fetches GET /api/nav on mount — and until it answers it renders
+   * fetches GET /api/nav on mount - and until it answers it renders
    * a skeleton, NEVER the hardcoded defaults (15 Nov 2026 flash fix:
    * the defaults include 'Instructors', so showing them while loading
    * flashed a deleted item on every SPA navigation). The defaults are
@@ -44,7 +44,7 @@ const FALLBACK_NAV_ITEMS = [
 ];
 
 // The sidebar header (dark+gold revision, Eman 21 Nov 2026) shows the
-// same logo image — exported so CollapsibleSidebar uses the identical
+// same logo image - exported so CollapsibleSidebar uses the identical
 // default instead of duplicating the URL.
 export const DEFAULT_LOGO_URL =
   'https://phuzoxshzdfzjvephlhq.supabase.co/storage/v1/object/public/course-images/brand/navbar-logo.png';
@@ -53,7 +53,7 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   // Server-provided config from the root layout (null when rendered
-  // outside the layout). The first paint uses it when present — the
+  // outside the layout). The first paint uses it when present - the
   // saved items, never the hardcoded fallback (see
   // resolveNavbarInitialItems).
   const serverConfig = useNavConfig();
@@ -62,7 +62,7 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
   const [logoFailed, setLogoFailed] = useState(false);
   // True once the navbar has real items to show (a prop, the server
   // config, or a resolved fetch). While false the desktop links area
-  // renders a skeleton — never the fallback items.
+  // renders a skeleton - never the fallback items.
   const [navReady, setNavReady] = useState(Boolean(navItemsProp || serverConfig));
 
   useEffect(() => {
@@ -74,12 +74,12 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
   // Navbar Editor config (PR #32), revalidation (15 Nov 2026 flash
   // fix): an explicit navItems prop is authoritative and needs no
   // fetch. Otherwise the navbar revalidates against GET /api/nav in
-  // the background on every mount — the first paint already showed
+  // the background on every mount - the first paint already showed
   // the server-provided items, so this only swaps in NEWER saved
   // truth (e.g. an item the admin deleted after the page loaded).
   // The response is the resolved server truth: DB rows when a config
   // is saved, the hardcoded defaults only when the table is empty
-  // (fromDefaults) — so swapping to it can never flash a deleted
+  // (fromDefaults) - so swapping to it can never flash a deleted
   // item. No-store: a cached response could resurrect a just-deleted
   // item. On fetch failure the current items stay; the hardcoded
   // fallback is used only when there was never anything else to show
@@ -112,7 +112,7 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
   // portal here and uses the in-portal switcher to reach the other one.
   // Admins go through /api/portal (a server-side redirect, PR #33):
   // the admin dashboard lives at the SECRET base path, which the
-  // browser must never know — the endpoint redirects server-side, so
+  // browser must never know - the endpoint redirects server-side, so
   // no secret appears in the page or the JS bundle.
   const portalLink =
     session?.role === 'admin' ? '/api/portal?to=dashboard' : primaryPortalDashboard(session);
@@ -128,7 +128,7 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
     : null;
 
   // Same logout as the portal topbar (POST /api/auth logout, then
-  // home). No new API — the endpoint already handles the action.
+  // home). No new API - the endpoint already handles the action.
   const handleLogout = async () => {
     await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) });
     window.location.href = '/';
@@ -139,7 +139,7 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
     <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'bg-dark/95 backdrop-blur-md border-b border-dark-border shadow-lg' : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo — the horizontal CodeBettle logo (PR #32, Navbar
+          {/* Logo - the horizontal CodeBettle logo (PR #32, Navbar
               Editor: the URL comes from the navbarLogoUrl setting).
               Display height ~36px; the file itself is 260x80 (@2x).
               If the image fails to load, the text wordmark shows. */}
@@ -159,7 +159,7 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
             )}
           </Link>
 
-          {/* Desktop Nav — while the config is still loading (no prop,
+          {/* Desktop Nav - while the config is still loading (no prop,
               no server config, fetch pending) a skeleton renders here,
               never the hardcoded fallback items: a deleted item must
               not appear, not even briefly. */}
@@ -186,7 +186,7 @@ export default function Navbar({ session, navItems: navItemsProp, logoUrl: logoU
               <>
                 {/* Back to Dashboard (Eman, 14 Nov 2026): a logged-in
                     user on the home page (or any public page) had no
-                    visible way back to their dashboard — the avatar
+                    visible way back to their dashboard - the avatar
                     menu has no Dashboard link. The href reuses the
                     existing portalLink: student/instructor dashboards
                     directly, admin via /api/portal (server-side

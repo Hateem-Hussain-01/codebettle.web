@@ -10,13 +10,13 @@ const PAGE_SIZE = 20;
 const SEARCH_WINDOW = 500;
 
 /**
- * Admin support-request queue — server wrapper (Phase 3, Worker C).
+ * Admin support-request queue - server wrapper (Phase 3, Worker C).
  * Admin-only: the admin layout enforces the new 'requests' area
  * server-side (lib/admin-access.ts). This inbox is deliberately
  * SEPARATE from the public contact-message inbox at /admin/messages.
  *
  * The API returns BARE SupportRequest rows (studentId + courseId
- * only — no name, email or course title), so this page enriches each
+ * only - no name, email or course title), so this page enriches each
  * row server-side with the student (name/email) and the course title
  * before handing it to the client. Search by student name/email/
  * subject therefore runs here too: with `q` set, the newest 500 rows

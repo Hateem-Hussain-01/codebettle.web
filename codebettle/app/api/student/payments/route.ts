@@ -4,7 +4,7 @@ import { paymentSubmissionSchema } from '@/lib/api-schemas';
 import { submitPaymentService } from '@/lib/services/payment-service';
 
 /**
- * POST /api/student/payments — submit payment proof for your own
+ * POST /api/student/payments - submit payment proof for your own
  * enrolment (Phase 1b). Student-only, own-enrolment-only, zod
  * validated. A second submission while one is still pending review
  * is a 409 (the one-pending-per-enrolment rule in

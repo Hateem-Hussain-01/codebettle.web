@@ -1,14 +1,14 @@
 /**
  * Support-request service (Phase 3, Module 7).
  *
- * Student files a request (own only — studentId always comes from the
- * session, never the body); an admin triages it. No Next.js imports —
+ * Student files a request (own only - studentId always comes from the
+ * session, never the body); an admin triages it. No Next.js imports -
  * unit-testable with the fake db. Both paths write an audit entry and
  * fire the notification hooks best-effort (a notification failure
  * never blocks the request itself).
  *
  * Attachments reuse the PRIVATE `application-files` bucket (the same
- * bucket as instructor-application CVs/demos — no new bucket is
+ * bucket as instructor-application CVs/demos - no new bucket is
  * created). What gets stored on the SupportRequest is the storage PATH
  * (e.g. `support-requests/<uuid>.pdf`), never a public URL; an admin
  * mints a short-lived signed URL for it through
@@ -78,7 +78,7 @@ export async function uploadSupportRequestAttachment(
   client?: SupabaseClient,
 ): Promise<{ path: string }> {
   // Magic-byte validation (UPLOAD-01): the bytes must match the
-  // claimed document/image type — a renamed file is rejected.
+  // claimed document/image type - a renamed file is rejected.
   const body = await readUploadedBytes(file);
   const problem = validateUploadedBytes(
     file.type,
@@ -102,7 +102,7 @@ export async function uploadSupportRequestAttachment(
 }
 
 /** Is this a storage path the upload route itself returned? Only paths
- * matching this shape are ever accepted as a pre-uploaded attachment —
+ * matching this shape are ever accepted as a pre-uploaded attachment -
  * a student can never point a request at another bucket path. */
 const SUPPORT_REQUEST_ATTACHMENT_PATH_PATTERN =
   /^support-requests\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(pdf|doc|docx|jpg|png)$/;
@@ -129,7 +129,7 @@ export interface CreateSupportRequestInput {
    * Optional path of an attachment already uploaded through
    * POST /api/student/requests/upload. Must match the strict
    * support-requests/<uuid>.<ext> shape (see
-   * isSupportRequestAttachmentPath) — never an arbitrary path.
+   * isSupportRequestAttachmentPath) - never an arbitrary path.
    * Mutually exclusive with `attachment`.
    */
   attachmentPath?: string;
@@ -202,7 +202,7 @@ export async function createSupportRequestService(
     const student = await getUserById(actor.id);
     await onSupportRequestCreated(request, student?.name);
   } catch {
-    // Best-effort — the request stands.
+    // Best-effort - the request stands.
   }
   return { request };
 }
@@ -215,7 +215,7 @@ export interface UpdateSupportRequestInput {
 /**
  * Admin triages a request. Moving to a terminal status (resolved /
  * rejected) stamps resolvedBy/resolvedAt; moving back out of one
- * clears them. A status change — or a new admin reply — notifies the
+ * clears them. A status change - or a new admin reply - notifies the
  * student (best-effort). The admin's own reply is stored verbatim.
  */
 export async function updateSupportRequestService(
@@ -264,7 +264,7 @@ export async function updateSupportRequestService(
     try {
       await onSupportRequestStatusChanged(updated);
     } catch {
-      // Best-effort — the update stands.
+      // Best-effort - the update stands.
     }
   }
   return { request: updated };

@@ -27,13 +27,13 @@ export default async function Home() {
       <main>
         {/*
           Mac-window design (Eman, 17 Nov 2026): the hero + stats +
-          featured courses sit inside ONE browser-window frame —
+          featured courses sit inside ONE browser-window frame -
           top bar with the codebettle.com address bar and NO dots.
           The StatsSection stays between hero and courses (existing
           order, no reordering); everything below the window
           (reviews, How It Works, testimonials, blog, CTA) is
           untouched. The global navbar stays outside/above the
-          window — it is not duplicated inside it.
+          window - it is not duplicated inside it.
         */}
         <MacWindow>
           <HeroSection />

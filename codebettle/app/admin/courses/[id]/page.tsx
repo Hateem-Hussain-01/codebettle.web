@@ -69,11 +69,11 @@ export default async function AdminCourseDetailPage({ params }: { params: Promis
         </div>
       </FadeIn>
 
-      {/* Thumbnail (Phase 4, Module 2 — admin-managed; upload replaces the
+      {/* Thumbnail (Phase 4, Module 2 - admin-managed; upload replaces the
           current thumbnail everywhere it renders). */}
       <CourseThumbnailClient courseId={course.id} thumbnail={course.thumbnail} />
 
-      {/* Certificate template (Phase 2 — per-course HTML template;
+      {/* Certificate template (Phase 2 - per-course HTML template;
           without one the course uses the default design). */}
       <CourseCertificateTemplateClient courseId={course.id} initialTemplate={course.certificateTemplateHtml ?? null} />
 
@@ -81,7 +81,7 @@ export default async function AdminCourseDetailPage({ params }: { params: Promis
           without one no button renders). */}
       <CourseOutlineClient courseId={course.id} initialOutlineUrl={course.outlineUrl ?? null} />
 
-      {/* Batches — one course, many runs. Students enrol in the open
+      {/* Batches - one course, many runs. Students enrol in the open
           batch; certificates take the batch number from the enrolment.
           (When the Batch table has not been created yet, the section
           shows a "run the SQL" state instead of failing.) */}
@@ -93,7 +93,7 @@ export default async function AdminCourseDetailPage({ params }: { params: Promis
       />
 
       {/* Instructor info + assign control (always shown, even if the
-          current instructor record is missing — the assign control is
+          current instructor record is missing - the assign control is
           how an unassigned course gets a teacher). */}
       <FadeIn delay={0.05}>
         <Card>
@@ -144,7 +144,7 @@ export default async function AdminCourseDetailPage({ params }: { params: Promis
             </div>
             <div className="bg-dark-border/30 rounded-lg p-3">
               <p className="text-muted mb-1">Start Date</p>
-              <p className="text-foreground font-medium">{course.schedule.startDate ? formatDateShort(course.schedule.startDate) : '—'}</p>
+              <p className="text-foreground font-medium">{course.schedule.startDate ? formatDateShort(course.schedule.startDate) : '-'}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -200,7 +200,7 @@ export default async function AdminCourseDetailPage({ params }: { params: Promis
           <h2 className="text-foreground font-bold text-sm flex items-center gap-2"><BookOpen className="w-4 h-4 text-primary-text" />Curriculum</h2>
           {course.modules.length > 0
             ? <Badge variant="success">{course.modules.reduce((a, m) => a + m.lessons.length, 0)} classes across {course.modules.length} modules</Badge>
-            : <Badge variant="warning">Empty — waiting for instructor</Badge>
+            : <Badge variant="warning">Empty - waiting for instructor</Badge>
           }
         </div>
         {course.modules.length === 0 ? (
@@ -218,7 +218,7 @@ export default async function AdminCourseDetailPage({ params }: { params: Promis
       </Card>
       </FadeIn>
 
-      {/* Curriculum management (Phase 3 — wired to the module/lesson write APIs) */}
+      {/* Curriculum management (Phase 3 - wired to the module/lesson write APIs) */}
       <CourseCurriculumClient courseId={course.id} modules={course.modules} />
     </div>
   );

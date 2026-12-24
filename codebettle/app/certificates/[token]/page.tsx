@@ -15,12 +15,12 @@ import PersonalCertificateCard from '@/components/certificates/PersonalCertifica
 
 /**
  * Personal certificate link (temporary, Eman, 28 Nov 2026).
- * /certificates/<verificationToken> — one link per student, sent to
+ * /certificates/<verificationToken> - one link per student, sent to
  * them directly. No login, no dashboard, no form: the page shows the
  * certificate with the name STORED in the database and a Download
  * button that hits the existing ?token= download route.
  *
- * The name NEVER comes from user input — that is the whole point.
+ * The name NEVER comes from user input - that is the whole point.
  * Forwarding the link only forwards that student's certificate, with
  * that student's name on it; nobody can change the name, and the
  * token is a random 32-hex secret that cannot be guessed. A revoked
@@ -54,7 +54,7 @@ export default async function PersonalCertificatePage({ params }: { params: Prom
           <FadeIn className="text-center mb-8">
             <Award className="w-12 h-12 text-primary-text mx-auto mb-3" />
             <h1 className="text-3xl font-black text-foreground">Your Certificate</h1>
-            <p className="text-muted mt-2 text-sm">Download your CodeBettle certificate — no login needed.</p>
+            <p className="text-muted mt-2 text-sm">Download your CodeBettle certificate - no login needed.</p>
           </FadeIn>
 
           <FadeIn delay={0.08}>
@@ -93,7 +93,7 @@ export default async function PersonalCertificatePage({ params }: { params: Prom
               </div>
               <p className="text-muted text-sm">
                 No certificate matches this link. Check the link you were
-                given — or ask CodeBettle for a fresh one.
+                given - or ask CodeBettle for a fresh one.
               </p>
               <div className="mt-5">
                 <Link href="/certificates">

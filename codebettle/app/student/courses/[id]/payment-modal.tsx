@@ -18,7 +18,7 @@ interface PaymentModalProps {
 
 function formatAccountDetails(account: PaymentAccount, amountPkr: number): string {
   const lines = [
-    'CodeBettle — Payment Details',
+    'CodeBettle - Payment Details',
     `Account: ${account.label}`,
     `Account Holder: ${account.accountHolder}`,
     account.bankName ? `Bank / Service: ${account.bankName}` : `Method: ${account.method}`,
@@ -41,7 +41,7 @@ function formatAccountDetails(account: PaymentAccount, amountPkr: number): strin
  * the amount and transaction ID/reference, uploads the transaction
  * screenshot/receipt (private `payment-proofs` bucket via
  * POST /api/student/payments/upload), and submits. The submission goes
- * to POST /api/student/payments — a second submission while one is
+ * to POST /api/student/payments - a second submission while one is
  * pending review is refused with 409.
  */
 export default function PaymentModal({
@@ -88,7 +88,7 @@ export default function PaymentModal({
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      // Clipboard API unavailable (old browser / non-secure context) — fallback.
+      // Clipboard API unavailable (old browser / non-secure context) - fallback.
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
@@ -109,7 +109,7 @@ export default function PaymentModal({
     if (!file) { toast.error('Upload your transaction screenshot or receipt'); return; }
     setSubmitting(true);
     try {
-      // 1. Upload the proof to the private bucket — returns a storage path.
+      // 1. Upload the proof to the private bucket - returns a storage path.
       const form = new FormData();
       form.append('file', file);
       const uploadRes = await fetch('/api/student/payments/upload', { method: 'POST', body: form });
@@ -129,7 +129,7 @@ export default function PaymentModal({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not submit your payment');
-      toast.success('Payment submitted — waiting for admin approval');
+      toast.success('Payment submitted - waiting for admin approval');
       onSubmitted();
       onClose();
     } catch (err) {
@@ -152,7 +152,7 @@ export default function PaymentModal({
           <p className="text-muted text-sm">Loading payment accounts…</p>
         ) : accounts.length === 0 ? (
           <p className="text-muted text-sm">
-            No payment accounts are available right now — please contact the admin.
+            No payment accounts are available right now - please contact the admin.
           </p>
         ) : (
           <div className="space-y-3">

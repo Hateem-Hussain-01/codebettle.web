@@ -62,7 +62,7 @@ export default function ApplicantNewPage() {
         if (cancelled || !res.ok) return;
         setForm((f) => ({ ...f, name: data.user?.name ?? '', email: data.user?.email ?? '' }));
       } catch {
-        // Prefill is a convenience — the user can still type.
+        // Prefill is a convenience - the user can still type.
       }
     })();
     return () => {
@@ -196,7 +196,7 @@ export default function ApplicantNewPage() {
         <Card className="text-center py-10">
           <CheckCircle className="w-12 h-12 text-primary-text mx-auto mb-4" />
           <h1 className="text-2xl font-black text-foreground mb-2">Application submitted!</h1>
-          <p className="text-muted text-sm mb-6">We will review it and contact you within 3–5 business days. You can track every step from here.</p>
+          <p className="text-muted text-sm mb-6">We will review it and contact you within 3-5 business days. You can track every step from here.</p>
           <Button onClick={() => router.push(`/applicant/track/${submittedId}`)}>Track My Application</Button>
         </Card>
       </div>
@@ -207,7 +207,7 @@ export default function ApplicantNewPage() {
     <div className="space-y-6 max-w-2xl">
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">New Application</h1>
-        <p className="text-muted text-sm mt-1">Apply to teach at CodeBettle. Filed under your account — one application can be pending at a time.</p>
+        <p className="text-muted text-sm mt-1">Apply to teach at CodeBettle. Filed under your account - one application can be pending at a time.</p>
       </FadeIn>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -240,7 +240,7 @@ export default function ApplicantNewPage() {
               </p>
             ) : (
               <label className="flex items-center gap-2 text-sm text-muted border border-dashed border-dark-border rounded-lg px-3 py-2.5 cursor-pointer hover:border-primary/50">
-                <Upload className="w-4 h-4 text-primary-text" /> Upload your CV (PDF, DOC, DOCX — max 5 MB)
+                <Upload className="w-4 h-4 text-primary-text" /> Upload your CV (PDF, DOC, DOCX - max 5 MB)
                 <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={(e) => pickCv(e.target.files?.[0])} />
               </label>
             )}
@@ -255,7 +255,7 @@ export default function ApplicantNewPage() {
               </p>
             ) : (
               <label className="flex items-center gap-2 text-sm text-muted border border-dashed border-dark-border rounded-lg px-3 py-2.5 cursor-pointer hover:border-primary/50">
-                <Upload className="w-4 h-4 text-primary-text" /> Upload a short demo lecture (MP4, WebM, MOV — max 100 MB)
+                <Upload className="w-4 h-4 text-primary-text" /> Upload a short demo lecture (MP4, WebM, MOV - max 100 MB)
                 <input type="file" accept=".mp4,.webm,.mov" className="hidden" onChange={(e) => pickDemo(e.target.files?.[0])} />
               </label>
             )}

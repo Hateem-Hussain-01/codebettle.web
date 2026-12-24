@@ -304,7 +304,7 @@ export default function SuccessStoryDetailClient({ id }: { id: string }) {
           </label>
         </div>
         <Textarea
-          label="Admin Note (internal — never published)"
+          label="Admin Note (internal - never published)"
           rows={3}
           value={adminNote}
           onChange={(e) => setAdminNote(e.target.value)}
@@ -514,7 +514,7 @@ export default function SuccessStoryDetailClient({ id }: { id: string }) {
         <h2 className="text-lg font-bold text-foreground mb-2">Delete Submission</h2>
         <p className="text-sm text-muted mb-4">
           Permanently deletes the submission and its stored files (profile picture, video, evidence).
-          Full admins only — the server enforces this.
+          Full admins only - the server enforces this.
         </p>
         {!deleteConfirm ? (
           <Button variant="danger" onClick={() => setDeleteConfirm(true)}>

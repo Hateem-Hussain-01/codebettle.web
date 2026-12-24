@@ -13,14 +13,14 @@ import { GET as getCourseBySlugRoute } from '../app/api/courses/[slug]/route';
 import { GET as getContent } from '../app/api/student/courses/[id]/content/route';
 
 /**
- * Phase 0a — recording leak regression tests.
+ * Phase 0a - recording leak regression tests.
  *
  * The public course payload used to ship every lesson's Drive recording
  * URL and materials URLs (and only the Zoom link was stripped). Drive
  * URLs are bearer links: anyone with the URL can open the recording, so
  * they must never appear in a public payload. The public catalogue and
  * course-detail APIs (and every public page, which all go through
- * toPublicCourse) must carry lesson titles only — no recording URL, no
+ * toPublicCourse) must carry lesson titles only - no recording URL, no
  * materials URL, no Zoom link. Enrolled students with a confirmed
  * payment get the gated content from GET /api/student/courses/[id]/content,
  * which checks the session, the enrolment and paymentStatus in
@@ -86,7 +86,7 @@ function contentReq(courseId: string): [NextRequest, { params: Promise<{ id: str
   ];
 }
 
-test('toPublicCourse strips recording URLs, materials URLs and Zoom — and does not mutate the original', () => {
+test('toPublicCourse strips recording URLs, materials URLs and Zoom - and does not mutate the original', () => {
   const course: Course = {
     id: 'c1', slug: 's', title: 'T', description: 'd', longDescription: 'ld',
     thumbnail: '/t.png', category: 'Web Development', level: 'beginner', price: 5000,
@@ -105,11 +105,11 @@ test('toPublicCourse strips recording URLs, materials URLs and Zoom — and does
   assert.equal('zoomLink' in pub, false);
   assert.equal(pub.modules[0].lessons[0].driveRecordingUrl, '');
   assert.deepEqual(pub.modules[0].lessons[0].materials, []);
-  // The curriculum itself stays public — only the bearer links are gone.
+  // The curriculum itself stays public - only the bearer links are gone.
   assert.equal(pub.modules[0].lessons[0].title, 'L1');
   assert.equal(JSON.stringify(pub).includes('drive.google.com'), false);
   assert.equal(JSON.stringify(pub).includes('zoom.us'), false);
-  // The original is untouched — stripping must not mutate the stored course.
+  // The original is untouched - stripping must not mutate the stored course.
   assert.equal(course.zoomLink, ZOOM);
   assert.equal(course.modules[0].lessons[0].driveRecordingUrl, REC);
   assert.deepEqual(course.modules[0].lessons[0].materials, [{ name: 'Slides', url: MAT }]);

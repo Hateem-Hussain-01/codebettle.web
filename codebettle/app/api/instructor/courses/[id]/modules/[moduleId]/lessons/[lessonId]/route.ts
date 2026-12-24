@@ -4,11 +4,11 @@ import { lessonUpdateSchema } from '@/lib/api-schemas';
 import { deleteLessonService, loadCourseForEditByUrlKey, updateLessonService } from '@/lib/services/course-service';
 
 /**
- * PATCH/DELETE /api/instructor/courses/[id]/modules/[moduleId]/lessons/[lessonId] — your own course only.
+ * PATCH/DELETE /api/instructor/courses/[id]/modules/[moduleId]/lessons/[lessonId] - your own course only.
  * The [id] path param is the course's urlKey (opaque instructor-portal
  * key), never its raw id: a raw id 404s here.
  *
- * INST-03: the ownership check runs BEFORE body validation — an
+ * INST-03: the ownership check runs BEFORE body validation - an
  * instructor PATCHing a lesson in someone else's course gets 403 even
  * with an empty body, instead of a 400 ("Nothing to update").
  */

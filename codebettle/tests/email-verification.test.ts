@@ -14,7 +14,7 @@ import type { EmailTransport } from '../lib/email/resend';
 import { POST as authPost } from '../app/api/auth/route';
 
 const suffix = () => `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
-const BASE_URL = 'https://codebettle-web.vercel.app';
+const BASE_URL = 'https://codebettle.com';
 const ORIGINAL_KEY = process.env.RESEND_API_KEY;
 
 let fake: FakeDb;

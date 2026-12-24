@@ -9,7 +9,7 @@ import toast from 'react-hot-toast';
 /**
  * Track My Application: the applicant-safe tracking view for one of
  * the caller's own applications. A non-owner gets a 404 from the API
- * (the page shows "not found" — it never reveals someone else's
+ * (the page shows "not found" - it never reveals someone else's
  * application). Only the current stage, completed stages, the next
  * stage, instructions, latest update and own notifications are shown.
  */
@@ -52,7 +52,7 @@ export default function ApplicantTrackPage() {
     <div className="space-y-6">
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">Track My Application</h1>
-        <p className="text-muted text-sm mt-1">Your current stage, what is done, and what comes next — nothing beyond that.</p>
+        <p className="text-muted text-sm mt-1">Your current stage, what is done, and what comes next - nothing beyond that.</p>
       </FadeIn>
       {loading && <p className="text-muted text-sm">Loading…</p>}
       {!loading && notFound && (

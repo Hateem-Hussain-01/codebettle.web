@@ -3,7 +3,7 @@ import { requireAdminArea } from '@/lib/api-helpers';
 import { seedDefaultLinks } from '@/lib/db/links';
 
 /**
- * POST /api/admin/links-page/links/seed — persist the 6 default links
+ * POST /api/admin/links-page/links/seed - persist the 6 default links
  * (lib/links.ts) into the Link table, the first time an admin opens
  * the Links Page editor while the table is empty. Idempotent: a
  * second call returns the existing links instead of duplicating them.

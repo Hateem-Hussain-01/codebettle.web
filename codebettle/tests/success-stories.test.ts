@@ -93,7 +93,7 @@ function validPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
     howHelped: 'The projects and mentor support made the difference.',
     achievementsAfter: 'Got an internship, then a full-time offer.',
     biggestAchievement: 'Landing my first software job.',
-    advice: 'Be consistent — one hour a day adds up.',
+    advice: 'Be consistent - one hour a day adds up.',
     consentPublication: true,
     consentMedia: true,
     consentAccuracy: true,
@@ -120,7 +120,7 @@ let fake: FakeDb;
 
 // NEW-2: submit now verifies the stored bytes server-side (magic bytes
 // via a Range fetch of the signed URL), so the tests stub fetch to
-// return bytes matching the file extension in the signed URL — .jpg
+// return bytes matching the file extension in the signed URL - .jpg
 // gets JPEG bytes, .pdf gets PDF bytes, .mp4 gets ftyp bytes.
 const JPEG_HEAD = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x66, 0x61, 0x6b, 0x65]);
 const PDF_HEAD = new TextEncoder().encode('%PDF-1.4 fake pdf');
@@ -324,7 +324,7 @@ test('service: validation failures are 400 before any storage check', async () =
 });
 
 // ---------------------------------------------------------------------------
-// Service: public view — approved only, publication-safe fields only
+// Service: public view - approved only, publication-safe fields only
 // ---------------------------------------------------------------------------
 
 test('service: public list shows approved stories only, featured first, with no private fields', async () => {
@@ -353,7 +353,7 @@ test('service: public list shows approved stories only, featured first, with no 
   assert.ok(!('adminNote' in pub), 'adminNote must not leak publicly');
   assert.ok(!('idempotencyKey' in pub), 'idempotencyKey must not leak publicly');
   assert.ok(!('reviewedBy' in pub), 'reviewedBy must not leak publicly');
-  // Evidence FILES are private — only shared LINKS are public.
+  // Evidence FILES are private - only shared LINKS are public.
   assert.equal(pub.achievements[0].links.length, 1);
   assert.equal(pub.achievements[0].links[0].url, 'https://github.com/ayesha/project');
   assert.ok(!JSON.stringify(pub).includes('evidence/cert.pdf'), 'private evidence path must not leak');

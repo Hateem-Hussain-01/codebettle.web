@@ -11,7 +11,7 @@ import {
 import { GET } from '../app/api/certificates/verify/route';
 
 /**
- * Phase 2 — verify states (valid / revoked / not_found) and the admin
+ * Phase 2 - verify states (valid / revoked / not_found) and the admin
  * revoke flow, plus the fail-safe for the Phase 2 migration not having
  * run yet (a missing batch/revokedAt column must read as "no batch /
  * not revoked", never crash).

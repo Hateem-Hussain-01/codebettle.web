@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getPublicNavConfig } from '@/lib/nav-config';
 
 /**
- * GET /api/nav — the public navbar config: enabled nav items in order
+ * GET /api/nav - the public navbar config: enabled nav items in order
  * + the navbar logo URL + fromDefaults (true only when no config is
  * saved in the DB and the items are the hardcoded defaults). FAIL-SAFE:
  * getPublicNavConfig() never throws, so this route always answers.

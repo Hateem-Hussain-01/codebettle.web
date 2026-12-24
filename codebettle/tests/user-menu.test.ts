@@ -2,13 +2,13 @@
 //
 // Pure destination helper is unit-tested directly; the menu itself is
 // tested with renderToStaticMarkup (UserMenu uses hooks, so it is
-// rendered via createElement, not called as a plain function — the
+// rendered via createElement, not called as a plain function - the
 // presentational-only components in public-forms.test.ts can be
 // called directly, this one cannot). There is NO jsdom here, so
 // outside-click / Escape / arrow-key behaviour is not DOM-tested:
 // the handlers are in the component and the wiring is asserted from
 // source below. A live-browser check of the open menu is still to be
-// done separately — static markup proves the structure, not the
+// done separately - static markup proves the structure, not the
 // interaction.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,7 +29,7 @@ const user = { name: 'Ayesha Khan', email: 'ayesha@example.com' };
 
 function renderMenu(props: Record<string, unknown> = {}): string {
   // ThemeMenuRow (inside the menu) reads useTheme(), so the menu
-  // renders inside the provider — in node the provider falls back
+  // renders inside the provider - in node the provider falls back
   // to the 'system' preference with no document access.
   return renderToStaticMarkup(
     createElement(
@@ -47,12 +47,12 @@ function renderMenu(props: Record<string, unknown> = {}): string {
 }
 
 // ---------------------------------------------------------------------------
-// portalMenuLinks — pathname wins, role is the fallback
+// portalMenuLinks - pathname wins, role is the fallback
 // ---------------------------------------------------------------------------
 
 test('portalMenuLinks: current portal prefix in the pathname wins over the role', () => {
   // An applicant inside /applicant/... gets applicant links even
-  // though their primary role is not 'applicant' — this is the whole
+  // though their primary role is not 'applicant' - this is the whole
   // point of deriving from the pathname instead of portalFromPathname.
   assert.deepEqual(portalMenuLinks('/applicant/dashboard', 'student'), {
     profileHref: '/applicant/profile',
@@ -115,7 +115,7 @@ test('portalMenuLinks: settings falls back to the profile page where no settings
 });
 
 // ---------------------------------------------------------------------------
-// UserMenu rendering — closed by default
+// UserMenu rendering - closed by default
 // ---------------------------------------------------------------------------
 
 test('UserMenu closed: avatar button with menu affordances, no menu items', () => {
@@ -155,12 +155,12 @@ test('UserMenu controlled-open: custom hrefs are honoured (instructor/applicant 
 });
 
 // ---------------------------------------------------------------------------
-// Theme row — compact icon switcher inside the menu (Eman, 20 Nov 2026)
+// Theme row - compact icon switcher inside the menu (Eman, 20 Nov 2026)
 // ---------------------------------------------------------------------------
 
 test('UserMenu controlled-open: compact Theme row with three icon buttons, above Logout', () => {
   const html = renderMenu({ open: true, onOpenChange: noop });
-  // Short label only — no explanatory paragraph, no long text.
+  // Short label only - no explanatory paragraph, no long text.
   assert.match(html, />Theme</);
   assert.doesNotMatch(html, /click the icon/);
   assert.doesNotMatch(html, /Choose how the website looks/);
@@ -203,7 +203,7 @@ test('UserMenu: no email renders the name header without an email line', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Source guards — wiring in PortalLayout / Navbar, interaction handlers
+// Source guards - wiring in PortalLayout / Navbar, interaction handlers
 // ---------------------------------------------------------------------------
 
 test('PortalLayout: avatar is a UserMenu, not the plain profile Link; bell + sidebar logout untouched', () => {
@@ -213,12 +213,12 @@ test('PortalLayout: avatar is a UserMenu, not the plain profile Link; bell + sid
   assert.match(layout, /<UserMenu user=\{user\} profileHref=\{links\.profileHref\} settingsHref=\{links\.settingsHref\} onLogout=\{handleLogout\} \/>/);
   assert.match(layout, /portalMenuLinks\(pathname, user\.role, adminBasePath\)/);
   assert.doesNotMatch(layout, /<Link href=\{`\/\$\{portalSlug\}\/profile`\}>/);
-  // Bell still uses the current portal's base (PR #33: portalBase —
+  // Bell still uses the current portal's base (PR #33: portalBase -
   // the secret base path for admin, the portal slug otherwise). Its
-  // fallback is load-bearing in the applicant portal — see
+  // fallback is load-bearing in the applicant portal - see
   // lib/user-menu.ts.
   assert.match(layout, /href=\{`\$\{portalBase\}\/notifications`\}/);
-  // Sidebar Sign Out still uses the same (now hoisted) logout —
+  // Sidebar Sign Out still uses the same (now hoisted) logout -
   // since 18 Nov 2026 it lives in CollapsibleSidebar and PortalLayout
   // passes the shared handleLogout down as onLogout.
   assert.match(layout, /async function handleLogout\(\)/);
@@ -265,7 +265,7 @@ test('UserMenu source: outside-click + Escape close, arrow keys move between ite
 test('ThemeMenuRow source: same theme behaviour as ThemeToggle, inline icons, menu stays open', () => {
   const row = read('components/theme/ThemeMenuRow.tsx');
   // Same hook, same three preferences, same cookie-persisted setter
-  // as ThemeToggle — only the presentation changed (inline icons in
+  // as ThemeToggle - only the presentation changed (inline icons in
   // the avatar menu instead of a floating dropdown).
   assert.match(row, /useTheme\(\)/);
   assert.match(row, /setPreference\(option\)/);
@@ -278,17 +278,17 @@ test('ThemeMenuRow source: same theme behaviour as ThemeToggle, inline icons, me
   assert.match(row, /role="menuitemradio"/);
   assert.doesNotMatch(row, /role="menuitem"/);
   // Picking a theme must NOT close the menu: the row calls
-  // setPreference only — setOpen lives in UserMenu, not here.
+  // setPreference only - setOpen lives in UserMenu, not here.
   assert.doesNotMatch(row, /setOpen/);
   // No nested floating menu: no AnimatePresence, no absolute
-  // positioning — the icons sit inline in the UserMenu.
+  // positioning - the icons sit inline in the UserMenu.
   assert.doesNotMatch(row, /AnimatePresence/);
   assert.doesNotMatch(row, /absolute/);
   // Compact by design: short label, three icon buttons, no long text.
   assert.match(row, />Theme</);
   assert.doesNotMatch(row, /click the icon/);
   assert.doesNotMatch(row, /Choose how the website looks/);
-  // Active option gets the gold treatment (primary-text token — the
+  // Active option gets the gold treatment (primary-text token - the
   // readable gold on light surfaces; bare text-primary is banned by
   // the theme conversion guard).
   assert.match(row, /text-primary-text/);

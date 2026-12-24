@@ -35,7 +35,7 @@ function schemaWith(overrides: Record<string, unknown>): unknown {
 }
 
 // ---------------------------------------------------------------------------
-// Item 4 — style validation
+// Item 4 - style validation
 // ---------------------------------------------------------------------------
 
 test('style validation: a full valid style passes everywhere it is checked', () => {
@@ -102,7 +102,7 @@ test('style validation: enum violations and unknown keys are rejected', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Item 4 — style resolution (what the renderers apply)
+// Item 4 - style resolution (what the renderers apply)
 // ---------------------------------------------------------------------------
 
 test('style resolution: unset style resolves to the current dark + gold defaults', () => {
@@ -142,7 +142,7 @@ test('style resolution: button text stays readable on any button colour', () => 
 });
 
 // ---------------------------------------------------------------------------
-// Item 5 — cover image URL validation
+// Item 5 - cover image URL validation
 // ---------------------------------------------------------------------------
 
 test('cover URL validation: http(s) and same-origin paths pass; the rest fail', () => {
@@ -176,7 +176,7 @@ test('cover URL validation: http(s) and same-origin paths pass; the rest fail', 
 });
 
 // ---------------------------------------------------------------------------
-// Item 5 — cover upload service (existing public `course-images` bucket)
+// Item 5 - cover upload service (existing public `course-images` bucket)
 // ---------------------------------------------------------------------------
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x66, 0x61, 0x6b, 0x65]).buffer as ArrayBuffer;
@@ -249,7 +249,7 @@ test('cover delete: removes the stored file from the same bucket', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// Item 6 — draft preview access rules
+// Item 6 - draft preview access rules
 // ---------------------------------------------------------------------------
 
 const ADMIN = { isAdmin: true, role: 'admin' };
@@ -275,7 +275,7 @@ test('preview access: admin sees any status, everyone else 404s like an unknown 
   assert.deepEqual(decideFormRender({}, null), { render: 'published-only' });
   assert.deepEqual(decideFormRender({ embed: '1' }, ADMIN), { render: 'published-only' });
   assert.deepEqual(decideFormRender({ embed: '1' }, null), { render: 'published-only' });
-  // Preview wins over embed when both are present — and still 404s for non-admins.
+  // Preview wins over embed when both are present - and still 404s for non-admins.
   assert.deepEqual(decideFormRender({ preview: '1', embed: '1' }, ADMIN), { render: 'any-status' });
   assert.deepEqual(decideFormRender({ preview: '1', embed: '1' }, null), { render: 'not-found' });
 });
@@ -287,7 +287,7 @@ test('embed detection: only ?embed=1 on a form page', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Item 7 — share links, embed snippet, framing exemption
+// Item 7 - share links, embed snippet, framing exemption
 // ---------------------------------------------------------------------------
 
 test('share URL: {origin}/forms/{slug}, trailing slash on the origin tolerated', () => {

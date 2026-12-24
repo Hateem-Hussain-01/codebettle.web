@@ -3,7 +3,7 @@ import { isSubscriberTableReady, listSubscribers } from '@/lib/db/subscribers';
 import SubscribersClient from './subscribers-client';
 
 /**
- * Admin Subscribers — server wrapper (PR #33).
+ * Admin Subscribers - server wrapper (PR #33).
  * Fetches the newest newsletter subscribers on the server and passes
  * them to the client component, which handles unsubscribe (delete)
  * through the admin subscribers API. When the Subscriber table does

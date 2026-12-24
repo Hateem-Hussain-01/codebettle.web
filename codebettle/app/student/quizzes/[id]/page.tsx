@@ -61,7 +61,7 @@ export default async function StudentQuizDetailPage({ params }: { params: Promis
                   </p>
                   <p className="text-muted text-xs mt-1">
                     {a.status === 'submitted'
-                      ? `Score: ${a.score ?? '—'} / ${a.totalPoints ?? '—'}${a.submittedLate ? ' · submitted late' : ''}`
+                      ? `Score: ${a.score ?? '-'} / ${a.totalPoints ?? '-'}${a.submittedLate ? ' · submitted late' : ''}`
                       : 'In progress'}
                   </p>
                 </div>

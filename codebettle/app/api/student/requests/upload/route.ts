@@ -5,11 +5,11 @@ import { uploadSupportRequestAttachment } from '@/lib/services/support-request-s
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/student/requests/upload — upload one support-request
+ * POST /api/student/requests/upload - upload one support-request
  * attachment on its own (Phase 3, student only). Multipart FormData
  * with a `file` field (≤5 MB, pdf/doc/docx/jpg/png). Returns the
  * private-bucket storage path ({ path }), which the caller passes as
- * `attachmentPath` when creating the request — the path is never a
+ * `attachmentPath` when creating the request - the path is never a
  * public URL. Rate-limited 5/15 min per IP, sharing the budget with
  * the create route. A missing service-role key is 503 (uploads not
  * configured); a bad file is 400.

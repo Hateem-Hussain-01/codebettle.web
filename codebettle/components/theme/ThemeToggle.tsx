@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
  *
  * The button shows the icon of the CURRENT EFFECTIVE theme (Sun when
  * dark, Moon when light). The menu items are radio-style options:
- * Dark (Moon), Light (Sun), Default (Monitor, "Default (system)" —
+ * Dark (Moon), Light (Sun), Default (Monitor, "Default (system)" -
  * follows the device). The active preference gets a checkmark +
  * active styling. The icon renders only after mount: the server
  * cannot know the theme (cookie / device preference), so rendering

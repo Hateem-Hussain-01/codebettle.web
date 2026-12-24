@@ -1,12 +1,12 @@
 /**
- * System email registry — the single place that lists EVERY email the
+ * System email registry - the single place that lists EVERY email the
  * app can send, what it is for, what triggers it, and who receives
  * it. Shown in the admin email-management list alongside the custom
  * builder templates.
  *
  * `active` means the email is wired in code and is sent when its
  * trigger fires. Delivery itself still needs Resend configured
- * (RESEND_API_KEY + verified codebettle.com domain) — until then every
+ * (RESEND_API_KEY + verified codebettle.com domain) - until then every
  * email here is created/logged but not delivered, and the admin UI
  * says so. Nothing in this list is a toggle: turning a system email
  * off is a code change, not an admin setting (recipients can still
@@ -33,7 +33,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'verification',
     name: 'Account verification',
-    purpose: 'Sent when a student creates an account — confirms their email address.',
+    purpose: 'Sent when a student creates an account - confirms their email address.',
     trigger: 'Signup (account created)',
     recipient: 'New user',
     active: true,
@@ -42,7 +42,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'password-reset',
     name: 'Password reset',
-    purpose: 'Sent when a user asks to reset their password — carries the one-time reset link.',
+    purpose: 'Sent when a user asks to reset their password - carries the one-time reset link.',
     trigger: 'Password reset requested',
     recipient: 'Any user',
     active: true,
@@ -51,7 +51,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'admin-invitation',
     name: 'Admin invitation',
-    purpose: 'Sent when an admin invites a new administrator — they set their own password from the link.',
+    purpose: 'Sent when an admin invites a new administrator - they set their own password from the link.',
     trigger: 'Admin invites a new admin',
     recipient: 'Admin',
     active: true,
@@ -60,7 +60,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'enrollment',
     name: 'Enrollment confirmed',
-    purpose: 'Sent when a student enrols in a course — confirms the enrolment.',
+    purpose: 'Sent when a student enrols in a course - confirms the enrolment.',
     trigger: 'Enrollment created',
     recipient: 'Student',
     active: true,
@@ -69,7 +69,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'teacher-enrollment',
     name: 'Teacher enrollment alert',
-    purpose: 'Tells the instructor a new student enrolled in their course — student name only, never the fee.',
+    purpose: 'Tells the instructor a new student enrolled in their course - student name only, never the fee.',
     trigger: 'Enrollment created',
     recipient: 'Teacher',
     active: true,
@@ -78,7 +78,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'completion',
     name: 'Course completed',
-    purpose: 'Sent when a student completes a course — congratulates them and mentions the certificate.',
+    purpose: 'Sent when a student completes a course - congratulates them and mentions the certificate.',
     trigger: 'Course marked complete',
     recipient: 'Student',
     active: true,
@@ -87,7 +87,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'certificate',
     name: 'Certificate issued',
-    purpose: 'Sent when a certificate is issued — carries the certificate number and download hint.',
+    purpose: 'Sent when a certificate is issued - carries the certificate number and download hint.',
     trigger: 'Certificate issued',
     recipient: 'Student',
     active: true,
@@ -96,7 +96,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'payment-approved',
     name: 'Payment approved',
-    purpose: 'Sent when a student’s payment is verified — unlocks recordings and materials.',
+    purpose: 'Sent when a student’s payment is verified - unlocks recordings and materials.',
     trigger: 'Payment submission approved',
     recipient: 'Student',
     active: true,
@@ -105,7 +105,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'payment-rejected',
     name: 'Payment not verified',
-    purpose: 'Sent when a payment submission could not be verified — the student can submit again.',
+    purpose: 'Sent when a payment submission could not be verified - the student can submit again.',
     trigger: 'Payment submission rejected',
     recipient: 'Student',
     active: true,
@@ -114,7 +114,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'announcement',
     name: 'Announcement',
-    purpose: 'Course or site-wide announcements, and admin broadcasts — sent to the chosen audience.',
+    purpose: 'Course or site-wide announcements, and admin broadcasts - sent to the chosen audience.',
     trigger: 'Announcement published / admin broadcast',
     recipient: 'Student',
     active: true,
@@ -168,7 +168,7 @@ export const SYSTEM_EMAILS: readonly SystemEmailEntry[] = [
   {
     key: 'book-a-call',
     name: 'Book-a-call request',
-    purpose: 'Sent to Ahmad Hassan, Zohad Ijaz and Eman when someone books a free career-guidance call from /book-a-call — student questions only, never a fee.',
+    purpose: 'Sent to Ahmad Hassan, Zohad Ijaz and Eman when someone books a free career-guidance call from /book-a-call - student questions only, never a fee.',
     trigger: 'Book-a-call request submitted',
     recipient: 'Admin',
     active: true,

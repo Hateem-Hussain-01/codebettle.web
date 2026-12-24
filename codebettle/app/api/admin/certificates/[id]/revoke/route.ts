@@ -4,7 +4,7 @@ import { revokeCertificate } from '@/lib/db/certificates';
 import { logAudit } from '@/lib/db/audit';
 
 /**
- * POST /api/admin/certificates/[id]/revoke — revoke a certificate (admin only).
+ * POST /api/admin/certificates/[id]/revoke - revoke a certificate (admin only).
  * Sets revokedAt to now; the verify page/API then show the certificate
  * as revoked/invalid. Idempotent: revoking an already-revoked
  * certificate returns it unchanged.

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { invalidBody, readJson, requireAdminArea } from '@/lib/api-helpers';
 import { deleteContactMessage, markContactMessageRead } from '@/lib/db/contact-messages';
 
-/** PATCH /api/admin/messages/[id] — mark a message read/unread (admin only). Body: { isRead: boolean }. */
+/** PATCH /api/admin/messages/[id] - mark a message read/unread (admin only). Body: { isRead: boolean }. */
 const patchSchema = z.object({ isRead: z.boolean() });
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -18,7 +18,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   return NextResponse.json({ message: updated });
 }
 
-/** DELETE /api/admin/messages/[id] — delete a message (admin only). */
+/** DELETE /api/admin/messages/[id] - delete a message (admin only). */
 export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireAdminArea('messages');
   if ('error' in auth) return auth.error;

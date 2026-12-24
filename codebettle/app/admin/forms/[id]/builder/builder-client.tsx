@@ -71,12 +71,12 @@ function readDragPayload(e: React.DragEvent): DragPayload | null {
 }
 
 /**
- * Design panel (GHL upgrade) — the three custom colours. The colour
+ * Design panel (GHL upgrade) - the three custom colours. The colour
  * picker needs a valid hex at all times, so an unset colour shows its
  * `swatchFallback` in the picker while the hex text field stays empty
  * (empty = keep the default). Picking a colour commits it at once;
  * typing a hex commits on blur / Enter, only when it is a valid
- * 6-digit hex — anything else reverts with an error toast.
+ * 6-digit hex - anything else reverts with an error toast.
  */
 const COLOR_ROWS: {
   key: 'backgroundColor' | 'textColor' | 'primaryColor';
@@ -111,7 +111,7 @@ const WIDTH_LABELS: Record<FormWidth, string> = {
  * Live preview of one field, rendered as the end user will see it on
  * the public form. Inputs are uncontrolled so typing in the preview
  * works locally; nothing typed here touches builder state.
- * `textColor` is the form's custom text colour (GHL Design panel) —
+ * `textColor` is the form's custom text colour (GHL Design panel) -
  * applied inline to the label, whose class fixes its colour.
  */
 function FieldPreview({ field, textColor }: { field: FormField; textColor?: string }) {
@@ -196,7 +196,7 @@ function FieldPreview({ field, textColor }: { field: FormField; textColor?: stri
 /**
  * 3-pane form builder (Phase 6, Worker B).
  * LEFT: field palette grouped by category (drag or click to add).
- * CENTRE: canvas — HTML5 drag-and-drop to add/reorder, click to select,
+ * CENTRE: canvas - HTML5 drag-and-drop to add/reorder, click to select,
  * live preview of each field as the end user will see it.
  * RIGHT: editor for the selected field + form-level settings.
  * Edits live in client state until Save (PATCH /api/admin/forms/[id]);
@@ -221,7 +221,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dropIndex, setDropIndex] = useState<number | null>(null);
-  // GHL upgrade — Design panel state. `formStyle` holds only the keys
+  // GHL upgrade - Design panel state. `formStyle` holds only the keys
   // the admin set (absent = site default); `hexDrafts` holds the raw
   // hex text-field contents while the admin types.
   const [formStyle, setFormStyle] = useState<FormStyle>({});
@@ -265,7 +265,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
       setDirty(false);
       setValidationErrors([]);
     } catch {
-      setLoadError('Could not load this form — check your connection and try again');
+      setLoadError('Could not load this form - check your connection and try again');
     } finally {
       setLoading(false);
     }
@@ -302,7 +302,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
   /**
    * The schema the builder saves: fields + settings + Design style +
    * cover. Style keys that are unset are omitted, so a form with no
-   * custom design stores no `style` key at all — and an old form that
+   * custom design stores no `style` key at all - and an old form that
    * never had one keeps rendering the defaults.
    */
   const buildSchema = (): FormSchema => {
@@ -328,7 +328,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
     markDirty();
   };
 
-  /** Commit a typed hex colour (blur / Enter). Empty clears the colour; an invalid value reverts with an error — it never reaches the schema. */
+  /** Commit a typed hex colour (blur / Enter). Empty clears the colour; an invalid value reverts with an error - it never reaches the schema. */
   const commitHex = (key: 'backgroundColor' | 'textColor' | 'primaryColor', raw: string) => {
     const value = raw.trim();
     if (value === '') {
@@ -345,7 +345,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
     setHexDrafts((d) => ({ ...d, [key]: value }));
   };
 
-  /** Upload a cover image to the public `course-images` bucket (POST /api/admin/forms/[id]/cover). The returned URL is stored in state and saved with the form — the route itself writes nothing to the database. */
+  /** Upload a cover image to the public `course-images` bucket (POST /api/admin/forms/[id]/cover). The returned URL is stored in state and saved with the form - the route itself writes nothing to the database. */
   const uploadCover = async (file: File) => {
     if (!(ALLOWED_COURSE_IMAGE_TYPES as readonly string[]).includes(file.type)) {
       toast.error('Only JPG, PNG, WebP or GIF images are allowed');
@@ -366,14 +366,14 @@ export default function BuilderClient({ formId }: { formId: string }) {
         return;
       }
       if (!isValidCoverImageUrl(body.url)) {
-        toast.error('Cover upload failed — the server returned an invalid image URL');
+        toast.error('Cover upload failed - the server returned an invalid image URL');
         return;
       }
       setCoverImageUrl(body.url);
       markDirty();
-      toast.success('Cover uploaded — save the form to keep it');
+      toast.success('Cover uploaded - save the form to keep it');
     } catch {
-      toast.error('Cover upload failed — check your connection and try again');
+      toast.error('Cover upload failed - check your connection and try again');
     } finally {
       setCoverUploading(false);
     }
@@ -394,7 +394,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
       markDirty();
       toast.success('Cover removed');
     } catch {
-      toast.error('Could not remove the cover — check your connection and try again');
+      toast.error('Could not remove the cover - check your connection and try again');
     } finally {
       setCoverUploading(false);
     }
@@ -403,11 +403,11 @@ export default function BuilderClient({ formId }: { formId: string }) {
   /**
    * Admin preview in a new tab: /forms/[slug]?preview=1 renders ANY
    * status for an admin (drafts included) and 404s for everyone else.
-   * The preview reads the SAVED form — unsaved edits do not show, so
+   * The preview reads the SAVED form - unsaved edits do not show, so
    * a dirty builder warns instead of silently showing stale content.
    */
   const openPreview = () => {
-    if (dirty) toast('Save first — the preview shows the last saved version', { icon: '⚠️' });
+    if (dirty) toast('Save first - the preview shows the last saved version', { icon: '⚠️' });
     window.open(`/forms/${form?.slug ?? ''}?preview=1`, '_blank', 'noopener,noreferrer');
   };
 
@@ -512,7 +512,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
       toast.success('Form saved');
       router.refresh();
     } catch {
-      toast.error('Could not save the form — check your connection and try again');
+      toast.error('Could not save the form - check your connection and try again');
     } finally {
       setSaving(false);
     }
@@ -521,7 +521,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
   const togglePublish = async () => {
     const nextStatus: FormStatus = status === 'published' ? 'draft' : 'published';
     if (nextStatus === 'published') {
-      // Publishing requires a valid, non-empty schema — checked here so
+      // Publishing requires a valid, non-empty schema - checked here so
       // the admin sees the problems instead of a bare server 400.
       const schema = buildSchema();
       const errors = validateSchema(schema);
@@ -549,7 +549,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
       toast.success(saved.status === 'published' ? 'Form published' : 'Form moved to drafts');
       router.refresh();
     } catch {
-      toast.error('Could not update the form — check your connection and try again');
+      toast.error('Could not update the form - check your connection and try again');
     } finally {
       setToggling(false);
     }
@@ -618,7 +618,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
           <Button variant="secondary" size="sm" onClick={() => router.push(adminUrl(`/forms/${formId}/submissions`))}>
             <ListChecks className="w-4 h-4" />Submissions
           </Button>
-          <Button variant="secondary" size="sm" onClick={openPreview} title="Open the public form in a new tab (admin preview — drafts included)">
+          <Button variant="secondary" size="sm" onClick={openPreview} title="Open the public form in a new tab (admin preview - drafts included)">
             <ExternalLink className="w-4 h-4" />Preview
           </Button>
           <Button variant="outline" size="sm" onClick={() => void togglePublish()} loading={toggling} disabled={toggling}>
@@ -646,7 +646,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
       )}
 
       <div className="grid lg:grid-cols-[240px_1fr_300px] gap-4 items-start">
-        {/* (1) LEFT — palette */}
+        {/* (1) LEFT - palette */}
         <Card className="lg:sticky lg:top-4">
           <h2 className="text-sm font-bold text-foreground mb-1">Fields</h2>
           <p className="text-muted text-xs mb-3">Drag onto the canvas, or click to add.</p>
@@ -681,7 +681,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
           </div>
         </Card>
 
-        {/* (2) CENTRE — canvas (drag handlers live on this wrapper: Card takes no event props) */}
+        {/* (2) CENTRE - canvas (drag handlers live on this wrapper: Card takes no event props) */}
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -693,7 +693,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
         <Card className="min-h-[480px]" style={previewCardStyle}>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-bold text-foreground">Form preview</h2>
-            <span className="text-muted text-xs">Live preview — this is what submitters see</span>
+            <span className="text-muted text-xs">Live preview - this is what submitters see</span>
           </div>
 
           {coverImageUrl && (
@@ -827,7 +827,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
         </Card>
         </div>
 
-        {/* (3) RIGHT — field editor + form settings */}
+        {/* (3) RIGHT - field editor + form settings */}
         <div className="space-y-4 lg:sticky lg:top-4">
           <Card>
             <h2 className="text-sm font-bold text-foreground mb-3">Form settings</h2>
@@ -870,7 +870,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
             </div>
           </Card>
 
-          {/* GHL upgrade — Design: whole-form colours / font / width + cover image.
+          {/* GHL upgrade - Design: whole-form colours / font / width + cover image.
               No free-form CSS: colours are strict 6-digit hex (validated on
               save, server-side too), shape / font / width are whitelisted
               enums. Everything here applies LIVE to the centre preview and
@@ -878,7 +878,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
           <Card>
             <h2 className="text-sm font-bold text-foreground mb-1">Design</h2>
             <p className="text-muted text-xs mb-3">
-              Colours, font and cover for the public form. Live in the preview — leave blank for the default dark + gold look.
+              Colours, font and cover for the public form. Live in the preview - leave blank for the default dark + gold look.
             </p>
             <div className="space-y-4">
               <div>
@@ -1005,7 +1005,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
                 }
               />
               <p className="text-xs text-muted">
-                Blank colours mean “keep the default”. The design is stored with the form — save to keep it.
+                Blank colours mean “keep the default”. The design is stored with the form - save to keep it.
               </p>
             </div>
           </Card>
@@ -1056,10 +1056,10 @@ export default function BuilderClient({ formId }: { formId: string }) {
                     <Select
                       label="Upload type"
                       options={[
-                        { value: 'picture', label: 'Image upload — JPG, PNG, WebP, GIF' },
-                        { value: 'document', label: 'Document upload — PDF, DOC, DOCX' },
-                        { value: 'video', label: 'Video upload — MP4, WebM, MOV' },
-                        { value: 'files', label: 'Files upload — images, PDF, Office, text' },
+                        { value: 'picture', label: 'Image upload - JPG, PNG, WebP, GIF' },
+                        { value: 'document', label: 'Document upload - PDF, DOC, DOCX' },
+                        { value: 'video', label: 'Video upload - MP4, WebM, MOV' },
+                        { value: 'files', label: 'Files upload - images, PDF, Office, text' },
                       ]}
                       value={selectedField.uploadVariant ?? 'files'}
                       onChange={(e) =>
@@ -1070,7 +1070,7 @@ export default function BuilderClient({ formId }: { formId: string }) {
                     />
                     <p className="text-xs text-muted mt-1.5">
                       Max 5 MB per file. Files are checked on the server (type,
-                      size and contents) and stored privately — only admins
+                      size and contents) and stored privately - only admins
                       can open them. Executables, scripts and archives are
                       never accepted.
                     </p>
@@ -1188,14 +1188,14 @@ export default function BuilderClient({ formId }: { formId: string }) {
                     )}
                     {selectedField.type === 'date' && (
                       <p className="col-span-2 text-xs text-muted">
-                        Dates have no extra validation — the date picker enforces a real date.
+                        Dates have no extra validation - the date picker enforces a real date.
                       </p>
                     )}
                     {(selectedField.type === 'select' ||
                       selectedField.type === 'radio' ||
                       selectedField.type === 'checkbox') && (
                       <p className="col-span-2 text-xs text-muted">
-                        Option fields validate by choice — add at least one option above.
+                        Option fields validate by choice - add at least one option above.
                       </p>
                     )}
                   </div>

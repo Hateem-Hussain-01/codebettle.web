@@ -35,40 +35,41 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const session = await getSession();
   // Collapsed sidebar (Eman, 18 Nov 2026): read the persisted
   // preference from the cookie so the rail renders collapsed on the
-  // first paint — no flash or width jump.
+  // first paint - no flash or width jump.
   const defaultCollapsed = parseSidebarCollapsed((await cookies()).get(SIDEBAR_COLLAPSED_COOKIE)?.value);
-  // Phase 2, Module 21.4 — view-as scope (extended 16 Nov 2026):
-  // teacher view-as NEVER opens a student portal — a viewing admin
+  // Phase 2, Module 21.4 - view-as scope (extended 16 Nov 2026):
+  // teacher view-as NEVER opens a student portal - a viewing admin
   // who navigates here by hand goes back to the teacher portal they
   // are viewing. Ambassador view-as opens EXACTLY ONE student route,
   // /student/ambassador; every other /student/* route bounces back
-  // to the ambassador dashboard (never to /instructor/dashboard —
+  // to the ambassador dashboard (never to /instructor/dashboard -
   // there is no teacher portal in an ambassador viewing session).
-  // The path comes from the `x-pathname` header the proxy sets —
-  // the same seam as the admin layout's per-area guard. A missing
-  // header means "cannot tell" (RSC prefetch skips the proxy) — the
-  // real navigation re-checks with the header set, so allow it,
-  // exactly like the admin layout does.
+  // The path comes from the `x-pathname` header the proxy sets -
+  // the same seam as the admin layout's per-area guard. Audit H2
+  // (25 Dec 2026): fail closed - the proxy sets the header on
+  // prefetch/RSC requests too, and a missing header means the
+  // route cannot be proven to be the one allowed page, so bounce
+  // back to the ambassador dashboard instead of rendering.
   const isAmbassadorViewAs = session?.viewAs?.kind === 'ambassador';
   if (session?.viewAs && !isAmbassadorViewAs) redirect('/instructor/dashboard');
   if (isAmbassadorViewAs) {
     const pathname = (await headers()).get('x-pathname');
-    if (pathname !== null && pathname !== '/student/ambassador') redirect('/student/ambassador');
+    if (pathname !== '/student/ambassador') redirect('/student/ambassador');
   }
   // Phase 2, verified from code (not assumed): the student portal still
-  // requires the PRIMARY role 'student' — NOT "any authenticated user".
+  // requires the PRIMARY role 'student' - NOT "any authenticated user".
   // A teacher or admin cannot open /student/*; if a multi-role user
   // needs the student portal, their primary role must be 'student'
   // (a known limitation, flagged in the Phase 2 foundation report).
   //
-  // ONE exception — the Ambassador Dashboard (Eman, 16 Nov 2026,
+  // ONE exception - the Ambassador Dashboard (Eman, 16 Nov 2026,
   // dashboard switcher): the page lives under /student/*, so a
   // teacher+ambassador whose PRIMARY role is instructor would be
   // bounced by the rule above and the instructor portal's Ambassador
   // nav item would lead nowhere. The requested path arrives via the
   // `x-pathname` header (proxy.ts, same pattern as the admin layout);
   // only /student/ambassador is exempt, and only for teacher-capable
-  // users — the page itself still requires an active ambassador row.
+  // users - the page itself still requires an active ambassador row.
   // Every other /student/* page keeps the primary-role rule, and a
   // missing header (prefetch) falls back to the strict rule.
   const pathname = (await headers()).get('x-pathname') ?? '';
@@ -78,13 +79,13 @@ export default async function StudentLayout({ children }: { children: React.Reac
   }
 
   // Assignments notification bubble (Eman, 15 Nov 2026): the count of
-  // the student's VISIBLE assignments they have not submitted yet — a
+  // the student's VISIBLE assignments they have not submitted yet - a
   // new assignment raises it, submitting one lowers it. Computed here
   // server-side, so the sidebar shows it on first paint; it refreshes
   // when the layout re-renders (full page load / entering the portal),
   // not on every SPA navigation inside the portal and not in
   // realtime. Fail-safe: if the count query throws, the layout
-  // renders WITHOUT a badge — a badge must never break the sidebar.
+  // renders WITHOUT a badge - a badge must never break the sidebar.
   let assignmentBadge: number | undefined;
   try {
     const unsubmitted = await countUnsubmittedVisibleAssignments(session.id);
@@ -101,8 +102,8 @@ export default async function StudentLayout({ children }: { children: React.Reac
 
   // Ambassador Dashboard (Eman, 16 Nov 2026): the "Ambassador" nav
   // item shows ONLY for approved ambassadors (active Ambassador row
-  // linked to this student) — everyone else never sees it. Fail-safe:
-  // if the lookup throws, the layout renders WITHOUT the item — a
+  // linked to this student) - everyone else never sees it. Fail-safe:
+  // if the lookup throws, the layout renders WITHOUT the item - a
   // missing referral table must never break the sidebar.
   let showAmbassadorNav = false;
   try {
@@ -115,11 +116,11 @@ export default async function StudentLayout({ children }: { children: React.Reac
     ? [...navItems, { href: '/student/ambassador', label: 'Ambassador', icon: <Users className="w-5 h-5" /> }]
     : navItems;
 
-  // Portal switcher (Eman, 5 Dec 2026 — smart login): a team member
+  // Portal switcher (Eman, 5 Dec 2026 - smart login): a team member
   // whose primary role is student lands on the team portal, but when
   // they come here to take a course the topbar must still offer the
   // way back to the team portal. Fail-safe: a missing team table
-  // reads as no access — the switcher must never break the sidebar.
+  // reads as no access - the switcher must never break the sidebar.
   let hasTeam = false;
   try {
     hasTeam = await hasTeamAccess(session);
@@ -148,14 +149,14 @@ export default async function StudentLayout({ children }: { children: React.Reac
         />
       )}
       {/* Theme toggle lives in Profile settings for students (Eman,
-          15 Nov 2026) — the top-bar toggle is hidden in this portal
+          15 Nov 2026) - the top-bar toggle is hidden in this portal
           only; instructor/admin portals keep theirs. */}
       <PortalLayout user={session} navItems={navItemsForRender} portalName="Student Portal" adminBasePath={getAdminBasePath()} hasTeamAccess={hasTeam} isAmbassador={showAmbassadorNav} hideThemeToggle defaultCollapsed={defaultCollapsed}>
         {children}
       </PortalLayout>
       {/* Phase 3, Worker C: "Message from Your Teacher" popup. It shows
           only the teacher messages Worker B's shared LoginNotificationPopup
-          (mounted in PortalLayout) does NOT show — see
+          (mounted in PortalLayout) does NOT show - see
           TeacherMessagePopup's header comment for the dedup rule. */}
       <TeacherMessagePopup />
     </>

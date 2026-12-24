@@ -4,16 +4,16 @@ import { acceptInvitation, getInvitationPreview } from '@/lib/services/invitatio
 import { buildAdminPortalUrl } from '@/lib/email/resend';
 
 /**
- * GET /api/auth/accept-invitation?token=… — preview an invitation for
+ * GET /api/auth/accept-invitation?token=… - preview an invitation for
  * the accept page (invitee name + email, prefilled read-only). Public:
  * the token is a 256-bit random value, so returning the invitee's
  * details for a valid token leaks nothing. Invalid, expired and used
- * tokens all get the same generic 400 — the page shows its error state.
+ * tokens all get the same generic 400 - the page shows its error state.
  *
- * POST /api/auth/accept-invitation — accept an invitation. Public.
+ * POST /api/auth/accept-invitation - accept an invitation. Public.
  * Body: { token, password, confirmPassword? }. The invitee sets their
  * OWN password (min 8); the stored grants are applied and the token is
- * consumed (single-use). No session is created — the invitee signs in
+ * consumed (single-use). No session is created - the invitee signs in
  * at the secret admin sign-in page afterwards (PR #33), whose URL is
  * returned as portalUrl so the accept page can show it with a save /
  * download option. The token is never returned in a response.

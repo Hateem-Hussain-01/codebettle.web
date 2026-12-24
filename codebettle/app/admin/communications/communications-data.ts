@@ -1,5 +1,5 @@
 /**
- * Communications dashboard data loader (Phase 3, Module 14 — Worker D).
+ * Communications dashboard data loader (Phase 3, Module 14 - Worker D).
  *
  * Server-only. READ/AGGREGATE ONLY: it composes the existing read
  * repositories (announcements, users, courses, enrollments) plus one
@@ -8,7 +8,7 @@
  *
  * - No admin-wide notification list exists anywhere: lib/db/notifications
  *   only ever lists ONE user's rows (ownership-scoped by design), and
- *   that file is read-only for Worker A — do not add an admin list there.
+ *   that file is read-only for Worker A - do not add an admin list there.
  * - So the dashboard's own loader reads the newest Notification rows
  *   directly through getDb(), maps them with the shared mapNotificationRow,
  *   and keeps only admin-composed targeted sends (see isTargetedNotification
@@ -21,8 +21,8 @@
  *
  * NOTE: this module is server-only by import (only ever imported by the
  * server page app/admin/communications/page.tsx). It does NOT import
- * the 'server-only' package — that package is not installed in this
- * repo — so do not import this module from any client component.
+ * the 'server-only' package - that package is not installed in this
+ * repo - so do not import this module from any client component.
  */
 import { getDb } from '@/lib/db/client';
 import { mapNotificationRow } from '@/lib/db/mappers';
@@ -42,7 +42,7 @@ import {
 
 /**
  * Newest targeted rows shown. The Notification table is unbounded and
- * this dashboard is an overview, not an archive — the cap keeps the
+ * this dashboard is an overview, not an archive - the cap keeps the
  * server render bounded (same trade-off as the unbounded listAnnouncements
  * the announcements page already uses).
  */
@@ -88,7 +88,7 @@ export async function loadCommunicationsData(): Promise<CommunicationsData> {
   });
 
   // Admin-wide targeted rows: newest first. System-event rows and
-  // announcement deliveries are excluded — they have their own tabs.
+  // announcement deliveries are excluded - they have their own tabs.
   const notificationRows = await getDb()
     .orm.public.Notification.orderBy((n) => n.createdAt.desc())
     .limit(TARGETED_NOTIFICATION_LIMIT)

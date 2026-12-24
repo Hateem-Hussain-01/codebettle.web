@@ -1,5 +1,5 @@
 /**
- * Success Stories Management — pure helpers (PR #32).
+ * Success Stories Management - pure helpers (PR #32).
  *
  * No DB, no Next.js imports: unit-testable. Used by the public
  * /success-stories page, the home reviews carousel, the admin
@@ -12,7 +12,7 @@ export type { TeamMemberLevel } from './db/types';
 // ---------------------------------------------------------------------------
 // Team levels. Level ('management' | 'department' | 'trainer') is still
 // stored per member (the admin form keeps it), but it is NO LONGER
-// used for grouping or ordering anywhere — the About page shows one
+// used for grouping or ordering anywhere - the About page shows one
 // flat list in sortOrder (Eman's 14 Nov 2026 change).
 // ---------------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ export function teamLevelLabel(level: TeamMemberLevel, department?: string | nul
   return name ? name : 'Departments';
 }
 
-/** Sort team members by global display order, then id (tiebreak). The About page shows one flat list in exactly this order — no hierarchy grouping (Eman's 14 Nov 2026 change). */
+/** Sort team members by global display order, then id (tiebreak). The About page shows one flat list in exactly this order - no hierarchy grouping (Eman's 14 Nov 2026 change). */
 export function compareTeamMembers(
   a: { sortOrder: number; id: string },
   b: { sortOrder: number; id: string },
@@ -37,7 +37,7 @@ export function compareTeamMembers(
 }
 
 // ---------------------------------------------------------------------------
-// Team card social links (Eman, 16 Nov 2026 — only 2 icons on the card,
+// Team card social links (Eman, 16 Nov 2026 - only 2 icons on the card,
 // bottom-right, chosen per member in admin). Stored on TeamMember as
 // `visibleSocials`: a comma-separated list of up to 2 platform keys, in
 // display order. Null/empty = fallback: the first 2 filled links in
@@ -69,7 +69,7 @@ export function isTeamSocialPlatform(value: unknown): value is TeamSocialPlatfor
 
 /**
  * Lenient parse of the stored comma-separated choice: valid keys only,
- * deduped, in order, at most 2. Anything unusable is dropped — a bad
+ * deduped, in order, at most 2. Anything unusable is dropped - a bad
  * stored value must never break the public card (it falls back).
  */
 export function parseVisibleSocials(value: string | null | undefined): TeamSocialPlatform[] {
@@ -121,7 +121,7 @@ export interface TeamSocialLink {
  * Eman's stored choice when one exists, else the first 2 filled links
  * in GitHub, LinkedIn, X, Website order. Only filled URLs are
  * returned, so a member with 1 link shows 1 icon and a member with
- * none shows none — the card then renders no icons row at all.
+ * none shows none - the card then renders no icons row at all.
  */
 export function resolveTeamSocials(member: {
   visibleSocials?: string | null;
@@ -443,7 +443,7 @@ export const DEFAULT_NAV_ITEMS: { label: string; href: string }[] = [
 /**
  * The navbar items to render: enabled DB rows in order, or the
  * hardcoded defaults when the table is empty / the migration has not
- * run yet (fail-safe — the nav never breaks). The mobile menu always
+ * run yet (fail-safe - the nav never breaks). The mobile menu always
  * includes Home first, matching the current hardcoded mobile list.
  */
 export function resolveNavItems(dbItems: NavItemLike[] | null | undefined): { label: string; href: string }[] {

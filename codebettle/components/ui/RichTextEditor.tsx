@@ -8,12 +8,12 @@ import { sanitizeEmailHtml } from '@/lib/sanitize';
 
 /**
  * Lightweight dependency-free rich-text editor for email bodies.
- * A contentEditable area with a small execCommand toolbar — the same
+ * A contentEditable area with a small execCommand toolbar - the same
  * pattern as the blog editor (app/admin/blog/blog-client.tsx), no
  * editor library installed and none added.
  *
  * The editor is UNCONTROLLED: the DOM is the source of truth while
- * typing. React must NOT re-apply `initialHtml` on every keystroke —
+ * typing. React must NOT re-apply `initialHtml` on every keystroke -
  * the old code did exactly that (dangerouslySetInnerHTML driven by
  * parent state), which reset the DOM and dropped the caret to the
  * start on every input, so text typed backwards and backspace did
@@ -25,7 +25,7 @@ import { sanitizeEmailHtml } from '@/lib/sanitize';
  * Tools: bold, italic, underline, headings, bullet/numbered lists,
  * link, gold CTA button, image insert, clear formatting. The image
  * insert embeds the file as a base64 data URI (self-contained emails
- * — no external image URLs, nothing to save or host); images over
+ * - no external image URLs, nothing to save or host); images over
  * 200 KB are refused with a message, so emails stay small.
  * Placeholders ({{STUDENT_NAME}} …) are inserted at the caret via the
  * optional placeholders row.
@@ -73,8 +73,8 @@ export default function RichTextEditor({
   const fileRef = useRef<HTMLInputElement>(null);
   // Last HTML this editor emitted (sanitized). Compared against the
   // sanitized `initialHtml` prop so the sync effect below can tell an
-  // editor-driven change (leave the DOM alone — the caret stays put)
-  // from an outside change (load a template, reset the form — rewrite
+  // editor-driven change (leave the DOM alone - the caret stays put)
+  // from an outside change (load a template, reset the form - rewrite
   // the DOM). Both sides are sanitized, so the comparison is
   // apples-to-apples even if the sanitizer normalizes the markup.
   const lastEmittedRef = useRef<string | null>(null);
@@ -92,7 +92,7 @@ export default function RichTextEditor({
   // mount this writes the initial HTML into the (otherwise empty) div;
   // afterwards it fires when the parent passes genuinely new HTML.
   // When the change came from this editor itself, the DOM already
-  // holds it — doing nothing here is what keeps the caret in place
+  // holds it - doing nothing here is what keeps the caret in place
   // while typing (and makes backspace work).
   useEffect(() => {
     const el = ref.current;
@@ -145,7 +145,7 @@ export default function RichTextEditor({
     }
     if (file.size > MAX_IMAGE_BYTES) {
       window.alert(
-        `That image is ${(file.size / 1024).toFixed(0)} KB — images embedded in emails must be 200 KB or smaller. Please compress it first.`,
+        `That image is ${(file.size / 1024).toFixed(0)} KB - images embedded in emails must be 200 KB or smaller. Please compress it first.`,
       );
       return;
     }
@@ -243,7 +243,7 @@ export default function RichTextEditor({
       />
       <p className="text-xs text-muted mt-1.5">
         {footerNote ??
-          'Formatting is saved as HTML. Images are embedded in the email itself (max 200 KB each) — no external image links. Placeholders are replaced with each recipient’s own data when sending; unknown placeholders are left as-is.'}
+          'Formatting is saved as HTML. Images are embedded in the email itself (max 200 KB each) - no external image links. Placeholders are replaced with each recipient’s own data when sending; unknown placeholders are left as-is.'}
       </p>
     </div>
   );

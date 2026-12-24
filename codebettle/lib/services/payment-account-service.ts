@@ -1,7 +1,7 @@
 /**
  * Payment-account management service (Phase 1e, Module 16).
  *
- * The logic behind /api/admin/payment-accounts/*. No Next.js imports —
+ * The logic behind /api/admin/payment-accounts/*. No Next.js imports -
  * unit-testable with the fake db. Every mutation writes an audit entry.
  *
  * Authorisation is enforced here as well as in the route guard
@@ -9,7 +9,7 @@
  * `managePaymentAccounts` capability (lib/rbac.ts), so a non-admin can
  * never create, edit or delete an account even if a route guard were
  * bypassed. Payment-account data is RECEIVING-account info (account
- * numbers / holder names students pay into) — not secrets — but writes
+ * numbers / holder names students pay into) - not secrets - but writes
  * are admin-only all the same.
  */
 import {
@@ -141,7 +141,7 @@ export async function deletePaymentAccountService(
     // History is safe: submissions keep a frozen accountSnapshot, so
     // deleting the account never rewrites a past submission. The
     // paymentAccountId FK has no ON DELETE action, so referencing
-    // submissions must be detached (paymentAccountId -> null) first —
+    // submissions must be detached (paymentAccountId -> null) first -
     // otherwise the delete fails live with a foreign-key violation.
     await detachPaymentSubmissionsFromAccount(id);
     await deletePaymentAccount(id);

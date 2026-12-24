@@ -77,7 +77,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
       setSubmissions(Array.isArray(body.submissions) ? body.submissions : []);
       setTotal(typeof body.total === 'number' ? body.total : 0);
     } catch {
-      setLoadError('Could not load submissions — check your connection and try again');
+      setLoadError('Could not load submissions - check your connection and try again');
     } finally {
       setLoading(false);
     }
@@ -108,11 +108,11 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
         return;
       }
       setSelected(body.submission as AdminSubmission);
-      // The detail endpoint also returns the form — use it for field
+      // The detail endpoint also returns the form - use it for field
       // labels if the standalone form fetch failed or is stale.
       if (body.form) setForm(body.form as AdminFormDetail);
     } catch {
-      toast.error('Could not load this submission — check your connection and try again');
+      toast.error('Could not load this submission - check your connection and try again');
       setSelectedId(null);
     } finally {
       setDetailLoading(false);
@@ -137,7 +137,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
       setSelected((s) => (s && s.id === saved.id ? saved : s));
       toast.success(saved.reviewed ? 'Marked as reviewed' : 'Marked as unreviewed');
     } catch {
-      toast.error('Could not update the submission — check your connection and try again');
+      toast.error('Could not update the submission - check your connection and try again');
     } finally {
       setMarking(false);
     }
@@ -146,7 +146,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
   /**
    * Open an uploaded file: fetch a short-lived signed URL from the
    * admin file route (admin-only) and open it in a new tab. The
-   * stored value is only a private storage path — never a public URL.
+   * stored value is only a private storage path - never a public URL.
    */
   const openFile = async (fieldId: string) => {
     if (!selected) return;
@@ -164,7 +164,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
         window.open(body.url, '_blank', 'noopener,noreferrer');
       }
     } catch {
-      toast.error('Could not open the file — check your connection and try again');
+      toast.error('Could not open the file - check your connection and try again');
     } finally {
       setOpeningFile(null);
     }
@@ -203,7 +203,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
           (filter === 'reviewed' ? ' (reviewed only)' : filter === 'unreviewed' ? ' (unreviewed only)' : ''),
       );
     } catch {
-      toast.error('Could not export submissions — check your connection and try again');
+      toast.error('Could not export submissions - check your connection and try again');
     } finally {
       setExporting(false);
     }
@@ -235,7 +235,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
           </Link>
           <div className="min-w-0">
             <h1 className="text-2xl font-black text-foreground truncate">
-              {form ? `${form.name} — Submissions` : 'Submissions'}
+              {form ? `${form.name} - Submissions` : 'Submissions'}
             </h1>
             <p className="text-muted text-sm mt-1">
               {total} submission{total !== 1 ? 's' : ''} total
@@ -411,7 +411,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
                               <Download className="w-4 h-4 shrink-0" />
                               <span>
                                 {row.value.name} ({formatFileSize(row.value.size)})
-                                {openingFile === row.key ? ' — opening…' : ''}
+                                {openingFile === row.key ? ' - opening…' : ''}
                               </span>
                             </button>
                           ) : (

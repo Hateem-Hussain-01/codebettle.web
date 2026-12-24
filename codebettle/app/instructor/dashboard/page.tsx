@@ -16,7 +16,7 @@ export default async function InstructorDashboard() {
   const myCourses = await getCoursesByInstructor(session!.id);
   const courseIds = myCourses.map(c => c.id);
   // Enrolments + reviews for all my courses in TWO queries (Phase 7
-  // perf — was one query per course for each).
+  // perf - was one query per course for each).
   const myEnrollments = await getEnrollmentsByCourseIds(courseIds);
   const myReviews = await getReviewsByCourseIds(courseIds);
   const avgRating = myReviews.length ? (myReviews.reduce((a, r) => a + r.rating, 0) / myReviews.length).toFixed(1) : '0.0';
@@ -38,7 +38,7 @@ export default async function InstructorDashboard() {
         <p className="text-muted text-sm mt-1">Here's your teaching overview</p>
       </FadeIn>
 
-      {/* Stats — canonical StatCard (V32): count-up values, staggered
+      {/* Stats - canonical StatCard (V32): count-up values, staggered
           entrance via delay, glass surface. Avg. Rating passes the
           number (not the toFixed string) with decimal, so it counts
           up to the same "4.5" it showed before. */}

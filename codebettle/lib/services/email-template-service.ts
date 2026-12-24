@@ -2,7 +2,7 @@
  * Email-template service (admin email builder).
  *
  * Admin-only: only admins create, edit, delete or test templates.
- * No Next.js imports — unit-testable with the fake db. Every mutation
+ * No Next.js imports - unit-testable with the fake db. Every mutation
  * writes an audit entry. Sending is best-effort throughout: a test
  * email that cannot be delivered (Resend not configured, send failed)
  * returns { sent: false, reason } instead of throwing, and never
@@ -89,7 +89,7 @@ export async function createEmailTemplateService(
       name: input.name.trim(),
       subject: input.subject.trim(),
       // Sanitized on save: no scripts, no external images, no
-      // javascript: links — the render pass sanitizes again.
+      // javascript: links - the render pass sanitizes again.
       htmlBody: sanitizeEmailHtml(input.htmlBody),
       type: input.type ?? 'broadcast',
       isActive: input.isActive ?? true,
@@ -105,7 +105,7 @@ export async function createEmailTemplateService(
     return { template };
   } catch (error) {
     if (isEmailTemplateTableMissing(error)) {
-      return badRequest('Email templates are not set up yet — run the email-template SQL migration first');
+      return badRequest('Email templates are not set up yet - run the email-template SQL migration first');
     }
     throw error;
   }
@@ -166,7 +166,7 @@ export async function updateEmailTemplateService(
     return { template: updated };
   } catch (error) {
     if (isEmailTemplateTableMissing(error)) {
-      return badRequest('Email templates are not set up yet — run the email-template SQL migration first');
+      return badRequest('Email templates are not set up yet - run the email-template SQL migration first');
     }
     throw error;
   }
@@ -192,7 +192,7 @@ export async function deleteEmailTemplateService(
     return { success: true };
   } catch (error) {
     if (isEmailTemplateTableMissing(error)) {
-      return badRequest('Email templates are not set up yet — run the email-template SQL migration first');
+      return badRequest('Email templates are not set up yet - run the email-template SQL migration first');
     }
     throw error;
   }
@@ -226,14 +226,14 @@ export async function getEmailTemplateService(
     return { template, tableMissing: false };
   } catch (error) {
     if (isEmailTemplateTableMissing(error)) {
-      return badRequest('Email templates are not set up yet — run the email-template SQL migration first');
+      return badRequest('Email templates are not set up yet - run the email-template SQL migration first');
     }
     throw error;
   }
 }
 
 // ---------------------------------------------------------------------------
-// Rendering — a saved template resolved for one recipient.
+// Rendering - a saved template resolved for one recipient.
 // ---------------------------------------------------------------------------
 
 /** Very small HTML -> plain-text conversion for the text part. */
@@ -258,7 +258,7 @@ export function templateHtmlToText(html: string): string {
  * Resolve a saved template for one recipient and wrap the body in the
  * shared branded layout, so builder emails look like every other
  * CodeBettle email. Returns subject/html/text ready for sendEmail.
- * The resolved body is sanitized again here (render pass) — templates
+ * The resolved body is sanitized again here (render pass) - templates
  * stored before the sanitizer existed are covered too.
  */
 export function renderEmailTemplate(
@@ -291,7 +291,7 @@ export function renderTemplateForRecipient(
 }
 
 // ---------------------------------------------------------------------------
-// Test email — send the template to the admin's own inbox.
+// Test email - send the template to the admin's own inbox.
 // ---------------------------------------------------------------------------
 
 export interface SendTestEmailResult {
@@ -303,7 +303,7 @@ export interface SendTestEmailResult {
  * Send a test email of the template to the admin's own email address,
  * resolved with sample data. Best-effort: when Resend is not
  * configured the send is skipped and { sent: false,
- * reason: 'email-not-configured' } is returned — never throws, never
+ * reason: 'email-not-configured' } is returned - never throws, never
  * blocks the UI.
  */
 export async function sendTestEmailService(
@@ -331,7 +331,7 @@ export async function sendTestEmailService(
     return { sent: result.sent, reason: result.reason };
   } catch (error) {
     if (isEmailTemplateTableMissing(error)) {
-      return badRequest('Email templates are not set up yet — run the email-template SQL migration first');
+      return badRequest('Email templates are not set up yet - run the email-template SQL migration first');
     }
     throw error;
   }

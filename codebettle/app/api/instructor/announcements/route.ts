@@ -6,11 +6,11 @@ import { getCourseByUrlKey } from '@/lib/db/courses';
 import { onAnnouncementPublished } from '@/lib/services/notification-service';
 
 /**
- * POST /api/instructor/announcements — an instructor posts a course
+ * POST /api/instructor/announcements - an instructor posts a course
  * announcement (Phase 7; the instructor page used to fake it).
  * Body: { title, content, courseId }. The courseId is the course's
  * urlKey (opaque instructor-portal key), never its raw id: a raw id
- * 404s here. The course must exist AND belong to the instructor — an
+ * 404s here. The course must exist AND belong to the instructor - an
  * instructor can only announce to their own courses. The notification
  * hook fires after creation (enrolled students are notified),
  * best-effort like the admin route.

@@ -1,5 +1,5 @@
 /**
- * Team file storage (Team Portal, Eman 16 Nov 2026) — Supabase Storage,
+ * Team file storage (Team Portal, Eman 16 Nov 2026) - Supabase Storage,
  * server-side only.
  *
  * Same pattern as lib/services/payment-proof-storage.ts
@@ -77,7 +77,7 @@ export function getTeamFileStorageClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is not set — team file uploads need the Supabase service-role key (server-only env var)',
+      'SUPABASE_SERVICE_ROLE_KEY is not set - team file uploads need the Supabase service-role key (server-only env var)',
     );
   }
   return createClient(url, serviceRoleKey, {
@@ -89,7 +89,7 @@ export async function uploadTeamFile(
   file: TeamFileUpload,
   client?: SupabaseClient,
 ): Promise<{ path: string }> {
-  // Magic-byte validation: the bytes must match the claimed type — a
+  // Magic-byte validation: the bytes must match the claimed type - a
   // renamed file is rejected. (Same rule as payment proofs.)
   const body = await readUploadedBytes(file);
   const problem = validateUploadedBytes(

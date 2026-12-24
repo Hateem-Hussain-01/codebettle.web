@@ -5,7 +5,7 @@ import { uploadPaymentProof } from '@/lib/services/payment-proof-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/student/payments/upload — upload a transaction
+ * POST /api/student/payments/upload - upload a transaction
  * screenshot/receipt for a payment submission (Phase 1b). Student-only.
  * Multipart form-data with a single `file` field (PNG/JPEG/WebP/PDF,
  * max 5 MB). The file goes to the PRIVATE `payment-proofs` bucket;
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   if ('error' in auth) return auth.error;
   const viewing = assertNotViewAs(auth.session);
   if (viewing) return viewing;
-  // U-3: logged-in uploads are rate-limited per user (10 per 15 min —
+  // U-3: logged-in uploads are rate-limited per user (10 per 15 min -
   // the same budget as the public application-file upload, which is
   // also a file upload that costs storage; keyed by user id, not IP,
   // because the actor is authenticated). Without this a student could

@@ -2,15 +2,15 @@
  * Email-verification service (auth UX upgrade).
  *
  * Mirrors the password-reset service: only SHA-256 hashes of tokens are
- * stored — never the raw token. A token is single-use (usedAt) and
+ * stored - never the raw token. A token is single-use (usedAt) and
  * expires after 24 hours. Requesting a new verification invalidates
  * earlier unused tokens for the same user. A successful verification
  * sets User.emailVerifiedAt.
  *
- * Login is NOT blocked for unverified users — verification is
+ * Login is NOT blocked for unverified users - verification is
  * informational only. Sending the email is best-effort: when Resend
  * is not configured (or the send fails), requestEmailVerification
- * still creates the token and returns { sent: false } — signup must
+ * still creates the token and returns { sent: false } - signup must
  * never fail because email is down.
  */
 import { randomBytes, createHash } from 'node:crypto';
@@ -42,7 +42,7 @@ export interface RequestVerificationOptions {
 
 /**
  * Create a verification token for a new signup and send the
- * verification email. Never throws — a missing Resend key or a failed
+ * verification email. Never throws - a missing Resend key or a failed
  * send is logged by the email module and reported as { sent: false }.
  */
 export async function requestEmailVerification(
@@ -86,7 +86,7 @@ export async function verifyEmail(
 ): Promise<{ success: true } | { error: string }> {
   const now = opts.now ?? Date.now();
   const record = await findEmailVerificationByTokenHash(hashVerificationToken(token));
-  // `usedAt` may be null (real DB) or undefined (in-memory fake) — both mean unused.
+  // `usedAt` may be null (real DB) or undefined (in-memory fake) - both mean unused.
   if (!record || record.usedAt != null || record.expiresAt.getTime() <= now) {
     return { error: 'This verification link is invalid or has expired' };
   }
@@ -104,7 +104,7 @@ export async function verifyEmail(
 }
 
 // ---------------------------------------------------------------------------
-// MEDIUM-A2 — verification status (login enforcement reads this).
+// MEDIUM-A2 - verification status (login enforcement reads this).
 // ---------------------------------------------------------------------------
 
 /** True when the user's email is verified. False for unknown users. */
@@ -130,7 +130,7 @@ export async function getEmailVerificationStatus(
 }
 
 // ---------------------------------------------------------------------------
-// CRITICAL-A2 — verification-gated email change (always enforced).
+// CRITICAL-A2 - verification-gated email change (always enforced).
 // ---------------------------------------------------------------------------
 
 /**
@@ -141,10 +141,10 @@ export async function getEmailVerificationStatus(
  * hash: whether a SUPER-ADMIN authorized this change to target an
  * official-admin email (CRITICAL-A2 (a)). A token minted without that
  * authorization can never confirm an official address, however it is
- * presented — the confirm step re-derives the hash both ways and
+ * presented - the confirm step re-derives the hash both ways and
  * only honours the official path for the super-admin-bound hash.
- * Stored the same way as verification tokens — only the SHA-256 hash,
- * never the raw token — in the existing EmailVerification table, so
+ * Stored the same way as verification tokens - only the SHA-256 hash,
+ * never the raw token - in the existing EmailVerification table, so
  * no schema change is needed. Single-use (usedAt) and 24-hour expiry,
  * like signup verification.
  */
@@ -174,14 +174,14 @@ export interface RequestEmailChangeOptions {
 /**
  * Start a verification-gated email change (CRITICAL-A2). The user's
  * email is NOT changed here. A single-use token is stored (hashed)
- * and a confirmation link is sent to the NEW address only — the
+ * and a confirmation link is sent to the NEW address only - the
  * change takes effect only when confirmEmailChange consumes that
  * token. Never throws: a missing Resend key or a failed send is
  * reported as { sent: false } and the caller reports the pending
  * state; the admin/user can retry once Resend is configured.
  *
  * Note: this revokes the user's earlier unused verification tokens
- * (same as requesting a new signup verification) — a pending signup
+ * (same as requesting a new signup verification) - a pending signup
  * verification is superseded by the change token.
  */
 export async function requestEmailChange(
@@ -215,11 +215,11 @@ export async function requestEmailChange(
           `to ${escapeHtml(normalized)}. Please confirm this change by clicking the link below:</p>` +
           `<p><a href="${confirmUrl}">Confirm my new email address</a></p>` +
           `<p>This link expires in 24 hours and can only be used once. If you did not request ` +
-          `this change, ignore this email — your address stays unchanged.</p>`,
+          `this change, ignore this email - your address stays unchanged.</p>`,
         text:
           `Hi ${user.name},\n\nYour CodeBettle email address will change from ${user.email} ` +
           `to ${normalized}. Confirm it here (expires in 24 hours, single-use):\n${confirmUrl}\n\n` +
-          `If you did not request this change, ignore this email — your address stays unchanged.`,
+          `If you did not request this change, ignore this email - your address stays unchanged.`,
       },
       { transport: opts.transport },
     );
@@ -244,11 +244,11 @@ export interface ConfirmEmailChangeOptions {
  * The token proves control of the NEW address (it was only sent
  * there). On success the user's email changes, the new address is
  * marked verified, and ALL of the user's sessions are revoked (the
- * old sessions belong to the old identity — CRITICAL-A2 chain B
+ * old sessions belong to the old identity - CRITICAL-A2 chain B
  * defence). Guards re-checked here, not just at request time: the
  * new address must still be free, and a change TO an official admin
  * email is honoured only when the token was minted with
- * super-admin authorization bound into it (CRITICAL-A2 (a)) — an
+ * super-admin authorization bound into it (CRITICAL-A2 (a)) - an
  * ordinary token can never confirm an official address. The token
  * is single-use.
  */
@@ -272,7 +272,7 @@ export async function confirmEmailChange(
     record = await findEmailVerificationByTokenHash(hashEmailChangeToken(token, normalized, true));
     allowOfficial = record !== null;
   }
-  // `usedAt` may be null (real DB) or undefined (in-memory fake) — both mean unused.
+  // `usedAt` may be null (real DB) or undefined (in-memory fake) - both mean unused.
   if (!record || record.usedAt != null || record.expiresAt.getTime() <= now) {
     return { error: 'This confirmation link is invalid or has expired' };
   }

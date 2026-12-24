@@ -1,18 +1,18 @@
 /**
  * Site settings repository (Settings fix).
  *
- * Key/value settings (SiteSetting model): one row per dotted key —
+ * Key/value settings (SiteSetting model): one row per dotted key -
  * site.name, site.description, contact.email, contact.phone,
  * contact.address, maintenance.enabled. All values are strings
  * ('true' / 'false' for maintenance.enabled). No rows are seeded:
  * the defaults live in code (DEFAULT_SETTINGS in
  * lib/services/settings-service.ts) and the service falls back to them
- * whenever a row is missing — including before the migration has run.
+ * whenever a row is missing - including before the migration has run.
  *
  * Follows lib/db/social-links.ts exactly: getDb() seam from
  * lib/db/client.ts, `getDb().orm.public.SiteSetting...`. Upsert is
  * update-then-create (no upsert in the fake DB, and no repository
- * uses one yet — see tests/fake-db.ts), so the same code runs against
+ * uses one yet - see tests/fake-db.ts), so the same code runs against
  * the real client and the in-memory fake.
  */
 import { getDb } from './client';

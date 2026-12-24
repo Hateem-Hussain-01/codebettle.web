@@ -89,15 +89,15 @@ test('placeholders: substitution from real values', () => {
     student: { name: 'Ali Raza', email: 'ali@example.com' },
     course: { title: 'Web 101' },
     teacher: { name: 'Usman' },
-    siteUrl: 'https://codebettle-web.vercel.app',
+    siteUrl: 'https://codebettle.com',
   });
   assert.equal(
     resolvePlaceholders('Hi {{STUDENT_NAME}}, welcome to {{COURSE_NAME}} with {{TEACHER_NAME}}.', values),
     'Hi Ali Raza, welcome to Web 101 with Usman.',
   );
   assert.equal(
-    resolvePlaceholders('Your email is {{STUDENT_EMAIL}} — visit {{SITE_URL}}.', values),
-    'Your email is ali@example.com — visit https://codebettle-web.vercel.app.',
+    resolvePlaceholders('Your email is {{STUDENT_EMAIL}} - visit {{SITE_URL}}.', values),
+    'Your email is ali@example.com - visit https://codebettle.com.',
   );
 });
 
@@ -151,7 +151,7 @@ test('placeholders: resolveTemplateContent resolves subject + body together', ()
 // ---------------------------------------------------------------------------
 
 test('templates: verification email keeps its button + link in the restyled layout', () => {
-  const url = 'https://codebettle-web.vercel.app/auth/verify-email?token=abc123';
+  const url = 'https://codebettle.com/auth/verify-email?token=abc123';
   const t = verificationEmail({ name: 'Ali', verifyUrl: url });
   assert.equal(t.subject, 'Verify your CodeBettle email');
   assert.ok(t.html.includes('Verify your email'), 'CTA label present');
@@ -159,22 +159,22 @@ test('templates: verification email keeps its button + link in the restyled layo
   assert.ok(t.html.includes('CodeBettle'), 'branded header present');
   assert.ok(t.html.includes('#F5C518'), 'gold brand colour present');
   assert.ok(t.html.includes('Learn. Build. Ship.'), 'tagline present');
-  assert.ok(t.html.includes('https://codebettle-web.vercel.app'), 'footer site link present');
+  assert.ok(t.html.includes('https://codebettle.com'), 'footer site link present');
   assert.ok(t.text.includes(url), 'plain-text part carries the link');
   assert.ok(!/<img[^>]+src="https?:/.test(t.html), 'no external image URLs in the email');
 });
 
 test('templates: password reset + invitation + notification all render in the restyled layout', () => {
-  const reset = passwordResetEmail({ name: 'Ali', resetUrl: 'https://codebettle-web.vercel.app/auth/reset?token=x' });
+  const reset = passwordResetEmail({ name: 'Ali', resetUrl: 'https://codebettle.com/auth/reset?token=x' });
   assert.ok(reset.html.includes('Reset your password'));
   assert.ok(reset.html.includes('#F5C518'));
-  assert.ok(reset.text.includes('https://codebettle-web.vercel.app/auth/reset?token=x'));
+  assert.ok(reset.text.includes('https://codebettle.com/auth/reset?token=x'));
 
-  const invite = adminInvitationEmail({ name: 'Ahmad', inviteUrl: 'https://codebettle-web.vercel.app/auth/accept-invitation?token=y', expiresInDays: 7 });
+  const invite = adminInvitationEmail({ name: 'Ahmad', inviteUrl: 'https://codebettle.com/auth/accept-invitation?token=y', expiresInDays: 7 });
   assert.ok(invite.html.includes('Set your password and join'));
   assert.ok(invite.html.includes('7 days'));
 
-  const note = notificationEmail({ title: 'New enrollment', body: 'A student enrolled.', siteUrl: 'https://codebettle-web.vercel.app' });
+  const note = notificationEmail({ title: 'New enrollment', body: 'A student enrolled.', siteUrl: 'https://codebettle.com' });
   assert.equal(note.subject, 'New enrollment');
   assert.ok(note.html.includes('Open CodeBettle'));
   assert.ok(note.text.includes('A student enrolled.'));
@@ -189,7 +189,7 @@ test('templates: header image is embedded as a base64 data URI in every email', 
   const html = emailLayout({ preheader: 'Hi', heading: 'Hello', bodyHtml: '<p>Body</p>' });
   assert.ok(html.includes('data:image/jpeg;base64,'), 'layout renders the embedded header image');
   assert.ok(!/<img[^>]+src="https?:/.test(html), 'no external image in the layout');
-  const t = verificationEmail({ name: 'Ali', verifyUrl: 'https://codebettle-web.vercel.app/auth/verify-email?token=x' });
+  const t = verificationEmail({ name: 'Ali', verifyUrl: 'https://codebettle.com/auth/verify-email?token=x' });
   assert.ok(t.html.includes('data:image/jpeg;base64,'), 'verification email carries the header image');
 });
 
@@ -212,8 +212,8 @@ test('renderEmailTemplate: resolves placeholders and wraps in the branded layout
       subject: 'Welcome, {{STUDENT_NAME}}!',
       htmlBody: '<p>Hi {{STUDENT_NAME}}, welcome to {{COURSE_NAME}}.</p>',
     },
-    samplePlaceholderValues('https://codebettle-web.vercel.app'),
-    'https://codebettle-web.vercel.app',
+    samplePlaceholderValues('https://codebettle.com'),
+    'https://codebettle.com',
   );
   assert.equal(rendered.subject, 'Welcome, Ali Raza!');
   assert.ok(rendered.html.includes('Hi Ali Raza, welcome to Python Crash Course Batch 09.'));
@@ -362,8 +362,8 @@ test('renderEmailTemplate: sanitizes a stored body at render time', () => {
       subject: 'Hi {{STUDENT_NAME}}',
       htmlBody: '<p>Hi {{STUDENT_NAME}}!</p><script>alert(1)</script><img src="https://evil.example.com/x.png">',
     },
-    samplePlaceholderValues('https://codebettle-web.vercel.app'),
-    'https://codebettle-web.vercel.app',
+    samplePlaceholderValues('https://codebettle.com'),
+    'https://codebettle.com',
   );
   assert.ok(rendered.html.includes('Hi Ali Raza!'));
   assert.ok(!rendered.html.includes('<script'), 'script stripped at render');

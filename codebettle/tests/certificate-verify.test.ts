@@ -7,9 +7,9 @@ import { getCertificateByToken } from '../lib/db/certificates';
 import { GET } from '../app/api/certificates/verify/route';
 
 /**
- * Phase 7 — public certificate verification (CB-13 fix).
+ * Phase 7 - public certificate verification (CB-13 fix).
  * Certificates carried a verificationToken that nothing in the app
- * ever used — there was no way to check one. Now the token resolves
+ * ever used - there was no way to check one. Now the token resolves
  * to the four public facts only: student name, course title,
  * certificate number, issued date. No ids, no email, no token echo.
  */

@@ -6,7 +6,7 @@ import { uploadAvatar } from '@/lib/services/avatar-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/profile/avatar — upload the signed-in user's profile photo.
+ * POST /api/profile/avatar - upload the signed-in user's profile photo.
  * multipart/form-data with a single `avatar` field. JPG/PNG/WebP/GIF,
  * 5 MB max. The photo goes to the public `avatars` bucket in Supabase
  * Storage and the public URL is saved to User.avatar, so the portal top
@@ -14,7 +14,7 @@ import { isUploadValidationError } from '@/lib/services/file-validation';
  * Returns { user } (safe fields only).
  *
  * When the Supabase service-role key is not configured, this returns 503
- * with a plain message — never a stack trace, never the key. When the
+ * with a plain message - never a stack trace, never the key. When the
  * `avatars` bucket does not exist yet in Supabase Storage, this returns
  * 503 naming the bucket (create it in the dashboard: Storage -> New
  * bucket -> `avatars`, Public).
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
   if ('error' in auth) return auth.error;
   const viewing = assertNotViewAs(auth.session);
   if (viewing) return viewing;
-  // U-3: logged-in uploads are rate-limited per user (10 per 15 min —
+  // U-3: logged-in uploads are rate-limited per user (10 per 15 min -
   // the same budget as the public application-file upload, which is
   // also a file upload that costs storage; keyed by user id, not IP,
   // because the actor is authenticated). Without this a student could

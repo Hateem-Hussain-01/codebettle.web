@@ -36,7 +36,7 @@ export interface CreateCouponInput {
 
 /**
  * Create a coupon row (server-side only). The admin coupons page
- * never persisted creates (local-state-only UI — a pre-existing gap,
+ * never persisted creates (local-state-only UI - a pre-existing gap,
  * not fixed here); the ambassador system creates its own coupon rows
  * through this function, so it is the first real writer. Duplicate
  * code returns the existing row (the DB unique constraint is the
@@ -69,7 +69,7 @@ export async function createCoupon(input: CreateCouponInput): Promise<Coupon> {
 
 /**
  * Update a coupon's stored fields (used by the ambassador system to
- * keep a code's coupon canonical — fixed Rs 200, active — and to
+ * keep a code's coupon canonical - fixed Rs 200, active - and to
  * deactivate the coupon of a code that was changed away or whose
  * ambassador was deactivated). Returns null when the code is unknown.
  */
@@ -110,7 +110,7 @@ export async function validateCoupon(code: string, now: number = Date.now()): Pr
  * MEDIUM-B2). Same validity checks as validateCoupon, plus the
  * course-applicability rule: a coupon whose `applicableCourses` list
  * is non-empty only applies to the courses named in it. An empty (or
- * missing) list means the coupon applies to every course — that is
+ * missing) list means the coupon applies to every course - that is
  * the established seed convention (all seed coupons carry `[]`).
  */
 export async function validateCouponForCourse(
@@ -127,7 +127,7 @@ export async function validateCouponForCourse(
 
 /**
  * The exact amount a student must pay for a course with this coupon
- * (Phase 3, P-3 / MEDIUM-B2). The server computes it — the submitted
+ * (Phase 3, P-3 / MEDIUM-B2). The server computes it - the submitted
  * amount must equal this, exactly, at both submit time and approval
  * time. Percentage discounts round to the nearest rupee (Math.round);
  * a fixed discount never takes the price below zero.

@@ -8,7 +8,7 @@ import { getReviewsByCourseIds } from '../lib/db/reviews';
 import { getCertificatesByStudentAndCourses } from '../lib/db/certificates';
 
 /**
- * Phase 7 — batched lookups (N+1 fix).
+ * Phase 7 - batched lookups (N+1 fix).
  * The student dashboard, student courses page, wishlist, instructor
  * dashboard/students/reviews pages each fired one query per course or
  * per enrolment. The batch functions below do it in one query each;

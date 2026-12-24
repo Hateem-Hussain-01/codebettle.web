@@ -5,7 +5,7 @@ import { Sparkles } from '@react-three/drei';
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Gold particle field for the shared public-page backdrop —
+ * Gold particle field for the shared public-page backdrop -
  * fully-3D public site, Step 2 (Eman, 17 Nov 2026). A sparse, slow
  * React Three Fiber Sparkles field (gold only, #F5C518), mounted by
  * PublicPageBackdrop on the public pages. Never mounted directly
@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from 'react';
  *
  * Cheap on purpose: ~45 particles, dpr capped at 1.5, and the render
  * loop pauses (Canvas frameloop 'never') while this backdrop is
- * outside the viewport — an IntersectionObserver resumes it when
+ * outside the viewport - an IntersectionObserver resumes it when
  * scrolled back into view. No wasted GPU on unseen particles.
  */
 export default function PublicPageParticles() {

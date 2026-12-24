@@ -5,8 +5,8 @@
  * it lives in a browser cookie (`cb-theme`), never in the database.
  *
  * Three modes (the user asked for Dark / Light / Default):
- *  - 'dark' / 'light' — explicit choice, always wins.
- *  - 'system' ("Default") — follow the device/OS preference
+ *  - 'dark' / 'light' - explicit choice, always wins.
+ *  - 'system' ("Default") - follow the device/OS preference
  *    (`prefers-color-scheme: dark` -> dark, otherwise light), and keep
  *    following it live if the OS theme changes.
  *  - No cookie (or an invalid one) -> 'system'. Legacy 'dark'/'light'
@@ -17,7 +17,7 @@
  *
  * Root cause note (Nov 2026): `app/globals.css` used to declare the
  * tokens under `@theme inline`. In Tailwind v4 that INLINES the token
- * values into the generated utilities at build time — the compiled
+ * values into the generated utilities at build time - the compiled
  * CSS had `.bg-dark-card{background-color:#1c1c1c}` (a hex literal,
  * zero `var(--color-*)` references), so the `[data-theme="light"]`
  * overrides never reached any component. Only rules using `var()`
@@ -25,13 +25,13 @@
  * looked broken. Plain `@theme` keeps utilities referencing the
  * variables, so the light overrides apply. Do NOT put `inline` back.
  *
- * Pure helpers only — no Next.js imports here so this module is
+ * Pure helpers only - no Next.js imports here so this module is
  * unit-testable with the plain Node test runner.
  */
 
 export const THEME_COOKIE = 'cb-theme';
 
-/** One year — a theme choice is a long-lived preference, not a session. */
+/** One year - a theme choice is a long-lived preference, not a session. */
 export const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /** The effective theme actually applied to the page. */
@@ -56,7 +56,7 @@ export function parseThemePreference(value: string | null | undefined): ThemePre
 
 /**
  * Parse a raw cookie value as an EXPLICIT theme only. 'system' is not
- * a theme, so it parses to null — the server layout uses this: a
+ * a theme, so it parses to null - the server layout uses this: a
  * 'system' cookie (or no/invalid cookie) means NO data-theme attribute
  * server-side, and the pre-hydration script resolves the device theme.
  */

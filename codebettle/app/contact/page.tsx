@@ -18,7 +18,7 @@ export default function ContactPage() {
   // Settings fix: contact details come from the admin-managed site
   // settings (provided by the root layout, see
   // components/layout/Footer.tsx), falling back to the verified
-  // lib/social.ts constants — identical to today until an admin
+  // lib/social.ts constants - identical to today until an admin
   // saves a value. NOTE: the fallback phone is the verified
   // +92 305 5261893, replacing the old '+92 300 1234567'
   // placeholder that was hardcoded here.
@@ -41,17 +41,17 @@ export default function ContactPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 429) {
-        toast.error('Too many messages — please try again in a few minutes.');
+        toast.error('Too many messages - please try again in a few minutes.');
         return;
       }
       if (!res.ok) {
-        toast.error(data.error || 'Could not send your message — please try again.');
+        toast.error(data.error || 'Could not send your message - please try again.');
         return;
       }
       toast.success('Message sent! We will get back to you within 24 hours.');
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch {
-      toast.error('Could not send your message — please try again.');
+      toast.error('Could not send your message - please try again.');
     } finally {
       setLoading(false);
     }
@@ -67,7 +67,7 @@ export default function ContactPage() {
           <PublicPageBackdrop variant="hero" />
           <div aria-hidden="true" className="absolute top-8 left-[12%] w-20 h-20 rounded-full bg-primary/10 blur-2xl pointer-events-none animate-float-slow hidden md:block" />
           <div aria-hidden="true" className="absolute bottom-6 right-[10%] w-24 h-24 rounded-full bg-primary/[0.07] blur-2xl pointer-events-none animate-float-slower hidden md:block" />
-          {/* Step 3: floating gold shapes at the left edge — the
+          {/* Step 3: floating gold shapes at the left edge - the
               same world as the Home hero scene, at a whisper. */}
           <PageAccentScene layout="left" />
           <FadeIn className="relative max-w-xl mx-auto px-4">
@@ -78,7 +78,7 @@ export default function ContactPage() {
         </div>
 
         {/* Step 3: the form area sits on the shared gold particle/grid
-            backdrop — the form itself stays static (no tilt while
+            backdrop - the form itself stays static (no tilt while
             typing); only the info column beside it gets depth. */}
         <div className="relative overflow-hidden">
           <PublicPageBackdrop variant="hero" />
@@ -109,7 +109,7 @@ export default function ContactPage() {
 
             <FadeIn delay={0.1} className="lg:col-span-3">
               {/* Gold gradient frame + deep shadow: the form reads as a
-                  raised glass panel. No mouse tilt here — tilting a
+                  raised glass panel. No mouse tilt here - tilting a
                   form while typing would hurt usability. */}
               <div className="rounded-xl bg-gradient-to-b from-primary/40 via-dark-border to-dark-border p-px shadow-[0_16px_48px_-16px_rgba(0,0,0,0.7)]">
               <form onSubmit={handleSubmit} className="bg-dark-card rounded-[11px] p-6 space-y-4">

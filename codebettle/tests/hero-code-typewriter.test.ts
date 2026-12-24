@@ -1,7 +1,7 @@
 // Hero code-window typewriter (Eman, 28 Nov 2026).
 //
 // As soon as the site loads, the student.py code in the home hero
-// writes itself out start to end, then stops — no loop, no restart.
+// writes itself out start to end, then stops - no loop, no restart.
 // These tests pin that: the same 12 lines with the same text and
 // syntax colours as the old static window, one character per tick at
 // CODE_TYPE_MS after a short start delay, a caret that rides the
@@ -50,7 +50,7 @@ test('typing runs once on load: start delay, one char per tick, then stops', () 
   assert.ok(src.includes('CODE_TYPE_START_DELAY_MS = 500'), 'typing must start 500ms after load');
   assert.ok(src.includes('CODE_TOTAL'), 'typing must run to the full code length');
   assert.ok(src.includes('setCodeTyped((n) => Math.min(n + 1, CODE_TOTAL))'), 'each tick must reveal exactly one more character');
-  assert.ok(src.includes('if (codeTyped >= CODE_TOTAL) return;'), 'typing must stop at the end — no loop, no restart');
+  assert.ok(src.includes('if (codeTyped >= CODE_TOTAL) return;'), 'typing must stop at the end - no loop, no restart');
   assert.ok(!src.includes('setInterval'), 'typing must tick with timeouts, not an interval');
   assert.ok(!src.includes('setCodeTyped(0)'), 'typed count must never reset to 0');
 });

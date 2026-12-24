@@ -1,16 +1,16 @@
 /**
  * Form-level custom styling (Forms Builder GHL upgrade, Worker B).
  *
- * Pure, client-safe helpers — no database or Next.js imports, so the
+ * Pure, client-safe helpers - no database or Next.js imports, so the
  * builder, the public form renderer and the unit tests all share one
  * definition of what a legal style is.
  *
  * A style lives INSIDE the stored FormSchema (`schema.style` +
- * `schema.coverImageUrl`) — no model/DB change, no migration. When no
+ * `schema.coverImageUrl`) - no model/DB change, no migration. When no
  * style is set, every resolver below falls back to the current
  * dark + gold look, so existing forms render exactly as before.
  *
- * Safety: colours are strict 6-digit hex only (`#rrggbb`) — the
+ * Safety: colours are strict 6-digit hex only (`#rrggbb`) - the
  * validators reject anything else, so no `url(`, `expression(` or
  * other CSS-injection payload can ever reach an inline style.
  * Cover URLs must be https/http or a same-origin `/` path.
@@ -31,7 +31,7 @@ export const FORM_FONTS: readonly FormFont[] = ['inter', 'system', 'serif', 'mon
 export const FORM_WIDTHS: readonly FormWidth[] = ['narrow', 'medium', 'wide'] as const;
 
 /**
- * Whole-form styling. Every field is optional — an absent field means
+ * Whole-form styling. Every field is optional - an absent field means
  * "keep the site default". Declared as a `type` (not an `interface`)
  * so it stays assignable to Prisma's JsonValue, like the other
  * schema shapes in lib/db/types.ts.
@@ -56,14 +56,14 @@ export function isValidHexColor(value: unknown): value is string {
  * Is this cover-image URL safe to store and render in an <img>?
  * Accepts http(s) URLs and same-origin paths (`/…`). Rejects
  * `javascript:`, `data:`, protocol-relative (`//evil.com`) and
- * anything else — a stored cover URL is rendered verbatim, so the
+ * anything else - a stored cover URL is rendered verbatim, so the
  * allowlist is the defence.
  */
 export function isValidCoverImageUrl(value: unknown): value is string {
   if (typeof value !== 'string' || value.trim() === '') return false;
   const url = value.trim();
   if (url.startsWith('/')) {
-    // Same-origin path — but not protocol-relative `//host/...`.
+    // Same-origin path - but not protocol-relative `//host/...`.
     return !url.startsWith('//');
   }
   try {
@@ -74,7 +74,7 @@ export function isValidCoverImageUrl(value: unknown): value is string {
   }
 }
 
-/** Is this value a legal FormStyle (shape only — colours checked by the validators)? */
+/** Is this value a legal FormStyle (shape only - colours checked by the validators)? */
 export function isFormStyleObject(value: unknown): value is FormStyle {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   const raw = value as Record<string, unknown>;
@@ -136,7 +136,7 @@ export function validateCoverImageUrlValue(coverImageUrl: unknown): string[] {
 }
 
 // ---------------------------------------------------------------------------
-// Resolved style — what the renderers actually apply.
+// Resolved style - what the renderers actually apply.
 // ---------------------------------------------------------------------------
 
 export interface ResolvedFormStyle {
@@ -224,7 +224,7 @@ export function formButtonTextColor(hexColor: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// Share / embed — one definition of the public URL and snippet.
+// Share / embed - one definition of the public URL and snippet.
 // ---------------------------------------------------------------------------
 
 /** Public URL of a form: `{origin}/forms/{slug}`. */
@@ -234,7 +234,7 @@ export function buildFormShareUrl(origin: string, slug: string): string {
 
 /**
  * Embed snippet for a form. The iframe points at the embed render
- * (`?embed=1`, standalone form — no Navbar/Footer/hero) and is safe
+ * (`?embed=1`, standalone form - no Navbar/Footer/hero) and is safe
  * to paste on any site: it renders a public form only, never session
  * data or admin content. The title is escaped so a form name cannot
  * break out of the attribute.

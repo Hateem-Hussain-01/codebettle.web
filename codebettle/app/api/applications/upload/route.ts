@@ -9,32 +9,32 @@ import {
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/applications/upload — upload one instructor-application file
+ * POST /api/applications/upload - upload one instructor-application file
  * (PUBLIC, no auth: the become-instructor form). multipart/form-data
  * with a `file` field and a `kind` field (`cv` or `demo`).
  * - kind=cv: PDF/DOC/DOCX, 5 MB max.
  * - kind=demo: MP4/WebM/MOV, 100 MB max.
  * Returns { path }: store the path as the application's cvUrl /
  * demoRecordingUrl when submitting the form. The file goes to the
- * PRIVATE `application-files` bucket in Supabase Storage — the path is
+ * PRIVATE `application-files` bucket in Supabase Storage - the path is
  * not a public URL; admins open it through a signed URL
  * (GET /api/admin/applications/[id]/file).
  *
  * Rate-limited (10 uploads per 15 minutes per IP) so the public form
  * cannot be used to flood Storage. When the Supabase service-role key
- * is not configured, this returns 503 with a plain message — never a
+ * is not configured, this returns 503 with a plain message - never a
  * stack trace, never the key. When the `application-files` bucket does
  * not exist yet in Supabase Storage, this returns 503 naming the bucket
  * (create it in the dashboard: Storage -> New bucket ->
  * `application-files`, Private).
  *
- * DELETE /api/applications/upload?path=<storage path> — Module 3
+ * DELETE /api/applications/upload?path=<storage path> - Module 3
  * orphan cleanup: the become-instructor form calls this for each file
  * it uploaded when the final application POST fails, so a failed
  * submit does not leave orphaned CVs/demo recordings in Storage.
  * Only paths the upload route itself returns are accepted
  * (isApplicationFilePath); anything else is a 400. Same rate limit as
- * uploads. Best-effort by design — a delete failure never blocks the
+ * uploads. Best-effort by design - a delete failure never blocks the
  * form's error message.
  */
 export async function POST(request: NextRequest) {

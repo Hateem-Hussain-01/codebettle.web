@@ -18,22 +18,22 @@ const KIND_ICON: Record<CourseResourceKind, typeof FileText> = {
 };
 
 /**
- * Resources section for /student/courses/[id] — a distinct section below
+ * Resources section for /student/courses/[id] - a distinct section below
  * the lesson list (the page has no tabs, so a section fits the existing
  * structure better than a tab switch).
  *
- * Reuses the gated content already fetched by StudentCourseContent — no
+ * Reuses the gated content already fetched by StudentCourseContent - no
  * new fetch, no new API. Gating is strict: while the enrolment payment is
- * pending, only a locked notice renders — NO material names or URLs, even
+ * pending, only a locked notice renders - NO material names or URLs, even
  * though the endpoint returns the first 2 lessons' materials for the
  * lesson list. Once payment is verified, every material from every lesson
  * is listed, grouped by module, then lesson.
  */
 interface CourseResourcesProps {
   modules: PublicCourse['modules'];
-  /** Gated lesson materials — null while the gated content is still loading. */
+  /** Gated lesson materials - null while the gated content is still loading. */
   lessons: GatedLessonMaterials[] | null;
-  /** True while the enrolment payment is pending — nothing leaks. */
+  /** True while the enrolment payment is pending - nothing leaks. */
   paymentPending: boolean;
 }
 

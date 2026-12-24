@@ -8,10 +8,10 @@ import {
 } from '@/lib/services/email-template-service';
 
 /**
- * GET /api/admin/email-templates/[id] — one email template.
- * PATCH /api/admin/email-templates/[id] — update it. Body: any of
+ * GET /api/admin/email-templates/[id] - one email template.
+ * PATCH /api/admin/email-templates/[id] - update it. Body: any of
  * { name, subject, htmlBody, type, isActive }.
- * DELETE /api/admin/email-templates/[id] — delete it.
+ * DELETE /api/admin/email-templates/[id] - delete it.
  *
  * Guard: requireAdminArea('email-templates').
  */

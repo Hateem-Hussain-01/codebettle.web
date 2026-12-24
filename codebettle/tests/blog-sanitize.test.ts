@@ -8,7 +8,7 @@ import { getPostBySlug } from '../lib/db/blog';
 import type { Actor } from '../lib/services/errors';
 
 /**
- * Phase 7 — blog HTML sanitization (SEC-08 XSS fix).
+ * Phase 7 - blog HTML sanitization (SEC-08 XSS fix).
  * Blog content is written in a contentEditable editor and rendered to
  * every visitor with dangerouslySetInnerHTML. Pasted content could
  * carry script tags, event handlers and iframes, and it was stored

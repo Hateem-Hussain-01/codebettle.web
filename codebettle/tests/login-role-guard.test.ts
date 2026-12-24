@@ -177,9 +177,9 @@ test('unknown email with the Instructor tab still returns the generic error (no 
   assert.equal(res.body.error, 'Invalid email or password');
 });
 
-test('smart login: requestedRole omitted signs in by the account\'s own role — no tab to mismatch', async () => {
+test('smart login: requestedRole omitted signs in by the account\'s own role - no tab to mismatch', async () => {
   // Smart login (Eman, 5 Dec 2026): the public form sends no role,
-  // so there is no guard to trip — the landing follows the account.
+  // so there is no guard to trip - the landing follows the account.
   const student = await makeUser('omitted-student', 'student');
   const s = await attemptLogin(student, PASSWORD);
   assert.equal(s.status, 200);
@@ -198,7 +198,7 @@ test('smart login: requestedRole omitted signs in by the account\'s own role —
 });
 
 test('legacy rows (role without the flag) still work via the transitional fallback', async () => {
-  // Instructor by primary role only — the Phase 2 backfill fallback.
+  // Instructor by primary role only - the Phase 2 backfill fallback.
   const legacyInstructor = await makeUser('legacy-instructor', 'instructor');
   const i = await attemptLogin(legacyInstructor, PASSWORD, 'instructor');
   assert.equal(i.status, 200);

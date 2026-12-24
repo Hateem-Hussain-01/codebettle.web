@@ -1,5 +1,5 @@
 /**
- * Seed validation (Phase 2). Pure functions — unit-tested against the
+ * Seed validation (Phase 2). Pure functions - unit-tested against the
  * real prisma/seed.sql.
  *
  * Parses the INSERT statements and checks, without a database:
@@ -12,7 +12,7 @@
  * - Certificate verification tokens are 6 distinct 32-hex strings.
  * - All 27 user password hashes are one identical bcrypt hash that is NOT
  *   one of the old public demo hashes (seeded accounts have no known
- *   password — see seed.sql header).
+ *   password - see seed.sql header).
  * - No leftover placeholders, undefined, or NaN literals.
  */
 import { readFileSync } from 'node:fs';
@@ -294,7 +294,7 @@ export function validateSeedSql(sql: string): SeedValidationReport {
       errors.push(`User password hash is not a bcrypt hash: ${String(h)}`);
     }
     if (FORBIDDEN_HASHES.includes(h as string)) {
-      errors.push('Seed contains an old public demo password hash — seeded accounts would be log-in-able');
+      errors.push('Seed contains an old public demo password hash - seeded accounts would be log-in-able');
     }
   }
 

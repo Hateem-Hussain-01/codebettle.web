@@ -3,7 +3,7 @@ import { assertNotViewAs, requireRoles } from '@/lib/api-helpers';
 import { deleteAnnouncement, getAnnouncementById } from '@/lib/db/announcements';
 
 /**
- * DELETE /api/instructor/announcements/[id] — delete your own
+ * DELETE /api/instructor/announcements/[id] - delete your own
  * announcement (instructor only; the author must match).
  */
 export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

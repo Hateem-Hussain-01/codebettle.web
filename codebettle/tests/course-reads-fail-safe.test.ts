@@ -18,7 +18,7 @@ import {
  * Course reads fail-safe (Phase 2 migration gap).
  *
  * PR #22 added Course.certificateTemplateHtml, but the migration SQL is
- * run by hand in the Supabase SQL Editor — until it runs, the live table
+ * run by hand in the Supabase SQL Editor - until it runs, the live table
  * has no such column and the generated client (which selects every
  * scalar) throws Postgres 42703. Every general course read must retry
  * with the pre-migration columns instead of crashing the page that
@@ -210,7 +210,7 @@ test('getCourseById falls back to the legacy select when the migration has not r
 
 test('getCoursesByIds (student dashboard path) returns the enrolled courses with template null', async () => {
   useThrowingClient([legacyCourseRow, legacyCourseRow2]);
-  // Unknown ids are skipped, input order is kept — the dashboard relies on both.
+  // Unknown ids are skipped, input order is kept - the dashboard relies on both.
   const courses = await getCoursesByIds(['course-2', 'missing', 'course-1']);
   assert.deepEqual(
     courses.map((c) => c.id),

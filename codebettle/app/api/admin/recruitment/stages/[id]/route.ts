@@ -4,10 +4,10 @@ import { applicationStageSchema } from '@/lib/api-schemas';
 import { deleteStageService, updateStageService } from '@/lib/services/recruitment-service';
 
 /**
- * PATCH /api/admin/recruitment/stages/[id] — rename a stage and/or
+ * PATCH /api/admin/recruitment/stages/[id] - rename a stage and/or
  * change its per-stage instructions. History is untouched (it keeps
  * denormalised stageName snapshots).
- * DELETE — remove a stage. History rows survive (stageId SET NULL,
+ * DELETE - remove a stage. History rows survive (stageId SET NULL,
  * stageName snapshot stays readable).
  * Admin only (applications area).
  */

@@ -4,7 +4,7 @@
  * One row per email; the footer Subscribe form posts to
  * /api/subscribe and admins list subscribers in the Subscribers
  * section. Unsubscribe is a delete. Subscribing twice is idempotent
- * (returns the existing row) — the footer never shows an error for
+ * (returns the existing row) - the footer never shows an error for
  * an already-subscribed email.
  *
  * FAIL-SAFE (same shape as lib/db/batches.ts): the Subscriber table
@@ -30,7 +30,7 @@ export function isMissingSubscriberTableError(error: unknown): boolean {
 }
 
 export const SUBSCRIBER_TABLE_MISSING_MESSAGE =
-  'The Subscriber table is not set up yet — run codebettle-footer-bookcall-migration.sql in the Supabase SQL Editor first.';
+  'The Subscriber table is not set up yet - run codebettle-footer-bookcall-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the table exists (migration has run). */
 export async function isSubscriberTableReady(): Promise<boolean> {

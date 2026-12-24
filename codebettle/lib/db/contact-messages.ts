@@ -2,7 +2,7 @@
  * Contact-message repository (Phase 7, Prisma-backed).
  *
  * The ContactMessage model already existed in the Prisma contract
- * (migration 1) but nothing ever wrote to it — the public contact form
+ * (migration 1) but nothing ever wrote to it - the public contact form
  * faked the send with a timeout + toast. Messages are written by the
  * public POST /api/contact route and read only by admins.
  */

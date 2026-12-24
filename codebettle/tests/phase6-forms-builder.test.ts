@@ -34,7 +34,7 @@ import type { FormSchema } from '../lib/db/types';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 6 — Forms Builder (Worker A: data layer + APIs).
+ * Phase 6 - Forms Builder (Worker A: data layer + APIs).
  * Covers schema validation, submission validation (including
  * tampered/extra fields), slug uniqueness, the admin-area guard,
  * the public 404 for draft forms, the rate-limited public submit,
@@ -134,7 +134,7 @@ test('validateFormSchema: valid schema passes; duplicate ids, bad types and opti
 
   // 'file' is a valid field type since the GHL file-upload work
   // (Worker C) overrode the Phase 6 "no file-upload field in v1"
-  // rule — but an unknown upload variant is still rejected.
+  // rule - but an unknown upload variant is still rejected.
   const fileField = validateFormSchema({
     fields: [{ id: 'a', type: 'file', label: 'Upload', required: false, uploadVariant: 'document' }],
   });

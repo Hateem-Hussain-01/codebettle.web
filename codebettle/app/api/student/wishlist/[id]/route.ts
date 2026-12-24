@@ -3,7 +3,7 @@ import { assertNotViewAs, requireRoles } from '@/lib/api-helpers';
 import { listWishlistForUser, removeFromWishlist } from '@/lib/db/wishlist';
 
 /**
- * DELETE /api/student/wishlist/[id] — remove one of your own wishlist
+ * DELETE /api/student/wishlist/[id] - remove one of your own wishlist
  * entries. `[id]` is the wishlist entry id; a course id is also
  * accepted (what the heart toggle on course cards knows). Scoped by
  * session id: another student's entry reads as not found (404).

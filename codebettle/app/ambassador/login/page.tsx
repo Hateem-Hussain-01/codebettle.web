@@ -14,11 +14,11 @@ import { Users } from 'lucide-react';
 export const metadata = {
   title: 'Login as Ambassador | CodeBettle',
   description:
-    'Ambassadors sign in here to open their Ambassador Dashboard — referral link, team, and meeting link.',
+    'Ambassadors sign in here to open their Ambassador Dashboard - referral link, team, and meeting link.',
 };
 
 /**
- * Ambassador login (Eman, 16 Nov 2026) — a real, linked, indexable
+ * Ambassador login (Eman, 16 Nov 2026) - a real, linked, indexable
  * page so "Login as Ambassador" can be found: footer link + a link
  * on /become-ambassador + this page in the sitemap.
  *
@@ -28,7 +28,7 @@ export const metadata = {
  *   /auth/login); after sign-in the `?redirect=` param sends them to
  *   /student/ambassador.
  *
- * Honest note: Google chooses sitelinks itself — this page being
+ * Honest note: Google chooses sitelinks itself - this page being
  * real, linked and indexable only makes it ELIGIBLE. Sitelinks can
  * appear only after codebettle.com goes live and Google indexes it.
  */
@@ -61,7 +61,7 @@ export default async function AmbassadorLoginPage() {
     );
   }
   // Smart login (Eman, 5 Dec 2026): the form is the same one as
-  // /auth/login — no tabs, no separate ambassador sign-in. After
+  // /auth/login - no tabs, no separate ambassador sign-in. After
   // sign-in the `?redirect=` param sends ambassadors to
   // /student/ambassador.
   return <AuthShell initialMode="login" loginForm={<LoginForm />} registerForm={<RegisterForm />} />;

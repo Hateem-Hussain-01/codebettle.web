@@ -1,37 +1,37 @@
 /**
- * Shared social-links source (Phase 4, Module 7 — Footer).
+ * Shared social-links source (Phase 4, Module 7 - Footer).
  *
- * The ONE place the footer's and the auth navbar's social links live —
+ * The ONE place the footer's and the auth navbar's social links live -
  * both components/layout/Footer.tsx and
  * components/auth/AuthSocialNav.tsx read from here, so the two can
  * never drift apart.
  *
  * Two layers:
- * 1. Hardcoded defaults below — the platforms CodeBettle actually
+ * 1. Hardcoded defaults below - the platforms CodeBettle actually
  *    uses, with the verified profile URLs. The footer renders these
  *    while the SocialLink table is empty (and before the Phase 4
  *    migration has run), so the site never shows dead links.
- * 2. Admin-managed rows (SocialLink model, /api/admin/social-links) —
+ * 2. Admin-managed rows (SocialLink model, /api/admin/social-links) -
  *    an admin adds/edits/deletes icons by Icon Name + Icon Link only;
  *    the icon is auto-fetched from the name (resolvePlatformKey).
  *    When at least one DB row exists, the footer shows ONLY the
- *    enabled rows (resolveFooterLinks) — the admin takes full control,
+ *    enabled rows (resolveFooterLinks) - the admin takes full control,
  *    including removing a default platform by deleting/disabling it.
  *
  * Decisions from the user (11 Nov 2026):
  * - Phone is +92 305 5261893 (the 305 number, already on the login
- *   page), NOT the 321 number. Email stays info@codebettle.com — the
+ *   page), NOT the 321 number. Email stays info@codebettle.com - the
  *   address already in the footer; no different email was invented.
  * - GitHub is https://github.com/Hateem-Hussain-01 (Eman's decision;
- *   no CodeBettle GitHub link existed on the site before — the only
+ *   no CodeBettle GitHub link existed on the site before - the only
  *   GitHub links in code were instructor-profile links).
- * - NO YouTube link (not theirs) and NO X/Twitter slot — neither is a
+ * - NO YouTube link (not theirs) and NO X/Twitter slot - neither is a
  *   known platform here and neither is in the defaults. If an admin
  *   types an unknown name (including X/Twitter), the row is stored
  *   but the footer renders it with a generic link icon, never with
  *   an X/Twitter brand mark.
  *
- * Pure functions only — no Next.js imports, unit-testable.
+ * Pure functions only - no Next.js imports, unit-testable.
  */
 
 /** Platforms the footer knows how to draw an icon for. */
@@ -91,7 +91,7 @@ export const CONTACT_ADDRESS = 'Lahore, Punjab, Pakistan';
 
 /**
  * The WhatsApp community-group invite. This is a SEPARATE entry from
- * the WhatsApp number icon — the auth navbar shows it as its own
+ * the WhatsApp number icon - the auth navbar shows it as its own
  * "Join our community" pill. It is not a footer social icon.
  */
 export const WHATSAPP_COMMUNITY_URL =
@@ -132,7 +132,7 @@ const PLATFORM_ALIASES: Record<string, SocialPlatformKey> = {
 /**
  * Auto-fetch the icon for an admin-typed Icon Name: normalise the name
  * (lowercase, strip spaces/hyphens/underscores) and match a known
- * platform. Unknown names (including X/Twitter — deliberately not a
+ * platform. Unknown names (including X/Twitter - deliberately not a
  * known platform) resolve to 'unknown' and render a generic icon.
  */
 export function resolvePlatformKey(name: string): SocialPlatformKey {
@@ -160,10 +160,10 @@ export interface SocialLinkEntry {
 
 /**
  * Resolve what the footer shows.
- * - No DB rows (null/undefined/empty — e.g. before any admin entry, or
+ * - No DB rows (null/undefined/empty - e.g. before any admin entry, or
  *   before the migration has run): the hardcoded defaults.
  * - At least one row: ONLY the enabled rows, in displayOrder (then
- *   name) order. Disabled rows and rows with a blank URL are hidden —
+ *   name) order. Disabled rows and rows with a blank URL are hidden -
  *   the footer never renders a dead link.
  */
 export function resolveFooterLinks(
@@ -190,7 +190,7 @@ export function resolveFooterLinks(
 
 /**
  * Is this a URL the footer/admin may store? http(s) profile URLs and
- * mailto: addresses only — no javascript:, data: or relative URLs, so
+ * mailto: addresses only - no javascript:, data: or relative URLs, so
  * a stored link can never become a script or a same-site trap.
  */
 export function isValidSocialUrl(url: string): boolean {

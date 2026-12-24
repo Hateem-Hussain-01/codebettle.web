@@ -6,9 +6,9 @@ import { getCourseById } from '@/lib/db/courses';
 import { getEnrollmentByStudentAndCourse } from '@/lib/db/enrollments';
 
 /**
- * PATCH /api/student/notes/[id] — edit your own note. Body: any of
+ * PATCH /api/student/notes/[id] - edit your own note. Body: any of
  * { title, content, courseId } (courseId: null unlinks the course).
- * DELETE /api/student/notes/[id] — delete your own note.
+ * DELETE /api/student/notes/[id] - delete your own note.
  * Both are scoped by session id in the repository: another student's
  * note reads as not found (404), never as their row.
  */

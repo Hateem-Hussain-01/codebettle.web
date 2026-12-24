@@ -93,7 +93,7 @@ test('sendEmail: a transport error result fails gracefully', async () => {
 });
 
 test('verification template: dark/gold HTML with a Verify button and the link, plus a text fallback', () => {
-  const url = 'https://codebettle-web.vercel.app/auth/verify-email?token=abc123';
+  const url = 'https://codebettle.com/auth/verify-email?token=abc123';
   const tpl = verificationEmail({ name: 'Ali Raza', verifyUrl: url });
   assert.equal(tpl.subject, 'Verify your CodeBettle email');
   assert.match(tpl.html, /Verify your email/);
@@ -106,7 +106,7 @@ test('verification template: dark/gold HTML with a Verify button and the link, p
 });
 
 test('password-reset template: HTML with the reset link and 60-minute expiry', () => {
-  const url = 'https://codebettle-web.vercel.app/auth/reset?token=def456';
+  const url = 'https://codebettle.com/auth/reset?token=def456';
   const tpl = passwordResetEmail({ name: 'Sara', resetUrl: url });
   assert.equal(tpl.subject, 'Reset your CodeBettle password');
   assert.ok(tpl.html.includes(url));
@@ -118,7 +118,7 @@ test('notification template: subject is the title, body is escaped HTML', () => 
   const tpl = notificationEmail({
     title: "You're enrolled in React Basics",
     body: '<script>alert(1)</script> Welcome!',
-    siteUrl: 'https://codebettle-web.vercel.app',
+    siteUrl: 'https://codebettle.com',
   });
   assert.equal(tpl.subject, "You're enrolled in React Basics");
   assert.ok(!tpl.html.includes('<script>alert(1)</script>'), 'body is escaped');
@@ -136,7 +136,7 @@ test('sendVerificationEmail builds the /auth/verify-email link (never /verify/[t
     'student@example.com',
     'Ali',
     'tok123',
-    'https://codebettle-web.vercel.app',
+    'https://codebettle.com',
     { transport },
   );
   assert.equal(result.sent, true);
@@ -155,7 +155,7 @@ test('sendPasswordResetEmail builds the /auth/reset link', async () => {
     'student@example.com',
     'Ali',
     'tok456',
-    'https://codebettle-web.vercel.app',
+    'https://codebettle.com',
     { transport },
   );
   assert.equal(result.sent, true);
@@ -184,7 +184,7 @@ test('getAppBaseUrl: explicit origin wins, env next, production default last', (
   assert.equal(getAppBaseUrl('https://shop.example.com/'), 'https://shop.example.com');
   assert.equal(getAppBaseUrl(), 'https://staging.example.com');
   delete process.env.NEXT_PUBLIC_APP_URL;
-  assert.equal(getAppBaseUrl(), 'https://codebettle-web.vercel.app');
+  assert.equal(getAppBaseUrl(), 'https://codebettle.com');
 });
 
 test('getEmailFrom: EMAIL_FROM wins, noreply default otherwise', () => {

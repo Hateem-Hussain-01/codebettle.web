@@ -21,7 +21,7 @@ interface AmbassadorsClientProps {
   total: number;
   tableMissing: boolean;
   /** Referral tracking (Eman, 16 Nov 2026). Everything below lives
-   * on THIS page — no new admin tab was added for it. */
+   * on THIS page - no new admin tab was added for it. */
   referralReady: boolean;
   initialAmbassadors: AmbassadorWithStats[];
   ambassadorNames: Record<string, string>;
@@ -171,7 +171,7 @@ export default function AmbassadorsClient({
       }
       setGrantEmail('');
       setGrantCode('');
-      toast.success(`Ambassador granted — code ${data.ambassador?.referralCode ?? ''}`);
+      toast.success(`Ambassador granted - code ${data.ambassador?.referralCode ?? ''}`);
     } catch {
       toast.error('Could not grant ambassador status');
     } finally {
@@ -183,7 +183,7 @@ export default function AmbassadorsClient({
     try {
       await navigator.clipboard.writeText(code);
     } catch {
-      // Clipboard unavailable — the code is still visible to copy by hand.
+      // Clipboard unavailable - the code is still visible to copy by hand.
     }
     setCopiedCode(code);
     setTimeout(() => setCopiedCode((c) => (c === code ? null : c)), 2000);
@@ -204,7 +204,7 @@ export default function AmbassadorsClient({
         return;
       }
       setMeetingLink(data.meetingLink ?? '');
-      toast.success('Meeting link saved — ambassadors see it on their dashboard');
+      toast.success('Meeting link saved - ambassadors see it on their dashboard');
     } catch {
       toast.error('Could not save the meeting link');
     } finally {
@@ -231,7 +231,7 @@ export default function AmbassadorsClient({
   /**
    * Admin-assisted view-as: open the ambassador's actual dashboard,
    * view-only. Same pattern as "Switch to Teacher Portal" on the
-   * Instructors page. No time limit — the session lasts until the
+   * Instructors page. No time limit - the session lasts until the
    * admin clicks Exit in the banner, signs out, or closes the
    * browser. Only ambassadors linked to a student account can be
    * viewed (userId is null until they sign in with the granted
@@ -261,7 +261,7 @@ export default function AmbassadorsClient({
           <h1 className="text-2xl font-black text-foreground">Ambassadors</h1>
           <p className="text-muted text-sm mt-1">
             Campus ambassador applications from /become-ambassador
-            {pendingCount > 0 ? ` — ${pendingCount} pending` : ''} ({total} total)
+            {pendingCount > 0 ? ` - ${pendingCount} pending` : ''} ({total} total)
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -278,7 +278,7 @@ export default function AmbassadorsClient({
           <p className="text-foreground font-medium">Ambassador applications are not set up yet</p>
           <p className="text-muted text-sm mt-1">
             Run <code className="text-primary-text">codebettle-footer-bookcall-migration.sql</code> in the Supabase SQL
-            Editor first — until then applications cannot be saved and this list stays empty.
+            Editor first - until then applications cannot be saved and this list stays empty.
           </p>
         </Card>
       )}
@@ -286,7 +286,7 @@ export default function AmbassadorsClient({
       {shown.length === 0 ? (
         <Card className="py-16 text-center">
           <Users className="w-10 h-10 text-muted mx-auto mb-3" />
-          <p className="text-foreground font-medium">No applications{filter !== 'all' ? ` — nothing ${filter}` : ' yet'}</p>
+          <p className="text-foreground font-medium">No applications{filter !== 'all' ? ` - nothing ${filter}` : ' yet'}</p>
           <p className="text-muted text-sm mt-1">Applications from the /become-ambassador form will appear here.</p>
         </Card>
       ) : (
@@ -398,7 +398,7 @@ export default function AmbassadorsClient({
 
       {/* ---------------------------------------------------------------
           Referral tracking (Eman, 16 Nov 2026; redesigned 20 Nov 2026)
-          — sections of THIS page, not a new admin tab. Approving an
+          - sections of THIS page, not a new admin tab. Approving an
           application creates the ambassador + referral code; the list
           below shows every ambassador's code and 3-stage numbers,
           their team tree, and their group link + member count.
@@ -408,7 +408,7 @@ export default function AmbassadorsClient({
           <div>
             <h2 className="text-xl font-black text-foreground">Referral Tracking</h2>
             <p className="text-muted text-sm mt-1">
-              Every ambassador&apos;s referral code and what their code brought in — signups, enrollments, payments.
+              Every ambassador&apos;s referral code and what their code brought in - signups, enrollments, payments.
             </p>
           </div>
         </div>
@@ -419,17 +419,17 @@ export default function AmbassadorsClient({
           <p className="text-foreground font-medium">Referral tracking is not set up yet</p>
           <p className="text-muted text-sm mt-1">
             Run <code className="text-primary-text">codebettle-ambassador-referral-migration.sql</code> in the Supabase SQL
-            Editor first — until then no referral codes, stats, or messages can be shown.
+            Editor first - until then no referral codes, stats, or messages can be shown.
           </p>
         </Card>
       ) : (
         <>
-          {/* Direct grant — give a referral code to your own people
+          {/* Direct grant - give a referral code to your own people
               without them going through the form. */}
           <Card>
             <h3 className="text-foreground font-semibold mb-1">Grant ambassador status directly</h3>
             <p className="text-muted text-sm mb-3">
-              Give a referral code to one of your own people by email — no application needed. They get their dashboard
+              Give a referral code to one of your own people by email - no application needed. They get their dashboard
               as soon as they sign in with that email.
             </p>
             <div className="flex gap-2 flex-wrap">
@@ -533,7 +533,7 @@ export default function AmbassadorsClient({
                         </div>
                       </button>
                       {/* View-as entry point: one Switch per ambassador
-                          row — only when the ambassador is linked to a
+                          row - only when the ambassador is linked to a
                           student account (userId) and active. Placed
                           outside the expand <button> above (nested
                           buttons are invalid HTML). */}
@@ -553,11 +553,11 @@ export default function AmbassadorsClient({
                       {expanded && (
                         <div className="mt-4 pt-4 border-t border-dark-border space-y-4 text-sm">
                           <div>
-                            <p className="text-foreground font-medium mb-2">Level 1 — direct referrals ({ambassador.teamLevel1.length})</p>
+                            <p className="text-foreground font-medium mb-2">Level 1 - direct referrals ({ambassador.teamLevel1.length})</p>
                             <TeamMembers members={ambassador.teamLevel1} emptyText="No direct referrals yet." />
                           </div>
                           <div>
-                            <p className="text-foreground font-medium mb-2">Level 2 — referrals of referrals ({ambassador.teamLevel2.length})</p>
+                            <p className="text-foreground font-medium mb-2">Level 2 - referrals of referrals ({ambassador.teamLevel2.length})</p>
                             <TeamMembers members={ambassador.teamLevel2} emptyText="No level-2 referrals yet." />
                           </div>
                         </div>
@@ -569,13 +569,13 @@ export default function AmbassadorsClient({
             </div>
           )}
 
-          {/* Ambassador meeting link — ONE link for every ambassador. */}
+          {/* Ambassador meeting link - ONE link for every ambassador. */}
           <Card>
             <h3 className="text-foreground font-semibold mb-1 flex items-center gap-2">
               <Video className="w-5 h-5 text-primary-text" /> Ambassador meeting link
             </h3>
             <p className="text-muted text-sm mb-3">
-              The recurring ambassador meeting link — it shows in every ambassador&apos;s dashboard. Change it here whenever it
+              The recurring ambassador meeting link - it shows in every ambassador&apos;s dashboard. Change it here whenever it
               changes.
             </p>
             <div className="flex gap-2">
@@ -598,7 +598,7 @@ export default function AmbassadorsClient({
               {unread > 0 ? <Badge variant="info">{unread} unread</Badge> : null}
             </h3>
             <p className="text-muted text-sm mb-4">
-              Issues ambassadors send from their dashboard — one-way messages, no reply thread in this version.
+              Issues ambassadors send from their dashboard - one-way messages, no reply thread in this version.
             </p>
             {messages.length === 0 ? (
               <p className="text-muted text-sm text-center py-6">No messages yet.</p>

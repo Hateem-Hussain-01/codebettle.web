@@ -44,7 +44,7 @@ test.afterEach(() => {
 });
 
 test('LINKS_PAGE_URL is the production URL, never localhost', () => {
-  assert.equal(LINKS_PAGE_URL, 'https://codebettle-web.vercel.app/links');
+  assert.equal(LINKS_PAGE_URL, 'https://codebettle.com/links');
 });
 
 test('DEFAULT_LINKS seeds the 6 verified links, in order, with valid icons', () => {
@@ -63,10 +63,10 @@ test('DEFAULT_LINKS seeds the 6 verified links, in order, with valid icons', () 
   assert.deepEqual(
     DEFAULT_LINKS.map((l) => l.url),
     [
-      'https://codebettle-web.vercel.app/courses',
-      'https://codebettle-web.vercel.app/book-a-call',
-      'https://codebettle-web.vercel.app/success-stories',
-      'https://codebettle-web.vercel.app/become-ambassador',
+      'https://codebettle.com/courses',
+      'https://codebettle.com/book-a-call',
+      'https://codebettle.com/success-stories',
+      'https://codebettle.com/become-ambassador',
       'https://wa.me/923055261893',
       'https://chat.whatsapp.com/GDclFx0AVxn2uxxAdwDVj2',
     ],
@@ -94,7 +94,7 @@ test('validateLink accepts site paths and https URLs, rejects the rest', () => {
     validateLink({ label: 'Courses', url: 'ftp://example.com' }),
     'Link must be a site path (starting with /) or a full http(s) URL',
   );
-  assert.equal(validateLink({ label: 'Courses', url: '/courses', icon: 'nope' }), 'Unknown icon — pick one from the list');
+  assert.equal(validateLink({ label: 'Courses', url: '/courses', icon: 'nope' }), 'Unknown icon - pick one from the list');
 });
 
 test('resolveLinks keeps enabled links only, in order', () => {
@@ -162,7 +162,7 @@ test('admin: Links Page is a sidebar area; Page Builder stays last', () => {
 test('hidden from the site: /links is in no navbar, sitemap or robots rule', async () => {
   // Navbar fallback items (and any stored config resolved through them).
   assert.ok(!resolveNavItems([]).some((item) => item.href === '/links'));
-  // Sitemap: public pages + courses/posts only — no /links entry.
+  // Sitemap: public pages + courses/posts only - no /links entry.
   const urls = await sitemap();
   assert.ok(!urls.some((u) => u.url === `${LINKS_PAGE_URL}`));
   assert.ok(!urls.some((u) => u.url.endsWith('/links')));

@@ -1,18 +1,18 @@
 /**
- * Student progress tracking — pure helpers (no DB, no I/O).
+ * Student progress tracking - pure helpers (no DB, no I/O).
  *
  * Progress % per course = completed lessons / total lessons in that
  * course (0% when nothing is done, 100% when every lesson is complete).
  * The next lesson is the first incomplete lesson in curriculum order
  * (modules and lessons arrive from the DB ordered by position, so the
- * array order IS the curriculum order — see lib/db/courses.ts).
+ * array order IS the curriculum order - see lib/db/courses.ts).
  *
  * These helpers are shared by the server pages (student dashboard,
  * course detail) and the student course client component, so the %
  * and the next lesson agree everywhere.
  */
 
-/** Minimal shape of a lesson for progress math (structural — both the DB Module/Lesson types and the public course shape satisfy it). */
+/** Minimal shape of a lesson for progress math (structural - both the DB Module/Lesson types and the public course shape satisfy it). */
 export interface ProgressLessonInput {
   id: string;
   title: string;
@@ -37,8 +37,8 @@ export interface FlatLesson {
 export type NextLesson = FlatLesson | null;
 
 /**
- * Progress % for a course (0–100, rounded to the nearest whole number).
- * 0 when the course has no lessons at all — there is nothing to complete.
+ * Progress % for a course (0-100, rounded to the nearest whole number).
+ * 0 when the course has no lessons at all - there is nothing to complete.
  * Completed ids that do not belong to the course are ignored by the
  * caller (pass the count of completed lessons that ARE in the course).
  */

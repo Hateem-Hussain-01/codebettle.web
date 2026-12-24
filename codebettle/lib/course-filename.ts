@@ -1,10 +1,10 @@
 /**
- * Editor filename for a featured course card (Eman, 17 Nov 2026 —
+ * Editor filename for a featured course card (Eman, 17 Nov 2026 -
  * Mac-window design). Each featured course card on the Home page is
  * a mini code-editor window: 3 dots + a filename in its header bar,
  * exactly as the approved preview (python.py, devops.yaml,
  * model.ipynb). The filename is derived from the course's own
- * subject (slug, title, category, tags) — never hard-coded per
+ * subject (slug, title, category, tags) - never hard-coded per
  * course id, so a renamed course or a newly featured course still
  * gets a filename that matches what it teaches.
  *

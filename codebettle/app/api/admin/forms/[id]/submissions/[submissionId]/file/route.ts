@@ -4,11 +4,11 @@ import { getFormFileService } from '@/lib/services/form-service';
 
 /**
  * GET /api/admin/forms/[id]/submissions/[submissionId]/file?field=<fieldId>
- * — mint a short-lived signed URL (1 hour) for one uploaded file in a
+ * - mint a short-lived signed URL (1 hour) for one uploaded file in a
  * submission, so an admin can view/download it from the PRIVATE
  * `application-files` bucket.
  *
- * Guard: requireAdminArea('forms') — anonymous/public users never get
+ * Guard: requireAdminArea('forms') - anonymous/public users never get
  * a signed URL (401 when signed out, 403 for non-admins). The service
  * verifies the submission belongs to this form AND the stored path
  * belongs to this form before minting anything, so one form's files

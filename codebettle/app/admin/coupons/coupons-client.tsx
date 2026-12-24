@@ -105,7 +105,7 @@ export default function CouponsClient({ initialCoupons }: CouponsClientProps) {
         <div className="space-y-4">
           <Input label="Coupon Code" placeholder="e.g., SAVE20" value={form.code} onChange={e => setForm(f => ({ ...f, code: e.target.value.toUpperCase() }))} />
           <Select label="Discount Type" value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))} options={[{ value: 'percentage', label: 'Percentage (%)' }, { value: 'fixed', label: 'Fixed Amount (PKR)' }]} />
-          <Input label={form.type === 'percentage' ? 'Discount %' : 'Amount (PKR)'} type="number" placeholder={form.type === 'percentage' ? '0–100' : 'Amount in PKR'} value={form.value} onChange={e => setForm(f => ({ ...f, value: e.target.value }))} />
+          <Input label={form.type === 'percentage' ? 'Discount %' : 'Amount (PKR)'} type="number" placeholder={form.type === 'percentage' ? '0-100' : 'Amount in PKR'} value={form.value} onChange={e => setForm(f => ({ ...f, value: e.target.value }))} />
           <Input label="Max Uses" type="number" placeholder="e.g., 100" value={form.maxUses} onChange={e => setForm(f => ({ ...f, maxUses: e.target.value }))} />
           <Input label="Expiry Date" type="date" value={form.expiresAt} onChange={e => setForm(f => ({ ...f, expiresAt: e.target.value }))} />
           <div className="flex gap-3">

@@ -4,7 +4,7 @@ import { getSupportRequestById } from '@/lib/db/support-requests';
 import { createSupportRequestFileSignedUrl } from '@/lib/services/support-request-service';
 
 /**
- * GET /api/admin/requests/[id]/file — mint a short-lived signed URL
+ * GET /api/admin/requests/[id]/file - mint a short-lived signed URL
  * (1 hour) for a support request's attachment, so an admin can
  * view/download it from the PRIVATE `application-files` bucket
  * (Phase 3, admin only). The stored attachmentUrl is the storage

@@ -10,7 +10,7 @@ import type { ReviewStatus } from '@/lib/db/types';
 import { getUserById } from '@/lib/db/users';
 
 /**
- * GET /api/admin/course-reviews — moderation queue (Course Reviews admin
+ * GET /api/admin/course-reviews - moderation queue (Course Reviews admin
  * section). Query `status` = all | pending | approved | rejected
  * (default: all). Guard: requireAdminArea('course-reviews').
  * Includes `columnsReady` so the admin UI can show a "run the SQL" state

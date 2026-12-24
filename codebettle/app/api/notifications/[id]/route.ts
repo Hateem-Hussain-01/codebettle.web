@@ -3,7 +3,7 @@ import { assertNotViewAs, requireSession } from '@/lib/api-helpers';
 import { deleteNotification } from '@/lib/db/notifications';
 
 /**
- * DELETE /api/notifications/[id] — delete one of the signed-in user's
+ * DELETE /api/notifications/[id] - delete one of the signed-in user's
  * own notifications. An id belonging to another user (or that does not
  * exist) returns 404, never a leak.
  */

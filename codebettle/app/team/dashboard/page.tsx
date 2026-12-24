@@ -23,16 +23,16 @@ import FadeIn from '@/components/ui/FadeIn';
 import { ClipboardList, Megaphone, CalendarCheck, FolderOpen, ArrowRight, Coins } from 'lucide-react';
 
 /**
- * Team Portal home — welcome + counts (Eman, 16 Nov 2026).
+ * Team Portal home - welcome + counts (Eman, 16 Nov 2026).
  *
  * Counts are honest v1 numbers: open tasks (todo + doing) assigned to
  * the member, announcements posted, upcoming meetings, files shared.
  * There is no read-tracking in v1, so the announcements count is the
- * total posted, not an "unread" count — the label says so.
+ * total posted, not an "unread" count - the label says so.
  *
  * CREDITS STRIP (PR B): the member's balance + referral code sit in a
  * full-width strip below the stat cards (the 4-card grid stays
- * symmetrical). The code is NOT minted here — it is minted on the
+ * symmetrical). The code is NOT minted here - it is minted on the
  * Credits page (or by the admin backfill); the strip just shows it
  * when one exists. All numbers read the live admin settings.
  */
@@ -72,10 +72,10 @@ export default async function TeamDashboard() {
     <div className="space-y-8">
       <FadeIn className="bg-gradient-to-r from-primary/10 to-transparent border border-primary/20 rounded-xl p-6">
         <h1 className="text-2xl font-black text-foreground mb-1">Welcome back, {session!.name.split(' ')[0]}! 👋</h1>
-        <p className="text-muted">Everything the CodeBettle team needs — tasks, announcements, meetings and files — in one place.</p>
+        <p className="text-muted">Everything the CodeBettle team needs - tasks, announcements, meetings and files - in one place.</p>
       </FadeIn>
 
-      {/* Stat cards — the canonical StatCard (V32): count-up values,
+      {/* Stat cards - the canonical StatCard (V32): count-up values,
           staggered entrance, glass surface. Same real counts and the
           same links as before; the whole card still navigates. */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -86,12 +86,12 @@ export default async function TeamDashboard() {
         ))}
       </div>
 
-      {/* Credits strip (PR B) — balance + referral code, live settings. */}
+      {/* Credits strip (PR B) - balance + referral code, live settings. */}
       <FadeIn delay={0.29}>
       {access && !creditsReady ? (
         <Card glass className="p-5">
           <p className="text-sm text-muted">
-            Credits are not set up yet — an admin needs to run the team credits SQL file first.
+            Credits are not set up yet - an admin needs to run the team credits SQL file first.
           </p>
         </Card>
       ) : credits ? (
@@ -142,7 +142,7 @@ export default async function TeamDashboard() {
             </Link>
           </div>
           {openTasks.length === 0 ? (
-            <p className="text-sm text-muted">No open tasks — you&apos;re all caught up. 🎉</p>
+            <p className="text-sm text-muted">No open tasks - you&apos;re all caught up. 🎉</p>
           ) : (
             <ul className="space-y-3">
               {openTasks.slice(0, 5).map((t) => (

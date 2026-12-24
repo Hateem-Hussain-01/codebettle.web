@@ -1,5 +1,5 @@
 /**
- * Phase 2 foundation tests — flags role model + contract models.
+ * Phase 2 foundation tests - flags role model + contract models.
  *
  * Covers the behaviours the feature workers build on:
  * - A user with isTeacher + isAdmin passes both admin and instructor guards.
@@ -84,7 +84,7 @@ test.beforeEach(() => {
   fake = createFakeDb();
   __setDbClient(fake.asClient());
   seedUser('admin-full', 'admin');
-  // Phase 5: the admin-access service is official-only now — service
+  // Phase 5: the admin-access service is official-only now - service
   // calls below act as the official administrator.
   seedUser('official-1', 'admin', { email: 'mhateemjutt1412@gmail.com', isAdmin: true });
   seedUser('teacher-1', 'instructor', { isTeacher: true });
@@ -211,7 +211,7 @@ test('guards: adminPermissions NULL = full admin still holds (flag admin, no res
 });
 
 // ---------------------------------------------------------------------------
-// Admin access service — the revoke bug fix + flag-preserving grant
+// Admin access service - the revoke bug fix + flag-preserving grant
 // ---------------------------------------------------------------------------
 
 test('grant: granting admin to a teacher preserves the teacher flag and primary role', async () => {

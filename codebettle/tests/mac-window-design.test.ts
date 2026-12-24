@@ -1,13 +1,13 @@
-// Mac-window design (Eman, 17 Nov 2026 — APPROVED with one change).
+// Mac-window design (Eman, 17 Nov 2026 - APPROVED with one change).
 //
 // The Home page hero + stats + featured courses sit inside ONE
 // browser-window frame (address bar codebettle.com, NO dots), and
 // each featured course card is a mini code-editor window (3 dots +
 // filename, exactly as the approved preview). The dots are
-// decorative only — no click handlers anywhere.
+// decorative only - no click handlers anywhere.
 //
 // These tests verify the wiring at the source level (like the other
-// design tests); they do not render pixels — visual verification
+// design tests); they do not render pixels - visual verification
 // against the rendered home page is in the PR body.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,7 +22,7 @@ const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 // ---------------------------------------------------------------- filename mapping
 
 test('courseEditorFilename: the preview filenames match exactly', () => {
-  // Preview card 1 — Python Crash Course.
+  // Preview card 1 - Python Crash Course.
   assert.equal(
     courseEditorFilename({
       slug: 'python-machine-learning',
@@ -32,7 +32,7 @@ test('courseEditorFilename: the preview filenames match exactly', () => {
     }),
     'python.py',
   );
-  // Preview card 2 — DevOps Bootcamp.
+  // Preview card 2 - DevOps Bootcamp.
   assert.equal(
     courseEditorFilename({
       slug: 'docker-kubernetes-devops',
@@ -42,7 +42,7 @@ test('courseEditorFilename: the preview filenames match exactly', () => {
     }),
     'devops.yaml',
   );
-  // Preview card 3 — Machine Learning (no Python in it).
+  // Preview card 3 - Machine Learning (no Python in it).
   assert.equal(
     courseEditorFilename({
       slug: 'machine-learning-fundamentals',
@@ -125,7 +125,7 @@ test('courseEditorFilename: every real course gets a filename that matches its s
   }
 });
 
-test('courseEditorFilename: priority order — python beats ML, react-native beats react, devops beats docker', () => {
+test('courseEditorFilename: priority order - python beats ML, react-native beats react, devops beats docker', () => {
   // "Python … Machine Learning" is python.py, not model.ipynb.
   assert.equal(
     courseEditorFilename({
@@ -189,7 +189,7 @@ test('MacWindow: address bar with codebettle.com, NO dots, clears the fixed navb
   assert.ok(!win.includes('febc2e'), 'no yellow dot in the section window');
   assert.ok(!win.includes('28c840'), 'no green dot in the section window');
   assert.ok(!win.includes('onClick'), 'nothing in the window top bar is clickable');
-  // The global fixed navbar (h-16) sits above the window — the frame
+  // The global fixed navbar (h-16) sits above the window - the frame
   // must start below it, not underneath it.
   assert.ok(win.includes('pt-16'), 'window must clear the fixed navbar');
   // Rounded dark frame that clips the hero scene and sections.

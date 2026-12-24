@@ -20,14 +20,14 @@ import { SYSTEM_EMAILS } from '@/lib/email/registry';
  *   edit, delete, send test). Loaded from GET /api/admin/email-templates.
  * - System emails: every email the app can send, with its purpose,
  *   trigger, recipient and active status (lib/email/registry.ts).
- *   These are wired in code — the list is the single place to see
+ *   These are wired in code - the list is the single place to see
  *   what emails exist and why.
  * A delivery banner shows whether email can actually be delivered
  * (Resend configured) or is still inert.
  * Every control calls a real API (/api/admin/email-templates).
  * When the EmailTemplate table has not been created yet (SQL not run),
  * the custom-templates section shows a "run the SQL" state instead of
- * an error — nothing else on the site is affected.
+ * an error - nothing else on the site is affected.
  */
 export default function EmailTemplatesClient() {
   const router = useRouter();
@@ -56,7 +56,7 @@ export default function EmailTemplatesClient() {
       setTableMissing(body.tableMissing === true);
       setEmailConfigured(typeof body.emailConfigured === 'boolean' ? body.emailConfigured : null);
     } catch {
-      setLoadError('Could not load email templates — check your connection and try again');
+      setLoadError('Could not load email templates - check your connection and try again');
     } finally {
       setLoading(false);
     }
@@ -80,7 +80,7 @@ export default function EmailTemplatesClient() {
       setDeleteTarget(null);
       loadTemplates();
     } catch {
-      toast.error('Could not delete the template — please try again');
+      toast.error('Could not delete the template - please try again');
     } finally {
       setDeleting(false);
     }
@@ -98,12 +98,12 @@ export default function EmailTemplatesClient() {
       if (body.sent) {
         toast.success(`Test email sent to ${body.to ?? 'your inbox'}`);
       } else if (body.reason === 'email-not-configured') {
-        toast.error('Email is not configured yet — add the Resend API key in Vercel and verify codebettle.com in Resend first');
+        toast.error('Email is not configured yet - add the Resend API key in Vercel and verify codebettle.com in Resend first');
       } else {
-        toast.error('Test email could not be sent — please try again');
+        toast.error('Test email could not be sent - please try again');
       }
     } catch {
-      toast.error('Could not send the test email — please try again');
+      toast.error('Could not send the test email - please try again');
     } finally {
       setTestingId(null);
     }
@@ -131,8 +131,8 @@ export default function EmailTemplatesClient() {
           <p className={`flex items-center gap-2 font-semibold text-sm ${emailConfigured ? 'text-green-400' : 'text-amber-400'}`}>
             <AlertTriangle className="w-5 h-5" />
             {emailConfigured
-              ? 'Email delivery is on — emails will be sent when their trigger fires.'
-              : 'Email delivery is off — no email is actually sent yet.'}
+              ? 'Email delivery is on - emails will be sent when their trigger fires.'
+              : 'Email delivery is off - no email is actually sent yet.'}
           </p>
           {!emailConfigured && (
             <p className="text-muted text-sm mt-1">
@@ -176,7 +176,7 @@ export default function EmailTemplatesClient() {
           <Mail className="w-10 h-10 text-muted mx-auto mb-3" />
           <p className="text-foreground font-semibold">No email templates yet</p>
           <p className="text-muted text-sm mt-1">
-            Create your first template — for example a welcome email for new students,
+            Create your first template - for example a welcome email for new students,
             or a course announcement with placeholders.
           </p>
           <Button className="mt-4" onClick={() => router.push(adminUrl('/email-templates/new'))} disabled={tableMissing}>
@@ -244,7 +244,7 @@ export default function EmailTemplatesClient() {
       <h2 className="text-lg font-bold text-foreground">System emails</h2>
       <p className="text-muted text-sm -mt-4">
         Every email the app can send, what it is for, what triggers it, and who receives it.
-        These are wired in code — recipients can still turn their own email notifications off
+        These are wired in code - recipients can still turn their own email notifications off
         from their portal preferences.
       </p>
       <Card className="overflow-hidden">

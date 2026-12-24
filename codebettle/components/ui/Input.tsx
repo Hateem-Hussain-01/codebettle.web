@@ -6,8 +6,8 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   icon?: React.ReactNode;
   /**
-   * Compact density — smaller label, tighter label gap and shorter
-   * field — for the auth forms only, so the sign-in / sign-up pages
+   * Compact density - smaller label, tighter label gap and shorter
+   * field - for the auth forms only, so the sign-in / sign-up pages
    * fit on one screen without scrolling (Eman, 28 Nov 2026).
    * Default (false) is unchanged everywhere else.
    */

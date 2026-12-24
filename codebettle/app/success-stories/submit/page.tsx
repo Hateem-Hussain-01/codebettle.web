@@ -6,7 +6,7 @@ import SuccessStoryForm from './success-story-form';
 export const metadata = {
   title: 'Submit Your Success Story | CodeBettle',
   description:
-    'Share your CodeBettle journey — the job you landed, the business you started, the skills that changed your life.',
+    'Share your CodeBettle journey - the job you landed, the business you started, the skills that changed your life.',
 };
 
 export default async function SubmitSuccessStoryPage() {

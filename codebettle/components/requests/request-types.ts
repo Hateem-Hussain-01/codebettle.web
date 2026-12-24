@@ -1,22 +1,22 @@
 /**
  * Shared shapes + pure helpers for student support requests (Phase 3,
- * Worker C — UI only).
+ * Worker C - UI only).
  *
  * The request APIs are Worker A's (app/api/student/requests,
  * app/api/admin/requests); the canonical category/status slugs and
  * labels live in lib/db/types.ts (SupportRequest*) and are re-exported
  * here so the UI can never drift from the stored values. The API
- * returns BARE SupportRequest rows — no student name/email and no
- * course title — so the admin pages enrich rows server-side (see
+ * returns BARE SupportRequest rows - no student name/email and no
+ * course title - so the admin pages enrich rows server-side (see
  * app/admin/requests/page.tsx) and the student client resolves the
  * course title from its enrolled-courses prop.
  *
  * `attachmentUrl` on a SupportRequest is a PRIVATE-bucket storage
  * path (e.g. `support-requests/<uuid>.pdf`), never a public URL.
  * Admins open it via GET /api/admin/requests/[id]/file, which mints
- * a short-lived signed URL — see request-detail-client.tsx.
+ * a short-lived signed URL - see request-detail-client.tsx.
  *
- * No API calls live here — only types and pure functions (unit-tested
+ * No API calls live here - only types and pure functions (unit-tested
  * in tests/phase3-worker-c-requests.test.ts). Nothing here is dummy
  * data: every list the UI shows comes from one of the endpoints above.
  */
@@ -33,7 +33,7 @@ export type RequestStatus = SupportRequestStatus;
 
 /** Category values the API accepts, with the label shown in the UI.
  * Slugs AND labels come from the contract (lib/db/types.ts) so the UI
- * can never drift from the stored values — except 'teacher_reviews',
+ * can never drift from the stored values - except 'teacher_reviews',
  * whose UI label is 'Teacher reviews/feedback' per the Phase 3 brief
  * (the contract's label map says 'Teacher reviews'). */
 export const REQUEST_CATEGORIES: readonly { value: RequestCategory; label: string }[] =
@@ -90,7 +90,7 @@ export interface AdminRequest extends SupportRequest {
 
 // ---------------------------------------------------------------------------
 // Attachment validation (client-side, mirrors the API contract).
-// The server still enforces size/type — this only gives instant feedback.
+// The server still enforces size/type - this only gives instant feedback.
 // ---------------------------------------------------------------------------
 
 export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -125,7 +125,7 @@ export function validateRequestAttachment(file: File): string | null {
 // ---------------------------------------------------------------------------
 // Attachment link resolution (admin detail view).
 //
-// A stored `attachmentUrl` is a private-bucket storage path — it is
+// A stored `attachmentUrl` is a private-bucket storage path - it is
 // NOT linkable directly. The only linkable values are a signed URL
 // (http…, minted by GET /api/admin/requests/[id]/file) or an app path.
 // Returns null when there is no linkable URL, so the detail view shows

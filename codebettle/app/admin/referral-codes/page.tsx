@@ -15,20 +15,20 @@ import { getUsersByIds } from '@/lib/db/users';
 import ReferralCodesClient, { type ReferralCodeRow } from './referral-codes-client';
 
 /**
- * Admin Referral Codes — the 33rd admin area (Eman, 20 Nov 2026).
+ * Admin Referral Codes - the 33rd admin area (Eman, 20 Nov 2026).
  *
  * ONE table: every ambassador's code, owner, status, uses (signups),
  * credits awarded (100 per referred student on first enrollment) and
  * discounts given (enrollments that used the code's Rs 200 coupon),
- * plus create/assign/deactivate. Codes are ADMIN-ASSIGNED — there is
+ * plus create/assign/deactivate. Codes are ADMIN-ASSIGNED - there is
  * no auto-random code any more.
  *
  * Backfill: applications approved before this redesign shipped get
  * their ambassador row + code here (best-effort, idempotent), and
- * every code gets its canonical Rs 200 coupon row — so Eman's FG2SZU
+ * every code gets its canonical Rs 200 coupon row - so Eman's FG2SZU
  * and Areeba's U5W5GK keep working as coupons without anyone running
  * anything extra. All of it is fail-safe (empty when the migration
- * has not run) — the page never 500s on a missing table.
+ * has not run) - the page never 500s on a missing table.
  */
 export default async function AdminReferralCodesPage() {
   await connection();

@@ -7,13 +7,13 @@ import {
 } from '@/lib/services/invitation-service';
 
 /**
- * GET /api/admin/access/invitations — every invitation (newest first)
+ * GET /api/admin/access/invitations - every invitation (newest first)
  * with a computed status (pending / used / expired). Official
  * administrators only.
  * The token hash is never returned; the raw token is only ever in the
  * create/resend response, inside the invite URL.
  *
- * POST /api/admin/access/invitations — invite a person with no account
+ * POST /api/admin/access/invitations - invite a person with no account
  * yet (Case B of the "Grant Admin Access" flow). Official administrators
  * only.
  *
@@ -21,11 +21,11 @@ import {
  *         permissions?: { dashboard: true, ... } }
  *   permissions omitted (or every area true) = full admin; a partial
  *   map = restricted admin. The invitee sets their own password on
- *   accept — no password is ever supplied here.
+ *   accept - no password is ever supplied here.
  *
  * Success (201): { invitation, inviteUrl, emailSent }. When Resend is
  * not configured, emailSent is false and the admin copies inviteUrl
- * to share it by hand — the invitation is still created.
+ * to share it by hand - the invitation is still created.
  * 409 when the email already has an account (grant to the existing
  * account instead) or already has a pending invitation.
  */

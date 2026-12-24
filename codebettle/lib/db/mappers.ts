@@ -1,5 +1,5 @@
 /**
- * Contract <-> domain mapping (Phase 2). Pure functions — unit-tested.
+ * Contract <-> domain mapping (Phase 2). Pure functions - unit-tested.
  *
  * Storage shapes (Prisma contract) differ from the shapes pages use:
  * - Money: pricePkr (int) <-> price (number, PKR).
@@ -200,7 +200,7 @@ export function stringToDate(s: string | null | undefined): Date | null {
  * Drop keys whose value is undefined from a partial update object.
  * Real Prisma ignores undefined in update data, but the in-memory fake
  * (tests) applies Object.assign, which would overwrite a stored value
- * with undefined — so every repository update strips them first.
+ * with undefined - so every repository update strips them first.
  */
 export function stripUndefined<T extends Record<string, unknown>>(obj: T): Partial<T> {
   const out: Record<string, unknown> = {};
@@ -248,7 +248,7 @@ export function toSocialLinks(value: unknown): SocialLinks | undefined {
 }
 
 /** Safely read a Json column as NotificationPrefs. NULL (or a missing /
- * non-boolean field) falls back to the defaults — so a partially-written
+ * non-boolean field) falls back to the defaults - so a partially-written
  * prefs object never disables a channel by accident. */
 export function toNotificationPrefs(value: unknown): NotificationPrefs {
   const defaults = DEFAULT_NOTIFICATION_PREFS;
@@ -330,7 +330,7 @@ export function toSafeUser(user: User): Omit<User, 'passwordHash'> {
  * payload that reaches an anonymous visitor or a client component on a
  * public page (catalogue API, course detail API, /courses pages).
  * Recordings and materials are bearer links (anyone with the URL can
- * open them), so they must never appear in a public payload — enrolled
+ * open them), so they must never appear in a public payload - enrolled
  * students with a confirmed payment get them from the authenticated
  * GET /api/student/courses/[id]/content endpoint instead.
  * The original course is not mutated: lessons are copied with the
@@ -656,7 +656,7 @@ export function mapReferralAttributionRow(row: ReferralAttributionRow): Referral
   };
 }
 
-/** Team Portal (Eman, 16 Nov 2026) — mappers for the team tables. */
+/** Team Portal (Eman, 16 Nov 2026) - mappers for the team tables. */
 
 export function teamAccessStatusFromStorage(stored: string): TeamAccessStatus {
   if (stored === 'active' || stored === 'revoked') return stored;
@@ -736,7 +736,7 @@ export function mapTeamFileRow(row: TeamFileRow): TeamFile {
   };
 }
 
-/** Team Credit System (PR B, Eman 16 Nov 2026) — mappers for the credit tables. */
+/** Team Credit System (PR B, Eman 16 Nov 2026) - mappers for the credit tables. */
 
 export function teamCreditLedgerKindFromStorage(stored: string): TeamCreditLedgerKind {
   if (stored === 'earn' || stored === 'hold' || stored === 'release') return stored;
@@ -865,13 +865,13 @@ function isSupportRequestStatus(value: unknown): value is SupportRequest['status
 }
 
 // ---------------------------------------------------------------------------
-// Phase 6 — Forms Builder.
+// Phase 6 - Forms Builder.
 // ---------------------------------------------------------------------------
 
 /**
  * Safely read the stored `FormDefinition.schema` Json column. A row
  * whose schema is missing/invalid (e.g. hand-edited in the DB) reads
- * as an empty field list instead of crashing the caller — the service
+ * as an empty field list instead of crashing the caller - the service
  * validates the schema on every write, so a stored row is valid in
  * practice. Fields are normalised to the shared shape (unknown keys
  * dropped, defaults applied) so readers never see a malformed field.
@@ -915,14 +915,14 @@ export function toFormSchema(value: unknown): FormSchema {
       if (width === 'full' || width === 'half') field.styling = { width };
     }
     // File fields keep their upload variant (default 'files' when the
-    // stored field has none or an unknown one — an old schema without
+    // stored field has none or an unknown one - an old schema without
     // the variant still renders and validates as a generic upload).
     if (type === 'file') {
       field.uploadVariant = isUploadVariant(f.uploadVariant) ? f.uploadVariant : 'files';
     }
     fields.push(field);
   }
-  // Form-level settings travel inside the schema — preserve them so
+  // Form-level settings travel inside the schema - preserve them so
   // the public form sees the builder's button text / success message.
   const out: FormSchema = { fields };
   if (typeof raw.submitButtonText === 'string') out.submitButtonText = raw.submitButtonText;
@@ -943,7 +943,7 @@ export function mapFormDefinitionRow(row: FormDefinitionRow): FormDefinition {
     id: row.id,
     name: row.name,
     slug: row.slug,
-    // `type` is the form's free-text purpose — passed through as
+    // `type` is the form's free-text purpose - passed through as
     // stored (a blank legacy value falls back to 'General').
     type: typeof row.type === 'string' && row.type.trim() ? row.type : 'General',
     description: row.description ?? undefined,
@@ -1104,7 +1104,7 @@ export function mapTeamMemberRow(row: TeamMemberRow): TeamMember {
     githubUrl: row.githubUrl ?? undefined,
     websiteUrl: row.websiteUrl ?? undefined,
     // Pre-migration rows (visibleSocials column not run yet) carry no
-    // value here — the card falls back to the first 2 filled links.
+    // value here - the card falls back to the first 2 filled links.
     visibleSocials: row.visibleSocials ?? undefined,
     // Stored level is a plain string: an unexpected value (e.g. a
     // pre-migration '1') falls back to 'department' so the public
@@ -1379,7 +1379,7 @@ export function mapEmailTemplateRow(row: EmailTemplateRow): EmailTemplate {
 /**
  * Page row -> domain Page. The stored `blocks` Json is parsed and
  * sanitised (unknown block types dropped, layouts clamped, text HTML
- * sanitised) — never trusted as-is. A legacy/unknown status falls back
+ * sanitised) - never trusted as-is. A legacy/unknown status falls back
  * to 'draft' (never accidentally published).
  */
 export function mapPageRow(row: PageRow): Page {

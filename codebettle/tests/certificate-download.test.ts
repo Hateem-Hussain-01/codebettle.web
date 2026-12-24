@@ -8,11 +8,11 @@ import type { SessionUser } from '../lib/services/auth-service';
 import { GET } from '../app/api/certificates/[id]/download/route';
 
 /**
- * Phase 2 — on-demand certificate PDF download.
+ * Phase 2 - on-demand certificate PDF download.
  * Auth: signed-out -> 401, another student -> 403, unknown id -> 404.
  * The happy path renders a real PDF with headless Chromium (the same
  * @sparticuz/chromium the route uses in production) and asserts the
- * download headers + a %PDF body. It takes a few seconds — that is
+ * download headers + a %PDF body. It takes a few seconds - that is
  * the point: it proves the route renders end to end.
  */
 

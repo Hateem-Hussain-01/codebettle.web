@@ -4,7 +4,7 @@
  * The format contract: the sample text the app shows teachers
  * (QUIZ_TEXT_IMPORT_SAMPLE) must parse back into exactly its
  * questions, with the right types, options, answers and explanations,
- * and no warnings — the sample and the parser always agree. The
+ * and no warnings - the sample and the parser always agree. The
  * remaining tests cover the "never silently guess" rule: every
  * malformed input must be flagged, not guessed. A few regression
  * tests for the legacy text format (parseQuizText) are kept, since
@@ -126,7 +126,7 @@ Explanation: Paris is the capital.
   assert.deepEqual(letterText.warnings, []);
 });
 
-test('without a type tag, "Correct Answer: A, B" is a valid checkbox — the type comes from the answer', () => {
+test('without a type tag, "Correct Answer: A, B" is a valid checkbox - the type comes from the answer', () => {
   const result = parseQuizTextImport(`Question 1: Pick two.
 A. One
 B. Two
@@ -138,7 +138,7 @@ Explanation: One and two.
   assert.deepEqual(result.warnings, []);
 });
 
-test('an explanation is optional — a question without one still imports cleanly', () => {
+test('an explanation is optional - a question without one still imports cleanly', () => {
   const result = parseQuizTextImport(`Question 1: What is 2 + 2?
 A. 3
 B. 4
@@ -273,7 +273,7 @@ test('text over the size limit is rejected with an error', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Legacy text format (parseQuizText) — regression cover
+// Legacy text format (parseQuizText) - regression cover
 // ---------------------------------------------------------------------------
 
 test('legacy format: missing answer-key entry is flagged, question kept and marked', () => {

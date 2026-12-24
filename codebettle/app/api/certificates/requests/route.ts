@@ -4,12 +4,12 @@ import { checkRateLimitAsync, getClientIp } from '@/lib/rate-limit';
 import { createCertificateRequest, isMissingCertificateRequestTableError } from '@/lib/db/certificate-requests';
 
 /**
- * POST /api/certificates/requests — public certificate request (temporary, Eman, 28 Nov 2026).
+ * POST /api/certificates/requests - public certificate request (temporary, Eman, 28 Nov 2026).
  *
  * Batch 08 students submit their first name, last name and the email
  * they enrolled with. The request goes into the admin's approval queue
  * (Admin -> Certificates); nothing is issued here. The course + batch
- * are fixed server-side (Python Crash Course, BATCH-8) — the client
+ * are fixed server-side (Python Crash Course, BATCH-8) - the client
  * cannot choose them. One pending/approved request per email: a second
  * submit for the same email returns already_submitted instead of a
  * duplicate row (a rejected request may be re-submitted).

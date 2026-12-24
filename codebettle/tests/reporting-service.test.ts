@@ -83,7 +83,7 @@ test.beforeEach(() => {
     { id: 'enr-5', studentId: 'stu-2', courseId: 'course-2', enrolledAt: D('2024-06-05'), isCompleted: false, completedAt: null, paymentStatus: 'paid', amountPaid: 1000, couponUsed: null, deletedAt: null },
   ]);
   // LessonProgress has a composite key (no id column), so the fake's
-  // seed() — which keys rows by id — needs a synthetic id per row,
+  // seed() - which keys rows by id - needs a synthetic id per row,
   // otherwise later rows overwrite earlier ones under `undefined`.
   fake.seed('LessonProgress', [
     { id: 'lp-1', enrollmentId: 'enr-1', lessonId: 'les-1', completedAt: D('2024-05-02') },

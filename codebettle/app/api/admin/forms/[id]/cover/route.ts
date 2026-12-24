@@ -10,23 +10,23 @@ import {
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/forms/[id]/cover — upload a form's cover image (admin only).
+ * POST /api/admin/forms/[id]/cover - upload a form's cover image (admin only).
  * multipart/form-data with a single `cover` field. JPG/PNG/WebP/GIF,
  * 5 MB max. The image goes to the EXISTING public `course-images`
- * bucket (prefix `forms/<formId>/`) in Supabase Storage — no new
+ * bucket (prefix `forms/<formId>/`) in Supabase Storage - no new
  * bucket: a cover is public by nature, like a course thumbnail.
  * Returns { url, path } and writes NOTHING to the database: the
  * builder stores the URL in `schema.coverImageUrl` when the admin
  * saves the form, so an upload that is never saved leaves an orphaned
  * (unreferenced) file instead of a half-saved form.
  *
- * DELETE /api/admin/forms/[id]/cover — remove the form's cover (admin
+ * DELETE /api/admin/forms/[id]/cover - remove the form's cover (admin
  * only). Deletes the stored file when it lives in `course-images`
  * (best-effort, never blocks the removal) and clears
  * `schema.coverImageUrl` from the stored schema immediately.
  *
  * When the Supabase service-role key is not configured, this returns
- * 503 with a plain message — never a stack trace, never the key. When
+ * 503 with a plain message - never a stack trace, never the key. When
  * the `course-images` bucket does not exist yet in Supabase Storage,
  * this returns 503 naming the bucket (it already exists for course
  * thumbnails: Storage -> `course-images`, Public).

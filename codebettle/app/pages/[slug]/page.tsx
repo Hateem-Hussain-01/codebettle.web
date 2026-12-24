@@ -8,13 +8,13 @@ import { getPublishedPageBySlug } from '@/lib/db/pages';
 import { isValidSlug } from '@/lib/page-builder';
 
 /**
- * Public custom page — /pages/<slug> (PR #34, Page Builder).
+ * Public custom page - /pages/<slug> (PR #34, Page Builder).
  *
  * force-dynamic: the page reads the database, so it must be generated
  * per request, not prerendered at build time (there is no database at
  * build time). Server-rendered, no extra client JS beyond what the
  * site already loads (Navbar/Footer). Draft pages and unknown slugs
- * return 404 — a draft is never publicly accessible.
+ * return 404 - a draft is never publicly accessible.
  */
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +29,7 @@ export async function generateMetadata({
   if (!page) return { title: 'Page Not Found | CodeBettle' };
   return {
     title: `${page.title} | CodeBettle`,
-    description: `CodeBettle — ${page.title}.`,
+    description: `CodeBettle - ${page.title}.`,
   };
 }
 

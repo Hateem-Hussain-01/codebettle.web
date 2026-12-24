@@ -10,7 +10,7 @@ import { GET as listCourses } from '../app/api/courses/route';
 import { GET as getCourseBySlugRoute } from '../app/api/courses/[slug]/route';
 
 /**
- * Phase 7 — public course DTO (SEC-07/CB-06 fix).
+ * Phase 7 - public course DTO (SEC-07/CB-06 fix).
  * Zoom links are for enrolled students only. The public catalogue API,
  * the public course-detail API and every public page must serve courses
  * without zoomLink. The full Course (with zoomLink) still exists in the
@@ -61,7 +61,7 @@ test('toPublicCourse strips zoomLink and keeps everything else', () => {
   assert.equal(pub.title, 'T');
   assert.equal(pub.price, 5000);
   assert.equal(pub.slug, 's');
-  // The original is untouched — stripping must not mutate the stored course.
+  // The original is untouched - stripping must not mutate the stored course.
   assert.equal(course.zoomLink, ZOOM);
 });
 

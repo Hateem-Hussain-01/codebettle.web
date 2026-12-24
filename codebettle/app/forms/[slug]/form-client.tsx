@@ -30,26 +30,26 @@ type Banner =
   | { kind: 'error'; message: string };
 
 const BANNER_TEXT: Record<Banner['kind'], string> = {
-  'rate-limited': 'Too many submissions — please try again later.',
-  network: 'Could not submit — check your connection and try again.',
-  error: 'Something went wrong — please try again.',
+  'rate-limited': 'Too many submissions - please try again later.',
+  network: 'Could not submit - check your connection and try again.',
+  error: 'Something went wrong - please try again.',
 };
 
 /**
- * Public form — client side (Phase 6, Worker C).
+ * Public form - client side (Phase 6, Worker C).
  * Renders the published form's schema, validates client-side for instant
  * feedback (the server re-validates everything), and POSTs { data } to
  * /api/forms/[slug]/submit. Works for signed-out visitors; signed-in
- * visitors submit the same way — the server records the submitter, the
+ * visitors submit the same way - the server records the submitter, the
  * client sends nothing about identity. Double-submit is prevented by
  * disabling the button while a submission is in flight.
  *
- * GHL upgrade — whole-form custom style (schema.style) and cover image
+ * GHL upgrade - whole-form custom style (schema.style) and cover image
  * (schema.coverImageUrl) are applied here with inline styles, so a form
  * with no style set renders exactly as before (dark + gold defaults):
  * the form background / text colour / font, the submit button's colour
  * + shape, and the cover banner at the top. The cover URL is re-checked
- * here before rendering (defence in depth — the server validates it on
+ * here before rendering (defence in depth - the server validates it on
  * save, but a stored URL is rendered verbatim, so never trust it blind).
  */
 export default function PublicFormClient({ form, slug }: { form: PublicForm; slug: string }) {
@@ -187,7 +187,7 @@ export default function PublicFormClient({ form, slug }: { form: PublicForm; slu
         // With a cover the form is the bottom half of one card: square
         // top corners, no top border (the seam would double it). Without
         // a cover it is a standalone rounded card. The two class sets
-        // are mutually exclusive — never rounded-xl + rounded-b-xl
+        // are mutually exclusive - never rounded-xl + rounded-b-xl
         // together, which would fight over the top corners.
         className={
           coverUrl

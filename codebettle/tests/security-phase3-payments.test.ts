@@ -23,7 +23,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { POST as compEnrollmentRoute } from '../app/api/admin/enrollments/[id]/comp/route';
 
 /**
- * Phase 3 — enrollment & payment security fixes (MEDIUM-B1, P-2,
+ * Phase 3 - enrollment & payment security fixes (MEDIUM-B1, P-2,
  * P-3 / MEDIUM-B2, LOW-B1, LOW-B2, U-4).
  *
  * Every test below pins a finding shut: the silent pending→free
@@ -83,8 +83,8 @@ function mockStorageClient(existing: string[]): SupabaseClient {
 /**
  * Mock storage client reproducing the REAL `payment-proofs` bucket
  * layout (Phase 4 regression): the bucket contains ONE folder named
- * `payment-proofs` — because uploadPaymentProof stores objects at key
- * `payment-proofs/<uuid>.png` — and the files live INSIDE that folder.
+ * `payment-proofs` - because uploadPaymentProof stores objects at key
+ * `payment-proofs/<uuid>.png` - and the files live INSIDE that folder.
  * A root listing therefore returns only the folder entry, never a
  * file name; a listing of the `payment-proofs` folder returns the
  * files. `filesInFolder` is the set of file names inside the folder.
@@ -162,7 +162,7 @@ function jsonReq(url: string, method: string, body: unknown): NextRequest {
 }
 
 // ---------------------------------------------------------------------------
-// MEDIUM-B1 — pending→free flip + the complimentary-access action
+// MEDIUM-B1 - pending→free flip + the complimentary-access action
 // ---------------------------------------------------------------------------
 
 test('B1: admin create as free on a paid course is rejected', async () => {
@@ -197,7 +197,7 @@ test('B1: re-saving an enrolment that is already free is not a new grant', async
 });
 
 test('B1: full admin can comp a pending paid enrolment, with a distinct audited action', async () => {
-  const result = await compEnrollmentService(ADMIN, 'enr-1', { reason: 'Scholarship — Amal fellow' });
+  const result = await compEnrollmentService(ADMIN, 'enr-1', { reason: 'Scholarship - Amal fellow' });
   assert.ok('enrollment' in result, JSON.stringify(result));
   assert.equal(result.enrollment.paymentStatus, 'free');
   assert.equal(result.enrollment.amountPaid, 0);
@@ -206,7 +206,7 @@ test('B1: full admin can comp a pending paid enrolment, with a distinct audited 
   const entry = audit.find((e) => e.action === 'enrollment.comp');
   assert.ok(entry, 'expected an enrollment.comp audit entry');
   assert.equal(entry?.entityId, 'enr-1');
-  assert.match(entry?.detail ?? '', /Scholarship — Amal fellow/);
+  assert.match(entry?.detail ?? '', /Scholarship - Amal fellow/);
 });
 
 test('B1: restricted admin cannot comp', async () => {
@@ -249,7 +249,7 @@ test('B1: comp route requires a full admin', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// P-2 — transaction-reference reuse
+// P-2 - transaction-reference reuse
 // ---------------------------------------------------------------------------
 
 test('P-2: submit with a transaction ref already used by another enrolment is a 409', async () => {
@@ -299,7 +299,7 @@ test('P-2: a rejected submission’s ref cannot be reused, even for the same enr
 });
 
 // ---------------------------------------------------------------------------
-// P-3 / MEDIUM-B2 — server-computed discounted price + coupon applicability
+// P-3 / MEDIUM-B2 - server-computed discounted price + coupon applicability
 // ---------------------------------------------------------------------------
 
 test('P-3: submit with the exact discounted amount succeeds; any other amount is a 400', async () => {
@@ -331,8 +331,8 @@ test('P-3: submit with a wrong amount and no coupon is a 400', async () => {
 });
 
 test('P-3: a coupon for another course is rejected at self-enrol and at admin create', async () => {
-  // stu-4 holds no enrolment yet, so the coupon check — not the
-  // duplicate check — decides each call.
+  // stu-4 holds no enrolment yet, so the coupon check - not the
+  // duplicate check - decides each call.
   const wrongCourse = await enrollSelfService(STU4, { courseId: 'course-1', couponCode: 'COURSE2ONLY' });
   assert.ok('error' in wrongCourse && wrongCourse.status === 400, JSON.stringify(wrongCourse));
   assert.match(wrongCourse.error, /does not apply to this course/);
@@ -371,7 +371,7 @@ test('P-3: approval rejects a wrong amount even when the submission got in anoth
   assert.equal((await getEnrollmentById('enr-1'))?.paymentStatus, 'pending');
 });
 
-test('P-3: approval re-validates the coupon — expired between submit and approval is a 400', async () => {
+test('P-3: approval re-validates the coupon - expired between submit and approval is a 400', async () => {
   const created = await submitPaymentService(STU, {
     enrollmentId: 'enr-c2-half', paymentAccountId: accountId, amountPkr: 1500, transactionRef: 'TXN-EXPIRING',
   });
@@ -403,7 +403,7 @@ test('P-3: approval succeeds at the exact discounted amount', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// MEDIUM-B2 — flip-to-paid amount must match the approved submission
+// MEDIUM-B2 - flip-to-paid amount must match the approved submission
 // ---------------------------------------------------------------------------
 
 test('B2: flip-to-paid with a mismatched amountPaid is rejected; omitted amount uses the approved one', async () => {
@@ -415,7 +415,7 @@ test('B2: flip-to-paid with a mismatched amountPaid is rejected; omitted amount 
   const approved = await reviewPaymentService(ADMIN, created.submission.id, { decision: 'approved' });
   assert.ok('enrollment' in approved, JSON.stringify(approved));
 
-  // Approval already flipped it to paid — reset to pending so the
+  // Approval already flipped it to paid - reset to pending so the
   // manual PATCH flip is exercised (the approved submission stands).
   await updateEnrollment('enr-1', { paymentStatus: 'pending', amountPaid: 0 });
 
@@ -431,7 +431,7 @@ test('B2: flip-to-paid with a mismatched amountPaid is rejected; omitted amount 
 });
 
 // ---------------------------------------------------------------------------
-// LOW-B1 — flag-admins keep their capability
+// LOW-B1 - flag-admins keep their capability
 // ---------------------------------------------------------------------------
 
 test('LOW-B1: a flag-admin (instructor + isAdmin) can verify payments and manage accounts and social links', async () => {
@@ -470,7 +470,7 @@ test('LOW-B1: a plain instructor (no admin flag) is still denied all three', asy
 });
 
 // ---------------------------------------------------------------------------
-// U-4 — proofPath validation
+// U-4 - proofPath validation
 // ---------------------------------------------------------------------------
 
 test('U-4: junk proof paths are rejected', async () => {
@@ -534,7 +534,7 @@ test('U-4: a proof already attached to another enrolment’s submission is rejec
 // ---------------------------------------------------------------------------
 // U-4 REGRESSION (Phase 4, live 15 Nov 2026): the existence check listed
 // the bucket ROOT, but uploadPaymentProof stores objects at key
-// `payment-proofs/<uuid>.png` — inside a `payment-proofs/` FOLDER in the
+// `payment-proofs/<uuid>.png` - inside a `payment-proofs/` FOLDER in the
 // bucket. The root listing never contains a file name, so every real
 // proof was reported missing and every upload→submit flow failed with
 // 400 "Payment proof could not be found". These tests pin the real

@@ -4,7 +4,7 @@ import { getExportData, parseDateRange } from '@/lib/services/reporting-service'
 import { coursesCsv, enrollmentsCsv, revenueCsv, studentsCsv } from '@/lib/services/csv-export';
 
 /**
- * GET /api/admin/reports/export — full CSV download, admin only (Phase 4).
+ * GET /api/admin/reports/export - full CSV download, admin only (Phase 4).
  *   ?type=enrollments|students|courses|revenue&from=YYYY-MM-DD&to=YYYY-MM-DD
  * No row cap: every record in range is exported (the old client-side
  * export was capped at the 100-row page). Bad type / bad dates -> 400.

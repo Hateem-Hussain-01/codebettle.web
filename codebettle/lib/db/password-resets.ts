@@ -1,7 +1,7 @@
 /**
  * Password-reset tokens (Phase 2, Prisma-backed).
  *
- * Only SHA-256 hashes of tokens are stored — never the raw token. A token
+ * Only SHA-256 hashes of tokens are stored - never the raw token. A token
  * is single-use (usedAt) and expires after 60 minutes. Requesting a new
  * reset invalidates earlier unused tokens for the same user. Resetting
  * revokes every session (handled by the password-reset service).

@@ -22,17 +22,17 @@ import {
  *
  * Rules:
  * - requiresAcknowledge=true: the Close button is hidden and a hint
- *   ("Please acknowledge to continue") is shown instead — the user
+ *   ("Please acknowledge to continue") is shown instead - the user
  *   must press Acknowledge before the popup moves on. There is no
  *   backdrop, so the page behind stays usable.
  * - Phase 7: if the acknowledge/read POST itself fails, the popup
- *   still advances/dismisses locally instead of trapping the user —
+ *   still advances/dismisses locally instead of trapping the user -
  *   the item stays unacknowledged server-side, so the pending feed
  *   shows it again at the next login.
  * - Anything else: Close dismisses that notification and shows the
  *   next one; after the last one the popup disappears.
  * - If the fetch fails (API not deployed yet, network error, 401),
- *   the popup renders nothing and logs the error — it must NEVER
+ *   the popup renders nothing and logs the error - it must NEVER
  *   trap the user or block the dashboard.
  */
 export default function LoginNotificationPopup() {
@@ -46,7 +46,7 @@ export default function LoginNotificationPopup() {
       try {
         const res = await fetch('/api/notifications?pending=true');
         if (!res.ok) {
-          // Pending endpoint not deployed yet, or session gone — never block.
+          // Pending endpoint not deployed yet, or session gone - never block.
           console.error('[LoginNotificationPopup] pending fetch failed:', res.status);
           return;
         }
@@ -56,7 +56,7 @@ export default function LoginNotificationPopup() {
         setNotifications(list);
         setIndex(0);
       } catch (error) {
-        // Network failure — render nothing, never block login/dashboard.
+        // Network failure - render nothing, never block login/dashboard.
         console.error('[LoginNotificationPopup] pending fetch failed:', error);
       }
     })();
@@ -83,11 +83,11 @@ export default function LoginNotificationPopup() {
       if (!res.ok) throw new Error(`Failed (${res.status})`);
       advance();
     } catch (error) {
-      // Phase 7: a failed acknowledge/read must NEVER trap the user —
+      // Phase 7: a failed acknowledge/read must NEVER trap the user -
       // dismiss locally anyway. The item stays unacknowledged
       // server-side, so the pending feed (which keys on
       // acknowledgedAt, not readAt) shows it again at the next login.
-      console.error('[LoginNotificationPopup] mark failed — dismissing locally:', error);
+      console.error('[LoginNotificationPopup] mark failed - dismissing locally:', error);
       advance();
     } finally {
       setBusy(false);

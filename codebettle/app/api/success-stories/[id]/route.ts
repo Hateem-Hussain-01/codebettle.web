@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getPublicSuccessStory } from '@/lib/services/success-story-service';
 
 /**
- * GET /api/success-stories/[id] — one approved story, public fields
+ * GET /api/success-stories/[id] - one approved story, public fields
  * only. Pending / under-review / rejected stories are never exposed
  * (404), and neither are email, admin notes or private evidence paths.
  */

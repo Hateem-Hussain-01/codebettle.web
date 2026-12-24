@@ -4,11 +4,11 @@ import { isBookACallTableReady, listBookACalls } from '@/lib/db/book-a-call';
 import type { BookACallStatus } from '@/lib/db/types';
 
 /**
- * GET /api/admin/book-a-call — paginated book-a-call requests (admin only).
+ * GET /api/admin/book-a-call - paginated book-a-call requests (admin only).
  * Query params: page, limit, status=new|contacted|done.
  * Returns { bookings, page, totalPages, total, tableMissing }.
  * tableMissing is true when the BookACall SQL migration has not run
- * yet — the UI shows a "run the SQL" state instead of an error.
+ * yet - the UI shows a "run the SQL" state instead of an error.
  */
 export async function GET(request: NextRequest) {
   const auth = await requireAdminArea('book-a-call');

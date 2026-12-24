@@ -60,19 +60,19 @@ interface EditorProps {
 }
 
 /**
- * Admin Page Builder editor — one page's blocks.
+ * Admin Page Builder editor - one page's blocks.
  *
  * - Add / remove blocks (hero, text, image, stats, call to action).
  * - Reorder: drag the grip handle, or the up/down arrows.
- * - Resize: drag the corner handle (native pointer events — no
+ * - Resize: drag the corner handle (native pointer events - no
  *   library), or the width/height number inputs. Width is a percent
- *   of the page (25–100); height is a min-height in px, empty = auto.
+ *   of the page (25-100); height is a min-height in px, empty = auto.
  * - Preview: renders the SAME shared component as the public page, so
- *   what you see is what goes live — from the current (unsaved) blocks.
+ *   what you see is what goes live - from the current (unsaved) blocks.
  * - Publish / Unpublish: a published page is live at /pages/<slug>;
  *   a draft returns 404 publicly.
  * The editor lives under /admin/*, so its code is route-split out of
- * the public bundle — the public page ships no editor JS at all.
+ * the public bundle - the public page ships no editor JS at all.
  */
 export default function PageBuilderEditorClient({ pageId }: EditorProps) {
   const adminUrl = useAdminUrl();
@@ -124,7 +124,7 @@ export default function PageBuilderEditorClient({ pageId }: EditorProps) {
       setBlocks(Array.isArray(p.blocks) ? p.blocks : []);
       setDirty(false);
     } catch {
-      setLoadError('Could not load the page — check your connection and try again');
+      setLoadError('Could not load the page - check your connection and try again');
     } finally {
       setLoading(false);
     }
@@ -192,7 +192,7 @@ export default function PageBuilderEditorClient({ pageId }: EditorProps) {
     try {
       e.dataTransfer.setData('text/plain', blockId);
     } catch {
-      // Some browsers restrict setData — the dragId state is enough.
+      // Some browsers restrict setData - the dragId state is enough.
     }
   };
 
@@ -278,7 +278,7 @@ export default function PageBuilderEditorClient({ pageId }: EditorProps) {
       setDirty(true);
       toast.success('Image uploaded');
     } catch {
-      toast.error('Could not upload the image — please try again');
+      toast.error('Could not upload the image - please try again');
     } finally {
       setUploadingBlockId(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -317,9 +317,9 @@ export default function PageBuilderEditorClient({ pageId }: EditorProps) {
       setSlug(p.slug);
       setBlocks(Array.isArray(p.blocks) ? p.blocks : []);
       setDirty(false);
-      toast.success(status === 'published' ? 'Page published — live now' : 'Page saved as draft');
+      toast.success(status === 'published' ? 'Page published - live now' : 'Page saved as draft');
     } catch {
-      toast.error('Could not save the page — please try again');
+      toast.error('Could not save the page - please try again');
     } finally {
       setSaving(false);
     }
@@ -342,7 +342,7 @@ export default function PageBuilderEditorClient({ pageId }: EditorProps) {
             <p className="font-semibold text-foreground">Page Builder tables are not set up yet</p>
             <p className="text-muted text-sm mt-1">
               Run <code className="text-foreground">codebettle-page-builder-migration.sql</code> in the
-              Supabase SQL Editor first — then this page can be edited here.
+              Supabase SQL Editor first - then this page can be edited here.
             </p>
           </div>
         </div>
@@ -447,8 +447,8 @@ export default function PageBuilderEditorClient({ pageId }: EditorProps) {
         <Card className="p-5">
           <div className="flex items-center justify-between gap-3 mb-4">
             <p className="text-sm text-muted">
-              <span className="font-semibold text-foreground">Preview</span> — how the page will look
-              when published{isPublished ? ' (live now)' : ' (still a draft — not public yet)'}. Unsaved
+              <span className="font-semibold text-foreground">Preview</span> - how the page will look
+              when published{isPublished ? ' (live now)' : ' (still a draft - not public yet)'}. Unsaved
               edits are included.
             </p>
             <Button variant="secondary" onClick={() => setPreview(false)}>
@@ -458,7 +458,7 @@ export default function PageBuilderEditorClient({ pageId }: EditorProps) {
           <div className="border border-dark-border rounded-2xl bg-background px-4 sm:px-6 py-4 max-w-7xl mx-auto">
             <PageBlocks blocks={blocks} />
             {blocks.length === 0 && (
-              <p className="text-muted text-center py-20">This page has no blocks yet — add one below.</p>
+              <p className="text-muted text-center py-20">This page has no blocks yet - add one below.</p>
             )}
           </div>
         </Card>
@@ -693,7 +693,7 @@ function BlockCard({
         <div
           role="button"
           aria-label="Drag to resize this block (width and height)"
-          title="Drag to resize — sideways for width, up/down for height"
+          title="Drag to resize - sideways for width, up/down for height"
           onPointerDown={onResizePointerDown}
           onPointerMove={onResizePointerMove}
           onPointerUp={onResizePointerUp}

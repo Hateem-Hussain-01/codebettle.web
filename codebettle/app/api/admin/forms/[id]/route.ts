@@ -4,13 +4,13 @@ import { invalidBody, readJson, requireAdminArea, serviceError } from '@/lib/api
 import { deleteFormService, getFormService, updateFormService } from '@/lib/services/form-service';
 
 /**
- * GET /api/admin/forms/[id] — one form definition.
- * PATCH /api/admin/forms/[id] — update it. Body: any of { name,
+ * GET /api/admin/forms/[id] - one form definition.
+ * PATCH /api/admin/forms/[id] - update it. Body: any of { name,
  * slug?, type?, description?, schema?, status? }. Renaming never
  * changes the slug unless one is passed explicitly (published URLs
  * stay stable); a passed slug must be unique. The schema is
  * re-validated on every update.
- * DELETE /api/admin/forms/[id] — delete the form and its submissions.
+ * DELETE /api/admin/forms/[id] - delete the form and its submissions.
  *
  * Guard: requireAdminArea('forms').
  */

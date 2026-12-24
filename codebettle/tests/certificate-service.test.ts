@@ -80,7 +80,7 @@ test('an explicitly requested number is used as-is', async () => {
 });
 
 test('maxAttempts exhaustion returns an error', async () => {
-  // Count is 5, so seq starts at 6 — pre-seed 6..10 taken, all 5 attempts collide.
+  // Count is 5, so seq starts at 6 - pre-seed 6..10 taken, all 5 attempts collide.
   seedCert('cert-6', 'enr-1', 'stu-1', num(6));
   seedCert('cert-7', 'enr-1', 'stu-1', num(7));
   seedCert('cert-8', 'enr-1', 'stu-1', num(8));

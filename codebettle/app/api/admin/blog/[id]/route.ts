@@ -4,8 +4,8 @@ import { blogUpdateSchema } from '@/lib/api-schemas';
 import { deleteBlogPostService, updateBlogPostService } from '@/lib/services/blog-service';
 
 /**
- * PATCH /api/admin/blog/[id] — edit a blog post (admin, or the
- * instructor who wrote it). DELETE — hard-delete a blog post (same rule;
+ * PATCH /api/admin/blog/[id] - edit a blog post (admin, or the
+ * instructor who wrote it). DELETE - hard-delete a blog post (same rule;
  * BlogPost has no deletedAt column). Business logic lives in
  * lib/services/blog-service.ts.
  */

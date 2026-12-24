@@ -6,9 +6,9 @@ import { getCourseById, getCoursesByIds } from '@/lib/db/courses';
 import { toPublicCourse } from '@/lib/db/mappers';
 
 /**
- * GET /api/student/wishlist — your own wishlist entries, newest first,
+ * GET /api/student/wishlist - your own wishlist entries, newest first,
  * each with its public course details (null when the course is gone).
- * POST /api/student/wishlist — add a course. Body: { courseId }.
+ * POST /api/student/wishlist - add a course. Body: { courseId }.
  * Adding the same course twice is idempotent: the existing entry is
  * returned with `duplicate: true` (200), no second row is created.
  */

@@ -7,7 +7,7 @@ import { createContext, useContext } from 'react';
  * (PR #33).
  *
  * The secret admin base path (e.g. `portal-xK9...`) is server-only
- * knowledge — it must never be bundled into public JS. The portal
+ * knowledge - it must never be bundled into public JS. The portal
  * layout (a server component) reads it from the env var and hands it
  * down through this provider, so admin client components can build
  * links without ever touching process.env. The provider is only ever
@@ -15,7 +15,7 @@ import { createContext, useContext } from 'react';
  * that are already inside the admin portal.
  *
  * Default `admin` (the dev default) is used when no provider is
- * present — e.g. in tests — so existing behaviour is unchanged.
+ * present - e.g. in tests - so existing behaviour is unchanged.
  */
 const AdminBasePathContext = createContext<string>('admin');
 

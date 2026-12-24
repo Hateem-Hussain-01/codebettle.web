@@ -1,6 +1,6 @@
 /**
  * Decorative depth backdrop for the premium 3D public pages (Eman,
- * 16 Nov 2026). Server-safe, no JavaScript — a static layer of gold
+ * 16 Nov 2026). Server-safe, no JavaScript - a static layer of gold
  * glows, a faint grid and a bottom fade, all `aria-hidden` and
  * pointer-transparent so it can never intercept a click.
  *
@@ -9,8 +9,8 @@
  * `animate-float-*` CSS classes) is disabled by the global
  * `prefers-reduced-motion` rules.
  *
- * `hero` — the full treatment for page heroes (two glows + grid).
- * `soft` — a single faint glow for section backgrounds.
+ * `hero` - the full treatment for page heroes (two glows + grid).
+ * `soft` - a single faint glow for section backgrounds.
  */
 export default function PremiumBackdrop({ variant = 'hero' }: { variant?: 'hero' | 'soft' }) {
   return (

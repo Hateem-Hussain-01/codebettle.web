@@ -16,7 +16,7 @@ const redeemSchema = z.object({
 });
 
 /**
- * POST /api/student/ambassador/redemptions — request a goody for
+ * POST /api/student/ambassador/redemptions - request a goody for
  * credits. Ambassadors only; view-as sessions are view-only (403).
  * The credits are held immediately (ledger hold entry) so the same
  * credits cannot be spent twice; an admin approves or rejects the

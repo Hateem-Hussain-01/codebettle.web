@@ -4,9 +4,9 @@ import { getAuditLogFiltered } from '@/lib/db/audit';
 import { getUsersByIds } from '@/lib/db/users';
 
 /**
- * GET /api/admin/audit — filtered audit log (Phase 5, Module 23).
+ * GET /api/admin/audit - filtered audit log (Phase 5, Module 23).
  *
- * Gate: requireAuditLogAccess — official administrators, or admins
+ * Gate: requireAuditLogAccess - official administrators, or admins
  * explicitly granted audit viewing (canViewAuditLog). A signed-in user
  * denied here gets a denial AuditLog entry first (see the guard).
  *

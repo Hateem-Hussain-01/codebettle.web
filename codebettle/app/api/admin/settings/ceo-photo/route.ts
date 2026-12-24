@@ -4,14 +4,14 @@ import { uploadCeoPhotoImage } from '@/lib/services/course-image-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/settings/ceo-photo — upload a new CEO photo for the
+ * POST /api/admin/settings/ceo-photo - upload a new CEO photo for the
  * Success Stories page (admin only, `settings` area). Used by the
  * "Update Image" button in Admin > Settings > Success Stories:
  * multipart/form-data with a single `photo` field. JPG/PNG/WebP only,
  * 5 MB max (validated server-side, before the storage client is
  * built). The image goes to the public `course-images` bucket
  * (`team/ceo/<uuid>.<ext>`) and the returned public URL is then saved
- * as the `ceoPhotoUrl` setting (PATCH /api/admin/settings) — the
+ * as the `ceoPhotoUrl` setting (PATCH /api/admin/settings) - the
  * public page reads it from settings, so no code deploy is needed.
  * Returns { url, path }.
  *

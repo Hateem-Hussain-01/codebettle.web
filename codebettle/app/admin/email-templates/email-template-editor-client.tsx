@@ -129,7 +129,7 @@ export default function EmailTemplateEditorClient({ templateId }: EditorProps) {
       router.push(adminUrl('/email-templates'));
       router.refresh();
     } catch {
-      toast.error('Could not save the template — please try again');
+      toast.error('Could not save the template - please try again');
     } finally {
       setSaving(false);
     }
@@ -149,7 +149,7 @@ export default function EmailTemplateEditorClient({ templateId }: EditorProps) {
       router.push(adminUrl('/email-templates'));
       router.refresh();
     } catch {
-      toast.error('Could not delete the template — please try again');
+      toast.error('Could not delete the template - please try again');
     } finally {
       setDeleting(false);
     }
@@ -171,12 +171,12 @@ export default function EmailTemplateEditorClient({ templateId }: EditorProps) {
       if (body.sent) {
         toast.success(`Test email sent to ${body.to ?? 'your inbox'}`);
       } else if (body.reason === 'email-not-configured') {
-        toast.error('Email is not configured yet — add the Resend API key in Vercel and verify codebettle.com in Resend first');
+        toast.error('Email is not configured yet - add the Resend API key in Vercel and verify codebettle.com in Resend first');
       } else {
-        toast.error('Test email could not be sent — please try again');
+        toast.error('Test email could not be sent - please try again');
       }
     } catch {
-      toast.error('Could not send the test email — please try again');
+      toast.error('Could not send the test email - please try again');
     } finally {
       setTesting(false);
     }
@@ -240,8 +240,8 @@ export default function EmailTemplateEditorClient({ templateId }: EditorProps) {
           value={type}
           onChange={(e) => setType(e.target.value as EmailTemplateType)}
           options={[
-            { value: 'broadcast', label: 'Broadcast — sent via notifications' },
-            { value: 'system', label: 'System — mirrors a code template' },
+            { value: 'broadcast', label: 'Broadcast - sent via notifications' },
+            { value: 'system', label: 'System - mirrors a code template' },
           ]}
         />
         <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
@@ -252,7 +252,7 @@ export default function EmailTemplateEditorClient({ templateId }: EditorProps) {
             className="accent-yellow-500"
           />
           Active
-          <span className="text-muted text-xs">(inactive templates are drafts — not offered when composing a notification)</span>
+          <span className="text-muted text-xs">(inactive templates are drafts - not offered when composing a notification)</span>
         </label>
 
         <RichTextEditor

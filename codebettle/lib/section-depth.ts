@@ -1,6 +1,6 @@
 /**
- * Scroll-driven section depth (Eman, 17 Nov 2026 — fully-3D public
- * site, Step 3). Pure function, no React, no DOM — unit testable on
+ * Scroll-driven section depth (Eman, 17 Nov 2026 - fully-3D public
+ * site, Step 3). Pure function, no React, no DOM - unit testable on
  * its own. SectionDepth.tsx is the only consumer.
  *
  * `progress` is framer-motion's section scroll progress: 0 when the
@@ -8,7 +8,7 @@
  * 1 when it has scrolled fully out of view (useScroll offset
  * ['start end', 'end start']). The section leans gently toward the
  * viewer as it enters (rotateX 5°), settles flat at the centre, and
- * leans slightly away as it leaves (−3°) — depth you feel, not
+ * leans slightly away as it leaves (−3°) - depth you feel, not
  * motion you notice. Small angles only: a section must never look
  * tilted, just deep.
  */

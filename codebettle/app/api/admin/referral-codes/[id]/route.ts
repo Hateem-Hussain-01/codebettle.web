@@ -17,13 +17,13 @@ import type { Ambassador } from '@/lib/db/types';
 import type { ReferralCodeRow } from '@/app/admin/referral-codes/referral-codes-client';
 
 /**
- * PATCH /api/admin/referral-codes/[id] — change a code, deactivate
+ * PATCH /api/admin/referral-codes/[id] - change a code, deactivate
  * or reactivate it (admin only).
  *
  * - change-code: the admin types the NEW code (validated like an
  *   assignment); the old code's coupon is deactivated and the new
  *   code's Rs 200 coupon is ensured. The ambassador keeps their
- *   team, stats and credits — only the code changes.
+ *   team, stats and credits - only the code changes.
  * - deactivate: the code stops attributing NEW signups (resolution
  *   requires 'active') and its coupon is deactivated. Existing team,
  *   stats and credits are untouched.

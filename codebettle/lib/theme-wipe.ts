@@ -1,10 +1,10 @@
 /**
- * Theme ink-wipe v2 (Eman, 21 Nov 2026 — EXACT COPY of the Codemure
+ * Theme ink-wipe v2 (Eman, 21 Nov 2026 - EXACT COPY of the Codemure
  * reference video, after he rejected the v1 gold-edge adaptation
  * ("bilkul fazol hay", 10:45 PKT): the new theme spreads as an
  * ORGANIC INK BLOB with smoky/feathery tendril edges from the toggle
  * button, ~2s (slowed from the video's ~1.2s on Eman's order, 28 Nov
- * 2026) — the video's own black/white ink, NO gold edge, no
+ * 2026) - the video's own black/white ink, NO gold edge, no
  * ring, no glow.
  *
  * Mechanism: the View Transitions API (`document.startViewTransition`).
@@ -14,9 +14,9 @@
  * animates between them. The CSS in public/theme-ink-wipe.css
  * reveals `::view-transition-new(root)` through an SVG blob MASK
  * (a turbulence-displaced circle, data-URI in the CSS) that grows
- * from the clicked button. The mask — not a clip-path — carries the
+ * from the clicked button. The mask - not a clip-path - carries the
  * edge: v1's clip-path circle was a clean circle (a filter runs
- * BEFORE clip-path, so it cannot wobble a clip edge — proven 21
+ * BEFORE clip-path, so it cannot wobble a clip edge - proven 21
  * Nov), which is why v1 looked like a plain circle with a gold
  * outline instead of the video's tendril blob. The mask's edge is
  * the displaced circle itself, so the tendrils are the reveal edge.
@@ -25,14 +25,14 @@
  *
  * The ink IS the incoming theme's surface (the snapshot is the new
  * theme's rendered page): black ink spreading reveals the dark
- * theme, white ink reveals the light theme — same motion both
+ * theme, white ink reveals the light theme - same motion both
  * directions, from whichever control was tapped.
  *
  * Behaviour guards (brief):
  *  - No View Transitions support (older browsers) -> instant switch.
  *  - prefers-reduced-motion -> instant switch, no wipe.
  *  - The theme itself is unchanged: same cookie-persisted preference,
- *    same effective-theme resolution — this only wraps the switch.
+ *    same effective-theme resolution - this only wraps the switch.
  *  - A second tap mid-wipe starts a fresh wipe; the older wipe's
  *    cleanup stands down (token guard) so it never removes the new
  *    wipe's variables early.
@@ -47,7 +47,7 @@
 export const THEME_WIPE_DURATION_MS = 3000;
 
 /** The wipe's ease (must match the keyframes in theme-ink-wipe.css).
- * Near-linear with a soft landing — the video's blob spreads
+ * Near-linear with a soft landing - the video's blob spreads
  * steadily (about half the page at half the time), NOT the v1
  * slow-out ease, which front-loaded the growth so hard the blob
  * covered the whole viewport in ~200ms and the rest was invisible. */
@@ -63,7 +63,7 @@ export interface WipeOrigin {
  * Radius of the circle that, centred on (x, y), covers the whole
  * viewport: the distance to the farthest corner. The mask in
  * theme-ink-wipe.css animates from 0 to this radius (plus an
- * overshoot for the displacement — see the CSS), so the wipe always
+ * overshoot for the displacement - see the CSS), so the wipe always
  * reaches every corner no matter where the button sits.
  */
 export function wipeRadius(x: number, y: number, width: number, height: number): number {
@@ -92,7 +92,7 @@ let wipeToken = 0;
 /**
  * Run a theme change with the ink wipe when possible, instantly
  * otherwise. `update` is the actual theme switch (the provider's
- * setPreference call). The origin is the clicked button's centre —
+ * setPreference call). The origin is the clicked button's centre -
  * the wipe spreads from whichever control was tapped (navbar
  * ThemeToggle menu item or avatar-dropdown ThemeMenuRow icon).
  */
@@ -114,7 +114,7 @@ export function applyThemeWithWipe(update: () => void, origin: WipeOrigin): void
   root.style.setProperty('--wipe-y', `${origin.y}px`);
   root.style.setProperty('--wipe-r', `${radius}px`);
   const transition = document.startViewTransition(update);
-  // `finished` rejects when the transition is skipped — both paths
+  // `finished` rejects when the transition is skipped - both paths
   // clean up. A second tap mid-wipe bumps the token, so this wipe's
   // cleanup never removes the new wipe's variables early.
   const cleanup = () => {

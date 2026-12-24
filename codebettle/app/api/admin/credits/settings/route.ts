@@ -19,10 +19,10 @@ const settingsSchema = z.object({
 });
 
 /**
- * POST /api/admin/credits/settings — save the team credit settings
+ * POST /api/admin/credits/settings - save the team credit settings
  * (admin `credits` area): credits per referred enrolled student,
  * when the credit is earned, and each goody's credit price. The team
- * portal reads these live — nothing there hard-codes a number.
+ * portal reads these live - nothing there hard-codes a number.
  * View-as sessions are view-only (403).
  */
 export async function POST(request: NextRequest) {

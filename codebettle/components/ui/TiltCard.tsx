@@ -8,19 +8,19 @@ interface TiltCardProps {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
-  /** Maximum tilt in degrees. Defaults to 6 — subtle, premium, never seasick. */
+  /** Maximum tilt in degrees. Defaults to 6 - subtle, premium, never seasick. */
   max?: number;
 }
 
 /**
- * Mouse-move 3D tilt wrapper — premium 3D public pages only (Eman,
+ * Mouse-move 3D tilt wrapper - premium 3D public pages only (Eman,
  * 16 Nov 2026). Used by the Home / About / Spotlight / Contact
  * pages. NEVER used inside a dashboard.
  *
  * - The card leans toward the cursor (rotateX/rotateY on a 1000px
  *   perspective), smoothed with springs so it settles instead of
  *   snapping. GPU-friendly: transform only, no layout work.
- * - Reduced motion: renders a plain div — no tilt at all (on top of
+ * - Reduced motion: renders a plain div - no tilt at all (on top of
  *   the global `MotionConfig reducedMotion="user"`).
  * - Touch / coarse pointers: no tilt (there is no cursor to follow);
  *   the card is a plain div. This is decided after hydration with a
@@ -76,11 +76,11 @@ export default function TiltCard({ children, className, style, max = 6 }: TiltCa
       onMouseLeave={handleLeave}
     >
       <motion.div
-        // The key is load-bearing (17 Nov 2026 — invisible stats):
+        // The key is load-bearing (17 Nov 2026 - invisible stats):
         // when TiltCard flips from the plain div to the tilt wrapper
         // after hydration, React would otherwise REUSE the child
         // motion.div instance as this wrapper (same type, same
-        // position) — and framer-motion keeps the child's stale
+        // position) - and framer-motion keeps the child's stale
         // `initial` values on it (opacity 0, y 20/30), so the whole
         // card stays invisible forever even though the child's own
         // whileInView fires (the child reaches opacity 1 behind an

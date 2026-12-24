@@ -14,7 +14,7 @@ import PaymentModal from './payment-modal';
 import CourseResources from './course-resources';
 
 /**
- * Student course content — Zoom link, recordings and materials (Phase 0a,
+ * Student course content - Zoom link, recordings and materials (Phase 0a,
  * extended in Phase 1b/1d).
  *
  * The server page hands this component ONLY the public course shape
@@ -23,12 +23,12 @@ import CourseResources from './course-resources';
  * which checks the session, the enrolment and the paymentStatus: a
  * 'paid'/'free' enrolment gets everything; a 'pending' enrolment gets
  * only the first 2 lessons' URLs (Phase 1d) and the rest come back
- * locked — the lesson rows below render those with a lock and no URL.
+ * locked - the lesson rows below render those with a lock and no URL.
  * Lesson titles/descriptions/dates are public curriculum data; only the
  * recording URL and materials URLs come from the gated endpoint, mapped
  * onto the public lessons by lesson id. The Resources section below the
  * lesson list reuses the same fetched content (no new fetch) and is
- * additionally gated on paymentPending — a pending-payment student sees a
+ * additionally gated on paymentPending - a pending-payment student sees a
  * locked notice there and no material names/URLs at all.
  *
  * While payment is pending the banner offers "Complete Payment"
@@ -50,17 +50,17 @@ interface StudentCourseContentProps {
   schedule: PublicCourse['schedule'];
   scheduleDays: string[];
   isCompleted: boolean;
-  /** True while the enrolment payment is pending — Zoom stays locked, only the first 2 lessons unlock. */
+  /** True while the enrolment payment is pending - Zoom stays locked, only the first 2 lessons unlock. */
   paymentPending: boolean;
-  /** The enrolment id — needed to submit a payment. */
+  /** The enrolment id - needed to submit a payment. */
   enrollmentId: string;
-  /** Course price in PKR — shown in the payment modal, prefilled as the amount. */
+  /** Course price in PKR - shown in the payment modal, prefilled as the amount. */
   coursePrice: number;
   /** True when a payment submission is already awaiting admin review. */
   hasPendingSubmission: boolean;
   /** Lessons the student has already marked complete (from the enrolment's LessonProgress rows). */
   initialCompletedLessonIds: string[];
-  /** Server-rendered sidebar (instructor card, announcements) — rendered inside the grid. */
+  /** Server-rendered sidebar (instructor card, announcements) - rendered inside the grid. */
   children: ReactNode;
 }
 
@@ -115,7 +115,7 @@ export default function StudentCourseContent({
   }
 
   // The gated content is fetched for every enrolment (Phase 1d): a
-  // pending-payment enrolment still gets the first 2 lessons' URLs —
+  // pending-payment enrolment still gets the first 2 lessons' URLs -
   // the endpoint withholds the rest and marks them locked.
   useEffect(() => {
     let cancelled = false;
@@ -144,7 +144,7 @@ export default function StudentCourseContent({
 
   return (
     <>
-      {/* Zoom link — withheld while payment is pending. The first 2
+      {/* Zoom link - withheld while payment is pending. The first 2
           lessons are still watchable (Phase 1d); the rest stay locked. */}
       {paymentPending ? (
         awaitingApproval ? (
@@ -152,7 +152,7 @@ export default function StudentCourseContent({
             <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0"><Clock className="w-5 h-5 text-blue-400" /></div>
             <div className="flex-1">
               <p className="text-foreground font-bold text-sm">Waiting for Approval</p>
-              <p className="text-muted text-xs mt-0.5">Your payment has been submitted and is waiting for admin verification. The Zoom link and remaining recordings unlock once it is approved — the first 2 lessons are already available below.</p>
+              <p className="text-muted text-xs mt-0.5">Your payment has been submitted and is waiting for admin verification. The Zoom link and remaining recordings unlock once it is approved - the first 2 lessons are already available below.</p>
             </div>
           </div>
         ) : (
@@ -160,14 +160,14 @@ export default function StudentCourseContent({
             <div className="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center flex-shrink-0"><Lock className="w-5 h-5 text-yellow-400" /></div>
             <div className="flex-1">
               <p className="text-foreground font-bold text-sm">Payment pending</p>
-              <p className="text-muted text-xs mt-0.5">You are enrolled, but your payment has not been confirmed yet. The Zoom link and remaining recordings unlock once an admin confirms your payment — the first 2 lessons are already available below.</p>
+              <p className="text-muted text-xs mt-0.5">You are enrolled, but your payment has not been confirmed yet. The Zoom link and remaining recordings unlock once an admin confirms your payment - the first 2 lessons are already available below.</p>
             </div>
             <Button onClick={() => setPaymentModalOpen(true)} className="flex-shrink-0">Complete Payment</Button>
           </div>
         )
       ) : failed ? (
         <div className="bg-dark-card border border-dark-border rounded-xl p-3 flex items-center gap-3 text-muted text-sm">
-          <Video className="w-4 h-4" />Could not load the class links — please refresh the page.
+          <Video className="w-4 h-4" />Could not load the class links - please refresh the page.
         </div>
       ) : content === null ? (
         <div className="bg-dark-card border border-dark-border rounded-xl p-3 flex items-center gap-3 text-muted text-sm">
@@ -177,14 +177,14 @@ export default function StudentCourseContent({
         <div className="bg-gradient-to-r from-blue-500/15 to-transparent border border-blue-500/30 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0"><Video className="w-5 h-5 text-blue-400" /></div>
           <div className="flex-1">
-            <p className="text-foreground font-bold text-sm">Live Class — Zoom</p>
+            <p className="text-foreground font-bold text-sm">Live Class - Zoom</p>
             <p className="text-muted text-xs mt-0.5">
               {schedule ? `${scheduleDays.slice(0, 3).join(', ')}${scheduleDays.length > 3 ? '...' : ''} at ${schedule.classTime}` : 'Check announcements for class timings'}
             </p>
           </div>
           {!isCompleted && (
             <a href={content.zoomLink} target="_blank" rel="noopener noreferrer">
-              {/* Theme audit: fixed brand-blue button — white text stays readable on blue in both themes. */}
+              {/* Theme audit: fixed brand-blue button - white text stays readable on blue in both themes. */}
               <Button className="bg-blue-600 hover:bg-blue-700 text-white border-0 flex-shrink-0"><ExternalLink className="w-4 h-4" />Join Live Class</Button>
             </a>
           )}
@@ -196,7 +196,7 @@ export default function StudentCourseContent({
         </div>
       )}
 
-      {/* Your progress — bar + % + next lesson (Student Progress
+      {/* Your progress - bar + % + next lesson (Student Progress
           Tracking). The % comes from LessonProgress rows for this
           enrolment; the next lesson is the first incomplete lesson. */}
       <div className="bg-dark-card border border-dark-border rounded-xl p-4">
@@ -212,7 +212,7 @@ export default function StudentCourseContent({
           percent={progress.percent}
           label={progress.totalLessons === 0 ? 'No lessons yet' : `${progress.percent}% complete`}
         />
-        {toggleError && <p className="text-red-400 text-xs mt-2">Could not save — please try again.</p>}
+        {toggleError && <p className="text-red-400 text-xs mt-2">Could not save - please try again.</p>}
         {!progress.isComplete && progress.nextLesson && (
           <p className="text-primary-text text-xs mt-2">Up next: {progress.nextLesson.lessonTitle}</p>
         )}
@@ -253,7 +253,7 @@ export default function StudentCourseContent({
           {modules.length === 0 ? (
             <Card className="py-10 text-center">
               <BookOpen className="w-10 h-10 text-muted mx-auto mb-3" />
-              <p className="text-muted text-sm">Curriculum coming soon — your instructor is setting it up.</p>
+              <p className="text-muted text-sm">Curriculum coming soon - your instructor is setting it up.</p>
             </Card>
           ) : modules.map((mod) => {
             const recorded = recordedCount(mod.lessons);
@@ -292,7 +292,7 @@ export default function StudentCourseContent({
                           ) : locked ? (
                             <div className="flex items-center gap-2 text-xs text-muted bg-dark-border/30 rounded-lg px-3 py-2 w-fit">
                               <Lock className="w-3.5 h-3.5" />
-                              Recording locked — unlocks once your payment is confirmed
+                              Recording locked - unlocks once your payment is confirmed
                             </div>
                           ) : hasRec ? (
                             <a href={gated.recordingUrl} target="_blank" rel="noopener noreferrer"
@@ -314,7 +314,7 @@ export default function StudentCourseContent({
                               ))}
                             </div>
                           )}
-                          {/* Mark as complete — Student Progress Tracking.
+                          {/* Mark as complete - Student Progress Tracking.
                               Only on lessons the student can access (not
                               locked). Tapping again unmarks the lesson. */}
                           {content !== null && !locked && (
@@ -327,7 +327,7 @@ export default function StudentCourseContent({
                                 : 'mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-primary-text bg-primary/10 border border-primary/30 hover:bg-primary/20 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50'}
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
-                              {togglingId === ses.id ? 'Saving…' : completedIds.includes(ses.id) ? 'Completed ✓ — tap to unmark' : 'Mark as complete'}
+                              {togglingId === ses.id ? 'Saving…' : completedIds.includes(ses.id) ? 'Completed ✓ - tap to unmark' : 'Mark as complete'}
                             </button>
                           )}
                         </div>
@@ -339,7 +339,7 @@ export default function StudentCourseContent({
             );
           })}
 
-          {/* Resources — every material from every lesson, grouped by
+          {/* Resources - every material from every lesson, grouped by
               module then lesson. Reuses the gated content fetched above
               (no new fetch); the component itself gates on paymentPending,
               so a pending-payment student sees a locked notice and no

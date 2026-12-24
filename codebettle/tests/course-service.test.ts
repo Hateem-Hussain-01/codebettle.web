@@ -147,7 +147,7 @@ test('admin can assign two different courses to the same instructor', async () =
   // Seed: course-1 is taught by inst-1, course-2 by inst-2. Re-assign
   // course-1 to inst-2, then (re-)assign course-2 to inst-2 as well.
   // instructorId has no unique constraint (one-to-many), so both courses
-  // must end up with inst-2 — assigning the second must not fail or
+  // must end up with inst-2 - assigning the second must not fail or
   // un-assign the first.
   const first = await updateCourseService(ADMIN, 'course-1', { instructorId: 'inst-2' });
   assert.ok('course' in first && first.course.instructorId === 'inst-2', JSON.stringify(first));

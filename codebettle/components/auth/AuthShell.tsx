@@ -22,8 +22,8 @@ interface AuthShellProps {
  *
  * Sliding-panel behaviour (the reference video's slider, exact copy,
  * in CodeBettle's dark/gold theme instead of the video's blue): the
- * card is split in two — the Sign In form on the left, the Create
- * Account form on the right — and a gold overlay panel covers the
+ * card is split in two - the Sign In form on the left, the Create
+ * Account form on the right - and a gold overlay panel covers the
  * inactive half. The panel's INNER edge carries the video's big
  * smooth curve (150px radius on both inner corners); when the panel
  * slides across, the radius flips sides with it, so the curve is
@@ -35,23 +35,23 @@ interface AuthShellProps {
  * ?redirect=...) is carried over.
  *
  * NO BLEED (29 Nov 2026): the video's forms have no content in the
- * curve zone, ours do (Back to Home link, gold button) — so the
+ * curve zone, ours do (Back to Home link, gold button) - so the
  * covered half fades to opacity-0 on desktop (150ms), and the curve
  * reveals only empty card, never a clipped fragment. The half the
  * panel covers is the one that is invisible; the incoming half fades
  * in as the panel slides off it. NO BLINK: the panel's two copy
- * blocks are both rendered, stacked, cross-fading by opacity — the
+ * blocks are both rendered, stacked, cross-fading by opacity - the
  * panel never goes empty mid-slide (the old mode="wait" swap left a
  * visible gap).
  *
  * On small screens there is no room for two panels: only the active
  * form shows, with a compact banner above the card to switch modes.
- * The texture stays in the page background only — never inside the
- * cards — and the cards keep their opaque dark-card style so text
+ * The texture stays in the page background only - never inside the
+ * cards - and the cards keep their opaque dark-card style so text
  * contrast is unchanged.
  */
 /** Benefit points shown on the gold overlay panel, in both modes.
- * True to CodeBettle — no invented numbers or stats. */
+ * True to CodeBettle - no invented numbers or stats. */
 const PANEL_BENEFITS = [
   { icon: FolderKanban, text: 'Hands-on projects in every course' },
   { icon: GraduationCap, text: 'Learn from expert instructors' },
@@ -74,7 +74,7 @@ function PanelBenefits() {
 }
 
 /** One side of the gold panel's copy. Both sides are always rendered,
- * stacked on top of each other, cross-fading by opacity — the panel
+ * stacked on top of each other, cross-fading by opacity - the panel
  * never goes empty mid-slide (the old AnimatePresence mode="wait" swap
  * left a visible gap, which read as a blink). The inactive copy cannot
  * be clicked or tabbed to. Text is unchanged from the pre-slider
@@ -143,11 +143,11 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
     <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 py-2">
       {/* Page background: code-based grid texture (visible but subtle) + dark veil + gold glow.
           The texture never enters the cards. Lines raised from 4.5% to 12%
-          and the layer from 40% to 70% opacity — the old values were so
+          and the layer from 40% to 70% opacity - the old values were so
           faint the grid read as plain dark at normal size.
           Module 6: the grid lines use the foreground token (via color-mix)
           instead of hardcoded white, so the texture stays visible in
-          light mode too — white lines on a white page would vanish. */}
+          light mode too - white lines on a white page would vanish. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-70"
@@ -182,7 +182,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
       >
         <div className="relative overflow-hidden rounded-2xl border border-dark-border bg-dark-card shadow-2xl">
           <div className="grid md:grid-cols-2">
-            {/* Sign In form — left half. Hidden on mobile when register is active.
+            {/* Sign In form - left half. Hidden on mobile when register is active.
                 On desktop the covered half fades to opacity-0 (no bleed):
                 the panel's curve then reveals only empty card, never a
                 clipped fragment of the form behind it. */}
@@ -195,7 +195,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
                 {loginForm}
               </Suspense>
             </div>
-            {/* Create Account form — right half. Hidden on mobile when login is active.
+            {/* Create Account form - right half. Hidden on mobile when login is active.
                 Same no-bleed fade as the left half (see above).
                 Wrapped in Suspense like the Sign In form: RegisterForm
                 reads ?redirect= via useSearchParams() (register-first
@@ -213,10 +213,10 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             </div>
           </div>
 
-          {/* Gold overlay panel — desktop only, slides across the card.
+          {/* Gold overlay panel - desktop only, slides across the card.
               The panel is a hardcoded gold gradient in BOTH themes, so
               everything on it uses --color-ink (stays near-black) and
-              bright --color-primary on hover — never the theme-flipping
+              bright --color-primary on hover - never the theme-flipping
               --color-dark / --color-primary-text tokens. overflow-hidden
               clips the decorative circles to the panel's curved shape. */}
           <motion.div
@@ -238,7 +238,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             {/* Decorative soft circles for depth */}
             <div aria-hidden="true" className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
             <div aria-hidden="true" className="absolute -bottom-12 -left-8 h-44 w-44 rounded-full bg-ink/10 blur-2xl" />
-            {/* Both copy blocks, cross-fading — the panel never goes
+            {/* Both copy blocks, cross-fading - the panel never goes
                 empty mid-slide, so the slide reads as one smooth
                 motion instead of a blink. */}
             <PanelCopy mode="login" active={mode === 'login'} onSwitch={switchMode} />
@@ -247,7 +247,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
         </div>
       </motion.div>
 
-      {/* Social navbar — below the card, outside it. */}
+      {/* Social navbar - below the card, outside it. */}
       <div className="relative z-10 mt-2">
         <AuthSocialNav />
       </div>

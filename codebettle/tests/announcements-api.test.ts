@@ -13,7 +13,7 @@ import { listNotificationsByAnnouncement } from '../lib/db/notifications';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 7 — real announcement write APIs.
+ * Phase 7 - real announcement write APIs.
  * Before Phase 7 the admin and instructor announcement pages faked
  * create/delete in local state (setTimeout + toast), even though the
  * admin POST route already existed. Both pages are now wired to real

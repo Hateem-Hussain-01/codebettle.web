@@ -6,7 +6,7 @@ import { courseImagePathFromUrl, deleteCourseImage, uploadCourseImage } from '@/
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/courses/[id]/thumbnail — change a course's thumbnail (admin only).
+ * POST /api/admin/courses/[id]/thumbnail - change a course's thumbnail (admin only).
  * multipart/form-data with a single `thumbnail` field. JPG/PNG/WebP/GIF,
  * 5 MB max. The image goes to the public `course-images` bucket in
  * Supabase Storage and the public URL is saved to Course.thumbnail, so
@@ -14,7 +14,7 @@ import { isUploadValidationError } from '@/lib/services/file-validation';
  * the next load. Returns { course, url, path }.
  *
  * When the Supabase service-role key is not configured, this returns 503
- * with a plain message — never a stack trace, never the key. When the
+ * with a plain message - never a stack trace, never the key. When the
  * `course-images` bucket does not exist yet in Supabase Storage, this
  * returns 503 naming the bucket (run create-course-images-bucket.py at
  * the repo root: Storage -> New bucket -> `course-images`, Public).

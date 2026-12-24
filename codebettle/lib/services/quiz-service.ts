@@ -3,13 +3,13 @@
  *
  * Owns the quiz workflow rules: teacher ownership, text import,
  * question editing, publish gating, attempt lifecycle, server-side
- * timing, grading, and analytics. No Next.js imports — unit-testable
+ * timing, grading, and analytics. No Next.js imports - unit-testable
  * with the fake db. Audit entries are written best-effort (a logging
  * failure never blocks the quiz action).
  *
  * There is NO review/approval step: the teacher pastes AI-generated
  * quiz text (or adds questions manually) and publishes directly to
- * students. Publish is gated only on validity — a draft with at least
+ * students. Publish is gated only on validity - a draft with at least
  * one question, where every question has a usable answer key (so a
  * published quiz can actually be graded). Parser flags (needsReview)
  * are advisory only: they surface in the editor as warnings, they
@@ -173,7 +173,7 @@ export async function importQuizText(
 
   const parsed = parseQuizTextImport(text);
   // A paste with zero usable questions must not wipe the questions the
-  // teacher already has — reject it and show the first error instead.
+  // teacher already has - reject it and show the first error instead.
   if (parsed.questions.length === 0) {
     const firstError = parsed.warnings.find((w) => w.severity === 'error') ?? parsed.warnings[0];
     return badRequest(firstError?.message ?? 'No questions were found in the pasted text');
@@ -217,7 +217,7 @@ export interface QuestionInput {
 
 /**
  * Validate one edited question and decide whether it is still flagged.
- * A teacher may save a question that is flagged — the publish gate
+ * A teacher may save a question that is flagged - the publish gate
  * (not the save) is what blocks it. But a question cannot be saved
  * unflagged while its answer key is missing or wrong: the flag is
  * forced back on with a note, so the flag can never lie. The flag is
@@ -302,7 +302,7 @@ export async function saveQuizQuestions(
 }
 
 /**
- * Publish blockers — validity only, NOT a review gate. There is no
+ * Publish blockers - validity only, NOT a review gate. There is no
  * review/approval step: the teacher publishes directly. The only
  * things that block publishing are a quiz that is not a draft, a quiz
  * with no questions, and a question whose answer key is missing or
@@ -317,7 +317,7 @@ export function publishBlockers(quiz: Quiz): string[] {
   if (questions.length === 0) blockers.push('Add at least one question before publishing');
   for (const q of questions) {
     if (q.type === 'fill_blank') {
-      if (!q.correctText?.trim()) blockers.push(`Q${q.position} has no correct answer — add the answer before publishing`);
+      if (!q.correctText?.trim()) blockers.push(`Q${q.position} has no correct answer - add the answer before publishing`);
       continue;
     }
     if (q.options.length < 2) {
@@ -328,15 +328,15 @@ export function publishBlockers(quiz: Quiz): string[] {
     if (q.type === 'mcq' && correct !== 1) {
       blockers.push(
         correct === 0
-          ? `Q${q.position} has no correct option — mark the correct option before publishing`
-          : `Q${q.position} has more than one correct option — an MCQ needs exactly one`,
+          ? `Q${q.position} has no correct option - mark the correct option before publishing`
+          : `Q${q.position} has more than one correct option - an MCQ needs exactly one`,
       );
     } else if (q.type === 'choose_two' && correct !== 2) {
-      blockers.push(`Q${q.position} is Choose Two but has ${correct} correct option(s) — exactly 2 are needed before publishing`);
+      blockers.push(`Q${q.position} is Choose Two but has ${correct} correct option(s) - exactly 2 are needed before publishing`);
     } else if (q.type === 'choose_three' && correct !== 3) {
-      blockers.push(`Q${q.position} is Choose Three but has ${correct} correct option(s) — exactly 3 are needed before publishing`);
+      blockers.push(`Q${q.position} is Choose Three but has ${correct} correct option(s) - exactly 3 are needed before publishing`);
     } else if (q.type === 'checkbox' && correct === 0) {
-      blockers.push(`Q${q.position} has no correct option — mark the correct option(s) before publishing`);
+      blockers.push(`Q${q.position} has no correct option - mark the correct option(s) before publishing`);
     }
   }
   return blockers;
@@ -396,7 +396,7 @@ export async function deleteQuiz(actor: Actor, quizId: string): Promise<Result<{
   const loaded = await loadQuizForManagement(actor, quizId);
   if ('error' in loaded) return loaded;
   if (loaded.quiz.status === 'published') {
-    return badRequest('A published quiz cannot be deleted — archive it instead');
+    return badRequest('A published quiz cannot be deleted - archive it instead');
   }
   const deleted = await softDeleteQuiz(quizId);
   await audit(actor.id, 'quiz.delete', quizId, loaded.quiz.title);
@@ -472,7 +472,7 @@ export async function startAttempt(
   if (quiz.status !== 'published') return badRequest('This quiz is not published yet');
   const windowError = availabilityError(quiz, now);
   if (windowError) return badRequest(windowError);
-  // SECURITY (NEW-3): quiz questions are paid content — a student whose
+  // SECURITY (NEW-3): quiz questions are paid content - a student whose
   // payment is still pending may not start a quiz (same gate as the
   // course content endpoint: 'paid' or 'free').
   const enrollment = await getEnrollmentByStudentAndCourse(actor.id, quiz.courseId);
@@ -505,7 +505,7 @@ export async function getAttemptForStudent(
   const attempt = await getAttemptById(attemptId);
   if (!attempt) return notFound('Attempt');
   if (attempt.studentId !== actor.id) return forbidden('This attempt belongs to another student');
-  // SECURITY (S-4): the attempt must belong to the quiz in the URL —
+  // SECURITY (S-4): the attempt must belong to the quiz in the URL -
   // the [id] path parameter was previously ignored entirely.
   if (quizId !== undefined && attempt.quizId !== quizId) {
     return forbidden('This attempt does not belong to this quiz');
@@ -651,7 +651,7 @@ export async function listMyAttempts(
   const quiz = await getQuizById(quizId);
   if (!quiz) return notFound('Quiz');
   // SECURITY (S-4): same enrollment + payment gate as
-  // listAvailableQuizzes/startAttempt — a pending-payment student
+  // listAvailableQuizzes/startAttempt - a pending-payment student
   // lists no attempts at all.
   const enrollment = await getEnrollmentByStudentAndCourse(actor.id, quiz.courseId);
   if (!enrollment) {

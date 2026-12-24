@@ -81,7 +81,7 @@ test.beforeEach(() => {
     { id: 'enr-3', studentId: 'stu-1', courseId: 'course-2', enrolledAt: D('2024-04-15'), isCompleted: true, completedAt: D('2024-04-20'), paymentStatus: 'free', amountPaid: 0, couponUsed: null, deletedAt: null },
   ]);
   // LessonProgress has a composite key (no id column), so the fake's
-  // seed() — which keys rows by id — needs a synthetic id per row.
+  // seed() - which keys rows by id - needs a synthetic id per row.
   fake.seed('LessonProgress', [
     { id: 'lp-1', enrollmentId: 'enr-1', lessonId: 'les-1', completedAt: D('2024-05-02') },
     { id: 'lp-2', enrollmentId: 'enr-1', lessonId: 'les-2', completedAt: D('2024-05-03') },
@@ -238,7 +238,7 @@ test('export: CSV download with header row, escaping, and RBAC', async () => {
   const enrollmentsCsv = await enrollments.text();
   const enrollmentLines = enrollmentsCsv.split('\n');
   assert.equal(enrollmentLines[0], 'Student,Email,Course,Enrolled Date,Completed,Completed Date,Payment Status,Amount Paid (PKR),Coupon');
-  // Only the two May enrolments — the April one is out of range.
+  // Only the two May enrolments - the April one is out of range.
   assert.equal(enrollmentLines.length, 3);
   assert.ok(enrollmentLines.some((line) => line.includes('Ali,ali@example.com,Web 101')));
 

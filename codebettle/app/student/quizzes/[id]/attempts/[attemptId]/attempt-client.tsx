@@ -96,7 +96,7 @@ export default function AttemptClient({
       setRemaining(left);
       if (left <= 0) {
         clearInterval(timer);
-        toast('Time is up — submitting your answers');
+        toast('Time is up - submitting your answers');
         void submit();
       }
     }, 1000);
@@ -142,7 +142,7 @@ export default function AttemptClient({
           <h1 className="text-2xl font-black text-foreground">Quiz submitted</h1>
           {result.score === null ? (
             <p className="text-muted text-sm mt-2">
-              Your answers are in. The teacher has chosen not to show scores here — check back later.
+              Your answers are in. The teacher has chosen not to show scores here - check back later.
             </p>
           ) : (
             <>

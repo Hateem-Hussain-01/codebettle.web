@@ -29,7 +29,7 @@ async function withLinkTableFallback<T>(fetch: () => Promise<T>, fallback: T): P
 }
 
 export const LINK_TABLES_MISSING_MESSAGE =
-  'Links table is not set up yet — run codebettle-links-page-migration.sql in the Supabase SQL Editor first.';
+  'Links table is not set up yet - run codebettle-links-page-migration.sql in the Supabase SQL Editor first.';
 
 function throwIfTablesMissing(error: unknown): never {
   if (isMissingLinkTableError(error)) {
@@ -126,7 +126,7 @@ export async function deleteLink(id: string): Promise<boolean> {
 }
 
 /**
- * Seed the 6 default links (lib/links.ts) — called once, the first
+ * Seed the 6 default links (lib/links.ts) - called once, the first
  * time an admin opens the Links Page editor while the table is empty.
  * Returns the seeded links. A second call is a no-op (returns the
  * existing links) so a double-click cannot duplicate them. The SQL

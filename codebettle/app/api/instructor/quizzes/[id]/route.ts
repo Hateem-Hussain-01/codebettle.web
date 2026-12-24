@@ -9,7 +9,7 @@ import {
   updateQuizForTeacher,
 } from '@/lib/services/quiz-service';
 
-/** GET /api/instructor/quizzes/[id] — full quiz with questions and key (teacher only). */
+/** GET /api/instructor/quizzes/[id] - full quiz with questions and key (teacher only). */
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireRoles(['admin', 'instructor']);
   if ('error' in auth) return auth.error;
@@ -19,7 +19,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   return NextResponse.json({ quiz: result.quiz });
 }
 
-/** PATCH /api/instructor/quizzes/[id] — edit metadata, or action=publish|unpublish|archive. */
+/** PATCH /api/instructor/quizzes/[id] - edit metadata, or action=publish|unpublish|archive. */
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireRoles(['admin', 'instructor']);
   if ('error' in auth) return auth.error;
@@ -47,7 +47,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   return NextResponse.json({ quiz: result.quiz });
 }
 
-/** DELETE /api/instructor/quizzes/[id] — delete a draft quiz (published must be archived first). */
+/** DELETE /api/instructor/quizzes/[id] - delete a draft quiz (published must be archived first). */
 export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireRoles(['admin', 'instructor']);
   if ('error' in auth) return auth.error;

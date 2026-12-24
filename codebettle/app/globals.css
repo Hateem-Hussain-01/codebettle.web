@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  /* Plain @theme (NOT the "inline" variant) — REQUIRED for the theme to
+  /* Plain @theme (NOT the "inline" variant) - REQUIRED for the theme to
      work. With `inline`, Tailwind v4 inlines token values into the
      generated utilities at build time (`.bg-dark-card{background-
      color:#1c1c1c}`), so the `[data-theme="light"]` overrides below
      never reach any component and the light theme looks broken.
      Plain @theme makes utilities reference the variables
      (`var(--color-dark-card)`), so the light overrides apply.
-     Do NOT put `inline` back — see lib/theme.ts. */
+     Do NOT put `inline` back - see lib/theme.ts. */
   --color-primary: #F5C518;
   --color-primary-dark: #C9A000;
   --color-primary-light: #FDE68A;
-  /* Module 6 — split tokens (see the light-mode block below). */
+  /* Module 6 - split tokens (see the light-mode block below). */
   --color-primary-text: #F5C518;
   --color-ink: #111111;
   --color-dark: #111111;
@@ -31,7 +31,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 6 — light/dark theme (Phase 4).                              */
+/* Module 6 - light/dark theme (Phase 4).                              */
 /*                                                                     */
 /* Dark is the default: the values in @theme above are the dark       */
 /* theme. Light mode flips the SAME tokens under                       */
@@ -42,20 +42,20 @@
 /* the root layout when a theme cookie exists.                         */
 /*                                                                     */
 /* Two tokens are split because one value served two roles:            */
-/*  --color-primary-text — gold TEXT on light backgrounds. Bright      */
+/*  --color-primary-text - gold TEXT on light backgrounds. Bright      */
 /*    gold #F5C518 on white is 1.63:1 (unreadable), so light mode      */
 /*    uses dark gold #8A6D00 (4.92:1 on white, WCAG AA). Buttons       */
 /*    keep bright-gold --color-primary with dark text (11.58:1).       */
 /*    `text-primary` was converted to `text-primary-text` across the   */
 /*    app; bg, border and ring utilities still use --color-primary.    */
-/*  --color-ink — text/accents that must stay near-black in BOTH      */
+/*  --color-ink - text/accents that must stay near-black in BOTH      */
 /*    themes (text on gold buttons, the gold auth panel). --color-     */
 /*    dark is a SURFACE token and lightens in light mode, so           */
 /*    `text-dark` was converted to `text-ink`.                         */
 /*                                                                     */
 /* Semantic -300/-400 text colours (status chips, icons, trends)      */
 /* are remapped to darker shades in light mode so they stay readable  */
-/* on white — all ≥ 4.8:1 (WCAG AA for normal text). This remaps the  */
+/* on white - all ≥ 4.8:1 (WCAG AA for normal text). This remaps the  */
 /* Tailwind palette variables themselves, so background and border     */
 /* tints built on them darken consistently too.                        */
 /* ------------------------------------------------------------------ */
@@ -73,7 +73,7 @@
   --color-surface: #F5F5F4;
   --color-foreground: #111111;
 
-  /* Elevation: same layering, much softer — black shadows read far
+  /* Elevation: same layering, much softer - black shadows read far
      heavier on white than on near-black. */
   --shadow-elev-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-elev-2: 0 4px 12px rgba(0, 0, 0, 0.10), 0 12px 32px rgba(0, 0, 0, 0.08);
@@ -159,10 +159,10 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Phase 6 — selective neon accents + subtle 3D styling                */
+/* Phase 6 - selective neon accents + subtle 3D styling                */
 /*                                                                     */
 /* Restraint is the rule: neon is opt-in (Button `neon` prop) and is   */
-/* used on exactly five high-value actions — hero CTA, Enroll Now,     */
+/* used on exactly five high-value actions - hero CTA, Enroll Now,     */
 /* Start quiz, Publish quiz, Submit quiz. Nothing else gets it.        */
 /* 3D is a gentle lift + layered shadow on hoverable surfaces.         */
 /* ------------------------------------------------------------------ */
@@ -196,7 +196,7 @@ body {
    The ring is a conic-gradient border band (::before, masked to a
    1.5px ring) whose angle animates via a registered custom property.
    Browsers without @property still get the static arc (the var()
-   fallback) — that is the static alternative. */
+   fallback) - that is the static alternative. */
 @property --neon-angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -208,7 +208,7 @@ body {
 }
 
 /* Verified seal: the check badge pops in on the verify page (Phase 2).
-   A short scale + fade — no JavaScript animation, no new dependency. */
+   A short scale + fade - no JavaScript animation, no new dependency. */
 @keyframes seal-pop {
   0% { transform: scale(0.5); opacity: 0; }
   60% { transform: scale(1.12); opacity: 1; }
@@ -248,7 +248,7 @@ body {
   z-index: -1;
 }
 
-/* Neon off-state: no travelling arc, no glow — the button reads as a
+/* Neon off-state: no travelling arc, no glow - the button reads as a
    normal primary button (disabled styling comes from Button itself). */
 .neon-btn:disabled::before {
   animation: none;
@@ -261,7 +261,7 @@ body {
 }
 
 /* Reduced motion: every animation/transition collapses to (near-)instant
-   and smooth scrolling is off. The neon ring keeps its static arc —
+   and smooth scrolling is off. The neon ring keeps its static arc -
    the travelling motion is what disappears, not the accent itself. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -279,11 +279,11 @@ body {
 }
 
 /* Theme ink-wipe rules live in public/theme-ink-wipe.css (plain file,
-   loaded via <link> from the root layout) — Tailwind's CSS pipeline
+   loaded via <link> from the root layout) - Tailwind's CSS pipeline
    drops ::view-transition-* rules, so they must NOT live here. */
 
 /* ------------------------------------------------------------------ */
-/* Premium 3D public pages (Eman, 16 Nov 2026) — ADDITIVE ONLY.       */
+/* Premium 3D public pages (Eman, 16 Nov 2026) - ADDITIVE ONLY.       */
 /*                                                                     */
 /* New classes for the Home / About / Spotlight / Contact pages.      */
 /* Nothing above was changed: dashboards keep their exact look.        */

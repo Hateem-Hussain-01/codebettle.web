@@ -7,9 +7,9 @@ import {
 } from '@/lib/services/payment-account-service';
 
 /**
- * PATCH /api/admin/payment-accounts/[id] — edit an account, including
+ * PATCH /api/admin/payment-accounts/[id] - edit an account, including
  * activate/deactivate via `isActive` (admin only, `settings` area).
- * DELETE — delete an account (admin only). Past payment submissions
+ * DELETE - delete an account (admin only). Past payment submissions
  * keep their frozen account snapshot, so deleting never rewrites history.
  * Business logic lives in lib/services/payment-account-service.ts.
  */

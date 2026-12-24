@@ -4,10 +4,10 @@ import { checkRateLimitAsync, getClientIp, subscribeRateLimitKey } from '@/lib/r
 import { createSubscriber, SUBSCRIBER_TABLE_MISSING_MESSAGE } from '@/lib/db/subscribers';
 
 /**
- * POST /api/subscribe — footer newsletter subscribe (PR #33).
+ * POST /api/subscribe - footer newsletter subscribe (PR #33).
  *
  * Public: no auth, rate-limited (5 per 15 minutes per IP). Subscribing
- * twice is idempotent — the same email returns the existing row and
+ * twice is idempotent - the same email returns the existing row and
  * 200, never an error. Until the Subscriber table exists (Eman runs
  * codebettle-footer-bookcall-migration.sql), returns 503.
  */

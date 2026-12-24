@@ -1,6 +1,6 @@
 /**
  * Explore New Courses + Join New Course + theme toggle location
- * (Eman, 15 Nov 2026 — moved into Profile settings; 20 Nov 2026 —
+ * (Eman, 15 Nov 2026 - moved into Profile settings; 20 Nov 2026 -
  * moved OUT again into the avatar dropdown, see section 4).
  *
  * A student who finished their courses had no way to enrol in another
@@ -8,8 +8,8 @@
  * "Explore New Courses" nav item directly above "My Courses" listing
  * every published course, a "Join New Course" button at the top-right
  * of My Courses, and the dark/light toggle lives in the avatar
- * dropdown (UserMenu) — same cookie-based theme, only the location
- * changed (it was in Profile settings 15–20 Nov 2026, removed because
+ * dropdown (UserMenu) - same cookie-based theme, only the location
+ * changed (it was in Profile settings 15-20 Nov 2026, removed because
  * its long text overflowed and its floating menu overlapped Change
  * Password).
  *
@@ -88,7 +88,7 @@ test('Explore enrol reuses the existing enrolment endpoint (no second path)', ()
   );
   assert.ok(
     enrollButton.includes('body: JSON.stringify({ courseId })'),
-    'must send only the courseId — the server resolves the open batch and sets paymentStatus itself',
+    'must send only the courseId - the server resolves the open batch and sets paymentStatus itself',
   );
   // Duplicate enrolment (409) goes to the course, exactly like the
   // public flow.
@@ -131,7 +131,7 @@ test('My Courses page has a "Join New Course" button at the top-right', () => {
 // 4. Theme toggle: OUT of Profile settings, INTO the avatar dropdown
 // ---------------------------------------------------------------------------
 
-test('student Profile settings has NO Appearance section — theme lives in the avatar dropdown', () => {
+test('student Profile settings has NO Appearance section - theme lives in the avatar dropdown', () => {
   // Eman, 20 Nov 2026: the Appearance section (long overflowing
   // paragraph + floating ThemeToggle menu overlapping Change Password)
   // was removed from Profile settings; the theme control now lives in
@@ -182,7 +182,7 @@ test('portal top bar hides the toggle only for the student portal', () => {
 
 test('public navbar keeps its theme toggle (logged-out visitors)', () => {
   // The navbar toggle is the ONLY theme control on public pages and
-  // for logged-out visitors — it must stay exactly where it is.
+  // for logged-out visitors - it must stay exactly where it is.
   const count = (navbar.match(/<ThemeToggle \/>/g) ?? []).length;
   assert.ok(count >= 1, 'navbar must keep its ThemeToggle');
   assert.ok(

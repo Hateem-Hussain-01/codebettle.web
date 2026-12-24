@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
  * avatar dropdown, next to Logout. It is deliberately icon-based,
  * not text: a short "Theme" label and three small icon buttons
  * (Moon = Dark, Sun = Light, Monitor = follow the device). No
- * explanatory paragraph, no long text, and NO nested floating menu —
+ * explanatory paragraph, no long text, and NO nested floating menu -
  * the icons sit inline in the menu so nothing can overflow.
  *
  * Behaviour is exactly the ThemeToggle's: the same useTheme()
@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils';
  * applied immediately. The active option gets the gold treatment.
  *
  * Menu behaviour: picking a theme does NOT close the UserMenu (the
- * row calls setPreference only — Profile/Settings/Logout still close
+ * row calls setPreference only - Profile/Settings/Logout still close
  * it), so the user sees the change and can pick another. The buttons
  * are radio items, so the menu's ArrowUp/ArrowDown handler (which
  * walks the plain menu items only) steps over the group as one

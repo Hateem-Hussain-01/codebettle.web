@@ -80,7 +80,7 @@ test('an expired token is rejected', async () => {
   const email = await makeUser('expired');
   const now = Date.now();
   const token = await requestWithCapture(email);
-  // 61 minutes later — past the 60-minute TTL.
+  // 61 minutes later - past the 60-minute TTL.
   const late = await resetPassword(token, 'NewPass123', { now: now + 61 * 60 * 1000 });
   assert.ok('error' in late);
   assert.ok(await login(email, 'OldPass123'));

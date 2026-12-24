@@ -1,12 +1,12 @@
 /**
- * Admin invitation service (Phase 2, Module 18 — independent admin
+ * Admin invitation service (Phase 2, Module 18 - independent admin
  * access assignment + invitations).
  *
  * The missing half of /admin/access: a person with NO account yet cannot
  * be picked in the user picker, so a full admin invites them instead.
  * The invitation carries the grants (admin flag, optional teacher flag,
  * per-area permissions) and the invitee sets their OWN password on
- * accept — mirroring the first-run setup pattern (lib/services/first-run.ts):
+ * accept - mirroring the first-run setup pattern (lib/services/first-run.ts):
  * passwords are chosen by the person, bcrypt-hashed, never invented by
  * an admin and never sent by email.
  *
@@ -23,7 +23,7 @@
  * share the link by hand. Creation never fails because email is down,
  * and the service never claims an email went out when it did not.
  *
- * The OFFICIAL_ADMINS allowlist in first-run.ts is NOT extended here —
+ * The OFFICIAL_ADMINS allowlist in first-run.ts is NOT extended here -
  * invitations are the general mechanism; first-run stays the two
  * officials only.
  */
@@ -58,7 +58,7 @@ export const INVITATION_TTL_DAYS = 7;
 
 export type InvitationStatus = 'pending' | 'used' | 'expired';
 
-/** An invitation as returned by the admin APIs — never includes tokenHash. */
+/** An invitation as returned by the admin APIs - never includes tokenHash. */
 export interface PublicInvitation {
   id: string;
   email: string;
@@ -115,7 +115,7 @@ export interface CreateInvitationOptions {
 
 export interface CreatedInvitation {
   invitation: PublicInvitation;
-  /** Copyable accept link (contains the raw token — only available at creation/resend time). */
+  /** Copyable accept link (contains the raw token - only available at creation/resend time). */
   inviteUrl: string;
   /**
    * Secret admin sign-in page URL (PR #33). The admin area is not
@@ -157,7 +157,7 @@ async function sendInviteEmail(
 /**
  * Create an invitation for a person with no account yet (Case B of the
  * admin "Grant Admin Access" flow). Fails when the email already has an
- * account (grant admin to the existing account instead — Case A) or
+ * account (grant admin to the existing account instead - Case A) or
  * when a pending invitation already exists for the email.
  */
 export async function createInvitationForAdmin(
@@ -213,7 +213,7 @@ export async function createInvitationForAdmin(
     action: 'admin.invitation.create',
     entity: 'invitation',
     entityId: invitation.id,
-    detail: `${email} invited as admin${emailSent ? ' (email sent)' : ' (email not configured — link copied by admin)'}`,
+    detail: `${email} invited as admin${emailSent ? ' (email sent)' : ' (email not configured - link copied by admin)'}`,
   });
   return {
     invitation: toPublicInvitation(invitation, now),
@@ -239,7 +239,7 @@ export async function listInvitationsForAdmin(
  * Revoke (delete) an unused invitation. A used invitation is history
  * and cannot be revoked; an expired one can (it is just cleaned up).
  * The invited person never had an account, so there is nothing else to
- * undo — no user row, no sessions, no data.
+ * undo - no user row, no sessions, no data.
  */
 export async function revokeInvitation(
   actorId: string,
@@ -267,7 +267,7 @@ export async function revokeInvitation(
 /**
  * Resend an invitation: the old (pending or expired) invitation is
  * revoked and a fresh one is created with the same details and grants,
- * a new token and a new 7-day window. The old link stops working —
+ * a new token and a new 7-day window. The old link stops working -
  * the old token hash is gone with the old row. A used invitation
  * cannot be resent (the account already exists).
  */
@@ -347,12 +347,12 @@ export async function getInvitationPreview(
 
 /**
  * Accept an invitation: the invitee sets their OWN password (min 8,
- * bcrypt-hashed, cost 12 — same as first-run setup) and the stored
+ * bcrypt-hashed, cost 12 - same as first-run setup) and the stored
  * grants are applied. A teacher invitee stays a teacher (primary role
  * 'instructor', isTeacher kept); a non-teacher admin gets primary role
  * 'admin'. A missing per-area map means full admin (adminPermissions
  * NULL). Single-use: the token is marked used before the account is
- * created, so a second accept of the same token finds nothing — and a
+ * created, so a second accept of the same token finds nothing - and a
  * duplicate claim (an account created for the email meanwhile) is
  * rejected without consuming the token.
  */

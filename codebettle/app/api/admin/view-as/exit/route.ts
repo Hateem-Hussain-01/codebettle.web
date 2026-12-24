@@ -4,7 +4,7 @@ import { endViewAs } from '@/lib/services/recruitment-service';
 import { VIEW_AS_COOKIE } from '@/lib/view-as';
 
 /**
- * POST /api/admin/view-as/exit — leave the teacher portal and return
+ * POST /api/admin/view-as/exit - leave the teacher portal and return
  * to the Admin Panel. Clears the view-as cookie and audit-logs the
  * end of the viewing session.
  *

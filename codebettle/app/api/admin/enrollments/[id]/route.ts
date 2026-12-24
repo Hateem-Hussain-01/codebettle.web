@@ -4,9 +4,9 @@ import { enrollmentUpdateSchema } from '@/lib/api-schemas';
 import { deleteEnrollmentService, updateEnrollmentService } from '@/lib/services/enrollment-service';
 
 /**
- * PATCH /api/admin/enrollments/[id] — edit an enrolment (admin only).
+ * PATCH /api/admin/enrollments/[id] - edit an enrolment (admin only).
  * Marking isCompleted true stamps completedAt with today unless one is
- * given. DELETE — soft-delete an enrolment (admin only).
+ * given. DELETE - soft-delete an enrolment (admin only).
  */
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireAdminArea('enrollments');

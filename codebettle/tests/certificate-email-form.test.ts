@@ -1,6 +1,6 @@
 // Temporary certificate form (Eman, 28 Nov 2026): Batch 08 students
 // submit their first name, last name and the email they enrolled with.
-// There is NO download on the form — as soon as they submit, they are
+// There is NO download on the form - as soon as they submit, they are
 // told to login after a few minutes and download the certificate from
 // their student dashboard.
 //
@@ -77,29 +77,22 @@ function jsonReq(url: string, body: unknown): NextRequest {
   });
 }
 
-test('lookup: matching email returns the student certificates with their tokens', async () => {
+test('lookup: matching email gets the generic ok - never the token or name (audit H3)', async () => {
   seedStudent();
   const res = await lookupPost(jsonReq('http://localhost/api/certificates/lookup', { email: 'student@example.com' }));
   assert.equal(res.status, 200);
-  const data = (await res.json()) as {
-    status: string;
-    studentName: string;
-    certificates: { certificateNumber: string; courseTitle: string; batch: string; verificationToken: string }[];
-  };
-  assert.equal(data.status, 'found');
-  assert.equal(data.studentName, 'Test Student');
-  assert.equal(data.certificates.length, 1);
-  assert.equal(data.certificates[0].certificateNumber, 'CBAIB1002');
-  assert.equal(data.certificates[0].courseTitle, 'Python Crash Course');
-  assert.equal(data.certificates[0].batch, 'BATCH-8');
-  assert.equal(data.certificates[0].verificationToken, 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4');
+  const text = await res.text();
+  assert.deepEqual(JSON.parse(text), { status: 'ok' });
+  assert.ok(!text.includes('a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4'), 'the download token must never be returned');
+  assert.ok(!text.includes('Test Student'), 'the student name must not leak by email alone');
+  assert.ok(!text.includes('CBAIB1002'), 'certificate numbers must not leak by email alone');
 });
 
-test('lookup: unknown email and known email without certificates answer the same generic not_found', async () => {
+test('lookup: unknown email and known email without certificates answer the same generic ok', async () => {
   seedStudent();
   const unknown = await lookupPost(jsonReq('http://localhost/api/certificates/lookup', { email: 'nobody@example.com' }));
   assert.equal(unknown.status, 200);
-  assert.deepEqual(await unknown.json(), { status: 'not_found' });
+  assert.deepEqual(await unknown.json(), { status: 'ok' });
 
   fake.seed('User', [
     {
@@ -114,7 +107,7 @@ test('lookup: unknown email and known email without certificates answer the same
   ]);
   const noCert = await lookupPost(jsonReq('http://localhost/api/certificates/lookup', { email: 'nocert@example.com' }));
   assert.equal(noCert.status, 200);
-  assert.deepEqual(await noCert.json(), { status: 'not_found' });
+  assert.deepEqual(await noCert.json(), { status: 'ok' });
 });
 
 test('lookup: invalid email is a 400, and the email is matched case-insensitively', async () => {
@@ -124,12 +117,12 @@ test('lookup: invalid email is a 400, and the email is matched case-insensitivel
 
   const upper = await lookupPost(jsonReq('http://localhost/api/certificates/lookup', { email: 'STUDENT@Example.COM' }));
   assert.equal(upper.status, 200);
-  assert.equal(((await upper.json()) as { status: string }).status, 'found');
+  assert.deepEqual(await upper.json(), { status: 'ok' });
 });
 
 test('download: no session and no token is a 401; a wrong token is the same 404 as a missing certificate', async () => {
   seedStudent();
-  // Force "no session" through the test seam — the real getSession()
+  // Force "no session" through the test seam - the real getSession()
   // reads cookies(), which throws outside a Next request scope.
   __setTestSession(null);
   const noToken = await downloadGet(
@@ -145,7 +138,7 @@ test('download: no session and no token is a 401; a wrong token is the same 404 
   assert.equal(wrongToken.status, 404);
 });
 
-test('lookup route never touches the auth-only getUserByEmail (hash) — it uses the safe lookup', () => {
+test('lookup route never touches the auth-only getUserByEmail (hash) - it uses the safe lookup', () => {
   const lookupSrc = read('app/api/certificates/lookup/route.ts');
   assert.ok(lookupSrc.includes('getSafeUserByEmail'), 'the public lookup must use the hash-free lookup');
   assert.ok(!lookupSrc.includes('getUserByEmail('), 'getUserByEmail returns the hash and is auth-only');
@@ -159,12 +152,12 @@ test('download route serves a certificate to its verification token, and the pag
   assert.ok(downloadSrc.includes("searchParams.get('token')"), 'the download must accept ?token=');
   assert.ok(downloadSrc.includes('token !== certificate.verificationToken'), 'a wrong token must fail the same way as no access');
   const pageSrc = read('app/certificates/page.tsx');
-  assert.ok(pageSrc.includes('Submit Your Email'), 'the button must say Submit Your Email — never Find My Certificate');
+  assert.ok(pageSrc.includes('Submit Your Email'), 'the button must say Submit Your Email - never Find My Certificate');
   assert.ok(!pageSrc.includes('Find My Certificate'), 'the old button text must be gone');
   assert.ok(pageSrc.includes('First name') && pageSrc.includes('Last name'), 'the form must take first name and last name');
   assert.ok(pageSrc.includes('type="email"'), 'the form must ask for the email');
   assert.ok(pageSrc.includes('Please login after a few minutes to download your certificate.'), 'after submitting, the student must be told to login after a few minutes');
   assert.ok(pageSrc.includes('href="/auth/login"'), 'the success message must link to the login page');
-  assert.ok(!pageSrc.includes('/download?token='), 'the form must not download directly — the download happens after login');
+  assert.ok(!pageSrc.includes('/download?token='), 'the form must not download directly - the download happens after login');
   assert.ok(!pageSrc.includes('getRequestSession'), 'the public form must never require a login');
 });

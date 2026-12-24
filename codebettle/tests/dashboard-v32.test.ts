@@ -1,27 +1,27 @@
-// Dashboard V32 (Eman, 18 Nov 2026 — "Dashboard V32" reference
+// Dashboard V32 (Eman, 18 Nov 2026 - "Dashboard V32" reference
 // video, a dark store-admin called "Mercato"; analysis at
 // ~/workspace/your_files/dashboard-v32-reference-analysis.md).
 //
 // MOTION CORRECTION (Eman, 18 Nov 2026 ~22:07 PKT): the video is ONLY
-// a reference — the motion must be somewhat DIFFERENT, adapted to
+// a reference - the motion must be somewhat DIFFERENT, adapted to
 // CodeBettle ("motion bhi hamari codebettle k hawalay say kuch
 // different hona chay, video sirf reference tha"). So the ANIMATION
 // IDEAS transfer (staggered entrance, count-up numbers, glass cards,
 // hover lift) but the MOTION CHARACTER is CodeBettle's own: the slow,
 // damped ~1.8s count-up from the hero stats, the FadeIn 0.45s
-// ease-out, the card-lift translateY(-2px) over 0.25s ease — NOT the
+// ease-out, the card-lift translateY(-2px) over 0.25s ease - NOT the
 // video's fast tick or its literal whileHover y:-5.
 //
 // SCOPE (coordination with the parallel collapsible-sidebar PR):
 // this PR touches ONLY the shared primitives (components/ui) and the
 // five dashboard pages. PortalLayout, the four server layouts and
-// everything under components/layout belong to the sidebar PR —
+// everything under components/layout belong to the sidebar PR -
 // page transitions, expandable submenus and the top-bar search are
 // the follow-up after it merges. The scope test below enforces that
 // with the same git-diff mechanism as the premium-3D guard.
 //
 // These tests pin the wiring (source-level, like the other guard
-// tests). They do not render pixels — visual verification against a
+// tests). They do not render pixels - visual verification against a
 // rendered repro page is in the PR body.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,7 +34,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = join(root, '..');
 const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 
-// ---------------------------------------------------------------- CountUp — CodeBettle's own count-up
+// ---------------------------------------------------------------- CountUp - CodeBettle's own count-up
 
 test('CountUp: slow damped ~1.8s / 60-step count, same as the hero stats', () => {
   const src = read('components/ui/CountUp.tsx');
@@ -77,18 +77,18 @@ test('StatCard: staggered entrance via delay, colours + trend unchanged', () => 
   assert.ok(src.includes('<Card hover glow'), 'StatCard must still render a hoverable glowing Card');
 });
 
-test('StatCard: no literal video lift — hover lift is the existing card-lift', () => {
+test('StatCard: no literal video lift - hover lift is the existing card-lift', () => {
   const src = read('components/ui/StatCard.tsx');
   assert.ok(
     !src.includes('whileHover={{ y: -5 }}'),
-    'StatCard must NOT copy the video literal whileHover y:-5 — the lift is Card card-lift (translateY -2px, 0.25s ease)',
+    'StatCard must NOT copy the video literal whileHover y:-5 - the lift is Card card-lift (translateY -2px, 0.25s ease)',
   );
-  assert.ok(!src.includes('whileHover'), 'StatCard needs no framer-motion hover at all — Card carries the lift');
+  assert.ok(!src.includes('whileHover'), 'StatCard needs no framer-motion hover at all - Card carries the lift');
 });
 
 test('StatCard: optional href renders a View more link to a real route', () => {
   // V32 reference: every stat card links onward (Eman, 20 Nov 2026
-  // — dashboard items lacked the reference's hierarchy). The link
+  // - dashboard items lacked the reference's hierarchy). The link
   // is opt-in: only callers that pass a real destination get one.
   const src = read('components/ui/StatCard.tsx');
   assert.ok(src.includes('href?: string'), 'StatCard must accept an optional href');
@@ -97,15 +97,15 @@ test('StatCard: optional href renders a View more link to a real route', () => {
   assert.ok(src.includes('<ArrowRight'), 'the link must carry the arrow icon');
 });
 
-test('StatCard: equal-height cards — same size in any grid row (Eman, 20 Nov 2026)', () => {
+test('StatCard: equal-height cards - same size in any grid row (Eman, 20 Nov 2026)', () => {
   // "ye cards ka size same kro": on the admin Communications page
-  // the 6 stat cards had unequal heights — "Teacher-authored"
+  // the 6 stat cards had unequal heights - "Teacher-authored"
   // (title wraps to two lines) and "Targeted sent" (subtitle line)
   // stuck out below the rest. The fix lives in the shared StatCard
   // so every dashboard's stat row is equal-height, not just this one.
   const src = read('components/ui/StatCard.tsx');
   // The grid item (motion.div) stretches to the row height, but the
-  // Card inside sized to its own content — h-full on BOTH keeps
+  // Card inside sized to its own content - h-full on BOTH keeps
   // every card's bottom aligned.
   const hFull = (src.match(/className="h-full"/g) ?? []).length;
   assert.ok(hFull >= 2, `motion wrapper AND Card must both carry h-full (found ${hFull})`);
@@ -128,11 +128,11 @@ test('Card: opt-in glass surface, token colours only', () => {
     src.includes("'bg-dark-card/70 backdrop-blur-md rounded-2xl"),
     'glass must be the translucent dark-card surface + blur + 2xl radius (the reference glass-card)',
   );
-  // Sidebar-polish (Eman, 20 Nov 2026 — dashboard cards looked
+  // Sidebar-polish (Eman, 20 Nov 2026 - dashboard cards looked
   // washed out in light mode): the glass branch also carries the
   // `glass-card` class, whose globals.css rule gives the card a
   // gold-tinted border in BOTH themes (dark: rgba(245,197,24,0.15);
-  // light: rgba(138,109,0,0.2)) — without it the light card fell
+  // light: rgba(138,109,0,0.2)) - without it the light card fell
   // back to the grey #E5E7EB border and read as a flat wash.
   assert.ok(src.includes("glass && 'glass-card'"), 'glass must also carry the glass-card class (gold-tinted border, both themes)');
   assert.ok(
@@ -142,7 +142,7 @@ test('Card: opt-in glass surface, token colours only', () => {
   assert.ok(src.includes("hover && 'card-lift hover:border-primary/40'"), 'hover must still be the existing card-lift');
 });
 
-// ---------------------------------------------------------------- Dashboard pages — real values only
+// ---------------------------------------------------------------- Dashboard pages - real values only
 
 test('student dashboard: stats are StatCards over the real counts', () => {
   const src = read('app/student/dashboard/page.tsx');
@@ -156,7 +156,7 @@ test('student dashboard: stats are StatCards over the real counts', () => {
   );
   assert.ok(src.includes('getEnrollmentsByStudent'), 'the data fetch must stay');
   assert.ok(src.includes('Welcome back, {session!.name.split'), 'the welcome banner must stay');
-  // Sidebar-polish (Eman, 20 Nov 2026 — V32 stat cards link onward):
+  // Sidebar-polish (Eman, 20 Nov 2026 - V32 stat cards link onward):
   // the three student stats link to real pages, not invented ones.
   for (const needle of ["href: '/student/courses'", "href: '/student/certificates'"]) {
     assert.ok(src.includes(needle), `student stats must link onward to a real route: ${needle}`);
@@ -180,7 +180,7 @@ test('admin dashboard: revenue counts up to the same "PKR …K", sample chart da
   assert.ok(src.includes('prefix="PKR "'), 'revenue must keep its "PKR " prefix');
   assert.ok(src.includes('suffix="K"'), 'revenue must keep its "K" suffix');
   // MONTH_DATA / CATEGORY_DATA are pre-existing sample data in the
-  // repo — this PR neither invents real data nor removes them.
+  // repo - this PR neither invents real data nor removes them.
   assert.ok(src.includes("{ month: 'Jan', enrollments: 42 }"), 'MONTH_DATA must be untouched');
   assert.ok(src.includes("{ name: 'Web Dev', value: 35, color: '#3B82F6' }"), 'CATEGORY_DATA must be untouched');
   assert.ok(src.includes('<BarChart'), 'the enrolments bar chart must stay');
@@ -202,8 +202,8 @@ test('ambassador dashboard: 3-stage stats are StatCards over the real stage numb
   for (const needle of ['stats.signups', 'stats.enrollments', 'stats.payments']) {
     assert.ok(src.includes(needle), `ambassador stats must still read the real stage numbers: ${needle}`);
   }
-  assert.ok(!src.includes('stats.clicks'), 'clicks are gone — the redesign tracks signups, enrollments, payments only');
-  assert.ok(!src.includes('referralLink'), 'no referral link is shown — the code is what the student types in');
+  assert.ok(!src.includes('stats.clicks'), 'clicks are gone - the redesign tracks signups, enrollments, payments only');
+  assert.ok(!src.includes('referralLink'), 'no referral link is shown - the code is what the student types in');
   assert.ok(src.includes('creditBalance'), 'the ambassador sees their credit balance');
   assert.ok(src.includes('<StatCard'), 'ambassador stats must use the canonical StatCard');
   for (const needle of ['copyCode', 'saveGroup', 'sendMessage']) {
@@ -212,7 +212,7 @@ test('ambassador dashboard: 3-stage stats are StatCards over the real stage numb
   assert.ok(src.includes('ambassador.referralCode'), 'the referral code must still show');
 });
 
-// ---------------------------------------------------------------- Motion character — no literal video copy
+// ---------------------------------------------------------------- Motion character - no literal video copy
 
 test('V32 files: the video literal whileHover y:-5 appears nowhere', () => {
   const files = [
@@ -247,14 +247,14 @@ const V32_ALLOWLIST = [
   'codebettle/app/student/ambassador/ambassador-dashboard-client.tsx',
   'codebettle/tests/dashboard-v32.test.ts',
   // Sidebar hover-polish (Eman, 20 Nov 2026): the same PR that
-  // polishes the V32 cards also fixes the sidebar pill tracking —
+  // polishes the V32 cards also fixes the sidebar pill tracking -
   // the shared sidebar + its tests are in scope here, same pattern
   // as the guard fixes in PR #79/#81.
   'codebettle/components/layout/CollapsibleSidebar.tsx',
   'codebettle/tests/collapsible-sidebar.test.ts',
   // Dark+gold sidebar revision (Eman, 21 Nov 2026): the V32-exact
   // orange/wood preview was rejected, so the sidebar is revised in
-  // CodeBettle dark+gold — logo header, smaller clock + Sign Out,
+  // CodeBettle dark+gold - logo header, smaller clock + Sign Out,
   // greeting kept. PortalLayout carries the greeting; Navbar exports
   // the shared default logo URL.
   'codebettle/components/layout/PortalLayout.tsx',
@@ -284,7 +284,7 @@ const V32_ALLOWLIST = [
   'codebettle/app/team/credits/page.tsx',
   'codebettle/components/auth/RegisterForm.tsx',
   // Auth pages fit one screen (Eman, 28 Nov 2026): sign-in / sign-up
-  // must not scroll — compact Input density + tighter auth spacing.
+  // must not scroll - compact Input density + tighter auth spacing.
   // This branch touches RegisterForm (an allowlisted file), so every
   // file it changes is listed here, same pattern as PR #79/#81.
   'codebettle/components/auth/AuthShell.tsx',
@@ -356,13 +356,13 @@ const V32_ALLOWLIST = [
   'codebettle/tests/certificate-request-approve-claim.test.ts',
   'codebettle/tests/fake-db.ts',
   // Auth slider shape + animation (Eman, 29 Nov 2026): the sliding
-  // panel copies the reference video exactly — 150px curve on the
+  // panel copies the reference video exactly - 150px curve on the
   // inner edge, flipping sides with the slide, 0.6s ease-in-out.
   // This branch touches AuthShell (an allowlisted file), so every
   // file it changes is listed here, same pattern as PR #79/#81.
   'codebettle/tests/auth-slider-video-shape.test.ts',
   // Smart login (Eman, 5 Dec 2026): one sign-in page, no Student |
-  // Instructor tabs, no portal dropdown — the account's own role
+  // Instructor tabs, no portal dropdown - the account's own role
   // decides the landing, and the in-portal switcher (extended with
   // the Ambassador Dashboard) moves between held portals. This
   // branch touches LoginForm + the auth route + PortalLayout (all
@@ -377,7 +377,7 @@ const V32_ALLOWLIST = [
   'codebettle/tests/smart-login.test.ts',
   'codebettle/tests/ambassador-flow-register-switcher.test.ts',
   // Register page fits without scrolling (Eman, 5 Dec 2026): the
-  // sign-up card overflowed on 1366x768 laptops — the referral field
+  // sign-up card overflowed on 1366x768 laptops - the referral field
   // is collapsed behind a toggle by default and shell/form spacing
   // is tightened. This branch touches AuthShell + the auth forms
   // (allowlisted files), so every file it changes is listed here,
@@ -391,7 +391,103 @@ const V32_ALLOWLIST = [
   // PR #79/#81.
   'codebettle/lib/security.ts',
   'codebettle/tests/csp.test.ts',
+  // Domain + favicon + em-dash sweep (25 Dec 2026): site URL moves
+  // to https://codebettle.com, the bee favicon replaces the generic
+  // icon, and every em/en dash becomes a hyphen (owner rule). Files
+  // whose diff is dash substitutions only are exempt via
+  // dashOnlyFiles(); these entries are the files whose diffs carry
+  // more than that, plus the guard files coordinating scope.
+  'codebettle/.env.example',
+  'codebettle/README.md',
+  'codebettle/app/apple-icon.png',
+  'codebettle/app/favicon.ico',
+  'codebettle/app/icon.png',
+  'codebettle/app/layout.tsx',
+  'codebettle/app/robots.ts',
+  'codebettle/app/sitemap.ts',
+  'codebettle/lib/certificates/assets/default-template.json',
+  'codebettle/lib/certificates/qr.ts',
+  'codebettle/lib/certificates/template.ts',
+  'codebettle/lib/email/resend.ts',
+  'codebettle/lib/email/templates.ts',
+  'codebettle/lib/links.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/certificate-qr.test.ts',
+  'codebettle/tests/certificate-template.test.ts',
+  'codebettle/tests/email-service.test.ts',
+  'codebettle/tests/email-templates.test.ts',
+  'codebettle/tests/email-verification.test.ts',
+  'codebettle/tests/footer-bookcall.test.ts',
+  'codebettle/tests/links-page.test.ts',
+  'codebettle/tests/no-em-dash.test.ts',
+  'codebettle/tests/premium-3d-public-pages.test.ts',
+  'codebettle/tests/rich-text-sanitize.test.ts',
+  'codebettle/tests/security-group-b.test.ts',
+  'codebettle/tests/security-phase3-auth.test.ts',
+  'codebettle/tests/seo.test.ts',
+  'codebettle/tests/website-intro.test.ts',
+  // Security audit fixes C2 + H1-H4 (25 Dec 2026): view-as admin
+  // targets refused + guards reject viewAs, restricted admins
+  // cannot manage admin accounts, layout guards fail closed,
+  // certificate lookup stops leaking the download token, referral
+  // credits earn on paid / free+completed only.
+  'codebettle/app/api/certificates/[id]/download/route.ts',
+  'codebettle/app/api/certificates/lookup/route.ts',
+  'codebettle/app/certificates/page.tsx',
+  'codebettle/lib/api-helpers.ts',
+  'codebettle/lib/auth.ts',
+  'codebettle/lib/db/team-credits.ts',
+  'codebettle/lib/rbac.ts',
+  'codebettle/lib/services/admin-service.ts',
+  'codebettle/lib/services/payment-service.ts',
+  'codebettle/lib/services/recruitment-service.ts',
+  'codebettle/next.config.ts',
+  'codebettle/tests/certificate-email-form.test.ts',
+  'codebettle/tests/security-audit-c2-h1-h4.test.ts',
+  'codebettle/tests/security-phase3-ratelimit.test.ts',
 ];
+
+
+// Mechanical em/en-dash sweep exemption (25 Dec 2026 - owner rule:
+// no em dash anywhere on the web). A changed file is exempt from
+// this scope guard when its entire diff vs origin/main consists
+// only of em/en-dash-to-hyphen substitutions. Any other change in
+// the file still trips the guard.
+function dashOnlyFiles(): Set<string> {
+  let diff: string;
+  try {
+    diff = execSync('git diff origin/main', {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return new Set();
+  }
+  const result = new Set<string>();
+  for (const section of diff.split(/^diff --git /m).slice(1)) {
+    const header = section.match(/^a\/(.+?) b\/(.+)$/m);
+    if (!header || /^Binary files/m.test(section)) continue;
+    const removed: string[] = [];
+    const added: string[] = [];
+    for (const line of section.split('\n')) {
+      if (line.startsWith('---') || line.startsWith('+++')) continue;
+      if (line.startsWith('-')) removed.push(line.slice(1));
+      else if (line.startsWith('+')) added.push(line.slice(1));
+    }
+    if (removed.length === 0 || removed.length !== added.length) continue;
+    if (!removed.some((l) => l.includes('\u2014') || l.includes('\u2013'))) continue;
+    const normalized = removed
+      .map((l) => l.replace(/[\u2014\u2013]/g, '-'))
+      .sort();
+    const sortedAdded = [...added].sort();
+    if (normalized.every((l, i) => l === sortedAdded[i])) {
+      result.add(header[2].trim());
+    }
+  }
+  return result;
+}
 
 function changedFiles(): string[] {
   // Union of the committed branch diff AND the working tree (unstaged
@@ -413,7 +509,7 @@ function changedFiles(): string[] {
         if (f) out.add(f);
       }
     } catch {
-      // No git available (or not a git checkout) — the manual diff
+      // No git available (or not a git checkout) - the manual diff
       // audit in the PR body is the backstop; do not fail the suite.
       return [];
     }
@@ -426,7 +522,7 @@ test('V32 scope: only the primitives + the five dashboard pages change', () => {
   if (changed.length === 0) return; // Merged state (empty diff) passes trivially.
   // The guard only applies to a branch that touches V32 source files.
   // On later branches (e.g. the intro PR, based on post-V32 main) the
-  // diff vs main is unrelated work and the guard must not fire — same
+  // diff vs main is unrelated work and the guard must not fire - same
   // scoping as the premium-3D guard (PR #66). The guard's own test
   // file does not count: editing this guard must not arm it.
   const V32_SOURCE = V32_ALLOWLIST.filter(
@@ -435,9 +531,12 @@ test('V32 scope: only the primitives + the five dashboard pages change', () => {
   if (!changed.some((f) => V32_SOURCE.includes(f))) return;
   // On the branch every changed file must be in the allowlist.
   // PortalLayout, the server layouts and components/layout belong to
-  // the sidebar PR — if this test fails, the V32 branch has clobbered
+  // the sidebar PR - if this test fails, the V32 branch has clobbered
   // the sidebar work.
-  const outside = changed.filter((f) => !V32_ALLOWLIST.includes(f));
+  const dashOnly = dashOnlyFiles();
+  const outside = changed.filter(
+    (f) => !V32_ALLOWLIST.includes(f) && !dashOnly.has(f),
+  );
   assert.equal(
     outside.length,
     0,

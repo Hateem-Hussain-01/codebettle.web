@@ -11,7 +11,7 @@ interface TeacherAnnouncementsPanelProps {
 
 /**
  * "Notification from Your Teacher" panel on the student course page
- * (Phase 3, Worker C). Lists the course's announcements — title,
+ * (Phase 3, Worker C). Lists the course's announcements - title,
  * content, author name, date. The Announcement model has no category
  * field (only type 'site-wide' | 'course'), so no category badge is
  * rendered; the panel shows what the model actually carries.

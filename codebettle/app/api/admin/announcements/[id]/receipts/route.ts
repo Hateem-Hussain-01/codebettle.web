@@ -5,15 +5,15 @@ import { listNotificationsByAnnouncement } from '@/lib/db/notifications';
 import { getAllUsers } from '@/lib/db/users';
 
 /**
- * GET /api/admin/announcements/[id]/receipts — read/acknowledge
+ * GET /api/admin/announcements/[id]/receipts - read/acknowledge
  * receipts for one announcement (Phase 3, admin only).
  *
- * Guard: requireAdminArea('announcements') — receipts belong to the
+ * Guard: requireAdminArea('announcements') - receipts belong to the
  * announcements area. Aggregates over the Notification rows fanned
  * out from this announcement (announcementId = id): total recipients,
  * how many read, how many acknowledged, and the per-recipient rows.
  * A missing announcement is 404. Users who were deleted after the
- * fan-out have no current record — their rows are listed with the
+ * fan-out have no current record - their rows are listed with the
  * stored userId and null name/email rather than dropped, so the
  * totals always reconcile with the recipient list.
  */

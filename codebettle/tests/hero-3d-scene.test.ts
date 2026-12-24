@@ -1,9 +1,9 @@
-// Hero 3D scene — fully-3D public site, Step 1 (Eman, 17 Nov 2026).
+// Hero 3D scene - fully-3D public site, Step 1 (Eman, 17 Nov 2026).
 //
 // The Home hero is a real React Three Fiber scene (floating gold
 // shapes + gold particles, slow mouse-move camera parallax). These
-// tests verify the wiring — the gating decision, the lazy load, the
-// fallbacks, and that the scene is gold-only and slow — without
+// tests verify the wiring - the gating decision, the lazy load, the
+// fallbacks, and that the scene is gold-only and slow - without
 // rendering WebGL (no WebGL in jsdom; the scene is never mounted in
 // tests). Visual verification against the rendered home page is in
 // the PR body.
@@ -59,7 +59,7 @@ test('HeroScene is a real R3F scene: gold shapes + particles + camera parallax',
   assert.ok(scene.includes('useFrame'), 'camera parallax must run in useFrame');
   assert.ok(scene.includes('pointermove'), 'parallax must read the window pointer (the canvas is pointer-transparent)');
   assert.ok(scene.includes('#F5C518'), 'scene must be gold (#F5C518 theme token)');
-  assert.ok(!scene.includes('#3B82F6'), 'scene must not introduce blue — dark + gold only');
+  assert.ok(!scene.includes('#3B82F6'), 'scene must not introduce blue - dark + gold only');
 });
 
 test('HeroScene motion is slow and elegant, never fast', () => {
@@ -68,7 +68,7 @@ test('HeroScene motion is slow and elegant, never fast', () => {
   assert.ok(scene.includes('speed={0.25}'), 'particles must drift slowly (speed 0.25)');
   assert.ok(!scene.includes('speed={2'), 'no fast Float speed may appear');
   assert.ok(!scene.includes('speed={3'), 'no fast Float speed may appear');
-  // Camera lean is small (±0.7 / ±0.45) — depth, not seasickness.
+  // Camera lean is small (±0.7 / ±0.45) - depth, not seasickness.
   assert.ok(scene.includes('0.7'), 'camera x lean must stay small');
   assert.ok(scene.includes('0.45'), 'camera y lean must stay small');
 });

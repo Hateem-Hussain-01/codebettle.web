@@ -1,10 +1,10 @@
 /**
  * Admin access management service (Item G).
  *
- * The logic behind /api/admin/access. No Next.js imports — unit-testable
+ * The logic behind /api/admin/access. No Next.js imports - unit-testable
  * with the fake db.
  *
- * Phase 5 (Module 23) — SUPER-ADMIN gating: only a SUPER-ADMIN (one of
+ * Phase 5 (Module 23) - SUPER-ADMIN gating: only a SUPER-ADMIN (one of
  * the two official administrators, see lib/super-admin.ts) may call
  * these functions; a non-official full admin can no longer grant,
  * revoke, or list admin access. The routes enforce that too, and the
@@ -13,16 +13,16 @@
  * may only be modified by a super-admin actor, checked again inside
  * grant/revoke even though the actor gate already requires it.
  *
- * Phase 2 — flags role model: admin access is the `isAdmin` FLAG, not
+ * Phase 2 - flags role model: admin access is the `isAdmin` FLAG, not
  * the primary `role`. Granting admin sets isAdmin=true and PRESERVES
  * the user's existing primary role and flags (a teacher stays a
- * teacher; their primary role is NOT overwritten to 'admin' — the
+ * teacher; their primary role is NOT overwritten to 'admin' - the
  * flag alone confers admin capability, and the primary role stays
  * their home portal). Revoking admin clears isAdmin (and
  * adminPermissions) and restores the primary `role` from the remaining
  * flags: isTeacher -> 'instructor', otherwise 'student'. The old code
  * set role back to 'student' unconditionally, destroying a teacher's
- * role — that bug is fixed here; a revoked teacher keeps teaching.
+ * role - that bug is fixed here; a revoked teacher keeps teaching.
  *
  * Safety rules:
  * - You cannot change your own admin access (no self-lockout, no
@@ -60,7 +60,7 @@ async function getSuperAdminActor(actorId: string): Promise<SafeUser | ServiceEr
 
 /**
  * Phase 2: the primary role a user falls back to when admin access is
- * revoked — derived from the remaining flags, never guessed. A teacher
+ * revoked - derived from the remaining flags, never guessed. A teacher
  * keeps teaching; everyone else returns to the student portal.
  */
 export function primaryRoleAfterRevoke(user: CapabilitySubject): 'instructor' | 'student' {
@@ -87,7 +87,7 @@ export interface UpdateAdminAccessInput {
  *   given admin access).
  * - At least one area must be granted. All areas granted = full admin.
  * - Phase 2: granting sets isAdmin=true and PRESERVES the target's
- *   primary role and flags — a teacher granted admin stays a teacher
+ *   primary role and flags - a teacher granted admin stays a teacher
  *   (isTeacher untouched, role untouched). The flag alone confers
  *   admin capability; overwriting role to 'admin' would destroy the
  *   record of what the user was before.
@@ -146,9 +146,9 @@ export async function updateAdminAccess(
  * Revoke admin access: clear isAdmin + permissions, restore the
  * primary role from the remaining flags (teacher -> 'instructor',
  * otherwise 'student'), revoke all sessions. Refused for yourself
- * (see the header note — that ban is what guarantees a full admin
+ * (see the header note - that ban is what guarantees a full admin
  * always remains). A teacher who loses admin keeps their teacher
- * capability and their account/data — nothing is deleted.
+ * capability and their account/data - nothing is deleted.
  */
 export async function revokeAdminAccess(
   actorId: string,

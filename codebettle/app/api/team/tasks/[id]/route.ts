@@ -9,9 +9,9 @@ const moveSchema = z.object({
 });
 
 /**
- * PATCH /api/team/tasks/[id] — move a task one step forward.
+ * PATCH /api/team/tasks/[id] - move a task one step forward.
  * Team members only (assignee only, todo -> doing -> done); admins may
- * set any status. The server re-checks both — a forged request gets a
+ * set any status. The server re-checks both - a forged request gets a
  * 403, not a silent update. View-as sessions are view-only (403):
  * a viewing admin must not move the member's tasks as them.
  */

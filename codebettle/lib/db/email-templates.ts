@@ -19,7 +19,7 @@ export const EMAIL_TEMPLATE_TABLE_MISSING = 'EMAIL_TEMPLATE_TABLE_MISSING';
 export class EmailTemplateTableMissingError extends Error {
   readonly code = EMAIL_TEMPLATE_TABLE_MISSING;
   constructor() {
-    super('EmailTemplate table does not exist yet — run the email-template SQL migration');
+    super('EmailTemplate table does not exist yet - run the email-template SQL migration');
     this.name = 'EmailTemplateTableMissingError';
   }
 }
@@ -55,7 +55,7 @@ export async function listEmailTemplates(): Promise<EmailTemplate[]> {
   });
 }
 
-/** Active templates only — the ones offered in the broadcast picker. */
+/** Active templates only - the ones offered in the broadcast picker. */
 export async function listActiveEmailTemplates(): Promise<EmailTemplate[]> {
   const all = await listEmailTemplates();
   return all.filter((t) => t.isActive);

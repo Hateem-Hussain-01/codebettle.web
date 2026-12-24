@@ -1,5 +1,5 @@
 /**
- * Forms Builder shared types + pure helpers (Phase 6, Worker B — admin UI).
+ * Forms Builder shared types + pure helpers (Phase 6, Worker B - admin UI).
  *
  * The admin UI builds against the /api/admin/forms contract owned by
  * Worker A (see the task brief). These helpers are pure and unit-tested
@@ -13,11 +13,11 @@
  * (extra keys pass through), the update service stores the schema
  * verbatim, and Worker C's public-form module reads
  * `schema.submitButtonText` / `schema.successMessage` from the stored
- * schema — so the settings round-trip to the public form.
+ * schema - so the settings round-trip to the public form.
  *
  * Wire values are LOWERCASE for status ('draft' | 'published');
  * `type` is the form's free-text purpose (any non-empty string up
- * to 50 chars — 'registration', 'survey', 'Feedback', ...).
+ * to 50 chars - 'registration', 'survey', 'Feedback', ...).
  * Display labels come from formTypeLabel / formStatusLabel below.
  */
 import type { FormStyle } from './form-style';
@@ -75,7 +75,7 @@ export interface FormSchema {
 }
 
 /**
- * A form's purpose — free text, any non-empty string up to 50 chars.
+ * A form's purpose - free text, any non-empty string up to 50 chars.
  * The alias is kept so existing imports don't churn.
  */
 export type FormType = string;
@@ -128,10 +128,10 @@ export function submissionCountOf(form: AdminFormListItem): number {
 
 /** Human-readable rendering of one submitted value in the detail view. */
 export function formatSubmissionValue(value: unknown): string {
-  if (value === null || value === undefined || value === '') return '—';
+  if (value === null || value === undefined || value === '') return '-';
   // A stored file reference renders as its filename (not a JSON blob).
   if (isFileReference(value)) return value.name;
-  if (Array.isArray(value)) return value.length > 0 ? value.map(String).join(', ') : '—';
+  if (Array.isArray(value)) return value.length > 0 ? value.map(String).join(', ') : '-';
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   return String(value);
 }
@@ -160,7 +160,7 @@ export interface PaletteGroup {
 
 /**
  * Palette groups, in the order the builder shows them. Every item maps
- * to a field type with a sensible default label — the mapping lives in
+ * to a field type with a sensible default label - the mapping lives in
  * `paletteItemToField` and is covered by tests.
  */
 export const FORM_PALETTE: PaletteGroup[] = [
@@ -208,10 +208,10 @@ export const FORM_PALETTE: PaletteGroup[] = [
   {
     category: 'Upload',
     items: [
-      { key: 'picture-upload', label: 'Image upload', type: 'file', uploadVariant: 'picture', placeholder: 'Upload an image (JPG, PNG, WebP, GIF — max 5 MB)' },
-      { key: 'document-upload', label: 'Document upload', type: 'file', uploadVariant: 'document', placeholder: 'Upload a document (PDF, DOC, DOCX — max 5 MB)' },
-      { key: 'video-upload', label: 'Video upload', type: 'file', uploadVariant: 'video', placeholder: 'Upload a video (MP4, WebM, MOV — max 5 MB)' },
-      { key: 'file-upload', label: 'Files upload', type: 'file', uploadVariant: 'files', placeholder: 'Upload a file (images, PDF, Office docs, text — max 5 MB)' },
+      { key: 'picture-upload', label: 'Image upload', type: 'file', uploadVariant: 'picture', placeholder: 'Upload an image (JPG, PNG, WebP, GIF - max 5 MB)' },
+      { key: 'document-upload', label: 'Document upload', type: 'file', uploadVariant: 'document', placeholder: 'Upload a document (PDF, DOC, DOCX - max 5 MB)' },
+      { key: 'video-upload', label: 'Video upload', type: 'file', uploadVariant: 'video', placeholder: 'Upload a video (MP4, WebM, MOV - max 5 MB)' },
+      { key: 'file-upload', label: 'Files upload', type: 'file', uploadVariant: 'files', placeholder: 'Upload a file (images, PDF, Office docs, text - max 5 MB)' },
     ],
   },
   {
@@ -268,7 +268,7 @@ export const OPTION_FIELD_TYPES: FormFieldType[] = ['select', 'radio', 'checkbox
 export const TEXT_FIELD_TYPES: FormFieldType[] = ['text', 'email', 'tel', 'textarea', 'password'];
 
 // ---------------------------------------------------------------------------
-// Reorder + validation (pure — unit-tested)
+// Reorder + validation (pure - unit-tested)
 // ---------------------------------------------------------------------------
 
 /**
@@ -291,7 +291,7 @@ export function reorderFields<T>(fields: T[], fromIndex: number, toIndex: number
  * no usable options, checkbox options blank when present, minLength >
  * maxLength, min > max, negative lengths, and uncompilable regex
  * patterns. `opts.requireFields` (default true) requires at least one
- * field — pass `{ requireFields: false }` for draft saves (a form may
+ * field - pass `{ requireFields: false }` for draft saves (a form may
  * be saved mid-build with no fields yet); publishing requires fields.
  */
 export function validateSchema(schema: FormSchema, opts?: { requireFields?: boolean }): string[] {
@@ -303,7 +303,7 @@ export function validateSchema(schema: FormSchema, opts?: { requireFields?: bool
     errors.push('A form must have at least one field.');
   }
   // GHL upgrade: whole-form style + cover image travel inside the
-  // schema too — same rules as the server validator (hex colours only,
+  // schema too - same rules as the server validator (hex colours only,
   // whitelisted enums, safe cover URL), so the builder blocks bad
   // values before they ever reach the API.
   errors.push(...validateFormStyleValue(schema?.style));
@@ -315,7 +315,7 @@ export function validateSchema(schema: FormSchema, opts?: { requireFields?: bool
     if (!field.id || !field.id.trim()) {
       errors.push(`${where} has no id.`);
     } else if (seenIds.has(field.id)) {
-      errors.push(`Duplicate field id "${field.id}" — each field needs a unique id.`);
+      errors.push(`Duplicate field id "${field.id}" - each field needs a unique id.`);
     } else {
       seenIds.add(field.id);
     }
@@ -323,7 +323,7 @@ export function validateSchema(schema: FormSchema, opts?: { requireFields?: bool
       errors.push(`${where} needs a label.`);
     }
     // A file field's variant must be one of the four upload variants
-    // (an absent variant means 'files' — the server default).
+    // (an absent variant means 'files' - the server default).
     if (field.type === 'file' && field.uploadVariant !== undefined) {
       const valid = ['picture', 'document', 'video', 'files'].includes(field.uploadVariant);
       if (!valid) {
@@ -341,31 +341,31 @@ export function validateSchema(schema: FormSchema, opts?: { requireFields?: bool
     } else if (field.options !== undefined) {
       const usable = field.options.filter((o) => o.trim().length > 0);
       if (usable.length !== field.options.length) {
-        errors.push(`"${field.label || field.type}" has a blank option — remove it or fill it in.`);
+        errors.push(`"${field.label || field.type}" has a blank option - remove it or fill it in.`);
       }
     }
     const v = field.validation ?? {};
     if (v.minLength !== undefined && v.minLength < 0) {
-      errors.push(`"${field.label}" — min length cannot be negative.`);
+      errors.push(`"${field.label}" - min length cannot be negative.`);
     }
     if (v.maxLength !== undefined && v.maxLength < 0) {
-      errors.push(`"${field.label}" — max length cannot be negative.`);
+      errors.push(`"${field.label}" - max length cannot be negative.`);
     }
     if (
       v.minLength !== undefined &&
       v.maxLength !== undefined &&
       v.minLength > v.maxLength
     ) {
-      errors.push(`"${field.label}" — min length (${v.minLength}) is greater than max length (${v.maxLength}).`);
+      errors.push(`"${field.label}" - min length (${v.minLength}) is greater than max length (${v.maxLength}).`);
     }
     if (v.min !== undefined && v.max !== undefined && v.min > v.max) {
-      errors.push(`"${field.label}" — min value (${v.min}) is greater than max value (${v.max}).`);
+      errors.push(`"${field.label}" - min value (${v.min}) is greater than max value (${v.max}).`);
     }
     if (v.pattern) {
       try {
         new RegExp(v.pattern);
       } catch {
-        errors.push(`"${field.label}" — pattern "${v.pattern}" is not a valid regular expression.`);
+        errors.push(`"${field.label}" - pattern "${v.pattern}" is not a valid regular expression.`);
       }
     }
   });

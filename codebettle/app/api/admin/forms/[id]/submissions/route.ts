@@ -3,7 +3,7 @@ import { requireAdminArea, serviceError } from '@/lib/api-helpers';
 import { listFormSubmissionsService } from '@/lib/services/form-service';
 
 /**
- * GET /api/admin/forms/[id]/submissions — a form's submissions
+ * GET /api/admin/forms/[id]/submissions - a form's submissions
  * (Phase 6). Query params: page, limit, status=reviewed|unreviewed.
  *
  * Guard: requireAdminArea('forms').

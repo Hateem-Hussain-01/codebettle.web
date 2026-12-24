@@ -1,10 +1,10 @@
 /**
- * Team Portal (Eman, 16 Nov 2026) — the 4th portal, for the CodeBettle
+ * Team Portal (Eman, 16 Nov 2026) - the 4th portal, for the CodeBettle
  * team (About Us people EXCEPT teachers: management + department
  * heads).
  *
  * - Access is by email grant (TeamAccess), revocable; members sign in
- *   with their OWN email + password — no shared secret, no shared
+ *   with their OWN email + password - no shared secret, no shared
  *   password. A grant made before the account exists links by email
  *   on login/register.
  * - Landing priority: admin > teacher > team > student.
@@ -92,7 +92,7 @@ test.afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// (a) Layout guard — team access decides who gets in; admins do NOT pass
+// (a) Layout guard - team access decides who gets in; admins do NOT pass
 // by virtue of being admins.
 // ---------------------------------------------------------------------------
 
@@ -205,7 +205,7 @@ test('grant by email: idempotent, links the account when one exists, pending gra
   assert.equal(again.id, grant.id);
   assert.equal((await fake.tables.TeamAccess)!.size, 1);
 
-  // Pending grant: no account yet — userId stays null.
+  // Pending grant: no account yet - userId stays null.
   const pending = await grantTeamAccess({ email: 'new@codebettle.com', grantedBy: ADMIN.id });
   assert.equal(pending.userId, undefined);
 

@@ -6,7 +6,7 @@
  * certificates on incomplete enrolments, reviews pointing at missing
  * records). Returns counts plus up to 10 example ids per check so an admin
  * can find the offending rows. Read-only: nothing is written or fixed here.
- * No Next.js imports — unit-testable with the fake db.
+ * No Next.js imports - unit-testable with the fake db.
  */
 import { listCertificates } from '../db/certificates';
 import { getCourseById } from '../db/courses';
@@ -25,7 +25,7 @@ export interface IntegritySummary {
   enrolmentsWithDeletedStudentOrCourse: IntegrityCheck;
   enrolmentsPaidButFree: IntegrityCheck;
   certificatesForIncompleteEnrolments: IntegrityCheck;
-  /** SECURITY (NEW-1): certificates whose enrolment was never paid — the issue gate now blocks these, so any row here predates the fix. */
+  /** SECURITY (NEW-1): certificates whose enrolment was never paid - the issue gate now blocks these, so any row here predates the fix. */
   certificatesForUnpaidEnrolments: IntegrityCheck;
   reviewsWithMissingStudentOrCourse: IntegrityCheck;
   checkedAt: string;
@@ -94,7 +94,7 @@ export async function getIntegritySummary(): Promise<IntegritySummary> {
     const enrolment = await getEnrollmentById(certificate.enrollmentId);
     if (!enrolment || !enrolment.isCompleted) incompleteCertIds.push(certificate.id);
     // SECURITY (NEW-1): a certificate on a pending-payment enrolment
-    // should never exist — the issue gate blocks it now.
+    // should never exist - the issue gate blocks it now.
     if (enrolment && enrolment.paymentStatus !== 'paid' && enrolment.paymentStatus !== 'free') {
       unpaidCertIds.push(certificate.id);
     }

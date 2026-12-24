@@ -1,13 +1,13 @@
 // Back to Home link on the auth pages (Eman, 28 Nov 2026).
 //
 // The gold "CodeBettle" logo at the top of the sign-in / sign-up forms
-// already links home, but nothing says so — there is no back button
+// already links home, but nothing says so - there is no back button
 // and no navbar on the auth pages. Each form header now carries an
 // explicit "Back to Home" link (short "Home" on phones) at the left
 // of the logo row, absolutely positioned so the pages keep fitting
 // one screen without scrolling (the PR #100 fit work). These tests
 // pin that: the link, its destination, its label, and the zero-height
-// placement — on BOTH forms, since login and register are separate
+// placement - on BOTH forms, since login and register are separate
 // components sharing the AuthShell.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,9 +27,9 @@ for (const file of ['components/auth/LoginForm.tsx', 'components/auth/RegisterFo
     assert.ok(src.includes('absolute left-0 top-1'), 'back link must sit in the logo row, absolutely positioned');
     assert.ok(src.includes('relative mb-3 text-center'), 'the header must be the positioning context');
     // Zero height cost: the link rides the existing logo row, it must
-    // not add a line of its own — the auth pages fit one screen.
+    // not add a line of its own - the auth pages fit one screen.
     assert.ok(!src.includes('Back to Home</h1>'), 'the back link must not become a heading');
-    // The logo link home stays too — the back link is an addition,
+    // The logo link home stays too - the back link is an addition,
     // not a replacement for it.
     assert.ok(src.includes('gradient-text'), 'the CodeBettle logo link home must stay');
   });

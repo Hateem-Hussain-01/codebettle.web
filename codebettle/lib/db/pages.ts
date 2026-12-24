@@ -21,7 +21,7 @@ export const PAGE_TABLE_MISSING = 'PAGE_TABLE_MISSING';
 export class PageTableMissingError extends Error {
   readonly code = PAGE_TABLE_MISSING;
   constructor() {
-    super('Page table does not exist yet — run the page-builder SQL migration');
+    super('Page table does not exist yet - run the page-builder SQL migration');
     this.name = 'PageTableMissingError';
   }
 }
@@ -65,7 +65,7 @@ export async function listPages(): Promise<Page[]> {
   });
 }
 
-/** Published pages only — the ones the sitemap / public index may list. */
+/** Published pages only - the ones the sitemap / public index may list. */
 export async function listPublishedPages(): Promise<Page[]> {
   const all = await listPages();
   return all.filter((p) => p.status === 'published');
@@ -89,7 +89,7 @@ export async function getPageBySlug(slug: string): Promise<Page | null> {
 
 /**
  * The public lookup: a published page by slug, or null. Drafts are
- * never returned here — the public route treats them as not found.
+ * never returned here - the public route treats them as not found.
  * A missing table also yields null (fail-safe: 404, not a crash).
  */
 export async function getPublishedPageBySlug(slug: string): Promise<Page | null> {

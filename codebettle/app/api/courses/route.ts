@@ -4,12 +4,12 @@ import { toPublicCourse } from '@/lib/db/mappers';
 import type { CourseCategory, CourseLevel, CourseStatus } from '@/lib/db/types';
 
 /**
- * GET /api/courses — public course catalogue (paginated, searchable).
+ * GET /api/courses - public course catalogue (paginated, searchable).
  * Query params: page, limit, search, category, level, status, instructorId.
  * No auth: the catalogue is public (same data the /courses page shows).
  * Unknown enum values are ignored (treated as no filter).
  * Zoom links, recording URLs and materials URLs are stripped
- * (toPublicCourse) — they are for enrolled students with a confirmed
+ * (toPublicCourse) - they are for enrolled students with a confirmed
  * payment only; the public catalogue must never carry them.
  */
 const CATEGORIES = ['Web Development', 'Mobile Development', 'Data Science', 'UI/UX Design', 'DevOps', 'Programming'] as const;

@@ -5,12 +5,12 @@ import { startViewAs } from '@/lib/services/recruitment-service';
 import { VIEW_AS_COOKIE } from '@/lib/view-as';
 
 /**
- * POST /api/admin/view-as — mint a signed token to view ONE teacher's
+ * POST /api/admin/view-as - mint a signed token to view ONE teacher's
  * portal, and set it as an httpOnly cookie.
  *
- * NO TIME LIMIT (Eman, 16 Nov 2026 — the ADM-02 30-minute TTL is
+ * NO TIME LIMIT (Eman, 16 Nov 2026 - the ADM-02 30-minute TTL is
  * removed): the token carries no expiry. The viewing session ends
- * when it expires — never, on its own — or earlier on Exit (POST
+ * when it expires - never, on its own - or earlier on Exit (POST
  * /api/admin/view-as/exit), sign-out, or closing the browser (the
  * cookie is a browser-session cookie, no max-age attribute). The
  * token is re-validated on every request (signature, admin match,
@@ -28,7 +28,7 @@ import { VIEW_AS_COOKIE } from '@/lib/view-as';
  * back (POST /api/admin/view-as/exit).
  */
 export async function POST(request: NextRequest) {
-  // Entry point is the Instructors page — the Applications page no
+  // Entry point is the Instructors page - the Applications page no
   // longer mints view-as tokens.
   const auth = await requireAdminAreas(['instructors']);
   if ('error' in auth) return auth.error;
@@ -47,9 +47,9 @@ export async function POST(request: NextRequest) {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    // No max-age attribute: a browser-session cookie — closing the
+    // No max-age attribute: a browser-session cookie - closing the
     // browser ends the viewing session. The token itself carries no
-    // expiry either (Eman, 16 Nov 2026 — the ADM-02 30-minute TTL is
+    // expiry either (Eman, 16 Nov 2026 - the ADM-02 30-minute TTL is
     // removed); it is re-validated server-side on every request and
     // dies with the admin's own session.
     path: '/',

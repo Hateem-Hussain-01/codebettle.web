@@ -21,7 +21,7 @@ interface StudentWishlistClientProps {
 }
 
 /**
- * Student wishlist — backed by /api/student/wishlist (Phase 0d).
+ * Student wishlist - backed by /api/student/wishlist (Phase 0d).
  * Renders the server-provided entries first, then re-syncs from the
  * API on mount so add/remove from course cards shows up here too.
  * Removing an entry deletes it through the API (own entries only).

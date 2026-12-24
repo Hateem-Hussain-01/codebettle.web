@@ -5,7 +5,7 @@ import { listAdminSuccessStories } from '@/lib/services/success-story-service';
 import { isSuccessStoryStatus } from '@/lib/success-story-categories';
 
 /**
- * GET /api/admin/success-stories — list all submissions (any status).
+ * GET /api/admin/success-stories - list all submissions (any status).
  * Query params: status (pending|under_review|approved|rejected),
  * featured (true|false), search (name / email / submission number /
  * course), limit, offset. Includes `tablesReady` so the admin UI can

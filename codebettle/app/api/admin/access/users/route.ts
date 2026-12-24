@@ -3,7 +3,7 @@ import { requireSuperAdmin, serviceError } from '@/lib/api-helpers';
 import { listAccessUsers } from '@/lib/services/admin-access-service';
 
 /**
- * GET /api/admin/access/users — every user (safe fields only, never the
+ * GET /api/admin/access/users - every user (safe fields only, never the
  * password hash) with role + adminPermissions, for the /admin/access
  * picker. Official administrators only: a non-official admin must not
  * see who else has access, let alone change it.

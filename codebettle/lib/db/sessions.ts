@@ -21,7 +21,7 @@ export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days, matches the ol
 /**
  * Idle timeout (MEDIUM-A3): a session that has not been used for this
  * long is dead, even if its 7-day absolute lifetime has not run out.
- * 72 hours — long enough that a student who comes back after a weekend
+ * 72 hours - long enough that a student who comes back after a weekend
  * is not logged out (the pre-existing session test validates a session
  * after 2 idle days), short enough that a stolen cookie stops working
  * well before the absolute expiry. Validation refreshes lastSeenAt on
@@ -162,7 +162,7 @@ export async function revokeOtherSessionsForUser(
   return revoked;
 }
 
-/** Active (non-revoked, non-expired) session count — for monitoring and tests. */
+/** Active (non-revoked, non-expired) session count - for monitoring and tests. */
 export async function activeSessionCount(now: number = Date.now()): Promise<number> {
   const rows = await getDb()
     .orm.public.Session.where((s) => s.revokedAt.isNull())

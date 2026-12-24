@@ -5,7 +5,7 @@ import { validateStorageKeySegment } from '@/lib/services/file-validation';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/page-builder/upload — upload a block image for the
+ * POST /api/admin/page-builder/upload - upload a block image for the
  * Page Builder (admin only, `page-builder` area). multipart/form-data
  * with `image` (file) + `pageId`. JPG/PNG/WebP/GIF only, 5 MB max
  * (validated server-side, before the storage client is built). The
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
   if (typeof pageId !== 'string' || !pageId.trim()) {
     return NextResponse.json({ error: 'pageId is required' }, { status: 400 });
   }
-  // NEW-9: pageId becomes a storage-key segment — reject anything but
+  // NEW-9: pageId becomes a storage-key segment - reject anything but
   // letters/digits/`_`/`-` so a caller cannot scatter objects under
   // unexpected prefixes (../../x). The storage layer checks again.
   const segmentError = validateStorageKeySegment(pageId.trim(), 'Page id');
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     if (isUploadValidationError(message)) {
       return NextResponse.json({ error: message }, { status: 400 });
     }
-    // NEW-9: the storage-layer segment check — surface as a 400, not a 500.
+    // NEW-9: the storage-layer segment check - surface as a 400, not a 500.
     if (message.includes('contains characters that are not allowed')) {
       return NextResponse.json({ error: message }, { status: 400 });
     }

@@ -35,7 +35,7 @@ const perks = [
 export default function BecomeInstructorPage() {
   // Module 3: `message` ("Why do you want to teach?") stays as-is and is
   // separate from `whyGoodFit` ("Why do you think you are a good fit for
-  // this role?") — the contract keeps both. `phone` is optional end to
+  // this role?") - the contract keeps both. `phone` is optional end to
   // end (schema/service/DB already had it; only this UI lacked it).
   const [form, setForm] = useState({ name: '', email: '', phone: '', expertise: '', experience: '', message: '', additionalInfo: '', whyGoodFit: '', linkedinUrl: '', githubUrl: '' });
   const [loading, setLoading] = useState(false);
@@ -48,7 +48,7 @@ export default function BecomeInstructorPage() {
   const [uploading, setUploading] = useState<'cv' | 'demo' | null>(null);
 
   // Module 3: Submit stays disabled until every required field
-  // validates — including both files present with no file errors.
+  // validates - including both files present with no file errors.
   const isValid = isApplicationFormValid({
     name: form.name,
     email: form.email,
@@ -110,7 +110,7 @@ export default function BecomeInstructorPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // The button is disabled until valid, but guard a keyboard/programmatic
-    // submit too — never POST an incomplete application.
+    // submit too - never POST an incomplete application.
     if (!isValid) return;
     setLoading(true);
     setSubmitError('');
@@ -135,7 +135,7 @@ export default function BecomeInstructorPage() {
           uploadedPaths.push(demoRecordingUrl);
         }
       } catch (err) {
-        // The CV already uploaded — delete it so it does not sit orphaned.
+        // The CV already uploaded - delete it so it does not sit orphaned.
         await cleanupUploadedApplicationFiles(uploadedPaths);
         setSubmitError(err instanceof Error ? err.message : 'Demo recording upload failed. Please try again.');
         return;
@@ -160,7 +160,7 @@ export default function BecomeInstructorPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        // Final POST failed after uploads succeeded — delete the orphans.
+        // Final POST failed after uploads succeeded - delete the orphans.
         await cleanupUploadedApplicationFiles(uploadedPaths);
         setSubmitError(data.error || 'Could not submit your application. Please try again.');
         return;
@@ -223,7 +223,7 @@ export default function BecomeInstructorPage() {
                   <Input label="Phone (optional)" type="tel" placeholder="+92 300 1234567" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
                   <Textarea label="Why do you want to teach?" placeholder="Tell us about yourself and your teaching goals..." value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} rows={4} required />
                   <Textarea label="Why do you think you are a good fit for this role?" placeholder="What makes you a good fit to teach at CodeBettle?..." value={form.whyGoodFit} onChange={e => setForm(f => ({ ...f, whyGoodFit: e.target.value }))} rows={4} required />
-                  <Textarea label="Anything Additional You Have (optional)" placeholder="Anything else you'd like us to know — other skills, availability, links..." value={form.additionalInfo} onChange={e => setForm(f => ({ ...f, additionalInfo: e.target.value }))} rows={3} />
+                  <Textarea label="Anything Additional You Have (optional)" placeholder="Anything else you'd like us to know - other skills, availability, links..." value={form.additionalInfo} onChange={e => setForm(f => ({ ...f, additionalInfo: e.target.value }))} rows={3} />
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Input label="LinkedIn Profile" type="url" placeholder="https://linkedin.com/in/your-name" value={form.linkedinUrl} onChange={e => setForm(f => ({ ...f, linkedinUrl: e.target.value }))} required />
                     <Input label="GitHub Profile (optional)" type="url" placeholder="https://github.com/your-name" value={form.githubUrl} onChange={e => setForm(f => ({ ...f, githubUrl: e.target.value }))} />
@@ -275,7 +275,7 @@ export default function BecomeInstructorPage() {
                   )}
                   <Button type="submit" size="lg" loading={loading} disabled={!isValid} fullWidth><Send className="w-4 h-4" />Submit Application</Button>
                   {!isValid && (
-                    <p className="text-xs text-muted text-center">Fill in all required fields — including your LinkedIn profile, CV and demo recording — to submit.</p>
+                    <p className="text-xs text-muted text-center">Fill in all required fields - including your LinkedIn profile, CV and demo recording - to submit.</p>
                   )}
                 </form>
               </div>

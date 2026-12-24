@@ -5,11 +5,11 @@ import { createSuccessStoryEvidenceSignedUrl } from '@/lib/services/success-stor
 
 /**
  * GET /api/admin/success-stories/[id]/file?evidence=<evidenceId>
- * — mint a short-lived signed URL (1 hour) for one evidence file in a
+ * - mint a short-lived signed URL (1 hour) for one evidence file in a
  * submission, so an admin can view/download it from the PRIVATE
  * `application-files` bucket.
  *
- * Guard: requireAdminArea('success-stories') — anonymous/public users
+ * Guard: requireAdminArea('success-stories') - anonymous/public users
  * never get a signed URL. The evidence row is verified to belong to
  * this submission before minting anything, so one submission's files
  * cannot be opened through another submission's id. Link-type evidence

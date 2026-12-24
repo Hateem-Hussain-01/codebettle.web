@@ -8,12 +8,12 @@ import { getCourseById } from '@/lib/db/courses';
 /**
  * Announcements API (Phase 4 gap, closed in Phase 5).
  *
- * POST /api/admin/announcements — admin creates an announcement, and the
+ * POST /api/admin/announcements - admin creates an announcement, and the
  * notification hook fires right after (course announcements -> enrolled
  * students, site-wide -> every user). Best-effort: a notification failure
  * never blocks the announcement itself.
  *
- * GET /api/admin/announcements — list all announcements (admin only).
+ * GET /api/admin/announcements - list all announcements (admin only).
  */
 const announcementCreateSchema = z.object({
   title: z.string().min(1),
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     courseId: type === 'course' ? courseId : undefined,
     authorId: auth.session.id,
   });
-  // Wire the notification hook (Phase 4 gap). Best-effort — never blocks.
+  // Wire the notification hook (Phase 4 gap). Best-effort - never blocks.
   try {
     await onAnnouncementPublished(announcement);
   } catch {

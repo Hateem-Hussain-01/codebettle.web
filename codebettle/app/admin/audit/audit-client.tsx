@@ -39,7 +39,7 @@ interface AccessListUser {
 /**
  * Audit log (Phase 5, Module 23).
  *
- * Entries load from GET /api/admin/audit — real data only, no
+ * Entries load from GET /api/admin/audit - real data only, no
  * placeholder rows. The Access & Permissions section below the log is
  * rendered only when canManageAccess is true (authorized
  * administrators); everyone else who can view the log sees the log
@@ -163,7 +163,7 @@ export default function AuditClient({ canManageAccess }: { canManageAccess: bool
 
   /**
    * Actor filter options: the full user list when it loaded (authorized
-   * administrators — GET /api/admin/access/users) plus every actor seen
+   * administrators - GET /api/admin/access/users) plus every actor seen
    * on loaded entries (every viewer). Merged and deduped.
    */
   const actorOptions = useMemo(
@@ -190,7 +190,7 @@ export default function AuditClient({ canManageAccess }: { canManageAccess: bool
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? 'Could not grant access');
-      toast.success(`${data.user?.name ?? 'Access'} granted — they can now open the audit log`);
+      toast.success(`${data.user?.name ?? 'Access'} granted - they can now open the audit log`);
       setGrantUserId('');
       await loadAccess();
     } catch (err) {
@@ -223,12 +223,12 @@ export default function AuditClient({ canManageAccess }: { canManageAccess: bool
           <ScrollText className="w-6 h-6 text-primary-text" /> Audit Log
         </h1>
         <p className="text-muted text-sm mt-1">
-          A record of privileged actions on the platform — who did what, when. Entries are
+          A record of privileged actions on the platform - who did what, when. Entries are
           never edited or deleted. {total > 0 && `${total} ${total === 1 ? 'entry' : 'entries'} found.`}
         </p>
       </FadeIn>
 
-      {/* Filters — every control applies immediately and resets to page 1. */}
+      {/* Filters - every control applies immediately and resets to page 1. */}
       <FadeIn delay={0.03}>
         <div className="flex flex-col gap-3">
           <div className="flex flex-col sm:flex-row gap-3">
@@ -352,10 +352,10 @@ export default function AuditClient({ canManageAccess }: { canManageAccess: bool
                       </td>
                       <td className="py-3 px-4 text-foreground text-xs">{entry.entity}</td>
                       <td className="py-3 px-4 text-muted text-xs font-mono break-all max-w-40">
-                        {entry.entityId ?? '—'}
+                        {entry.entityId ?? '-'}
                       </td>
                       <td className="py-3 px-4 text-muted text-xs max-w-xs break-words">
-                        {entry.detail ?? '—'}
+                        {entry.detail ?? '-'}
                       </td>
                     </tr>
                   ))}
@@ -370,7 +370,7 @@ export default function AuditClient({ canManageAccess }: { canManageAccess: bool
       {totalPages > 1 && (
         <div className="flex items-center justify-between flex-wrap gap-3">
           <p className="text-muted text-xs">
-            Showing {shownFrom}–{shownTo} of {total} entries
+            Showing {shownFrom}-{shownTo} of {total} entries
           </p>
           <div className="flex items-center gap-1">
             <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => goToPage(page - 1)}>
@@ -398,10 +398,10 @@ export default function AuditClient({ canManageAccess }: { canManageAccess: bool
         </div>
       )}
       {totalPages === 1 && total > 0 && (
-        <p className="text-muted text-xs">Showing {shownFrom}–{shownTo} of {total} entries</p>
+        <p className="text-muted text-xs">Showing {shownFrom}-{shownTo} of {total} entries</p>
       )}
 
-      {/* Access & Permissions — authorized administrators only. */}
+      {/* Access & Permissions - authorized administrators only. */}
       {canManageAccess && (
         <FadeIn delay={0.08}>
           <Card>
@@ -474,7 +474,7 @@ export default function AuditClient({ canManageAccess }: { canManageAccess: bool
                   {candidates.length === 0 ? (
                     <p className="text-muted text-sm flex items-center gap-1">
                       <ShieldAlert className="w-4 h-4" />
-                      No other admins are available to grant — everyone with admin access already has it.
+                      No other admins are available to grant - everyone with admin access already has it.
                     </p>
                   ) : (
                     <div className="flex flex-col sm:flex-row gap-3 sm:items-end">

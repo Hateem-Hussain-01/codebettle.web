@@ -1,5 +1,5 @@
 /**
- * Nav item repository (PR #32 — Navbar Editor). Same fail-safe shape
+ * Nav item repository (PR #32 - Navbar Editor). Same fail-safe shape
  * as lib/db/team-members.ts: the table arrives via migration
  * 20261113T1640_success_stories_management; until Eman runs it, reads
  * return empty (the navbar falls back to its hardcoded items) and
@@ -29,7 +29,7 @@ async function withNavItemTableFallback<T>(fetch: () => Promise<T>, fallback: T)
 }
 
 export const NAV_ITEM_TABLES_MISSING_MESSAGE =
-  'Nav item table is not set up yet — run codebettle-success-stories-mgmt-migration.sql in the Supabase SQL Editor first.';
+  'Nav item table is not set up yet - run codebettle-success-stories-mgmt-migration.sql in the Supabase SQL Editor first.';
 
 function throwIfTablesMissing(error: unknown): never {
   if (isMissingNavItemTableError(error)) {
@@ -117,7 +117,7 @@ export async function deleteNavItem(id: string): Promise<boolean> {
 
 /**
  * Seed the nav config from the current hardcoded items (with
- * 'Spotlight' for /success-stories) — called once, the first time an
+ * 'Spotlight' for /success-stories) - called once, the first time an
  * admin saves a change in the Navbar Editor while the table is empty.
  * Returns the seeded items. A second call is a no-op (returns the
  * existing items) so a double-click cannot duplicate the nav.

@@ -33,9 +33,9 @@ function teamTableError(e: unknown): NextResponse | null {
 }
 
 /**
- * GET /api/admin/team/tasks — all team tasks (admin `team` area).
- * POST — create a task (title, assignee email, optional description /
- * due date). PATCH — admin edit (title / description / assignee /
+ * GET /api/admin/team/tasks - all team tasks (admin `team` area).
+ * POST - create a task (title, assignee email, optional description /
+ * due date). PATCH - admin edit (title / description / assignee /
  * due date / status).
  */
 export async function GET() {

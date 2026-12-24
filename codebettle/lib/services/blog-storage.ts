@@ -1,5 +1,5 @@
 /**
- * Blog PDF storage (Phase 3) — Supabase Storage, server-side only.
+ * Blog PDF storage (Phase 3) - Supabase Storage, server-side only.
  *
  * Supabase is the Postgres host + file Storage only; there is no Supabase
  * Auth anywhere in this app (auth stays custom bcrypt sessions).
@@ -9,7 +9,7 @@
  * policies that a public key cannot satisfy). The key is read from
  * process.env at call time and is never logged, returned, or stored.
  * If the key (or the project URL) is missing, the getter throws an error
- * naming the exact env var — the upload route maps that to HTTP 503.
+ * naming the exact env var - the upload route maps that to HTTP 503.
  *
  * NO live upload happens here or in tests: the key is not available on
  * this VM. Tests pass a mock client instead of calling the getter.
@@ -20,7 +20,7 @@
  * NEW-6 (14 Nov 2026): the bucket MUST be public. Blog PDFs are
  * attached to public blog posts and linked directly from the public
  * blog page (`getPublicUrl`), so a private bucket silently breaks
- * them — the returned URL 404s. The live bucket was verified private
+ * them - the returned URL 404s. The live bucket was verified private
  * and flipped to public via the Storage API on 14 Nov 2026.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -47,7 +47,7 @@ export function getBlogStorageClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is not set — blog PDF uploads need the Supabase service-role key (server-only env var)',
+      'SUPABASE_SERVICE_ROLE_KEY is not set - blog PDF uploads need the Supabase service-role key (server-only env var)',
     );
   }
   return createClient(url, serviceRoleKey, {

@@ -7,11 +7,11 @@ import {
 } from '@/lib/services/admin-access-service';
 
 /**
- * PATCH /api/admin/access/users/[id] — grant admin access or update a
+ * PATCH /api/admin/access/users/[id] - grant admin access or update a
  * restricted admin's areas. Official administrators only.
  *
  * Body: { permissions: { dashboard: true, courses: false, ... } }
- *   Grants admin access (or updates the areas) — at least one area must
+ *   Grants admin access (or updates the areas) - at least one area must
  *   be true; all areas true grants FULL admin. The service refuses
  *   self-edits and restricting/revoking the last full admin.
  *

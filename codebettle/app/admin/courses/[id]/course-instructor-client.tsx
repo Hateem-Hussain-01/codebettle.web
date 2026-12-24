@@ -18,7 +18,7 @@ interface CourseInstructorClientProps {
  * this is the missing half: re-assigning a live course.
  *
  * PATCHes { instructorId } to /api/admin/courses/[id] (the existing
- * update endpoint — no new API). The instructor display above is rendered
+ * update endpoint - no new API). The instructor display above is rendered
  * by the server page, so router.refresh() re-fetches it after a save.
  * One instructor may teach many courses (one-to-many, no unique
  * constraint on instructorId), so assigning a course never un-assigns
@@ -26,7 +26,7 @@ interface CourseInstructorClientProps {
  */
 export default function CourseInstructorClient({ courseId, currentInstructorId, instructors: allInstructors }: CourseInstructorClientProps) {
   const router = useRouter();
-  // Only active instructors are offered — same rule as the new-course form.
+  // Only active instructors are offered - same rule as the new-course form.
   // The current instructor stays selectable even if since suspended, so the
   // dropdown always shows the real current assignment.
   const instructors = allInstructors.filter(i => i.status === 'active' || i.id === currentInstructorId);
@@ -57,7 +57,7 @@ export default function CourseInstructorClient({ courseId, currentInstructorId, 
   if (instructors.length === 0) {
     return (
       <p className="text-muted text-xs mt-4 pt-4 border-t border-dark-border/40">
-        No instructors yet — add one from the Instructors page first.
+        No instructors yet - add one from the Instructors page first.
       </p>
     );
   }

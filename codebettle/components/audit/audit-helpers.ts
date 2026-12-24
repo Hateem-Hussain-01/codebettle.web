@@ -1,7 +1,7 @@
 /**
- * Audit log UI helpers (Phase 5, Module 23 — Worker C, UI).
+ * Audit log UI helpers (Phase 5, Module 23 - Worker C, UI).
  *
- * Pure functions only — no Next.js imports, unit-testable. The audit
+ * Pure functions only - no Next.js imports, unit-testable. The audit
  * entries themselves are loaded by the client from
  * GET /api/admin/audit (Worker B); the access lists come from
  * GET /api/admin/audit/access and the grant candidates from
@@ -9,7 +9,7 @@
  * log renders as an empty state, never as placeholder data.
  *
  * Note on wording: the authorized-administrator concept is access
- * control only — it is never shown as a label or badge in the UI.
+ * control only - it is never shown as a label or badge in the UI.
  * These helpers therefore speak of "authorized" users, never of a
  * role name.
  */
@@ -46,7 +46,7 @@ export interface AuditAccessLists {
 /** Filter state for the audit log table. */
 export interface AuditFilters {
   /**
-   * Actor filter — a user id, exact match (GET /api/admin/audit takes
+   * Actor filter - a user id, exact match (GET /api/admin/audit takes
    * `actor` as the actor's user id, Worker B). The client offers a
    * select of known actors (see mergeActorOptions); free text cannot
    * be honoured by the API, so there is no text search for actors.
@@ -68,13 +68,13 @@ export const EMPTY_AUDIT_FILTERS: AuditFilters = {
   to: '',
 };
 
-/** Rows per audit page (fixed — the API's pageSize). */
+/** Rows per audit page (fixed - the API's pageSize). */
 export const AUDIT_PAGE_SIZE = 50;
 
 /**
  * Actions the app actually writes to the audit log (grep of logAudit
  * call sites). The filter dropdown offers these; an action the API
- * returns that is not in this list still renders in the table — the
+ * returns that is not in this list still renders in the table - the
  * list only limits what the dropdown can ask for.
  */
 export const AUDIT_ACTIONS: readonly string[] = [
@@ -253,7 +253,7 @@ export interface AuditActorOption {
 /**
  * Merge actor options for the actor filter select: deduped by id,
  * sorted by name. Sources are the users list (authorized
- * administrators only — GET /api/admin/access/users) and the actors
+ * administrators only - GET /api/admin/access/users) and the actors
  * seen on loaded audit entries (every viewer). A user with no audit
  * entries yet may still be picked; the log then correctly shows
  * nothing for them.
@@ -277,7 +277,7 @@ export function mergeActorOptions(
   return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** "12 Nov 2026, 14:32" — short, readable, timezone of the viewer. */
+/** "12 Nov 2026, 14:32" - short, readable, timezone of the viewer. */
 export function formatAuditTimestamp(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;

@@ -42,7 +42,7 @@ const STATUS_LABEL: Record<PaymentSubmissionStatus, string> = {
 };
 
 /**
- * Admin payment verification queue (Phase 1c) — backed by
+ * Admin payment verification queue (Phase 1c) - backed by
  * GET /api/admin/payments and PATCH /api/admin/payments/[id].
  * Pending submissions come first. Each row shows the student, course,
  * transaction ID, amount (against the course price), the proof
@@ -123,8 +123,8 @@ export default function PaymentsClient() {
       setReviewTarget(null);
       toast.success(
         reviewDecision === 'approved'
-          ? 'Payment approved — enrolment marked paid'
-          : 'Payment rejected — student notified and can submit again',
+          ? 'Payment approved - enrolment marked paid'
+          : 'Payment rejected - student notified and can submit again',
       );
       load(filter);
     } finally {
@@ -204,7 +204,7 @@ export default function PaymentsClient() {
                   {s.reviewedAt && (
                     <p className="text-muted text-xs mt-0.5">
                       Reviewed {formatDateShort(s.reviewedAt)}
-                      {s.reviewNote ? ` — “${s.reviewNote}”` : ''}
+                      {s.reviewNote ? ` - “${s.reviewNote}”` : ''}
                     </p>
                   )}
                 </div>
@@ -255,7 +255,7 @@ export default function PaymentsClient() {
               ) : (
                 <>
                   Rejecting notifies <span className="text-foreground font-medium">{reviewTarget.studentName}</span>{' '}
-                  and lets them submit their payment again. Add a reason below — the student sees it.
+                  and lets them submit their payment again. Add a reason below - the student sees it.
                 </>
               )}
             </p>

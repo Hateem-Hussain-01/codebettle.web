@@ -20,7 +20,7 @@ import { PATCH as reviewPayment } from '../app/api/admin/payments/[id]/route';
 import { PATCH as patchEnrollment } from '../app/api/admin/enrollments/[id]/route';
 
 /**
- * Phase 1b/1c/1d — payment flow tests.
+ * Phase 1b/1c/1d - payment flow tests.
  *
  * 1b: a student submits a payment (duplicate while pending -> 409),
  *     and the student payment-accounts endpoint returns only active
@@ -116,7 +116,7 @@ async function submitForEnr1(amountPkr = 5000, transactionRef = 'TXN-1') {
 }
 
 // ---------------------------------------------------------------------------
-// 1b — student submission + duplicate prevention
+// 1b - student submission + duplicate prevention
 // ---------------------------------------------------------------------------
 
 test('1b: second submit while one is pending returns 409 (route)', async () => {
@@ -203,7 +203,7 @@ test('1b: proof upload rejects a bad file type before any storage client is buil
 });
 
 // ---------------------------------------------------------------------------
-// 1c — approve / reject transitions + the enrolment PATCH guard
+// 1c - approve / reject transitions + the enrolment PATCH guard
 // ---------------------------------------------------------------------------
 
 test('1c: approve flips the enrolment to paid, sets amountPaid, and writes a payment.approve audit entry', async () => {
@@ -229,7 +229,7 @@ test('1c: approve flips the enrolment to paid, sets amountPaid, and writes a pay
   assert.equal(body.enrollment.amountPaid, 5000);
 
   // The audit trail names the action and carries reviewedBy / amount /
-  // transaction ref / proof — not a silent paymentStatus flip.
+  // transaction ref / proof - not a silent paymentStatus flip.
   const audit = await getAuditLog();
   const entry = audit.find((e) => e.action === 'payment.approve');
   assert.ok(entry, 'expected a payment.approve audit entry');
@@ -247,7 +247,7 @@ test('1c: approve flips the enrolment to paid, sets amountPaid, and writes a pay
 
 test('1c: submit with a wrong amount is rejected at submit time; approval also rejects a wrong amount', async () => {
   // Phase 3 (P-3): the amount must equal the server-computed expected
-  // amount at SUBMIT time, not only at approval — a wrong amount never
+  // amount at SUBMIT time, not only at approval - a wrong amount never
   // becomes a submission.
   const wrong = await submitForEnr1(4000, 'TXN-LOW');
   assert.ok('error' in wrong && wrong.status === 400);
@@ -302,7 +302,7 @@ test('1c: reject notifies the student with the reason and allows resubmission', 
   assert.ok(note, 'expected a rejection notification for the student');
   assert.match(note?.body ?? '', /No matching transaction found/);
 
-  // The pending block lifts — the student may submit again.
+  // The pending block lifts - the student may submit again.
   const again = await submitForEnr1(5000, 'TXN-2');
   assert.ok('submission' in again);
   assert.equal(await getPendingSubmissionForEnrollment('enr-1') === null, false);
@@ -355,7 +355,7 @@ test('1c: admin enrolment PATCH to paid without an approved submission returns 4
   assert.match(body.error, /approved payment submission/);
   assert.equal((await getEnrollmentById('enr-1'))?.paymentStatus, 'pending');
 
-  // Once a submission is approved, the same PATCH succeeds — and when
+  // Once a submission is approved, the same PATCH succeeds - and when
   // no amount is given it takes the approved submission's amount. (The
   // enrolment is reset to pending first, because approving already
   // flipped it to paid.)
@@ -382,7 +382,7 @@ test('1c: admin enrolment PATCH to paid without an approved submission returns 4
 });
 
 // ---------------------------------------------------------------------------
-// 1d — pre-verification access: first 2 lessons only
+// 1d - pre-verification access: first 2 lessons only
 // ---------------------------------------------------------------------------
 
 function contentReq(courseId: string): [NextRequest, { params: Promise<{ id: string }> }] {

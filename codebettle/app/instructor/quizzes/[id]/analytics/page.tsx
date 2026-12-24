@@ -28,12 +28,12 @@ export default async function QuizAnalyticsPage({ params }: { params: Promise<{ 
     <div className="space-y-6">
       <FadeIn className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-foreground">Analytics — {quiz.title}</h1>
+          <h1 className="text-2xl font-black text-foreground">Analytics - {quiz.title}</h1>
           <p className="text-muted text-sm mt-1">
             {a.submittedAttempts} submitted attempt{a.submittedAttempts !== 1 ? 's' : ''} ·{' '}
             {a.uniqueStudents} student{a.uniqueStudents !== 1 ? 's' : ''} · average{' '}
-            {a.averageScore === null ? '—' : `${a.averageScore.toFixed(1)} / ${a.totalPoints}`} · pass rate{' '}
-            {a.passRate === null ? '—' : `${a.passRate.toFixed(0)}%`}
+            {a.averageScore === null ? '-' : `${a.averageScore.toFixed(1)} / ${a.totalPoints}`} · pass rate{' '}
+            {a.passRate === null ? '-' : `${a.passRate.toFixed(0)}%`}
           </p>
         </div>
         <Link href={`/instructor/quizzes/${quiz.id}`}>
@@ -46,8 +46,8 @@ export default async function QuizAnalyticsPage({ params }: { params: Promise<{ 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Submitted" value={String(a.submittedAttempts)} icon={<FileCheck className="w-5 h-5" />} />
         <StatCard title="Students" value={String(a.uniqueStudents)} icon={<Users className="w-5 h-5" />} />
-        <StatCard title="Average score" value={a.averageScore === null ? '—' : `${a.averageScore.toFixed(1)} / ${a.totalPoints}`} icon={<TrendingUp className="w-5 h-5" />} />
-        <StatCard title="Pass rate" value={a.passRate === null ? '—' : `${a.passRate.toFixed(0)}%`} icon={<Target className="w-5 h-5" />} />
+        <StatCard title="Average score" value={a.averageScore === null ? '-' : `${a.averageScore.toFixed(1)} / ${a.totalPoints}`} icon={<TrendingUp className="w-5 h-5" />} />
+        <StatCard title="Pass rate" value={a.passRate === null ? '-' : `${a.passRate.toFixed(0)}%`} icon={<Target className="w-5 h-5" />} />
       </div>
 
       <FadeIn delay={0.1}>
@@ -74,7 +74,7 @@ export default async function QuizAnalyticsPage({ params }: { params: Promise<{ 
                     <td className="py-2 pr-3 text-foreground">{q.prompt}</td>
                     <td className="py-2 pr-3 text-muted">{q.points}</td>
                     <td className="py-2 pr-3 text-muted">{q.attempts}</td>
-                    <td className="py-2 text-foreground">{q.accuracy === null ? '—' : `${q.accuracy.toFixed(0)}%`}</td>
+                    <td className="py-2 text-foreground">{q.accuracy === null ? '-' : `${q.accuracy.toFixed(0)}%`}</td>
                   </tr>
                 ))}
               </tbody>
@@ -105,8 +105,8 @@ export default async function QuizAnalyticsPage({ params }: { params: Promise<{ 
                   <tr key={s.studentId} className="border-b border-dark-border/50">
                     <td className="py-2 pr-3 text-foreground">{s.studentName}</td>
                     <td className="py-2 pr-3 text-muted">{s.attempts}</td>
-                    <td className="py-2 pr-3 text-foreground">{s.bestScore ?? '—'}</td>
-                    <td className="py-2 text-foreground">{s.latestScore ?? '—'}</td>
+                    <td className="py-2 pr-3 text-foreground">{s.bestScore ?? '-'}</td>
+                    <td className="py-2 text-foreground">{s.latestScore ?? '-'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -125,7 +125,7 @@ export default async function QuizAnalyticsPage({ params }: { params: Promise<{ 
               <div key={t.topic} className="flex justify-between text-sm">
                 <span className="text-foreground">{t.topic}</span>
                 <span className="text-muted">
-                  {t.accuracy === null ? '—' : `${t.accuracy.toFixed(0)}%`} ({t.attempts} answered)
+                  {t.accuracy === null ? '-' : `${t.accuracy.toFixed(0)}%`} ({t.attempts} answered)
                 </span>
               </div>
             ))}

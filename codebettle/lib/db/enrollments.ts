@@ -4,7 +4,7 @@
  * Same function names as the old lib/data/enrollments.ts. Lesson progress
  * lives in the LessonProgress table (composite key enrollment+lesson);
  * completedLessons is assembled from it. The unique (student, course)
- * enrolment is enforced by the database — createEnrollment checks first
+ * enrolment is enforced by the database - createEnrollment checks first
  * and returns a clear error, the constraint is the backstop.
  */
 import { getDb } from './client';
@@ -49,7 +49,7 @@ export async function getEnrollmentsByBatch(batchId: string): Promise<Enrollment
       .orderBy((e) => e.enrolledAt.desc())
       .all();
   } catch (error) {
-    // The batchId column arrives with the batch migration — before it
+    // The batchId column arrives with the batch migration - before it
     // runs there are no batch enrolments to list.
     if (error && typeof error === 'object') {
       const code = (error as { code?: unknown }).code;
@@ -66,7 +66,7 @@ export async function getEnrollmentsByBatch(batchId: string): Promise<Enrollment
 }
 
 /**
- * Fetch enrolments for several courses in ONE query (Phase 7 perf —
+ * Fetch enrolments for several courses in ONE query (Phase 7 perf -
  * replaces the per-course getEnrollmentsByCourse loops in the
  * instructor dashboard / students pages). Progress is loaded in one
  * query too, as in getEnrollmentsByCourse.
@@ -99,7 +99,7 @@ export async function isEnrolled(studentId: string, courseId: string): Promise<b
 /**
  * The one enrolment for a student in a course, or null. The payment gates
  * (quiz start, reviews) need the enrolment's paymentStatus, not just its
- * existence — isEnrolled alone cannot answer that.
+ * existence - isEnrolled alone cannot answer that.
  */
 export async function getEnrollmentByStudentAndCourse(
   studentId: string,
@@ -203,7 +203,7 @@ export async function markLessonComplete(
 }
 
 /**
- * Unmark one lesson complete for an enrolment (idempotent — ok even
+ * Unmark one lesson complete for an enrolment (idempotent - ok even
  * when the lesson was not marked complete). The LessonProgress row is
  * deleted; the enrolment and the lesson are untouched.
  */

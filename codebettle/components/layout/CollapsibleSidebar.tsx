@@ -16,15 +16,15 @@ export interface NavItem extends NavItemNode {
   icon: React.ReactNode;
   /**
    * Unsubmitted-count bubble (Eman, 15 Nov 2026): shown at the right
-   * end of the row when > 0 — e.g. the student portal's Assignments
+   * end of the row when > 0 - e.g. the student portal's Assignments
    * item carries the count of visible assignments the student has not
    * submitted yet. Optional: portals that pass no badge (instructor /
    * admin) render exactly as before.
    */
   badge?: number;
   /**
-   * Submenu children (Eman, 18 Nov 2026 — dashboard follow-up).
-   * Real sub-pages ONLY, passed by the server layout — the admin
+   * Submenu children (Eman, 18 Nov 2026 - dashboard follow-up).
+   * Real sub-pages ONLY, passed by the server layout - the admin
    * layout attaches the static sub-routes that exist under an area
    * (e.g. Courses → New Course). Student / instructor / team have
    * no static sub-pages (their only nested routes are dynamic
@@ -50,33 +50,33 @@ interface CollapsibleSidebarProps {
    * ⌘K focus signal (dashboard follow-up): PortalLayout owns the
    * ⌘K shortcut now (one owner for the two search surfaces) and
    * bumps this counter when the sidebar search should take focus
-   * (top-bar input hidden — mobile drawer, collapsed rail).
+   * (top-bar input hidden - mobile drawer, collapsed rail).
    * 0 = never signalled; every bump re-fires the focus effect.
    */
   focusSearchSignal?: number;
 }
 
 /**
- * Premium animated collapsible sidebar (Eman, 18 Nov 2026 — "Glassy
+ * Premium animated collapsible sidebar (Eman, 18 Nov 2026 - "Glassy
  * SideBar V5" video). One implementation for every portal: the four
  * server layouts pass their own permission-filtered navItems and this
- * component only ever renders those — nav items are never mixed
+ * component only ever renders those - nav items are never mixed
  * between roles.
  *
  * Interaction (borrowed from the video, look kept dark + gold):
  * - Two states: expanded (w-64, icons + labels) / collapsed (w-20
  *   icon rail). The width lives on the <aside> in PortalLayout; this
  *   component owns the content and the label sequencing.
- * - Motion (Eman, 18 Nov 2026 — motion correction: the video is ONLY
+ * - Motion (Eman, 18 Nov 2026 - motion correction: the video is ONLY
  *   a reference, the motion is CodeBettle's own): slow, elegant,
- *   damped — FadeIn's 0.45s ease-out, critically damped springs like
+ *   damped - FadeIn's 0.45s ease-out, critically damped springs like
  *   TiltCard, no bounce. NOT the video's fast expo glide.
  * - Labels fade out first, then the rail shrinks (and the reverse on
  *   expand: the rail grows, then labels fade in with a stagger). The
  *   two states are sequenced with short timeouts so neither step
  *   jumps; under reduced motion both steps happen instantly.
  * - Gliding row highlight: a single framer-motion layoutId pill that
- *   rests on the active row and glides to the hovered row — on a fast
+ *   rests on the active row and glides to the hovered row - on a fast
  *   critically damped spring (~0.1s settle, Eman 20 Nov 2026: the old
  *   slow spring lagged a full row behind the cursor) so the pill sits
  *   on the hovered row at every step, plus an instant hover background
@@ -86,11 +86,11 @@ interface CollapsibleSidebarProps {
  *   nav and the clipping aside can never cut them off), positioned
  *   from the hovered row's bounding rect.
  * - Sidebar search (below the profile section): filters the passed
- *   navItems — the pages this user can actually access — with
+ *   navItems - the pages this user can actually access - with
  *   keyboard navigation (↑/↓/Enter/Esc) and ⌘K to focus. The
  *   matching lives in lib/nav-search.ts, SHARED with the top-bar
  *   search (dashboard follow-up): one index, one matcher, two
- *   surfaces — the two searches can never disagree about what
+ *   surfaces - the two searches can never disagree about what
  *   exists. PortalLayout owns the ⌘K shortcut and signals this
  *   component (focusSearchSignal) when the sidebar search should
  *   take focus.
@@ -102,18 +102,18 @@ interface CollapsibleSidebarProps {
  *   sees where they are.
  */
 const EASE_OUT = 'easeOut' as const;
-/** House motion duration — matches FadeIn (0.45s ease-out). */
+/** House motion duration - matches FadeIn (0.45s ease-out). */
 const MOTION_DURATION = 0.45;
-/** Gliding highlight spring — the pill must TRACK the cursor: it
+/** Gliding highlight spring - the pill must TRACK the cursor: it
  *  rests on the active row and glides to the hovered row at every
- *  step as the pointer moves down the list (Eman, 20 Nov 2026 — the
+ *  step as the pointer moves down the list (Eman, 20 Nov 2026 - the
  *  old spring, stiffness 200 / damping 22, settled in ~0.2s per hop,
  *  so the pill lagged a full row behind the cursor while it moved).
  *  stiffness 800 / damping 40 / mass 0.5 is still critically damped
  *  (damping ratio ~1.0) so it settles without overshoot, but it
- *  settles in ~0.1s — fast enough to sit on the hovered row at every
+ *  settles in ~0.1s - fast enough to sit on the hovered row at every
  *  step, slow enough to read as a glide rather than a snap. NOT the
- *  video's snappy bounce — no overshoot, no expo curve. */
+ *  video's snappy bounce - no overshoot, no expo curve. */
 const HIGHLIGHT_SPRING = { type: 'spring', stiffness: 800, damping: 40, mass: 0.5 } as const;
 /** Labels fade out over 300ms before the rail starts shrinking. */
 const COLLAPSE_LABEL_DELAY_MS = 300;
@@ -223,13 +223,13 @@ export default function CollapsibleSidebar({
 }: CollapsibleSidebarProps) {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
-  // Mobile drawer is always expanded — the collapsed state is a
+  // Mobile drawer is always expanded - the collapsed state is a
   // desktop concern only.
   const effectiveCollapsed = mobile ? false : collapsed;
   const [labelsVisible, setLabelsVisible] = useState(mobile ? true : !collapsed);
   // Live clock (dark+gold revision, Eman 21 Nov 2026): the V32
-  // preview's sidebar time, SMALLER — time text-base, date 10px,
-  // tighter padding. Display-only — the user's own local time,
+  // preview's sidebar time, SMALLER - time text-base, date 10px,
+  // tighter padding. Display-only - the user's own local time,
   // 24-hour like the video, ticking every 30s. Mount-gated (null
   // until hydration) so the server clock (UTC) and the user's clock
   // (PKT) can never hydrate-mismatch; hidden on the collapsed rail
@@ -314,7 +314,7 @@ export default function CollapsibleSidebar({
     const onMouseDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       // Clicks inside the flyout, or on its trigger button, do not
-      // close it here — the trigger's own click toggles it shut.
+      // close it here - the trigger's own click toggles it shut.
       if (target.closest('[role="menu"]') || target.closest('[data-flyout-trigger]')) return;
       closeFlyout();
     };
@@ -335,7 +335,7 @@ export default function CollapsibleSidebar({
   };
   useEffect(() => clearSeqTimeout, []);
 
-  // Clear the search when navigating — the layout stays mounted across
+  // Clear the search when navigating - the layout stays mounted across
   // SPA navigation inside a portal, so a stale query would otherwise
   // keep filtering the nav after the user already left.
   useEffect(() => {
@@ -380,7 +380,7 @@ export default function CollapsibleSidebar({
   }, [collapsed, onToggleCollapsed, reduceMotion]);
 
   // ⌘K focus signal (dashboard follow-up): PortalLayout owns the
-  // ⌘K shortcut now — one owner for the two search surfaces — and
+  // ⌘K shortcut now - one owner for the two search surfaces - and
   // bumps focusSearchSignal when the sidebar search should take
   // focus (top-bar input hidden: mobile drawer, collapsed rail).
   // The desktop instance answers only on desktop widths: below lg
@@ -569,7 +569,7 @@ export default function CollapsibleSidebar({
 
     // Parent with children, expanded rail / mobile drawer: the row is
     // a Link to the parent page plus a chevron BUTTON that toggles
-    // the submenu — the two targets stay separate, so expanding
+    // the submenu - the two targets stay separate, so expanding
     // never navigates and navigating never expands.
     if (hasChildren) {
       return (
@@ -582,7 +582,7 @@ export default function CollapsibleSidebar({
           }}
           // Instant hover background (Eman, 20 Nov 2026): the row
           // under the cursor lights up on the same frame, while the
-          // gliding pill catches up in ~0.1s — the hover never reads
+          // gliding pill catches up in ~0.1s - the hover never reads
           // as lagging. The pill (absolute inset-0) covers this
           // background once it arrives.
           className="relative rounded-lg hover:bg-dark-border/40"
@@ -657,7 +657,7 @@ export default function CollapsibleSidebar({
         className={cn(
           // Instant hover background (Eman, 20 Nov 2026): the row
           // under the cursor lights up on the same frame, while the
-          // gliding pill catches up in ~0.1s — the hover never reads
+          // gliding pill catches up in ~0.1s - the hover never reads
           // as lagging. The pill (absolute inset-0) covers this
           // background once it arrives.
           'relative flex items-center gap-3 rounded-lg py-2.5 text-sm font-medium outline-none transition-colors hover:bg-dark-border/40 focus-visible:ring-2 focus-visible:ring-primary/60',
@@ -687,7 +687,7 @@ export default function CollapsibleSidebar({
 
   // The nav tree: parents render their row; an open parent renders
   // its children indented under a hairline, expanding with the house
-  // 0.45s ease-out (instant under reduced motion). One level only —
+  // 0.45s ease-out (instant under reduced motion). One level only -
   // the layouts pass at most one level of children.
   const renderNavTree = (items: NavItem[]) =>
     items.map((item, i) => {
@@ -823,7 +823,7 @@ export default function CollapsibleSidebar({
             src={user.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${user.name}`}
             alt={user.name}
             className="h-9 w-9 shrink-0 rounded-full border-2 border-primary/40 object-cover"
-            onMouseEnter={(e) => effectiveCollapsed && showTooltipFor(e.currentTarget, `${user.name} — ${portalName}`)}
+            onMouseEnter={(e) => effectiveCollapsed && showTooltipFor(e.currentTarget, `${user.name} - ${portalName}`)}
             onMouseLeave={hideTooltip}
           />
           <div
@@ -897,7 +897,7 @@ export default function CollapsibleSidebar({
         )}
       </div>
 
-      {/* Navigation: the passed navItems only — never another role's. */}
+      {/* Navigation: the passed navItems only - never another role's. */}
       <nav
         aria-label={`${portalName} navigation`}
         onScroll={hideTooltip}
@@ -925,8 +925,8 @@ export default function CollapsibleSidebar({
       </nav>
 
       {/* Live clock (dark+gold revision, Eman 21 Nov 2026): the V32
-          preview's sidebar time, SMALLER — time text-base, date 10px,
-          tighter padding. Expanded rail only — the collapsed rail
+          preview's sidebar time, SMALLER - time text-base, date 10px,
+          tighter padding. Expanded rail only - the collapsed rail
           hides it like the labels. */}
       {!effectiveCollapsed && now && (
         <div className="border-t border-dark-border px-4 pb-1 pt-2">

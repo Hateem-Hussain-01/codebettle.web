@@ -4,7 +4,7 @@ import { getPaymentSubmissionById } from '@/lib/db/payments';
 import { createPaymentProofSignedUrl } from '@/lib/services/payment-proof-storage';
 
 /**
- * GET /api/admin/payments/[id]/proof — mint a short-lived signed URL
+ * GET /api/admin/payments/[id]/proof - mint a short-lived signed URL
  * (1 hour) for a submission's payment proof, so an admin can
  * view/download the screenshot from the PRIVATE `payment-proofs`
  * bucket. Admin only, `enrollments` area. The stored proofUrl is the

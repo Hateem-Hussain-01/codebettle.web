@@ -11,14 +11,14 @@ import { getAllCourses, getCourseById, getCoursesByInstructor } from '@/lib/db/c
 import { getBatchesByCourse } from '@/lib/db/batches';
 
 /**
- * GET /api/instructor/assignments — the teacher's assignments (for the
+ * GET /api/instructor/assignments - the teacher's assignments (for the
  * courses they teach), enriched with course title, batch label and
  * submission/graded counts. Also returns the teacher's courses (with
  * their batches) for the create form, and `tablesReady` so the UI can
  * show a "run the SQL" state when the migration has not run yet.
  * A pure admin (NEW-12) sees ALL courses, so they are not locked out
- * of the read — an admin with no courses of their own would otherwise
- * see nothing. POST — create an assignment for one of the teacher's
+ * of the read - an admin with no courses of their own would otherwise
+ * see nothing. POST - create an assignment for one of the teacher's
  * own courses. Guard: requireRoles(['instructor', 'admin']). An admin
  * may create for any course; a pure teacher only for their own.
  */

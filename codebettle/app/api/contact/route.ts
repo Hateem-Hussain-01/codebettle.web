@@ -4,13 +4,13 @@ import { checkRateLimitAsync, getClientIp, contactRateLimitKey } from '@/lib/rat
 import { createContactMessage } from '@/lib/db/contact-messages';
 
 /**
- * POST /api/contact — submit the public contact form (Phase 7).
+ * POST /api/contact - submit the public contact form (Phase 7).
  * Before Phase 7 the form faked the send (timeout + toast, nothing
  * stored). Messages are now persisted to ContactMessage and listed in
  * the admin inbox (/admin/messages). Public: no auth, but rate-limited
  * (5 submissions per 15 minutes per IP) so the form cannot be used to
- * flood the inbox. Email delivery to the admins is not wired — there
- * is no Resend yet — the inbox is the delivery channel for now.
+ * flood the inbox. Email delivery to the admins is not wired - there
+ * is no Resend yet - the inbox is the delivery channel for now.
  */
 const contactSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100),

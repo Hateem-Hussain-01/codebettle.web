@@ -4,9 +4,9 @@ import { applicationNoteSchema } from '@/lib/api-schemas';
 import { addApplicationNoteService, listApplicationNotesService } from '@/lib/services/recruitment-service';
 
 /**
- * GET /api/admin/applications/[id]/notes — internal admin notes for
+ * GET /api/admin/applications/[id]/notes - internal admin notes for
  * an application, newest first.
- * POST — add an internal note. Notes are ALWAYS internal
+ * POST - add an internal note. Notes are ALWAYS internal
  * (isInternal=true): there is no applicant read path for notes at
  * all, so nothing written here can ever leak to an applicant.
  * Admin only (applications area).

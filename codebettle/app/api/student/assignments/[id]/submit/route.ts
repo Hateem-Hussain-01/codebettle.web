@@ -12,9 +12,9 @@ import { getEnrollmentsByStudent, isEnrolled } from '@/lib/db/enrollments';
 type Params = { params: Promise<{ id: string }> };
 
 /**
- * POST /api/student/assignments/[id]/submit — submit (or resubmit) a
+ * POST /api/student/assignments/[id]/submit - submit (or resubmit) a
  * Google Colab link for an assignment. Body: { colabUrl }. The link
- * MUST be a colab.research.google.com URL — files are never accepted.
+ * MUST be a colab.research.google.com URL - files are never accepted.
  * One submission per student per assignment: resubmitting updates the
  * link until the teacher grades it (a graded submission cannot be
  * changed). The student must be enrolled in the assignment's course
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest, { params }: Params) {
     if (/not set up yet/i.test(message)) {
       return NextResponse.json({ error: message }, { status: 503 });
     }
-    // NEW-14: the repo layer enforces the Colab-link invariant too —
+    // NEW-14: the repo layer enforces the Colab-link invariant too -
     // surface its validation error as a 400, not a 500.
     if (/Google Colab link/i.test(message)) {
       return NextResponse.json({ error: message }, { status: 400 });

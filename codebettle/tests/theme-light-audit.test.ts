@@ -8,13 +8,13 @@
 // allowlist: every entry names the file, the exact class/value it
 // covers, and the one-line reason it must stay fixed in both themes.
 // If a new hardcoded colour is genuinely needed, add an allowlist
-// entry with a reason — never silence a rule.
+// entry with a reason - never silence a rule.
 //
 // The tests do not render pixels; they guard the class/style layer
 // only. Visual light-mode checks still belong on the live site.
 //
 // NOT covered here (deliberately):
-// - app/globals.css (.gradient-text has no light override yet —
+// - app/globals.css (.gradient-text has no light override yet -
 //   Worker A owns globals.css; gold gradient text on white is ~1.6:1
 //   and needs a token/override there, not a class change here).
 // - The certificate print template (student-certificates-client) and
@@ -41,7 +41,7 @@ interface AllowEntry {
 // "allowlist entries are all still used" test enforces this), so stale
 // entries get cleaned up instead of accumulating.
 const ALLOWLIST: AllowEntry[] = [
-  // Rule 1 — bare bg-black / bg-white / text-white / text-black.
+  // Rule 1 - bare bg-black / bg-white / text-white / text-black.
   {
     file: 'components/layout/ViewAsBanner.tsx',
     match: 'bg-black text-white',
@@ -65,7 +65,7 @@ const ALLOWLIST: AllowEntry[] = [
   {
     file: 'app/student/ambassador/ambassador-dashboard-client.tsx',
     match: 'text-white',
-    reason: 'Join Meeting: white text on a fixed brand-blue button, readable in both themes — same pattern as the course Join Live Class button.',
+    reason: 'Join Meeting: white text on a fixed brand-blue button, readable in both themes - same pattern as the course Join Live Class button.',
   },
   {
     file: 'app/student/courses/page.tsx',
@@ -75,7 +75,7 @@ const ALLOWLIST: AllowEntry[] = [
   {
     file: 'app/student/explore/page.tsx',
     match: 'text-white',
-    reason: 'Enrolled-status chips: white text on fixed green-500 (Enrolled) / amber-500 (Payment pending) chips, readable in both themes — same pattern as the My Courses Completed chip.',
+    reason: 'Enrolled-status chips: white text on fixed green-500 (Enrolled) / amber-500 (Payment pending) chips, readable in both themes - same pattern as the My Courses Completed chip.',
   },
   {
     file: 'components/ui/CourseCard.tsx',
@@ -102,7 +102,7 @@ const ALLOWLIST: AllowEntry[] = [
     match: 'bg-black',
     reason: 'Video testimonial player: black letterbox in both themes (media surface, not a theme surface).',
   },
-  // Rule 3 — hex colour literal inside a className value.
+  // Rule 3 - hex colour literal inside a className value.
   {
     file: 'components/auth/AuthShell.tsx',
     match: 'linear-gradient(135deg,#FDE68A_0%,#F5C518_45%,#C9A000_100%)',
@@ -111,7 +111,7 @@ const ALLOWLIST: AllowEntry[] = [
   {
     file: 'components/ui/CourseCard.tsx',
     match: 'bg-[#ff5f57]',
-    reason: 'macOS traffic-light dots on the featured course-card editor header (Eman, 17 Nov 2026): fixed red in both themes, exactly as the approved preview — same as a real macOS window.',
+    reason: 'macOS traffic-light dots on the featured course-card editor header (Eman, 17 Nov 2026): fixed red in both themes, exactly as the approved preview - same as a real macOS window.',
   },
   {
     file: 'components/ui/CourseCard.tsx',
@@ -123,13 +123,13 @@ const ALLOWLIST: AllowEntry[] = [
     match: 'bg-[#28c840]',
     reason: 'macOS traffic-light dots on the featured course-card editor header (Eman, 17 Nov 2026): fixed green in both themes, exactly as the approved preview.',
   },
-  // Rule 4 — hex colour literal inside an inline style prop.
+  // Rule 4 - hex colour literal inside an inline style prop.
   {
     file: 'app/admin/email-templates/email-template-editor-client.tsx',
     match: "backgroundColor: '#0A0A0A'",
     reason: 'Email preview iframe: emails are dark by design (dark + gold layout) and must preview on the dark surface in both themes.',
   },
-  // Rule 5 — bare text-primary (bright gold text, unreadable on white).
+  // Rule 5 - bare text-primary (bright gold text, unreadable on white).
   {
     file: 'components/auth/AuthShell.tsx',
     match: 'hover:text-primary',
@@ -232,14 +232,14 @@ function assertNoViolations(rule: string, violations: Violation[]) {
   assert.equal(
     violations.length,
     0,
-    `${rule} — ${violations.length} violation(s):\n` +
+    `${rule} - ${violations.length} violation(s):\n` +
       violations.map((v) => `  ${v.file}:${v.line}: ${v.text}`).join('\n') +
       '\nFix by converting to a theme token, or add an allowlist entry with a reason if the colour must stay fixed in both themes.',
   );
 }
 
 // Bare solid black/white classes. Opacity variants (bg-black/60,
-// bg-white/15) are overlays/scrims and are excluded by the lookahead —
+// bg-white/15) are overlays/scrims and are excluded by the lookahead -
 // they stay dark in both themes by design.
 const BARE_BLACK_WHITE = /\b(?:bg|text)-(?:black|white)(?![\w/-])/g;
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
@@ -285,7 +285,7 @@ test('light-mode audit: every allowlist entry still matches something', () => {
   assert.equal(
     unused.length,
     0,
-    'Stale allowlist entries (no longer found in the tree) — remove them:\n' +
+    'Stale allowlist entries (no longer found in the tree) - remove them:\n' +
       unused.map((e) => `  ${e.file}: ${e.match} (${e.reason})`).join('\n'),
   );
 });

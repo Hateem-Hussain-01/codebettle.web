@@ -60,7 +60,7 @@ export default function InstructorQuizzesClient({
         return;
       }
       setQuizzes((q) => [body.quiz, ...q]);
-      toast.success('Draft quiz created — paste quiz text or add questions');
+      toast.success('Draft quiz created - paste quiz text or add questions');
       setIsOpen(false);
       setForm({ courseId: courses[0]?.id ?? '', title: '', timeLimitMin: '30', attemptsAllowed: '1', passMark: '50' });
     } finally {
@@ -118,7 +118,7 @@ export default function InstructorQuizzesClient({
               </div>
               {quiz.parseWarnings && quiz.parseWarnings.length > 0 && (
                 <p className="text-amber-400 text-xs mt-3">
-                  {quiz.parseWarnings.length} import warning{quiz.parseWarnings.length !== 1 ? 's' : ''} — check the
+                  {quiz.parseWarnings.length} import warning{quiz.parseWarnings.length !== 1 ? 's' : ''} - check the
                   flagged questions before publishing.
                 </p>
               )}
@@ -154,7 +154,7 @@ export default function InstructorQuizzesClient({
             label="Title"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            placeholder="e.g. Week 1 — HTML basics"
+            placeholder="e.g. Week 1 - HTML basics"
           />
           <div className="grid grid-cols-3 gap-3">
             <Input

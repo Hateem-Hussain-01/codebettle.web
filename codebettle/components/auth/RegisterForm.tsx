@@ -10,18 +10,18 @@ import { getSafeRedirect } from '@/lib/security';
 import toast from 'react-hot-toast';
 
 /**
- * Create Account form — the right half of the sliding auth card.
+ * Create Account form - the right half of the sliding auth card.
  * Fields, validation, API call and redirect are unchanged from the
  * original register page (posts to /api/auth with action 'register').
  *
  * Signup verification email (contract with the email item): when the
  * register response includes `verificationEmailSent: true`, the form is
- * replaced by a prominent "verification email sent — check your inbox"
+ * replaced by a prominent "verification email sent - check your inbox"
  * state instead of redirecting, with buttons to Sign In or continue to
  * the dashboard. When the flag is false/absent, behaviour is unchanged
  * (toast + redirect to /student/dashboard).
  *
- * ?redirect= (Eman, 16 Nov 2026 — register-first apply): the
+ * ?redirect= (Eman, 16 Nov 2026 - register-first apply): the
  * register-first flow sends logged-out visitors here with
  * ?redirect=/become-ambassador, and ambassadors register from
  * /ambassador/login?redirect=/student/ambassador. The redirect is
@@ -54,11 +54,11 @@ export default function RegisterForm() {
     if (!form.email.includes('@')) e.email = 'Valid email required';
     if (form.password.length < 8) e.password = 'Password must be at least 8 characters';
     if (form.password !== form.confirmPassword) e.confirmPassword = 'Passwords do not match';
-    // Referral code (Eman, 20 Nov 2026): optional — but when typed
-    // it must be a real code shape (6 chars, A–Z/2–9, no 0/O/1/I).
+    // Referral code (Eman, 20 Nov 2026): optional - but when typed
+    // it must be a real code shape (6 chars, A-Z/2-9, no 0/O/1/I).
     // The server is authoritative (it checks the code exists and is
     // active); this only catches typos early. The alphabet lives in
-    // lib/referral.ts (REFERRAL_CODE_ALPHABET) — this client file
+    // lib/referral.ts (REFERRAL_CODE_ALPHABET) - this client file
     // cannot import it (that module imports node:crypto), so the
     // pattern is inlined here and must match it.
     const code = form.referralCode.trim().toUpperCase();
@@ -192,7 +192,7 @@ export default function RegisterForm() {
                   <Input compact label="Referral code (optional)" placeholder="e.g. U5W5GK" value={form.referralCode} onChange={set('referralCode')} icon={<User className="h-4 w-4" />} error={errors.referralCode} />
                 </div>
                 {!errors.referralCode && (
-                  <p className="text-muted text-xs mt-1">Have a code from a CodeBettle ambassador? Enter it here — you get Rs 200 off your first course, and they earn credits for bringing you in.</p>
+                  <p className="text-muted text-xs mt-1">Have a code from a CodeBettle ambassador? Enter it here - you get Rs 200 off your first course, and they earn credits for bringing you in.</p>
                 )}
               </>
             )}

@@ -26,7 +26,7 @@ const PAYMENT_OPTIONS = [
   { value: 'pending', label: 'Pending' },
 ];
 
-// Phase 2 (paid-with-no-proof fix): the CREATE form may not offer 'paid' —
+// Phase 2 (paid-with-no-proof fix): the CREATE form may not offer 'paid' -
 // a new enrolment has no linked approved submission yet, so 'paid' is only
 // reachable through the payment verification flow. The EDIT form keeps the
 // full list (PATCH enforces the approved-submission requirement itself).
@@ -36,7 +36,7 @@ const CREATE_PAYMENT_OPTIONS = [
 ];
 
 /**
- * Admin enrollments — wired to /api/admin/enrollments (Phase 3).
+ * Admin enrollments - wired to /api/admin/enrollments (Phase 3).
  * The list is fetched page by page (25 per page by default); the old
  * 100-row dump is gone. Create / mark-complete / payment edits /
  * delete all go through the API and update the list from the response.
@@ -243,7 +243,7 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
                               </button>
                             )}
                             <Button size="sm" variant="secondary" onClick={() => openEdit(enrollment)}>Edit</Button>
-                            <button onClick={() => setDeleteTarget({ id: enrollment.id, label: `${student?.name} — ${course?.title}` })} title="Delete" className="text-muted hover:text-red-400 transition-colors p-1 cursor-pointer">
+                            <button onClick={() => setDeleteTarget({ id: enrollment.id, label: `${student?.name} - ${course?.title}` })} title="Delete" className="text-muted hover:text-red-400 transition-colors p-1 cursor-pointer">
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
@@ -306,7 +306,7 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
       <Modal isOpen={!!editTarget} onClose={() => setEditTarget(null)} title="Edit Enrollment">
         {editTarget && (
           <div className="space-y-4">
-            <p className="text-muted text-sm">{studentMap[editTarget.studentId]?.name} — {courseMap[editTarget.courseId]?.title}</p>
+            <p className="text-muted text-sm">{studentMap[editTarget.studentId]?.name} - {courseMap[editTarget.courseId]?.title}</p>
             <Select
               label="Payment Status"
               value={editForm.paymentStatus}

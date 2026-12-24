@@ -1,5 +1,5 @@
 /**
- * Security Group A regression tests — CodeBettle security remediation.
+ * Security Group A regression tests - CodeBettle security remediation.
  *
  * One test per finding, proving the attack is blocked AND legitimate use
  * still works. Runs on the fake db + direct route-handler invocation.
@@ -56,7 +56,7 @@ const INST1_SESSION: SessionUser = { id: 'inst-1', name: 'Usman', email: 'usman@
 const INST2_SESSION: SessionUser = { id: 'inst-2', name: 'Fatima', email: 'fatima@codebettle.com', role: 'instructor' };
 
 // Opaque instructor-portal keys (48 hex) for the seeded courses. Instructor
-// routes resolve the URL param as a urlKey only — a raw course id 404s.
+// routes resolve the URL param as a urlKey only - a raw course id 404s.
 const KEY1 = 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6';
 const KEY2 = 'f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1';
 
@@ -132,11 +132,11 @@ test.afterEach(() => {
   __resetTestSession();
 });
 
-// ─── INST-01 — instructor course page ownership ─────────────────────────────
+// ─── INST-01 - instructor course page ownership ─────────────────────────────
 // The instructor course-manage page gates on loadCourseForEdit (the same
 // ownership rule as the write endpoints) and maps ANY error to notFound(),
 // so a missing course and a course the instructor does not own are
-// indistinguishable (404) on the page — instructor B cannot open
+// indistinguishable (404) on the page - instructor B cannot open
 // instructor A's course page (Zoom link + recording URLs). The helper
 // itself reports 403 for a non-owner; the page converts that to 404.
 
@@ -152,7 +152,7 @@ test('INST-01: another instructor cannot load a course they do not teach (403 fr
   assert.ok('error' in missing && missing.status === 404, JSON.stringify(missing));
 });
 
-// ─── ADM-03 — instructor cannot set certificateTemplateHtml ────────────────
+// ─── ADM-03 - instructor cannot set certificateTemplateHtml ────────────────
 // The instructor-accepted schema drops the field at the boundary, and the
 // service strips it for teacher-only actors, so a crafted PATCH cannot
 // plant a template (which would render via headless Chromium at PDF time).
@@ -181,7 +181,7 @@ test('ADM-03: the instructor schema drops certificateTemplateHtml at the boundar
   assert.equal('certificateTemplateHtml' in parsed, false, 'field must not survive instructor validation');
 });
 
-// ─── NEW-1 — certificate issuance requires verified payment ────────────────
+// ─── NEW-1 - certificate issuance requires verified payment ────────────────
 
 test('NEW-1: issuing a certificate for a pending-payment enrolment is refused; paid and free enrolments still issue', async () => {
   const refused = await issueCertificate({ studentId: 'stu-pending', courseId: 'course-1', enrollmentId: 'enr-pending', certificateNumber: 'CB-2026-901' });
@@ -217,7 +217,7 @@ test('NEW-1: the data-integrity summary flags certificates on unpaid enrolments'
   assert.deepEqual(flagged.certificatesForUnpaidEnrolments.exampleIds, ['cert-bad']);
 });
 
-// ─── NEW-3 — quizzes require verified payment ───────────────────────────────
+// ─── NEW-3 - quizzes require verified payment ───────────────────────────────
 
 test('NEW-3: a pending-payment student sees no quizzes and cannot start one; a paid student can', async () => {
   const quiz = await makePublishedQuiz(INST1, 'course-1', 'Week 1 Quiz');
@@ -237,7 +237,7 @@ test('NEW-3: a pending-payment student sees no quizzes and cannot start one; a p
   assert.ok('attempt' in paidStart, JSON.stringify(paidStart));
 });
 
-// ─── STU-03 — reviews require verified payment ─────────────────────────────
+// ─── STU-03 - reviews require verified payment ─────────────────────────────
 
 test('STU-03: a pending-payment student cannot post a review; paid and free students can', async () => {
   const refused = await createReviewService(STU_PENDING, { courseId: 'course-1', rating: 5, comment: 'Great' });
@@ -252,7 +252,7 @@ test('STU-03: a pending-payment student cannot post a review; paid and free stud
   assert.ok('review' in free, JSON.stringify(free));
 });
 
-// ─── STU-05 — public review payload hides studentId ────────────────────────
+// ─── STU-05 - public review payload hides studentId ────────────────────────
 
 test('STU-05: the public approved-reviews payload has no studentId and shows the author name', async () => {
   const created = await createReviewService(STU_PAID, { courseId: 'course-1', rating: 5, title: 'Excellent', comment: 'Loved it' });
@@ -267,7 +267,7 @@ test('STU-05: the public approved-reviews payload has no studentId and shows the
   assert.equal(pub[0].rating, 5);
 });
 
-// ─── NEW-13 — flag-admins can moderate reviews ─────────────────────────────
+// ─── NEW-13 - flag-admins can moderate reviews ─────────────────────────────
 
 test('NEW-13: a flag-admin (isAdmin with a non-admin primary role) can moderate reviews; a student cannot', async () => {
   const created = await createReviewService(STU_PAID, { courseId: 'course-1', rating: 5, comment: 'Great' });
@@ -283,7 +283,7 @@ test('NEW-13: a flag-admin (isAdmin with a non-admin primary role) can moderate 
   assert.ok('error' in studentTry && studentTry.status === 403, JSON.stringify(studentTry));
 });
 
-// ─── INST-03 — ownership check runs BEFORE body validation ─────────────────
+// ─── INST-03 - ownership check runs BEFORE body validation ─────────────────
 // Each route must 403 a non-owner even with a body that would fail
 // validation (empty/missing fields), so behaviour is not leaked first.
 
@@ -329,13 +329,13 @@ test('INST-03: PATCH another instructor\'s enrolment with an invalid body is 403
   assert.equal(owner.status, 200, await owner.text());
 });
 
-// ─── INST-04 — X-Powered-By header ─────────────────────────────────────────
+// ─── INST-04 - X-Powered-By header ─────────────────────────────────────────
 
 test('INST-04: poweredByHeader is off, so Next.js does not send X-Powered-By', () => {
   assert.equal(nextConfig.poweredByHeader, false);
 });
 
-// ─── ADM-02 (REMOVED 16 Nov 2026, Eman) — view-as tokens carry NO expiry ──
+// ─── ADM-02 (REMOVED 16 Nov 2026, Eman) - view-as tokens carry NO expiry ──
 // The 30-minute TTL is gone by explicit order: a minted token verifies
 // for as long as the admin's own session lives (Exit / logout /
 // browser close ends it). Forged tokens are still rejected.

@@ -173,7 +173,7 @@ test('batch service: start date after end date is rejected', async () => {
   assert.ok('error' in created && created.status === 400);
 });
 
-/** A client that throws Postgres 42P01 (table missing) on every Batch read — the pre-migration state. */
+/** A client that throws Postgres 42P01 (table missing) on every Batch read - the pre-migration state. */
 const missingTableError = () =>
   Object.assign(new Error('relation "public"."Batch" does not exist'), { code: '42P01' });
 
@@ -202,7 +202,7 @@ test('fail-safe: missing Batch table returns empty instead of crashing', async (
   assert.equal(await getBatchById('batch-8'), null);
   assert.deepEqual(await getBatchesByInstructor('inst-1'), []);
   assert.equal(await getEnrollmentBatchLabel('enr-1'), null);
-  // A missing table is not a missing column — a real DB error still throws.
+  // A missing table is not a missing column - a real DB error still throws.
   const other = Object.assign(new Error('boom'), { code: 'XX000' });
   __setDbClient({
     orm: {

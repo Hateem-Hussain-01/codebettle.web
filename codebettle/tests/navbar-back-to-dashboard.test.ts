@@ -2,7 +2,7 @@
  * Back to Dashboard button in the public navbar (Eman, 14 Nov 2026).
  *
  * A logged-in user on the home page (or any public page) had no
- * visible way back to their dashboard — the avatar UserMenu has no
+ * visible way back to their dashboard - the avatar UserMenu has no
  * Dashboard link. The navbar now shows a primary "Back to Dashboard"
  * button next to the avatar when a session exists, for all three
  * roles; the mobile menu's "Go to Portal" button is renamed to match.
@@ -33,7 +33,7 @@ const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 test('primaryPortalDashboard returns the right dashboard for every role', () => {
   assert.equal(primaryPortalDashboard({ role: 'student' }), '/student/dashboard');
   assert.equal(primaryPortalDashboard({ role: 'instructor' }), '/instructor/dashboard');
-  // Admins never get a direct path — the navbar routes them through
+  // Admins never get a direct path - the navbar routes them through
   // /api/portal instead (see the Navbar source tests below).
   assert.equal(primaryPortalDashboard({ role: 'admin' }), '/admin/dashboard');
   assert.equal(primaryPortalDashboard(null), null);
@@ -50,7 +50,7 @@ const navbar = read('components/layout/Navbar.tsx');
 test('desktop navbar shows a "Back to Dashboard" button for logged-in users', () => {
   assert.ok(navbar.includes('Back to Dashboard'), 'button label is missing');
   // Primary (gold) styling, next to the avatar menu, inside the
-  // session branch — the button must not appear when logged out.
+  // session branch - the button must not appear when logged out.
   const sessionBlock = navbar.slice(navbar.indexOf('{session && menuLinks ? ('));
   assert.ok(sessionBlock.length > 0, 'session branch not found');
   assert.ok(
@@ -62,14 +62,14 @@ test('desktop navbar shows a "Back to Dashboard" button for logged-in users', ()
     sessionBlock.indexOf('Back to Dashboard') < sessionBlock.indexOf('<UserMenu'),
     'button must sit next to (before) the avatar UserMenu',
   );
-  // It links to the existing portalLink — no new URL is built here.
+  // It links to the existing portalLink - no new URL is built here.
   assert.ok(
     sessionBlock.includes('<Link href={portalLink!}>'),
     'button must link to the existing portalLink',
   );
 });
 
-test('admin still goes through /api/portal — no secret path in the navbar', () => {
+test('admin still goes through /api/portal - no secret path in the navbar', () => {
   assert.ok(
     navbar.includes("session?.role === 'admin' ? '/api/portal?to=dashboard'"),
     'admin portalLink must stay the /api/portal server-side redirect',
@@ -97,7 +97,7 @@ test('logged-out navbar is unchanged (Login / Get Started)', () => {
   assert.ok(navbar.includes('>Login</Button>'), 'Login button missing');
   assert.ok(navbar.includes('>Get Started</Button>'), 'Get Started button missing');
   // The logged-out buttons live in the else branch of the same
-  // session check — the dashboard button must not leak into it.
+  // session check - the dashboard button must not leak into it.
   // Bound the slice to the end of that ternary so the mobile menu
   // (which legitimately has its own Back to Dashboard button) is
   // not included.

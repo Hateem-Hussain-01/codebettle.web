@@ -6,11 +6,11 @@
  * imported. Two steps: preview (validates, writes nothing) then confirm
  * (imports only the preview's valid rows).
  *
- * Imported users get a bcrypt hash of a fresh random value nobody knows —
- * the same unusable-password convention as the seed — so they cannot sign
+ * Imported users get a bcrypt hash of a fresh random value nobody knows -
+ * the same unusable-password convention as the seed - so they cannot sign
  * in until an admin sets a password via the existing reset/setup flow.
  * A password column is never accepted: it is rejected as an unknown
- * column, and no password is ever invented. No Next.js imports —
+ * column, and no password is ever invented. No Next.js imports -
  * unit-testable with the fake db.
  */
 import { randomBytes } from 'node:crypto';
@@ -286,7 +286,7 @@ export async function importUsers(
   const denied = requireAdmin(actor);
   if (denied) return denied;
   if (!Array.isArray(validRows) || validRows.length === 0) {
-    return badRequest('No valid rows to import — preview the CSV first');
+    return badRequest('No valid rows to import - preview the CSV first');
   }
   if (validRows.length > MAX_IMPORT_ROWS) {
     return badRequest(`Cannot import more than ${MAX_IMPORT_ROWS} rows at once`);
@@ -302,7 +302,7 @@ export async function importUsers(
       continue;
     }
     // Re-check the database at import time: an account may have been
-    // created since the preview. Skipped, not an error — the rest still import.
+    // created since the preview. Skipped, not an error - the rest still import.
     const existing = await getUserByEmail(email);
     if (existing) {
       skippedCount++;

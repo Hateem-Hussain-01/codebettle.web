@@ -1,5 +1,5 @@
 /**
- * Application-stage repository (Phase 2, Module 22 — roles & recruitment).
+ * Application-stage repository (Phase 2, Module 22 - roles & recruitment).
  *
  * ApplicationStage is the admin-managed pipeline (e.g. Received,
  * Screening, Demo, Approved); ApplicationStageHistory is the
@@ -7,7 +7,7 @@
  * application; ApplicationNote is an admin note on an application.
  * History keeps a denormalised stageName snapshot, so deleting or
  * renaming a stage never rewrites history. Notes are internal
- * (isInternal) by default — nothing exposes them to applicants.
+ * (isInternal) by default - nothing exposes them to applicants.
  */
 import { getDb } from './client';
 import { dateToString } from './mappers';
@@ -57,7 +57,7 @@ export function mapApplicationNoteRow(row: ApplicationNoteRow): ApplicationNote 
 }
 
 /**
- * The default recruitment pipeline (Phase 2, Modules 19/20 — the
+ * The default recruitment pipeline (Phase 2, Modules 19/20 - the
  * admin-configurable stage list ships with these eight). Seeded
  * idempotently by ensureDefaultStages when the stage table is empty;
  * an admin can rename, reorder, add or remove stages afterwards and
@@ -91,13 +91,13 @@ export async function ensureDefaultStages(): Promise<ApplicationStage[]> {
 /**
  * STAGE-COLUMN DECISION (Modules 19/20): the contract has NO stage
  * column on InstructorApplication and the contract must not be
- * modified by this worker — so the current stage is NOT a stored
+ * modified by this worker - so the current stage is NOT a stored
  * column. It is derived from the append-only history: the latest
  * history entry's stageName snapshot (see listHistory, oldest first).
  * History survives stage renames/deletes (the snapshot), so the
  * current stage stays readable even after an admin edits the
  * pipeline. Returns null when the application has no history yet
- * (a fresh submission — callers treat that as 'Submitted').
+ * (a fresh submission - callers treat that as 'Submitted').
  */
 export async function getCurrentStage(
   applicationId: string,
@@ -167,7 +167,7 @@ export async function deleteStage(id: string): Promise<boolean> {
 /**
  * Reorder stages: applies each { id, position } in turn. Callers pass
  * the full ordered list; positions are stored as given (no
- * renumbering here — the admin UI owns the numbering).
+ * renumbering here - the admin UI owns the numbering).
  */
 export async function reorderStages(order: Array<{ id: string; position: number }>): Promise<ApplicationStage[]> {
   for (const item of order) {
@@ -182,7 +182,7 @@ export async function reorderStages(order: Array<{ id: string; position: number 
 
 /**
  * Append a history entry. `stageName` is snapshotted from the stage at
- * write time — pass the stage's current name, or a label such as
+ * write time - pass the stage's current name, or a label such as
  * 'Approved' for non-stage actions (stageId null).
  */
 export async function addHistory(input: {
@@ -232,7 +232,7 @@ export async function addNote(input: {
   return mapApplicationNoteRow(row);
 }
 
-/** One application's notes, newest first. Admin-only to read — no applicant path exists. */
+/** One application's notes, newest first. Admin-only to read - no applicant path exists. */
 export async function listNotes(applicationId: string): Promise<ApplicationNote[]> {
   const rows = await getDb()
     .orm.public.ApplicationNote.where({ applicationId })

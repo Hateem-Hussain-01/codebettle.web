@@ -12,7 +12,7 @@ import {
 } from '../lib/services/settings-service';
 
 /**
- * Settings fix (data layer) — SiteSetting model + settings service.
+ * Settings fix (data layer) - SiteSetting model + settings service.
  * Fail-safe reads (defaults when the table is empty OR the DB
  * throws), upsert round-trip, validation that writes nothing on bad
  * input, and errors surfaced (never swallowed) on save.
@@ -20,7 +20,7 @@ import {
 
 let fake: FakeDb;
 
-/** A client whose every query throws — simulates the table missing
+/** A client whose every query throws - simulates the table missing
  * (migration not run yet) or the database being unreachable. */
 function throwingClient(): DbClient {
   const fail = (): never => {

@@ -4,9 +4,9 @@ import { assertNotViewAs, invalidBody, readJson, requireRoles, serviceError } fr
 import { deleteReviewService, updateReviewService } from '@/lib/services/review-service';
 
 /**
- * PATCH /api/student/reviews/[id] — edit your own review (student only).
+ * PATCH /api/student/reviews/[id] - edit your own review (student only).
  * Body: any subset of { rating: 1-5, title?, comment }. An edited review
- * goes back to `pending` — it is hidden publicly until an admin approves
+ * goes back to `pending` - it is hidden publicly until an admin approves
  * it again. The course rating + reviewCount are recomputed from the
  * APPROVED reviews only.
  */
@@ -41,7 +41,7 @@ export async function PATCH(
 }
 
 /**
- * DELETE /api/student/reviews/[id] — delete your own review (student
+ * DELETE /api/student/reviews/[id] - delete your own review (student
  * only). The course rating + reviewCount are recomputed afterwards.
  */
 export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

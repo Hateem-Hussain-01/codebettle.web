@@ -1,9 +1,9 @@
-// Fully-3D Step 3 — About / Spotlight / Contact get their own 3D
+// Fully-3D Step 3 - About / Spotlight / Contact get their own 3D
 // character (Eman, 17 Nov 2026).
 //
-// These tests verify the wiring — the accent scene gating and slow
+// These tests verify the wiring - the accent scene gating and slow
 // motion, the scroll-depth mapping and wrapper, the per-page wiring,
-// and that the Spotlight stats and the Contact form are untouched —
+// and that the Spotlight stats and the Contact form are untouched -
 // without rendering WebGL (no WebGL in jsdom; the scenes are never
 // mounted in tests). Visual verification against the rendered pages
 // is in the PR body.
@@ -25,7 +25,7 @@ test('sectionDepthRotation: a section leans in 5°, settles flat, leans out −3
   assert.equal(sectionDepthRotation(0.5), 0);
   assert.equal(sectionDepthRotation(0.75), -1.5);
   assert.equal(sectionDepthRotation(1), -3);
-  // Out-of-range progress clamps — a fast scroll can never fling a section.
+  // Out-of-range progress clamps - a fast scroll can never fling a section.
   assert.equal(sectionDepthRotation(-0.5), 5);
   assert.equal(sectionDepthRotation(2), -3);
 });
@@ -53,7 +53,7 @@ test('PageAccentSceneCanvas is a slow gold R3F accent that pauses out of view', 
   assert.ok(canvas.includes('speed={0.2}'), 'accent particles must drift slowly (speed 0.2)');
   assert.ok(canvas.includes("const GOLD = '#F5C518'"), 'accent gold must be the #F5C518 theme token');
   assert.ok(canvas.includes('color={GOLD}'), 'accent particles and shapes must use the gold token');
-  assert.ok(!canvas.includes('#3B82F6'), 'accent must not introduce blue — dark + gold only');
+  assert.ok(!canvas.includes('#3B82F6'), 'accent must not introduce blue - dark + gold only');
   assert.ok(canvas.includes('IntersectionObserver'), 'accent must watch its own visibility');
   assert.ok(canvas.includes("frameloop={inView ? 'always' : 'never'}"), 'accent must pause its loop out of view');
   // Slow motion only: no Float speed above 0.7, no spin (the group
@@ -132,5 +132,5 @@ test('no new dependencies: Step 3 reuses the Step 1 R3F + framer-motion install'
   assert.ok(deps['three'], 'three must stay installed');
   assert.ok(deps['@react-three/fiber'], '@react-three/fiber must stay installed');
   assert.ok(deps['@react-three/drei'], '@react-three/drei must stay installed');
-  assert.ok(!deps['gsap'], 'no new animation library — framer-motion only');
+  assert.ok(!deps['gsap'], 'no new animation library - framer-motion only');
 });

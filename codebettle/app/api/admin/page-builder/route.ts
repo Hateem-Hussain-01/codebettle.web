@@ -10,15 +10,15 @@ import {
 import { MAX_PAGE_TITLE_LENGTH, normalizeSlug, validateSlug } from '@/lib/page-builder';
 
 /**
- * GET /api/admin/page-builder — list pages.
+ * GET /api/admin/page-builder - list pages.
  * Returns { pages, tableMissing }. tableMissing is true when the Page
- * SQL migration has not run yet — the UI shows a "run the SQL" state
+ * SQL migration has not run yet - the UI shows a "run the SQL" state
  * instead of an error.
- * POST /api/admin/page-builder — create a page. Body: { title, slug }.
+ * POST /api/admin/page-builder - create a page. Body: { title, slug }.
  * The slug is normalised (lowercase, dashes) and validated; a taken
  * slug is a 409.
  *
- * Guard: requireAdminArea('page-builder') — restricted admins need
+ * Guard: requireAdminArea('page-builder') - restricted admins need
  * the 'page-builder' area granted. Full admins pass.
  */
 const createSchema = z.object({
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof PageTableMissingError || isPageTableMissing(error)) {
       return NextResponse.json(
-        { error: 'Page Builder tables are not set up yet — run codebettle-page-builder-migration.sql in the Supabase SQL Editor first.' },
+        { error: 'Page Builder tables are not set up yet - run codebettle-page-builder-migration.sql in the Supabase SQL Editor first.' },
         { status: 503 },
       );
     }

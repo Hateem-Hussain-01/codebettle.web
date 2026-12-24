@@ -5,14 +5,14 @@ import { areSuccessStoryTablesReady } from '@/lib/db/success-stories';
 import { listPublicSuccessStories, submitSuccessStory } from '@/lib/services/success-story-service';
 
 /**
- * GET /api/success-stories — approved stories only, public fields only.
+ * GET /api/success-stories - approved stories only, public fields only.
  * Never exposes email, idempotency keys, admin notes or private evidence
  * file paths. Includes `tablesReady` so the public page can tell "no
  * approved stories yet" apart from "the migration SQL has not run".
  *
- * POST /api/success-stories — submit a story (guest or logged in).
+ * POST /api/success-stories - submit a story (guest or logged in).
  * Body is JSON (files are uploaded first through signed URLs and
- * referenced by storage path — see /api/success-stories/upload-url).
+ * referenced by storage path - see /api/success-stories/upload-url).
  * Rate-limited: 5 submissions per 15 minutes per IP. Returns
  * { ok: true, submissionNumber, submissionId, submittedAt, status }
  * or 400/409/429/503 with { error }.

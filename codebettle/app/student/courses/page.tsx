@@ -14,7 +14,7 @@ export default async function StudentCoursesPage() {
   const session = await getSession();
   const enrollments = await getEnrollmentsByStudent(session!.id);
 
-  // Courses + certificates fetched in TWO queries total (Phase 7 perf —
+  // Courses + certificates fetched in TWO queries total (Phase 7 perf -
   // was one getCourseById + one certificate lookup per enrolment).
   const courseIds = enrollments.map((e) => e.courseId);
   const coursesById = new Map((await getCoursesByIds(courseIds)).map((c) => [c.id, c]));
@@ -34,7 +34,7 @@ export default async function StudentCoursesPage() {
             <p className="text-muted text-sm mt-1">{items.length} enrolled course{items.length !== 1 ? 's' : ''}</p>
           </div>
           {/* Join New Course (Eman, 15 Nov 2026): enrol in another course
-              without leaving the portal — opens the Explore page. */}
+              without leaving the portal - opens the Explore page. */}
           <Link href="/student/explore" className="flex-shrink-0">
             <button className="flex items-center gap-2 px-4 py-2 bg-primary text-ink rounded-lg text-sm font-bold hover:bg-primary-dark transition-all cursor-pointer">
               <BookOpen className="w-4 h-4" /> Join New Course
@@ -60,7 +60,7 @@ export default async function StudentCoursesPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 {enrollment.isCompleted && (
                   <div className="absolute top-3 right-3">
-                    {/* Theme audit: fixed green chip — white text stays readable on green-500 in both themes. */}
+                    {/* Theme audit: fixed green chip - white text stays readable on green-500 in both themes. */}
                     <span className="text-xs font-bold px-2.5 py-1 bg-green-500 text-white rounded-full flex items-center gap-1">
                       <Award className="w-3 h-3" /> Completed
                     </span>

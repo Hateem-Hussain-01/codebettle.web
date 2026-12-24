@@ -3,7 +3,7 @@
  *
  * The student sidebar's Assignments item carries a small gold bubble
  * with the count of the student's VISIBLE assignments they have NOT
- * submitted yet — a new assignment raises it, submitting one lowers
+ * submitted yet - a new assignment raises it, submitting one lowers
  * it. No "seen" tracking, no new DB field. The count reuses the
  * exact visibility rule of GET /api/student/assignments (batch-scoped
  * assignments show only to students enrolled in that batch;
@@ -117,9 +117,9 @@ test.afterEach(() => {
 
 test('count counts only visible unsubmitted assignments (batch scope respected)', async () => {
   const { a1, a2, a3, a4 } = await seedAssignments();
-  // stu-1 (Batch 09 + Web): sees A1, A3, A4 — NOT the Batch-08 A2.
+  // stu-1 (Batch 09 + Web): sees A1, A3, A4 - NOT the Batch-08 A2.
   assert.equal(await countUnsubmittedVisibleAssignments('stu-1'), 3);
-  // stu-2 (Batch 08): sees A2, A3 — NOT the Batch-09 A1.
+  // stu-2 (Batch 08): sees A2, A3 - NOT the Batch-09 A1.
   assert.equal(await countUnsubmittedVisibleAssignments('stu-2'), 2);
   void a1;
   void a2;
@@ -156,7 +156,7 @@ test('count is 0 for a student with no enrolments', async () => {
 
 test('count is 0 when the assignment tables are not ready (migration not run)', async () => {
   // The readiness probe throws the missing-table error (42P01) when
-  // the migration has not run — the count must fail safe to 0.
+  // the migration has not run - the count must fail safe to 0.
   const missing = new Error('relation "public"."Assignment" does not exist') as Error & { code?: string };
   missing.code = '42P01';
   const stub = {
@@ -176,7 +176,7 @@ test('count is 0 when the assignment tables are not ready (migration not run)', 
 // 2. Render: gold pill at the right end of the nav row, "9+" cap
 // ---------------------------------------------------------------------------
 
-// The badge renders in CollapsibleSidebar (Eman, 18 Nov 2026 — the
+// The badge renders in CollapsibleSidebar (Eman, 18 Nov 2026 - the
 // sidebar was extracted from PortalLayout into its own component;
 // PortalLayout only forwards the navItems). The pill contract is
 // unchanged: gold pill, dark text, "9+" cap, right end of the row.

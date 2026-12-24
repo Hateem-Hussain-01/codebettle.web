@@ -1,10 +1,10 @@
-// Website intro — REMOVED (Eman, 21 Nov 2026 ~23:02 PKT: "Intro
+// Website intro - REMOVED (Eman, 21 Nov 2026 ~23:02 PKT: "Intro
 // video delete kr do wo NH lagani").
 //
 // The intro video is gone entirely: no video file, no player, no
 // pre-hydration script, no session flag, no intro-done event, no
 // first-paint cover, no hero fade-in gating. The site opens
-// directly on the hero — no waiting, no blank screen. Everything
+// directly on the hero - no waiting, no blank screen. Everything
 // else stays: the hero (typewriter, 3D scene at 35%, static
 // backdrop at 50%), the theme ink-wipe (PR #93), the sidebar
 // (PR #94).
@@ -24,9 +24,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 
 test('the intro is gone: no video file, no player, no helper', () => {
-  assert.ok(!existsSync(join(root, 'public/intro-video.mp4')), 'public/intro-video.mp4 must be deleted — no video served');
+  assert.ok(!existsSync(join(root, 'public/intro-video.mp4')), 'public/intro-video.mp4 must be deleted - no video served');
   assert.ok(!existsSync(join(root, 'components/intro/WebsiteIntro.tsx')), 'components/intro/WebsiteIntro.tsx must be deleted');
-  assert.ok(!existsSync(join(root, 'lib/intro.ts')), 'lib/intro.ts must be deleted — no session flag, no intro-done event');
+  assert.ok(!existsSync(join(root, 'lib/intro.ts')), 'lib/intro.ts must be deleted - no session flag, no intro-done event');
 });
 
 test('root layout mounts no intro and runs no intro script', () => {
@@ -45,7 +45,7 @@ test('globals.css paints no pre-hydration intro cover', () => {
   assert.ok(!css.includes('cb-intro'), 'no intro reference must remain in globals.css');
 });
 
-test('hero 3D scene renders at once — no intro fade-in gating', () => {
+test('hero 3D scene renders at once - no intro fade-in gating', () => {
   const wrapper = read('components/sections/HeroSceneWrapper.tsx');
   assert.ok(!wrapper.toLowerCase().includes('intro'), 'wrapper must not mention the intro in any casing');
   assert.ok(!wrapper.includes('onIntroDone'), 'scene must not wait for an intro-done event');
@@ -58,7 +58,7 @@ test('hero 3D scene renders at once — no intro fade-in gating', () => {
   assert.ok(wrapper.includes('<HeroScene scrollYProgress={scrollYProgress}'), 'scene must still render (dimmed, not removed)');
 });
 
-test('hero has no count-up anymore (upper stats removed 20 Nov) — typewriter untouched', () => {
+test('hero has no count-up anymore (upper stats removed 20 Nov) - typewriter untouched', () => {
   const hero = read('components/sections/HeroSection.tsx');
   assert.ok(!hero.includes('HeroLoadCounter'), 'hero load counter must be gone');
   assert.ok(!hero.includes('onIntroDone'), 'hero must not subscribe to the intro-done event');
@@ -70,6 +70,48 @@ test('hero has no count-up anymore (upper stats removed 20 Nov) — typewriter u
   assert.ok(hero.includes('opacity-50'), 'static backdrop must render at half strength');
 });
 
+
+// Mechanical em/en-dash sweep exemption (25 Dec 2026 - owner rule:
+// no em dash anywhere on the web). A changed file is exempt from
+// this scope guard when its entire diff vs origin/main consists
+// only of em/en-dash-to-hyphen substitutions. Any other change in
+// the file still trips the guard.
+function dashOnlyFiles(): Set<string> {
+  let diff: string;
+  try {
+    diff = execSync('git diff origin/main', {
+      cwd: join(root, '..'),
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return new Set();
+  }
+  const result = new Set<string>();
+  for (const section of diff.split(/^diff --git /m).slice(1)) {
+    const header = section.match(/^a\/(.+?) b\/(.+)$/m);
+    if (!header || /^Binary files/m.test(section)) continue;
+    const removed: string[] = [];
+    const added: string[] = [];
+    for (const line of section.split('\n')) {
+      if (line.startsWith('---') || line.startsWith('+++')) continue;
+      if (line.startsWith('-')) removed.push(line.slice(1));
+      else if (line.startsWith('+')) added.push(line.slice(1));
+    }
+    if (removed.length === 0 || removed.length !== added.length) continue;
+    if (!removed.some((l) => l.includes('\u2014') || l.includes('\u2013'))) continue;
+    const normalized = removed
+      .map((l) => l.replace(/[\u2014\u2013]/g, '-'))
+      .sort();
+    const sortedAdded = [...added].sort();
+    if (normalized.every((l, i) => l === sortedAdded[i])) {
+      result.add(header[2].trim());
+    }
+  }
+  return result;
+}
+
 // ---------------------------------------------------------------- scope guard
 
 test('intro removal touches only its own files (no dashboard/sidebar overlap)', () => {
@@ -79,7 +121,7 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
     base = execSync('git merge-base HEAD origin/main', { cwd: worktree, encoding: 'utf8' }).trim();
   } catch {
     // No git history available (CI's shallow checkout has no
-    // origin/main, so merge-base throws) — the guard cannot run; the
+    // origin/main, so merge-base throws) - the guard cannot run; the
     // manual diff audit in the PR body is the backstop. Same pattern
     // as the V32 / premium-3D guards. Do not fail the suite.
     return;
@@ -98,12 +140,80 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
     'codebettle/components/intro/WebsiteIntro.tsx',
     'codebettle/lib/intro.ts',
     'codebettle/tests/website-intro.test.ts',
-    // The exact video file itself — deleted by this removal.
+    // The exact video file itself - deleted by this removal.
     'codebettle/public/intro-video.mp4',
     // The light-mode audit's allowlist entry for the intro splash
     // goes away with the component it allowed.
     'codebettle/tests/theme-light-audit.test.ts',
-  ]);
+    // Domain + favicon + em-dash sweep (25 Dec 2026): site URL moves
+  // to https://codebettle.com, the bee favicon replaces the generic
+  // icon, and every em/en dash becomes a hyphen (owner rule). Files
+  // whose diff is dash substitutions only are exempt via
+  // dashOnlyFiles(); these entries are the files whose diffs carry
+  // more than that, plus the guard files coordinating scope.
+  'codebettle/.env.example',
+  'codebettle/README.md',
+  'codebettle/app/apple-icon.png',
+  'codebettle/app/favicon.ico',
+  'codebettle/app/icon.png',
+  'codebettle/app/robots.ts',
+  'codebettle/app/sitemap.ts',
+  'codebettle/lib/certificates/assets/default-template.json',
+  'codebettle/lib/certificates/qr.ts',
+  'codebettle/lib/certificates/template.ts',
+  'codebettle/lib/email/resend.ts',
+  'codebettle/lib/email/templates.ts',
+  'codebettle/lib/links.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/certificate-qr.test.ts',
+  'codebettle/tests/certificate-template.test.ts',
+  'codebettle/tests/csp.test.ts',
+  'codebettle/tests/dashboard-followup.test.ts',
+  'codebettle/tests/dashboard-v32.test.ts',
+  'codebettle/tests/email-service.test.ts',
+  'codebettle/tests/email-templates.test.ts',
+  'codebettle/tests/email-verification.test.ts',
+  'codebettle/tests/footer-bookcall.test.ts',
+  'codebettle/tests/links-page.test.ts',
+  'codebettle/tests/no-em-dash.test.ts',
+  'codebettle/tests/premium-3d-public-pages.test.ts',
+  'codebettle/tests/rich-text-sanitize.test.ts',
+  'codebettle/tests/security-group-b.test.ts',
+  'codebettle/tests/security-phase3-auth.test.ts',
+  'codebettle/tests/seo.test.ts',
+  // Security audit fixes C2 + H1-H4 (25 Dec 2026): view-as admin
+  // targets refused + guards reject viewAs, restricted admins
+  // cannot manage admin accounts, layout guards fail closed,
+  // certificate lookup stops leaking the download token, referral
+  // credits earn on paid / free+completed only.
+  'codebettle/app/admin/layout.tsx',
+  'codebettle/app/api/certificates/[id]/download/route.ts',
+  'codebettle/app/api/certificates/lookup/route.ts',
+  'codebettle/app/certificates/page.tsx',
+  'codebettle/app/student/layout.tsx',
+  'codebettle/lib/api-helpers.ts',
+  'codebettle/lib/auth.ts',
+  'codebettle/lib/db/ambassador-credits.ts',
+  'codebettle/lib/db/team-credits.ts',
+  'codebettle/lib/rbac.ts',
+  'codebettle/lib/services/admin-service.ts',
+  'codebettle/lib/services/enrollment-service.ts',
+  'codebettle/lib/services/payment-service.ts',
+  'codebettle/lib/services/recruitment-service.ts',
+  'codebettle/next.config.ts',
+  'codebettle/proxy.ts',
+  'codebettle/tests/ambassador-credits.test.ts',
+  'codebettle/tests/certificate-email-form.test.ts',
+  'codebettle/tests/security-audit-c2-h1-h4.test.ts',
+  'codebettle/tests/security-phase3-ratelimit.test.ts',
+  'codebettle/tests/team-credits.test.ts',
+  // Proxy-aware same-origin check (25 Dec 2026): login on
+  // codebettle.com was rejected behind Caddy TLS termination.
+  'codebettle/lib/security.ts',
+  // Audit H2 (25 Dec 2026): student layout pin updated to the
+  // fail-closed ambassador view-as behaviour.
+  'codebettle/tests/view-as-extension.test.ts',
+]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope
   // guard. The guard still fires on any branch that actually changes
@@ -115,7 +225,9 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   // allowlist check below still fails on the non-intro ones.
   const INTRO_SOURCE = [...allowed].filter((f) => !f.startsWith('codebettle/tests/'));
   if (!files.some((f) => INTRO_SOURCE.includes(f))) return;
+  const dashOnly = dashOnlyFiles();
   for (const f of files) {
+    if (dashOnly.has(f)) continue;
     assert.ok(allowed.has(f), `intro removal must not touch ${f} (outside its scope)`);
   }
 });

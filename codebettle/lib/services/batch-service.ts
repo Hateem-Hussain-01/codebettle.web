@@ -2,7 +2,7 @@
  * Batch management service.
  *
  * The logic behind /api/admin/batches/*. Admin-only. No Next.js
- * imports — unit-testable with the fake db. Every mutation writes an
+ * imports - unit-testable with the fake db. Every mutation writes an
  * audit entry. A batch belongs to one course; students enrol in a
  * specific batch; the certificate batch comes from the enrolment's
  * batch (batchNumber -> "BATCH-<n>").

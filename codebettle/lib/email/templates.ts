@@ -1,7 +1,7 @@
 /**
  * CodeBettle email templates (auth UX upgrade + email overhaul).
  *
- * HTML emails only — never plain text alone. All templates share one
+ * HTML emails only - never plain text alone. All templates share one
  * dark/gold layout (background #0A0A0A, card #1C1C1C, gold #F5C518,
  * matching globals.css) and a mobile-friendly single-column layout
  * (max-width 600px, fluid tables, large tap targets).
@@ -22,13 +22,13 @@ export interface EmailTemplate {
 }
 
 /**
- * HEADER IMAGE — embedded base64 data URI (see lib/email/assets/header-image.ts).
+ * HEADER IMAGE - embedded base64 data URI (see lib/email/assets/header-image.ts).
  *
  * The header banner Eman sent (1200x420 JPEG) is resized to 600x210
  * (email display width) at JPEG quality 80 and embedded here, so every
  * email is self-contained: no external image load, nothing to save or
  * host. To replace the header, re-encode the new image the same way
- * and update lib/email/assets/header-image.ts — every email picks it
+ * and update lib/email/assets/header-image.ts - every email picks it
  * up automatically.
  */
 import { EMAIL_HEADER_IMAGE_DATA_URI } from './assets/header-image';
@@ -57,7 +57,7 @@ interface LayoutInput {
   siteUrl?: string;
 }
 
-const PRODUCTION_SITE_URL = 'https://codebettle-web.vercel.app';
+const PRODUCTION_SITE_URL = 'https://codebettle.com';
 
 /**
  * Shared shell: dark background, centred gold-accented card, branded
@@ -72,7 +72,7 @@ export function emailLayout(input: LayoutInput): string {
   const headerRow = EMAIL_HEADER_IMAGE_DATA_URI
     ? `<tr>
           <td style="padding: 0; border-bottom: 3px solid #F5C518; font-size: 0; line-height: 0;">
-            <img src="${EMAIL_HEADER_IMAGE_DATA_URI}" alt="CodeBettle — Learn. Code. Success." width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0;">
+            <img src="${EMAIL_HEADER_IMAGE_DATA_URI}" alt="CodeBettle - Learn. Code. Success." width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0;">
           </td>
         </tr>`
     : `<tr>
@@ -94,15 +94,15 @@ export function emailLayout(input: LayoutInput): string {
     ? `<p style="margin: 16px 0 0 0; font-size: 13px; line-height: 1.6; color: #9CA3AF; word-break: break-all;">If the button does not work, copy and paste this link into your browser:<br><a href="${input.fallbackUrl}" style="color: #F5C518; text-decoration: underline;">${input.fallbackUrl}</a></p>`
     : '';
   const year = new Date().getFullYear();
-  // ONE SHARED FOOTER — every email (system + custom builder
+  // ONE SHARED FOOTER - every email (system + custom builder
   // templates) gets this same footer through emailLayout. No template
   // defines its own footer. Branding, contact, the preferences note
   // and copyright live here and only here.
   const footer = `<tr>
           <td style="padding: 20px 32px 28px 32px; border-top: 1px solid #333333; text-align: center;">
             <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: bold; color: #F5C518; letter-spacing: 0.5px;">CodeBettle</p>
-            <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 1.6; color: #9CA3AF;">Learn. Build. Ship. — <a href="${siteUrl}" style="color: #F5C518; text-decoration: none;">codebettle.com</a></p>
-            <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 1.6; color: #6B7280;">You received this email because you have a CodeBettle account. These are account emails about your courses and activity — you can turn email notifications off from your portal&apos;s notification preferences. If you did not ask for this email, you can safely ignore it.</p>
+            <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 1.6; color: #9CA3AF;">Learn. Build. Ship. - <a href="${siteUrl}" style="color: #F5C518; text-decoration: none;">codebettle.com</a></p>
+            <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 1.6; color: #6B7280;">You received this email because you have a CodeBettle account. These are account emails about your courses and activity - you can turn email notifications off from your portal&apos;s notification preferences. If you did not ask for this email, you can safely ignore it.</p>
             <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #4B5563;">&copy; ${year} CodeBettle. All rights reserved.</p>
           </td>
         </tr>`;
@@ -209,7 +209,7 @@ export interface PasswordResetEmailInput {
 export function passwordResetEmail(input: PasswordResetEmailInput): EmailTemplate {
   const name = escapeHtml(input.name || 'there');
   const html = emailLayout({
-    preheader: 'Reset your CodeBettle password — this link expires in 60 minutes.',
+    preheader: 'Reset your CodeBettle password - this link expires in 60 minutes.',
     heading: 'Reset your password',
     bodyHtml:
       bodyParagraph(`Hi ${name},`) +
@@ -217,7 +217,7 @@ export function passwordResetEmail(input: PasswordResetEmailInput): EmailTemplat
         'We received a request to reset your CodeBettle password. Click the button below to choose a new one. ' +
           'This link expires in 60 minutes and can only be used once.',
       ) +
-      bodyParagraph('If you did not request a password reset, you can safely ignore this email — your password will not change.'),
+      bodyParagraph('If you did not request a password reset, you can safely ignore this email - your password will not change.'),
     cta: { label: 'Reset your password', url: input.resetUrl },
     fallbackUrl: input.resetUrl,
     siteUrl: originOf(input.resetUrl),
@@ -229,7 +229,7 @@ export function passwordResetEmail(input: PasswordResetEmailInput): EmailTemplat
     '',
     `Reset your password: ${input.resetUrl}`,
     '',
-    'If you did not request a password reset, you can safely ignore this email — your password will not change.',
+    'If you did not request a password reset, you can safely ignore this email - your password will not change.',
   ].join('\n');
   return { subject: 'Reset your CodeBettle password', html, text };
 }
@@ -251,7 +251,7 @@ export interface AdminInvitationEmailInput {
 
 /**
  * Admin invitation email (Phase 2, Module 18). The invited person sets
- * their OWN password from the link — no password is ever sent in email,
+ * their OWN password from the link - no password is ever sent in email,
  * and no admin ever chooses it for them.
  */
 export function adminInvitationEmail(input: AdminInvitationEmailInput): EmailTemplate {
@@ -264,10 +264,10 @@ export function adminInvitationEmail(input: AdminInvitationEmailInput): EmailTem
   // also shows the link with a working download button.
   const portalSection = input.portalUrl
     ? bodyParagraph(
-        'Your admin sign-in page is a private link — it is not on the public website and cannot be found by searching. Save this link now; it is the only way to reach the admin sign-in page.',
+        'Your admin sign-in page is a private link - it is not on the public website and cannot be found by searching. Save this link now; it is the only way to reach the admin sign-in page.',
       ) +
       `<p style="margin: 0 0 8px 0; font-size: 14px; line-height: 1.6; color: #E5E7EB; word-break: break-all;"><a href="${input.portalUrl}" style="color: #F5C518; text-decoration: underline;">${input.portalUrl}</a></p>` +
-      `<p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6;"><a href="data:text/plain;charset=utf-8,${encodeURIComponent(`CodeBettle admin sign-in link\n${input.portalUrl}\n\nSave this link — you cannot find it by searching.\n`)}" download="codebettle-admin-link.txt" style="color: #F5C518;">Download the link (.txt)</a></p>`
+      `<p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6;"><a href="data:text/plain;charset=utf-8,${encodeURIComponent(`CodeBettle admin sign-in link\n${input.portalUrl}\n\nSave this link - you cannot find it by searching.\n`)}" download="codebettle-admin-link.txt" style="color: #F5C518;">Download the link (.txt)</a></p>`
     : '';
   const html = emailLayout({
     preheader: 'You have been invited to join CodeBettle as an administrator.',
@@ -280,7 +280,7 @@ export function adminInvitationEmail(input: AdminInvitationEmailInput): EmailTem
       ) +
       bodyParagraph(
         `This link expires in ${days} day${days === 1 ? '' : 's'} and can only be used once. ` +
-          'Your password is yours alone — nobody at CodeBettle sets it for you.',
+          'Your password is yours alone - nobody at CodeBettle sets it for you.',
       ) +
       portalSection +
       bodyParagraph('If you were not expecting this invitation, you can safely ignore this email.'),
@@ -295,11 +295,11 @@ export function adminInvitationEmail(input: AdminInvitationEmailInput): EmailTem
     '',
     `Join CodeBettle: ${input.inviteUrl}`,
     '',
-    `This link expires in ${days} day${days === 1 ? '' : 's'} and can only be used once. Your password is yours alone — nobody at CodeBettle sets it for you.`,
+    `This link expires in ${days} day${days === 1 ? '' : 's'} and can only be used once. Your password is yours alone - nobody at CodeBettle sets it for you.`,
     '',
     ...(input.portalUrl
       ? [
-          'Your admin sign-in page is a private link — it is not on the public website and cannot be found by searching. Save this link now; it is the only way to reach the admin sign-in page.',
+          'Your admin sign-in page is a private link - it is not on the public website and cannot be found by searching. Save this link now; it is the only way to reach the admin sign-in page.',
           '',
           `Admin sign-in: ${input.portalUrl}`,
           '',
@@ -331,7 +331,7 @@ export interface BookACallEmailInput {
  * Book-a-call notification (PR #33). Sent to the 3 recipients Eman
  * confirmed (Ahmad Hassan, Zohad Ijaz, Eman) when someone books a
  * free career-guidance call from /book-a-call. Student questions
- * only — no budget/fee is ever mentioned (the call is free). Best
+ * only - no budget/fee is ever mentioned (the call is free). Best
  * effort like the other senders: when Resend is not configured the
  * booking is still saved and listed in admin; the email is skipped.
  */

@@ -1,4 +1,4 @@
-// Page Builder (PR #34) — slug validation, block parsing/sanitising,
+// Page Builder (PR #34) - slug validation, block parsing/sanitising,
 // repository CRUD + publish/draft gating + missing-table fail-safe.
 //
 // Blocks are stored as JSON on the Page row; the public page renders
@@ -6,7 +6,7 @@
 // until the SQL migration runs, reads/writes throw a clear
 // PageTableMissingError (so the admin API can show a "run the SQL"
 // state instead of an empty list) and the public lookup returns null
-// (404, never a crash) — nothing else breaks.
+// (404, never a crash) - nothing else breaks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -80,7 +80,7 @@ test('slug: normalizeSlug turns a title into a URL-safe slug', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Blocks — parse / sanitise
+// Blocks - parse / sanitise
 // ---------------------------------------------------------------------------
 
 function sampleBlocks(): PageBlock[] {
@@ -112,7 +112,7 @@ test('blocks: unknown types are dropped, non-arrays yield an empty list', () => 
   assert.deepEqual(parsePageBlocks({}), []);
 });
 
-test('blocks: layouts are clamped (width 25–100, height 120–800 or auto)', () => {
+test('blocks: layouts are clamped (width 25-100, height 120-800 or auto)', () => {
   const parsed = parsePageBlocks([
     { id: 'a', type: 'hero', layout: { width: 10, height: 50 }, content: {} },
     { id: 'b', type: 'hero', layout: { width: 500, height: 5000 }, content: {} },
@@ -168,7 +168,7 @@ test('blocks: safeImageUrl / safeLink only allow http(s) (and site-relative link
 });
 
 // ---------------------------------------------------------------------------
-// Rendering — the shared block renderer (public page + admin preview)
+// Rendering - the shared block renderer (public page + admin preview)
 // ---------------------------------------------------------------------------
 
 test('rendering: PageBlocks renders every block type; empty blocks leave no gap', () => {
@@ -176,9 +176,9 @@ test('rendering: PageBlocks renders every block type; empty blocks leave no gap'
     { ...createBlock('hero', 'h1'), content: { heading: 'Summer Camp 2026', subtext: 'Learn with us', imageUrl: '', ctaLabel: 'Explore courses', ctaLink: '/courses' } },
     { ...createBlock('text', 't1'), content: { html: '<h2>What you will learn</h2><p>Over <strong>eight weeks</strong> you build.</p>' } },
     { ...createBlock('stats', 's1'), content: { items: [{ value: '1500+', label: 'Active Students' }, { value: '4.8', label: 'Average Rating' }] } },
-    // Empty image block (no URL) — must render nothing, not an empty section.
+    // Empty image block (no URL) - must render nothing, not an empty section.
     { ...createBlock('image', 'i1'), content: { imageUrl: '', alt: '' } },
-    // Empty text block — must render nothing either.
+    // Empty text block - must render nothing either.
     { ...createBlock('text', 't2'), content: { html: '<p><br></p>' } },
     { ...createBlock('cta', 'c1'), content: { heading: 'Ready to start?', text: 'Join us.', buttonLabel: 'Enroll now', buttonLink: '/courses' } },
   ];
@@ -191,7 +191,7 @@ test('rendering: PageBlocks renders every block type; empty blocks leave no gap'
   assert.ok(html.includes('4.8'), html);
   assert.ok(html.includes('Ready to start?'), html);
   assert.ok(html.includes('Enroll now'), html);
-  // 4 visible blocks (hero, text, stats, cta) — the 2 empty ones add no section.
+  // 4 visible blocks (hero, text, stats, cta) - the 2 empty ones add no section.
   assert.equal((html.match(/<section/g) ?? []).length, 4);
   // Links are site-relative; no javascript: anywhere.
   assert.ok(!html.includes('javascript:'), html);
@@ -210,7 +210,7 @@ test('rendering: an empty page renders nothing', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Repository — CRUD + publish/draft gating
+// Repository - CRUD + publish/draft gating
 // ---------------------------------------------------------------------------
 
 test('repo: create → list → get → publish → public lookup → update → delete', async () => {
@@ -268,10 +268,10 @@ test('repo: arePageTablesReady is true when the table exists', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// Fail-safe — missing table (pre-migration state)
+// Fail-safe - missing table (pre-migration state)
 // ---------------------------------------------------------------------------
 
-/** A client that throws Postgres 42P01 (table missing) on every Page read — the pre-migration state. */
+/** A client that throws Postgres 42P01 (table missing) on every Page read - the pre-migration state. */
 const missingTableError = () =>
   Object.assign(new Error('relation "public"."Page" does not exist'), { code: '42P01' });
 
@@ -314,7 +314,7 @@ test('fail-safe: missing Page table surfaces a clear error (reads) or null (publ
   await assert.rejects(() => createPage({ title: 'T', slug: 't' }), PageTableMissingError);
   await assert.rejects(() => updatePage('x', { title: 'T' }), PageTableMissingError);
   await assert.rejects(() => deletePage('x'), PageTableMissingError);
-  // A missing table is not a missing column — a real DB error still throws.
+  // A missing table is not a missing column - a real DB error still throws.
   const other = Object.assign(new Error('boom'), { code: 'XX000' });
   __setDbClient({
     orm: {

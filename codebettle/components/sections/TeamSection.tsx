@@ -9,7 +9,7 @@ import { Globe } from 'lucide-react';
  * Admin-managed team section (PR #32, moved to the About page by
  * Eman's 13 Nov 2026 change; made flat by his 14 Nov 2026 change).
  * Enabled members only, in ONE flat grid, start to end, in the
- * admin-set display order (sortOrder — the admin's up/down arrows).
+ * admin-set display order (sortOrder - the admin's up/down arrows).
  * No grouping, no level/department headings. Card design follows the
  * Cardpay reference: photo (or initials fallback), full name,
  * designation, short bio.
@@ -25,7 +25,7 @@ export default function TeamSection({ members }: { members: TeamMember[] }) {
   if (members.length === 0) {
     return (
       <p className="text-center text-muted max-w-md mx-auto">
-        Meet the team behind CodeBettle — profiles coming soon.
+        Meet the team behind CodeBettle - profiles coming soon.
       </p>
     );
   }

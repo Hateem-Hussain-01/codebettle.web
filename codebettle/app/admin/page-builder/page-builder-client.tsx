@@ -15,12 +15,12 @@ import { useAdminUrl } from '@/components/admin/AdminBasePathContext';
 import { MAX_PAGE_TITLE_LENGTH, normalizeSlug } from '@/lib/page-builder';
 
 /**
- * Admin Page Builder — list of custom pages.
+ * Admin Page Builder - list of custom pages.
  * Create (title + URL slug), open the block editor, view the live page
  * (published only), delete (real DB delete, with confirmation).
  * Every control calls a real API (/api/admin/page-builder). When the
  * Page table has not been created yet (SQL not run), the list shows a
- * "run the SQL" state instead of an error — nothing else on the site
+ * "run the SQL" state instead of an error - nothing else on the site
  * is affected.
  */
 export default function PageBuilderClient() {
@@ -51,7 +51,7 @@ export default function PageBuilderClient() {
       setPages(Array.isArray(body.pages) ? body.pages : []);
       setTableMissing(body.tableMissing === true);
     } catch {
-      setLoadError('Could not load pages — check your connection and try again');
+      setLoadError('Could not load pages - check your connection and try again');
     } finally {
       setLoading(false);
     }
@@ -88,10 +88,10 @@ export default function PageBuilderClient() {
         toast.error(body.error || 'Could not create the page');
         return;
       }
-      toast.success('Page created — add blocks below');
+      toast.success('Page created - add blocks below');
       router.push(adminUrl(`/page-builder/${body.page.id}`));
     } catch {
-      toast.error('Could not create the page — please try again');
+      toast.error('Could not create the page - please try again');
     } finally {
       setCreating(false);
     }
@@ -111,7 +111,7 @@ export default function PageBuilderClient() {
       setDeleteTarget(null);
       loadPages();
     } catch {
-      toast.error('Could not delete the page — please try again');
+      toast.error('Could not delete the page - please try again');
     } finally {
       setDeleting(false);
     }
@@ -124,7 +124,7 @@ export default function PageBuilderClient() {
           <div>
             <h1 className="text-2xl font-black text-foreground">Page Builder</h1>
             <p className="text-muted text-sm mt-1">
-              Build new pages from blocks — hero, text, image, stats, call to action — and publish them
+              Build new pages from blocks - hero, text, image, stats, call to action - and publish them
               live at /pages/&lt;url&gt;. No code needed.
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function PageBuilderClient() {
               <p className="font-semibold text-foreground">Page Builder tables are not set up yet</p>
               <p className="text-muted text-sm mt-1">
                 Run <code className="text-foreground">codebettle-page-builder-migration.sql</code> in the
-                Supabase SQL Editor first — then pages can be created here.
+                Supabase SQL Editor first - then pages can be created here.
               </p>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function PageBuilderClient() {
           </div>
           <p className="text-muted text-xs mt-2">
             The URL uses lowercase letters, numbers and hyphens only. It is filled in from the title
-            automatically — edit it if you want a different URL.
+            automatically - edit it if you want a different URL.
           </p>
         </Card>
       )}
@@ -204,7 +204,7 @@ export default function PageBuilderClient() {
                 <LayoutTemplate className="w-10 h-10 text-muted mx-auto mb-3" />
                 <p className="font-semibold text-foreground">No pages yet</p>
                 <p className="text-muted text-sm mt-1">
-                  Create your first page above — it stays a draft until you publish it.
+                  Create your first page above - it stays a draft until you publish it.
                 </p>
               </Card>
             )}

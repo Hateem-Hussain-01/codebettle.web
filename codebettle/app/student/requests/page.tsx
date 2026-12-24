@@ -5,7 +5,7 @@ import { getCoursesByIds } from '@/lib/db/courses';
 import StudentRequestsClient from './student-requests-client';
 
 /**
- * Student Support / Contact Admin — server wrapper (Phase 3, Worker C).
+ * Student Support / Contact Admin - server wrapper (Phase 3, Worker C).
  * Student-only: the student layout already redirects non-students to
  * login; a missing session here redirects too. Enrolled courses are
  * fetched server-side (one batched query, same pattern as the student

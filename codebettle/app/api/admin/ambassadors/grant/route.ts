@@ -5,12 +5,12 @@ import { createAmbassador } from '@/lib/db/ambassadors';
 import { ensureAmbassadorCoupon } from '@/lib/db/ambassador-credits';
 
 /**
- * POST /api/admin/ambassadors/grant — grant ambassador status
+ * POST /api/admin/ambassadors/grant - grant ambassador status
  * directly by email (admin only).
  *
  * Eman gives referral codes to his own people (including himself)
  * without them going through the /become-ambassador form. The admin
- * CHOOSES the code (Eman, 20 Nov 2026) — it is required here and
+ * CHOOSES the code (Eman, 20 Nov 2026) - it is required here and
  * validated (format + free across both namespaces); the code's Rs 200
  * coupon is ensured right away. Creates the ambassador for the email,
  * linking the user account now when one exists with that email.

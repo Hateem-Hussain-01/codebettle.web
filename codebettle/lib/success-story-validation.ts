@@ -3,13 +3,13 @@
  *
  * Pure, client-safe module: no server imports, so the multi-step form
  * (client) and the submit API route (server) enforce the SAME rules.
- * The server never trusts the client — the API route re-runs every
+ * The server never trusts the client - the API route re-runs every
  * check in this module on the received payload, and re-validates every
  * referenced storage file (type + size + existence) server-side.
  *
  * Limits:
  * - Profile picture: JPG / JPEG / PNG / WebP, max 5 MB.
- * - Evidence files: images, PDF, Word/Excel/PowerPoint, plain text —
+ * - Evidence files: images, PDF, Word/Excel/PowerPoint, plain text -
  *   max 10 MB each. No executables, scripts, HTML or archives.
  * - Video testimonial: MP4 / WebM / MOV, max 100 MB. Uploaded directly
  *   to Storage through a signed URL (the Vercel serverless request
@@ -18,7 +18,7 @@
 
 import { isSuccessStoryCategory } from './success-story-categories';
 
-/** Maximum lengths — keeps a submission bounded and the admin UI sane. */
+/** Maximum lengths - keeps a submission bounded and the admin UI sane. */
 export const SUCCESS_STORY_LIMITS = {
   fullName: 120,
   email: 254,
@@ -165,7 +165,7 @@ function checkOptionalUrl(value: unknown, field: string, errors: string[]): void
 }
 
 // ---------------------------------------------------------------------------
-// Payload shapes (what the submit API accepts — JSON, not multipart;
+// Payload shapes (what the submit API accepts - JSON, not multipart;
 // files are uploaded first through signed URLs and referenced by path).
 // ---------------------------------------------------------------------------
 
@@ -233,7 +233,7 @@ export interface SuccessStorySubmitInput {
 /**
  * Validate a submission payload. Returns a list of human-readable
  * errors (empty = valid). Used by the client before submit AND by the
- * server on every request — the server never trusts the client.
+ * server on every request - the server never trusts the client.
  */
 export function validateSuccessStorySubmit(input: unknown): string[] {
   const errors: string[] = [];
@@ -242,7 +242,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   }
   const v = input as Record<string, unknown>;
 
-  // Step 1 — personal information.
+  // Step 1 - personal information.
   if (!isNonEmptyString(v.fullName)) errors.push('Full name is required');
   else checkLength(v.fullName, SUCCESS_STORY_LIMITS.fullName, 'Full name', errors);
   if (!isNonEmptyString(v.email)) errors.push('Email address is required');
@@ -258,7 +258,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   if (isNonEmptyString(v.designation)) checkLength(v.designation, SUCCESS_STORY_LIMITS.designation, 'Designation', errors);
   checkOptionalUrl(v.linkedinUrl, 'LinkedIn profile URL', errors);
 
-  // Step 2 — learning experience.
+  // Step 2 - learning experience.
   if (!isNonEmptyString(v.courseTitle)) errors.push('Course is required');
   else checkLength(v.courseTitle, SUCCESS_STORY_LIMITS.courseTitle, 'Course', errors);
   if (v.batchNumber !== null && v.batchNumber !== undefined) {
@@ -266,7 +266,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
       errors.push('Batch number must be a positive whole number');
     }
   } else if (v.batchId !== null && v.batchId !== undefined && v.batchId !== '') {
-    // A batch id without a number is a client bug — reject it.
+    // A batch id without a number is a client bug - reject it.
     errors.push('Batch number is required');
   }
   if (v.batchId !== null && v.batchId !== undefined && v.batchId !== '' && typeof v.batchId !== 'string') {
@@ -281,7 +281,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   if (!isNonEmptyString(v.experience)) errors.push('Learning experience description is required');
   else checkLength(v.experience, SUCCESS_STORY_LIMITS.experience, 'Learning experience', errors);
 
-  // Step 3 — the story (main story mandatory).
+  // Step 3 - the story (main story mandatory).
   if (!isNonEmptyString(v.story)) errors.push('Your success story is required');
   else checkLength(v.story, SUCCESS_STORY_LIMITS.story, 'Success story', errors);
   for (const [field, label, max] of [
@@ -295,7 +295,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
     if (isNonEmptyString(v[field])) checkLength(v[field] as string, max, label, errors);
   }
 
-  // Step 4 — achievements.
+  // Step 4 - achievements.
   if (v.achievements !== undefined && v.achievements !== null) {
     if (!Array.isArray(v.achievements)) {
       errors.push('Achievements are not valid');
@@ -353,7 +353,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
     }
   }
 
-  // Step 5 — social profiles (all optional, URL-validated).
+  // Step 5 - social profiles (all optional, URL-validated).
   for (const [field, label] of [
     ['githubUrl', 'GitHub profile URL'],
     ['instagramUrl', 'Instagram profile URL'],
@@ -367,7 +367,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
     checkOptionalUrl(v[field], label, errors);
   }
 
-  // Step 6 — video testimonial (optional).
+  // Step 6 - video testimonial (optional).
   if (isNonEmptyString(v.videoUrl) && !isHttpUrl(v.videoUrl)) {
     errors.push('YouTube video link must be a valid URL starting with http:// or https://');
   }
@@ -376,7 +376,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   }
   if (isNonEmptyString(v.videoDescription)) checkLength(v.videoDescription, SUCCESS_STORY_LIMITS.videoDescription, 'Video description', errors);
 
-  // Step 7 — consent (publication / media / accuracy are required).
+  // Step 7 - consent (publication / media / accuracy are required).
   if (v.consentPublication !== true) errors.push('Publication permission is required');
   if (v.consentMedia !== true) errors.push('Media usage permission is required');
   if (v.consentAccuracy !== true) errors.push('Information accuracy confirmation is required');
@@ -385,7 +385,7 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
   }
 
   // Idempotency key (client-generated UUID for the form session).
-  if (!isNonEmptyString(v.idempotencyKey)) errors.push('Submission reference is missing — please reload the form and try again');
+  if (!isNonEmptyString(v.idempotencyKey)) errors.push('Submission reference is missing - please reload the form and try again');
   else if ((v.idempotencyKey as string).length > 100) errors.push('Submission reference is not valid');
 
   // Optional strings must actually be strings when present.

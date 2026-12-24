@@ -4,9 +4,9 @@ import { getPublishedPosts } from '@/lib/db/blog';
 import FadeIn from '@/components/ui/FadeIn';
 import TiltCard from '@/components/ui/TiltCard';
 
-// NOTE (16 Nov 2026 — home page 500, PR #60 regression): this is an
+// NOTE (16 Nov 2026 - home page 500, PR #60 regression): this is an
 // async SERVER component, so it must never render framer-motion
-// components directly — they are client-only and rendering one here
+// components directly - they are client-only and rendering one here
 // throws during SSR, taking the whole landing page down (digest
 // 3155688011; the flight stream showed every other home section
 // rendering and BlogPreview as the error). The entrance animation

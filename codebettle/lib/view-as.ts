@@ -2,17 +2,17 @@
  * Admin-assisted "view as" tokens (Phase 2, Module 21.4; extended
  * 16 Nov 2026 to ambassador portals, 17 Nov 2026 to team portals).
  *
- * Pure functions — no Next.js imports, unit-testable with the plain
+ * Pure functions - no Next.js imports, unit-testable with the plain
  * Node test runner.
  *
  * Mechanism (see also lib/auth.ts `getSession` and the
  * `/api/admin/view-as` routes):
- * - An admin mints a signed token for ONE person — a teacher
+ * - An admin mints a signed token for ONE person - a teacher
  *   (`kind: 'teacher'`), an approved ambassador (`kind:
  *   'ambassador'`), or a team member with active team access
  *   (`kind: 'team'`). The token is `base64url(payload).hex-hmac`,
  *   where the payload is `{ adminId, targetUserId, kind }`.
- * - NO TIME LIMIT (Eman, 16 Nov 2026 — this overrides ADM-02, the
+ * - NO TIME LIMIT (Eman, 16 Nov 2026 - this overrides ADM-02, the
  *   30-minute TTL the security remediation put on view-as tokens):
  *   the token carries no expiry and never expires on its own. The
  *   viewing session ends when the admin clicks Exit, signs out, or
@@ -24,17 +24,17 @@
  *   ends (72h idle / 7-day absolute, PR #53) or the target loses
  *   their role. A token minted before the TTL removal (payload
  *   `{ adminId, teacherId, expiresAt }`) fails the shape check below
- *   and simply yields the admin session — it is never honoured.
+ *   and simply yields the admin session - it is never honoured.
  * - The signature is HMAC-SHA256 over the payload with a server-side
  *   secret. The secret is `VIEW_AS_SECRET` (or `SESSION_SECRET` when
  *   set); when neither is configured the secret is a random value
- *   generated once per server process — tokens then stop working on
+ *   generated once per server process - tokens then stop working on
  *   restart, which is safe for a viewing session but means a stable
  *   `VIEW_AS_SECRET` should be set in production (same place as the
  *   other server secrets, never committed, never in a NEXT_PUBLIC_
  *   variable).
  * - The token travels as an httpOnly, same-site cookie (`cb_view_as`)
- *   set by the mint route — never in a URL (URLs leak into logs and
+ *   set by the mint route - never in a URL (URLs leak into logs and
  *   history) and never stored in the database. Ending the session is
  *   explicit: Exit (the exit route clears the cookie), logout, or
  *   closing the browser.
@@ -76,7 +76,7 @@ let fallbackWarned = false;
  * The HMAC secret: env first, else a random per-process value.
  * PRODUCTION REQUIREMENT: set VIEW_AS_SECRET (or SESSION_SECRET) as
  * a stable env var in Vercel. Without it the secret is random per
- * process — tokens die on restart AND stop working across Vercel
+ * process - tokens die on restart AND stop working across Vercel
  * instances, so view-as breaks for the admin. The secret is never
  * committed and never in a NEXT_PUBLIC_ variable.
  */
@@ -87,7 +87,7 @@ export function resolveViewAsSecret(): Buffer {
   if (!fallbackWarned) {
     fallbackWarned = true;
     console.warn(
-      '[view-as] VIEW_AS_SECRET is not set — using a random per-process secret. ' +
+      '[view-as] VIEW_AS_SECRET is not set - using a random per-process secret. ' +
         'View-as tokens will stop working on restart. Set VIEW_AS_SECRET in production.',
     );
   }
@@ -109,7 +109,7 @@ function base64urlDecode(input: string): string | null {
 /**
  * Mint a signed token for `adminId` to view `targetUserId`'s portal
  * (`kind` says which portal). The token carries NO expiry (Eman,
- * 16 Nov 2026 — the ADM-02 30-minute TTL is removed): it lives
+ * 16 Nov 2026 - the ADM-02 30-minute TTL is removed): it lives
  * until Exit / logout / browser close, bounded by the admin's own
  * session lifetime (see the module header).
  */
@@ -129,7 +129,7 @@ export function mintViewAsToken(
  * Verify a token. Returns the payload, or null when forged,
  * malformed, or minted in the pre-removal format (which carried
  * `teacherId` + `expiresAt` instead of `targetUserId` + `kind`).
- * There is no expiry to check — a valid token verifies forever,
+ * There is no expiry to check - a valid token verifies forever,
  * until the admin exits or their session ends (enforced in
  * lib/auth.ts on every request).
  */

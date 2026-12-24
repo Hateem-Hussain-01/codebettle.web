@@ -17,7 +17,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
  * source of truth: the `data-theme` attribute only ever holds the
  * EFFECTIVE theme, so a 'system' cookie cannot be recovered from it.
  * No cookie (or an invalid one) means 'system'. Server render (no
- * document) falls back to 'system' — the toggle guards its icon
+ * document) falls back to 'system' - the toggle guards its icon
  * behind a mounted check, so that fallback never produces a
  * hydration mismatch.
  */
@@ -52,7 +52,7 @@ function applyTheme(theme: Theme) {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(initialPreference);
   // The lazy initializer runs in this same render, so `preference`
-  // already holds the initial value — no second cookie parse.
+  // already holds the initial value - no second cookie parse.
   const [theme, setEffectiveTheme] = useState<Theme>(() => initialTheme(preference));
 
   const setPreference = useCallback((next: ThemePreference) => {

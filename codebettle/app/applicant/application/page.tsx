@@ -48,7 +48,7 @@ export default function ApplicantApplicationsPage() {
     <div className="space-y-6">
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">My Applications</h1>
-        <p className="text-muted text-sm mt-1">Every instructor application you have filed. One application can be pending at a time — once it is decided, you can file a new one.</p>
+        <p className="text-muted text-sm mt-1">Every instructor application you have filed. One application can be pending at a time - once it is decided, you can file a new one.</p>
       </FadeIn>
 
       {loading && <p className="text-muted text-sm">Loading…</p>}

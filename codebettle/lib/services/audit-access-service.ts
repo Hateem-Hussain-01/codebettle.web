@@ -1,8 +1,8 @@
 /**
- * Audit-log access management service (Phase 5, Module 23 — Super Admin
+ * Audit-log access management service (Phase 5, Module 23 - Super Admin
  * & Audit).
  *
- * The logic behind the audit-access admin API. No Next.js imports —
+ * The logic behind the audit-access admin API. No Next.js imports -
  * unit-testable with the fake db.
  *
  * Who may view the audit log:
@@ -14,7 +14,7 @@
  * Rules (all enforced here from the database, so they hold even if a
  * route forgets its gate):
  * - Only a SUPER-ADMIN may grant, revoke, or list audit access. The
- *   actor is re-read from the database on every call — never trust
+ *   actor is re-read from the database on every call - never trust
  *   the session alone.
  * - The target must exist, be active, and hold admin capability
  *   (isAdmin flag or legacy role 'admin'). A plain student/teacher
@@ -79,7 +79,7 @@ export async function grantAuditAccess(
 
 /**
  * Revoke audit-log access. Officials cannot be revoked. A user who
- * does not hold the flag is a no-op success — except a non-admin who
+ * does not hold the flag is a no-op success - except a non-admin who
  * never held it, which is rejected so a bad target is not silently
  * accepted.
  */

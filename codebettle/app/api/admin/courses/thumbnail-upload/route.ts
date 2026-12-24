@@ -4,14 +4,14 @@ import { uploadCourseImage } from '@/lib/services/course-image-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/admin/courses/thumbnail-upload — upload a course thumbnail
+ * POST /api/admin/courses/thumbnail-upload - upload a course thumbnail
  * before the course exists (admin only). Used by the admin create form:
  * the admin uploads the image first, then creates the course with the
  * returned URL. multipart/form-data with a single `thumbnail` field.
  * JPG/PNG/WebP/GIF, 5 MB max. The image goes to the public
  * `course-images` bucket (`courses/pending/<uuid>.<ext>`) and the
  * public URL stays valid once the course is created.
- * Returns { url, path } — store the url as the new course's thumbnail.
+ * Returns { url, path } - store the url as the new course's thumbnail.
  *
  * Same 503 contract as POST /api/admin/courses/[id]/thumbnail: missing
  * service-role key or missing `course-images` bucket is a plain-message

@@ -19,7 +19,7 @@ interface FieldInputProps {
    * Whole-form custom style (GHL upgrade): the form's text colour for
    * labels/legends (their classes fix the colour, so it is passed as
    * an inline style) and the form's primary colour as the radio /
-   * checkbox accent. Both optional — absent = the default dark + gold.
+   * checkbox accent. Both optional - absent = the default dark + gold.
    */
   textColor?: string;
   accentColor?: string;
@@ -228,7 +228,7 @@ interface FieldsProps {
   errors: Record<string, string>;
   disabled?: boolean;
   onChange: (fieldId: string, value: unknown) => void;
-  /** Whole-form custom style — see FieldInputProps. */
+  /** Whole-form custom style - see FieldInputProps. */
   textColor?: string;
   accentColor?: string;
 }

@@ -14,12 +14,12 @@ import { formatDate } from '@/lib/utils';
 
 /**
  * Public certificate verification page (Phase 7, states added Phase 2).
- * /verify/<token> — anyone with a certificate's verification token can
+ * /verify/<token> - anyone with a certificate's verification token can
  * confirm it is genuine. Three states:
  * - valid: the verified display (seal animation + the public facts:
  *   student, course, certificate number, course dates, issued date).
  *   Nothing else about the student is exposed.
- * - revoked: the certificate was revoked by an admin — clearly shown
+ * - revoked: the certificate was revoked by an admin - clearly shown
  *   as revoked/invalid, with the revocation date.
  * - not found: no certificate matches the token.
  * `await connection()` opts out of build-time prerendering (public
@@ -52,7 +52,7 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
                 <span className="animate-seal-pop inline-flex">
                   <BadgeCheck className="w-6 h-6 text-green-400" />
                 </span>
-                <h2 className="text-foreground font-bold">Verified — this certificate is genuine</h2>
+                <h2 className="text-foreground font-bold">Verified - this certificate is genuine</h2>
               </div>
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between gap-4">
@@ -71,7 +71,7 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted">Course dates</dt>
                     <dd className="text-foreground font-medium text-right">
-                      {formatDate(enrollment.enrolledAt)}{enrollment.completedAt ? ` – ${formatDate(enrollment.completedAt)}` : ''}
+                      {formatDate(enrollment.enrolledAt)}{enrollment.completedAt ? ` - ${formatDate(enrollment.completedAt)}` : ''}
                     </dd>
                   </div>
                 )}
@@ -107,7 +107,7 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
               </div>
               <p className="text-muted text-sm">
                 No certificate matches this verification token. Check the token
-                printed on the certificate and try again — or use the lookup
+                printed on the certificate and try again - or use the lookup
                 form to enter it by hand.
               </p>
               <div className="mt-5">

@@ -10,8 +10,8 @@ import { Eye, LogOut } from 'lucide-react';
  * mutations while the banner is up (see assertNotViewAs).
  * "Return to Admin Panel" ends the viewing session (clears the
  * view-as cookie server-side, audit-logged) and navigates back.
- * The return URL defaults to the admin Instructors page — the
- * teacher view-as entry point — and its base path is the secret
+ * The return URL defaults to the admin Instructors page - the
+ * teacher view-as entry point - and its base path is the secret
  * admin URL (PR #33), passed in by the layout (a server component
  * reads it from the env var); dev default 'admin'. Ambassador
  * view-as passes returnPath 'ambassadors' + viewedPortal
@@ -38,11 +38,11 @@ export default function ViewAsBanner({
     try {
       await fetch('/api/admin/view-as/exit', { method: 'POST' });
     } catch {
-      // The cookie clear is best-effort from here — navigate anyway;
+      // The cookie clear is best-effort from here - navigate anyway;
       // the admin layout redirects back if the cookie is still set.
     } finally {
       // View-as starts from the Instructors page (teacher) or the
-      // Ambassadors page (ambassador) — return there.
+      // Ambassadors page (ambassador) - return there.
       window.location.href = `/${adminBasePath}/${returnPath}`;
     }
   };
@@ -52,11 +52,11 @@ export default function ViewAsBanner({
       <p className="flex items-center gap-2 min-w-0">
         <Eye className="w-4 h-4 flex-shrink-0" />
         <span className="truncate">
-          <strong>Admin viewing:</strong> {adminName} is viewing this {viewedPortal} portal. View-only — changes are disabled.
+          <strong>Admin viewing:</strong> {adminName} is viewing this {viewedPortal} portal. View-only - changes are disabled.
         </span>
       </p>
       {/* Theme audit: the banner is fixed amber in both themes, so this
-          button stays fixed black/white too — no fixed-white text token exists. */}
+          button stays fixed black/white too - no fixed-white text token exists. */}
       <button
         onClick={handleReturn}
         disabled={leaving}

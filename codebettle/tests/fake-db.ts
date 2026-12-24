@@ -2,7 +2,7 @@
  * In-memory fake Prisma client for tests (Phase 2).
  *
  * TEST-ONLY. Never imported by application code. The repositories call
- * getDb(), which tests swap to a fake via __setDbClient — so repository
+ * getDb(), which tests swap to a fake via __setDbClient - so repository
  * and service tests run without a live database (this VM cannot reach
  * Postgres at all).
  *
@@ -10,7 +10,7 @@
  * where (object shorthand + lambda with field accessors), include
  * (1-2 levels, with orderBy inside), select, orderBy, limit, offset,
  * first, all, create, update, delete, updateAll, deleteAll, transaction.
- * It does NOT implement aggregate/groupBy/upsert — no repository uses
+ * It does NOT implement aggregate/groupBy/upsert - no repository uses
  * them yet; add them when one does.
  *
  * Semantics it mimics on purpose:
@@ -18,10 +18,10 @@
  *   createdAt/updatedAt/joinedAt/enrolledAt/issuedAt/publishedAt with
  *   new Date() when the caller omits them (the real DB defaults do this).
  * - update/delete on a filtered collection apply to every matching row
- *   but return the FIRST updated/deleted row (or null) — matching how
+ *   but return the FIRST updated/deleted row (or null) - matching how
  *   the repositories use them (always filtered by a unique id).
  * - transaction() runs the callback against the same tables with no
- *   rollback — the repositories do not use transactions yet.
+ *   rollback - the repositories do not use transactions yet.
  */
 import type { DbClient } from '../lib/db/client';
 
@@ -245,7 +245,7 @@ class FakeCollection {
     }
     if (state.offset !== undefined) out = out.slice(state.offset);
     if (state.limit !== undefined) out = out.slice(0, state.limit);
-    // Attach included relations (before select narrowing — includes are
+    // Attach included relations (before select narrowing - includes are
     // separate properties, select only narrows the row's own fields).
     for (const inc of state.includes) {
       const rel = RELATIONS[this.model]?.[inc.name];
@@ -407,7 +407,7 @@ export class FakeDb {
   }
 
   async transaction<T>(cb: (tx: FakeDb) => Promise<T>): Promise<T> {
-    // No rollback semantics in the fake — repositories do not use
+    // No rollback semantics in the fake - repositories do not use
     // transactions yet. The callback runs against the same tables.
     return cb(this);
   }

@@ -3,14 +3,14 @@ import { requireSuperAdmin, serviceError } from '@/lib/api-helpers';
 import { resendInvitation } from '@/lib/services/invitation-service';
 
 /**
- * POST /api/admin/access/invitations/[id]/resend — send a fresh
+ * POST /api/admin/access/invitations/[id]/resend - send a fresh
  * invitation for the same person. Official administrators only. The old
  * invitation is revoked (its link stops working) and a new one is
  * created with the same name/contact/grants, a new token and a new
- * 7-day window. A used invitation cannot be resent (400) — the
+ * 7-day window. A used invitation cannot be resent (400) - the
  * account already exists.
  *
- * Success: { invitation, inviteUrl, emailSent } — same shape as
+ * Success: { invitation, inviteUrl, emailSent } - same shape as
  * create, so the admin can copy the new link when email is not
  * configured.
  */

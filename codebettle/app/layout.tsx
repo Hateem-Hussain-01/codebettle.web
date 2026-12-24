@@ -12,30 +12,30 @@ import { getPublicNavConfig } from '@/lib/nav-config';
 
 /**
  * Settings fix: metadata comes from the admin-managed site settings
- * (site name + description). getSiteSettings() NEVER throws — on any
+ * (site name + description). getSiteSettings() NEVER throws - on any
  * DB error (table missing before the migration runs, DB unreachable)
  * it returns the defaults, so with no rows saved this renders
  * byte-identical to the old static metadata. The layout is already
  * dynamically rendered (cookies()/headers() below), so
  * generateMetadata runs per request at runtime, not at build time;
  * and importing the service opens no DB connection at build time
- * (the client is lazy — see lib/db/client.ts), so the build stays
+ * (the client is lazy - see lib/db/client.ts), so the build stays
  * green with no database present.
  */
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   return {
-    metadataBase: new URL('https://codebettle-web.vercel.app'),
-    title: `${settings.siteName} — Learn to Code, Build Your Future`,
+    metadataBase: new URL('https://codebettle.com'),
+    title: `${settings.siteName} - Learn to Code, Build Your Future`,
     description: settings.siteDescription,
     keywords: ['coding courses', 'programming', 'web development', 'Pakistan', 'online learning'],
   };
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Module 6 — theme, three-mode model (theme-selector fix).
+  // Module 6 - theme, three-mode model (theme-selector fix).
   // A returning visitor's saved cookie sets data-theme server-side
-  // (no flash at all) — but only for an EXPLICIT 'dark'/'light'
+  // (no flash at all) - but only for an EXPLICIT 'dark'/'light'
   // cookie: parseThemeCookie returns null for 'system' (and for a
   // missing/invalid cookie), so those visitors get NO attribute here
   // and the pre-hydration script below resolves the device/OS
@@ -43,10 +43,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // suppressHydrationWarning is needed: the script may add the
   // attribute between the server render and hydration.
   // Reading cookies()/headers() opts the layout into dynamic rendering
-  // — every page route is already dynamic via the proxy (nonce CSP).
+  // - every page route is already dynamic via the proxy (nonce CSP).
   const theme = parseThemeCookie((await cookies()).get(THEME_COOKIE)?.value);
   // Settings fix: the admin-managed site settings are read once here
-  // (server-side, never throws — defaults on any DB error) and handed
+  // (server-side, never throws - defaults on any DB error) and handed
   // to every page through SiteSettingsProvider, so client components
   // such as the Footer and the contact page can show them without
   // touching the database themselves (see Footer.tsx).
@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // of hardcoded defaults while GET /api/nav loads. getPublicNavConfig
   // never throws (defaults on any DB error), so this cannot 500 a page.
   // The layout persists across SPA navigations, so the value is already
-  // there when a new page's Navbar mounts — a deleted item never
+  // there when a new page's Navbar mounts - a deleted item never
   // flashes on tab clicks.
   const navConfig = await getPublicNavConfig();
   // x-nonce is set by proxy.ts (one fresh nonce per request, the same
@@ -71,7 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className="h-full" data-theme={theme ?? undefined} suppressHydrationWarning>
       {/*
         Theme ink-wipe stylesheet (Eman, 21 Nov 2026). Plain file in
-        public/ — Tailwind's CSS pipeline drops ::view-transition-*
+        public/ - Tailwind's CSS pipeline drops ::view-transition-*
         rules, so the wipe rules must be served raw. <link> in the
         layout is hoisted to <head> by Next.js; same-origin, so the
         style-src 'self' CSP allows it.
@@ -79,7 +79,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <link rel="stylesheet" href="/theme-ink-wipe.css" />
       <body className="min-h-full antialiased bg-background text-foreground" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}>
         {/*
-          Module 6 — pre-hydration theme script. First child of <body>
+          Module 6 - pre-hydration theme script. First child of <body>
           so it runs before any content paints: reads the cb-theme
           cookie ('dark'/'light' win; 'system', missing or invalid
           falls back to the device preference) and sets data-theme on

@@ -4,7 +4,7 @@ import { quizTextImportSchema } from '@/lib/api-schemas';
 import { importQuizText } from '@/lib/services/quiz-service';
 
 /**
- * POST /api/instructor/quizzes/[id]/import-text — paste AI-generated
+ * POST /api/instructor/quizzes/[id]/import-text - paste AI-generated
  * quiz text for a draft quiz (JSON body: { text }). The text is parsed
  * into questions (see lib/services/quiz-parser.ts parseQuizTextImport)
  * and replaces the quiz's questions. Nothing is published by this

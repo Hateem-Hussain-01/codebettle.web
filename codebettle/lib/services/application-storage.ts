@@ -1,5 +1,5 @@
 /**
- * Instructor-application file storage — Supabase Storage, server-side only.
+ * Instructor-application file storage - Supabase Storage, server-side only.
  *
  * Same pattern as lib/services/blog-storage.ts (blog-pdfs),
  * lib/services/quiz-storage.ts (quiz-pdfs) and
@@ -9,7 +9,7 @@
  *
  * One deliberate difference: the `application-files` bucket must be
  * PRIVATE, not public like `avatars`. CVs and demo lecture recordings
- * are personal documents — they must never be reachable from a plain
+ * are personal documents - they must never be reachable from a plain
  * public URL. What gets stored on the application is the storage PATH
  * (e.g. `cvs/<uuid>.pdf`), not a URL; an admin mints a short-lived
  * signed URL for it through createApplicationFileSignedUrl (see
@@ -68,7 +68,7 @@ export function getApplicationStorageClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is not set — application file uploads need the Supabase service-role key (server-only env var)',
+      'SUPABASE_SERVICE_ROLE_KEY is not set - application file uploads need the Supabase service-role key (server-only env var)',
     );
   }
   return createClient(url, serviceRoleKey, {
@@ -86,7 +86,7 @@ export async function uploadApplicationFile(
   const extensions = kind === 'cv' ? CV_EXTENSIONS : DEMO_EXTENSIONS;
   const label = kind === 'cv' ? 'CV' : 'Demo recording';
   // Magic-byte validation (UPLOAD-01): the bytes must match the
-  // claimed document/video type — a renamed file is rejected.
+  // claimed document/video type - a renamed file is rejected.
   const body = await readUploadedBytes(file);
   const problem = validateUploadedBytes(
     file.type,
@@ -144,7 +144,7 @@ export async function deleteApplicationFile(path: string, client?: SupabaseClien
  * Module 3: is this a storage path the upload route itself returned
  * (`cvs/<uuid>.pdf|doc|docx` or `demos/<uuid>.mp4|webm|mov`)? The
  * public DELETE cleanup endpoint only ever deletes paths matching
- * this shape — it can never be pointed at another bucket path, and
+ * this shape - it can never be pointed at another bucket path, and
  * CVs are documents while demos are videos, never the other way round.
  */
 const APPLICATION_FILE_PATH_PATTERN =

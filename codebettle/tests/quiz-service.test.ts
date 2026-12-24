@@ -1,5 +1,5 @@
 /**
- * Quiz service tests (Phase 5, text import in Phase 4 Module 8) — RBAC,
+ * Quiz service tests (Phase 5, text import in Phase 4 Module 8) - RBAC,
  * text import, publish gating (validity only, no review step),
  * attempt lifecycle, server-side timing, grading through the service,
  * result visibility, and analytics. Runs on the fake db.
@@ -169,7 +169,7 @@ test('text import parses the sample format into 3 clean questions with explanati
   // No PDF is stored any more.
   assert.equal(imported.quiz.pdfUrl, undefined);
   assert.equal(imported.quiz.pdfStoragePath, undefined);
-  // A clean import can publish straight away — no review step.
+  // A clean import can publish straight away - no review step.
   const published = await publishQuiz(INST1, created.quiz.id);
   assert.ok('quiz' in published, JSON.stringify(published));
 });
@@ -248,7 +248,7 @@ test('publish is blocked with no questions; a flagged question with a valid key 
   assert.ok('error' in empty && empty.status === 400 && empty.error.includes('at least one question'));
 
   // Fill-in-the-blank with no blank marker is flagged by the parser
-  // (needsReview) but has a correct answer — there is no review step,
+  // (needsReview) but has a correct answer - there is no review step,
   // so it publishes.
   const imported = await importQuizText(
     INST1,

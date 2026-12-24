@@ -30,7 +30,7 @@ const NAV_ICONS = {
   reports: <BarChart2 className="w-5 h-5" />,
   certificates: <Award className="w-5 h-5" />,
   applications: <UserCheck className="w-5 h-5" />,
-  // Phase 6 — Forms Builder sidebar icon.
+  // Phase 6 - Forms Builder sidebar icon.
   forms: <ListChecks className="w-5 h-5" />,
   // Success story submissions sidebar icon.
   'success-stories': <Trophy className="w-5 h-5" />,
@@ -57,12 +57,12 @@ const NAV_ICONS = {
   // Links page sidebar icon.
   'links-page': <Link2 className="w-5 h-5" />,
   settings: <Settings className="w-5 h-5" />,
-  // Page Builder sidebar icon — LAST in the sidebar (ADMIN_AREAS order).
+  // Page Builder sidebar icon - LAST in the sidebar (ADMIN_AREAS order).
   'page-builder': <LayoutTemplate className="w-5 h-5" />,
 } as const;
 
 /**
- * Admin layout — role gate + per-area enforcement (Item G).
+ * Admin layout - role gate + per-area enforcement (Item G).
  *
  * The session carries the user's adminPermissions, read fresh from the
  * user record on every request (lib/auth.ts), so a change in
@@ -84,13 +84,13 @@ const NAV_ICONS = {
  * - Unauthenticated visitors go to the secret sign-in page
  *   (adminUrl('/signin')), not the public /auth/login.
  * - The sign-in page itself is exempt from this layout's guard (it
- *   renders the login form with no portal chrome) — see below.
+ *   renders the login form with no portal chrome) - see below.
  *
  * - Sidebar: only the areas the admin was granted are shown. Full admins
  *   (no restriction) see everything, plus "Admin Access" when they are
  *   authorized administrators. The "Audit Log" item is shown after
  *   "Reports" to authorized administrators and to admins granted audit
- *   viewing (session.canViewAuditLog) — it is not an ADMIN_AREAS entry,
+ *   viewing (session.canViewAuditLog) - it is not an ADMIN_AREAS entry,
  *   because it is not grantable through /admin/access.
  * - Page guard: the requested path comes from the `x-pathname` header
  *   set in proxy.ts. A restricted admin opening an area they were not
@@ -99,10 +99,12 @@ const NAV_ICONS = {
  *   administrators (isSuperAdmin), not merely full admins, and
  *   /admin/audit* requires admin capability AND (authorized
  *   administrator OR canViewAuditLog). This is the server-side
- *   enforcement — hiding nav items alone would not be.
- *   When the header is absent (prefetch), the redirect is skipped;
- *   dynamic admin pages are never prefetched, and the API routes have
- *   their own per-area guards (lib/api-helpers requireAdminArea).
+ *   enforcement - hiding nav items alone would not be.
+ *   Audit H2 (25 Dec 2026): the guard fails CLOSED. The proxy sets
+ *   x-pathname on every page request including prefetch/RSC, and if
+ *   the header is ever absent the area cannot be determined, so the
+ *   layout redirects to the first granted area instead of rendering
+ *   a possibly-denied page read-only.
  */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = (await headers()).get('x-pathname') ?? '';
@@ -120,10 +122,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const session = await getSession();
   // Collapsed sidebar (Eman, 18 Nov 2026): read the persisted
   // preference from the cookie so the rail renders collapsed on the
-  // first paint — no flash or width jump.
+  // first paint - no flash or width jump.
   const defaultCollapsed = parseSidebarCollapsed((await cookies()).get(SIDEBAR_COLLAPSED_COOKIE)?.value);
   // Phase 2, Module 21.4: while an admin is viewing a teacher's
-  // portal (view-as), the admin panel is unreachable — the session
+  // portal (view-as), the admin panel is unreachable - the session
   // is the teacher's until they return via the banner. Send them
   // back to the portal they are viewing instead of the login page.
   if (session?.viewAs) redirect('/instructor/dashboard');
@@ -131,7 +133,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!session || !hasAdminCapability(session)) redirect(adminUrl('/signin'));
 
   const permissions = session.adminPermissions;
-  // Phase 5, Module 23: audit access — authorized administrators, plus
+  // Phase 5, Module 23: audit access - authorized administrators, plus
   // admins explicitly granted audit viewing (canViewAuditLog, carried on
   // the session by Worker A). The audit nav item and guard below use
   // the same rule as the audit page itself.
@@ -144,7 +146,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const deniedRedirect = toExternalAdminPath(firstGrantedArea(permissions)?.href ?? '/');
 
   const navItems = ADMIN_AREAS.filter((area) => hasAdminArea(permissions, area.key)).map((area) => {
-    // Expandable submenus (Eman, 18 Nov 2026 — dashboard follow-up):
+    // Expandable submenus (Eman, 18 Nov 2026 - dashboard follow-up):
     // the area's static sub-pages from ADMIN_SUB_PAGES, if any.
     // Children inherit the parent's permission (the filter above
     // already granted this area), and reuse the area icon.
@@ -165,7 +167,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     };
   });
   // Profile is not a grantable ADMIN_AREAS entry (every admin-capability
-  // user has a profile) — it sits at the end of the built list, next to
+  // user has a profile) - it sits at the end of the built list, next to
   // Settings, like the Profile item in the other portals' sidebars.
   navItems.push({
     href: adminUrl('/profile'),
@@ -190,10 +192,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     });
   }
 
-  if (pathname) {
+  if (!pathname) {
+    // Audit H2: fail closed - no x-pathname means the requested
+    // area cannot be determined, so never render the page.
+    redirect(deniedRedirect);
+  }
+  {
     const area = areaForAdminPath(internalPath);
     if (area === 'access') {
-      // /admin/access is authorized-administrator only — a full admin
+      // /admin/access is authorized-administrator only - a full admin
       // who is not one of them is redirected, same as any denied area.
       if (!authorizedAdmin) redirect(deniedRedirect);
     } else if (internalPath === '/admin/audit' || internalPath.startsWith('/admin/audit/')) {
@@ -203,7 +210,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         redirect(deniedRedirect);
       }
     } else if (internalPath === '/admin' || internalPath === '/admin/') {
-      // /admin has no page of its own — send them to their first area.
+      // /admin has no page of its own - send them to their first area.
       redirect(deniedRedirect);
     }
     // Unknown /admin/* paths are left alone to 404.
@@ -211,7 +218,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   // Team Portal switcher (Eman, 16 Nov 2026): an admin who also holds
   // team access gets "Switch to Team Portal" in the topbar. Fail-safe:
-  // a missing team table reads as no access — the switcher must never
+  // a missing team table reads as no access - the switcher must never
   // break the admin panel.
   let hasTeam = false;
   try {

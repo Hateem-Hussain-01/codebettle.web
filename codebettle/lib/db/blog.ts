@@ -1,5 +1,5 @@
 /**
- * Blog repository — write operations (Phase 3).
+ * Blog repository - write operations (Phase 3).
  * Reads (getPublishedPosts, getPostBySlug, listBlogPosts) already exist.
  * Blog posts have no deletedAt column, so delete is a HARD delete.
  */
@@ -106,7 +106,7 @@ export async function updateBlogPost(id: string, input: UpdateBlogPostInput): Pr
   return getBlogPostById(id);
 }
 
-/** Hard delete — there is no deletedAt column on BlogPost. Returns false when the post does not exist. */
+/** Hard delete - there is no deletedAt column on BlogPost. Returns false when the post does not exist. */
 export async function deleteBlogPost(id: string): Promise<boolean> {
   const row = await getDb().orm.public.BlogPost.where({ id }).delete();
   return row !== null;

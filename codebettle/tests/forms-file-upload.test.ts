@@ -32,7 +32,7 @@ import type { FormSchema } from '../lib/db/types';
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Forms Builder — file-upload field type (GHL upgrade, Worker C).
+ * Forms Builder - file-upload field type (GHL upgrade, Worker C).
  * Covers: per-variant accept lists, server-side size/MIME/extension/
  * magic-byte validation (including a .exe renamed to .pdf), the
  * multipart submit flow (reference stored, never bytes), required
@@ -177,7 +177,7 @@ test('validation: MIME/extension mismatch is rejected; a .exe renamed to .pdf fa
   );
   // The classic smuggle: an .exe renamed to .pdf. The browser would
   // report application/pdf for it (MIME comes from the extension) and
-  // the extension agrees — only the magic bytes catch it (MZ, not %PDF).
+  // the extension agrees - only the magic bytes catch it (MZ, not %PDF).
   assert.match(
     await validateFormUploadFile('document', fileInput('cv.pdf', 'application/pdf', EXE_AS_PDF_BYTES)) ?? '',
     /contents do not match/,
@@ -372,7 +372,7 @@ function multipartReq(url: string, data: Record<string, unknown>, files: Record<
 
 test('public submit route: multipart with a renamed .exe is rejected 400 before any storage is built', async () => {
   await createPublishedFileForm();
-  // The route builds its own storage client from env — no key on this
+  // The route builds its own storage client from env - no key on this
   // VM, so a multipart submit would 503 at the upload step. The
   // service-level test above proves the happy-path flow with a mock
   // client; here the route is exercised for the multipart validation

@@ -35,10 +35,10 @@ interface CreditsAdminClientProps {
   members: MemberRow[];
   redemptions: Array<TeamRedemption & { memberEmail: string }>;
   ledger: Array<TeamCreditLedgerEntry & { memberEmail: string }>;
-  /** Ambassador redemption requests (Eman, 21 Nov 2026) — same
+  /** Ambassador redemption requests (Eman, 21 Nov 2026) - same
    * goodies + prices as the team system, decided here too. */
   ambassadorRedemptions: Array<AmbassadorRedemption & { ambassadorEmail: string }>;
-  /** False until Eman runs the redemption SQL — the ambassador
+  /** False until Eman runs the redemption SQL - the ambassador
    * section then shows a "not set up yet" note. */
   ambassadorRedemptionReady: boolean;
 }
@@ -59,7 +59,7 @@ const REDEMPTION_BADGE: Record<TeamRedemption['status'], 'info' | 'success' | 'm
  * Credits Management client (PR B, Eman 16 Nov 2026): the settings
  * form (earn rate, when credits are earned, goody prices), member
  * balances, redemption approve/reject, and the ledger. The form
- * posts numbers as numbers — the settings service stores them as
+ * posts numbers as numbers - the settings service stores them as
  * decimal strings and validates them server-side.
  */
 export default function CreditsAdminClient(props: CreditsAdminClientProps) {
@@ -124,7 +124,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
         toast.error((data as { error?: string } | null)?.error ?? 'Could not decide this request');
         return;
       }
-      toast.success(decision === 'approved' ? 'Redemption approved — goody issued' : 'Redemption rejected — credits released');
+      toast.success(decision === 'approved' ? 'Redemption approved - goody issued' : 'Redemption rejected - credits released');
       router.refresh();
     } catch {
       toast.error('Could not decide this request');
@@ -146,7 +146,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
         toast.error((data as { error?: string } | null)?.error ?? 'Could not decide this request');
         return;
       }
-      toast.success(decision === 'approved' ? 'Redemption approved — goody issued' : 'Redemption rejected — credits released');
+      toast.success(decision === 'approved' ? 'Redemption approved - goody issued' : 'Redemption rejected - credits released');
       router.refresh();
     } catch {
       toast.error('Could not decide this request');
@@ -168,7 +168,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
           <Coins className="w-5 h-5 text-primary-text" /> Earn rate &amp; goody prices
         </h2>
         <p className="text-sm text-muted mt-1">
-          These are the live numbers — the team portal and the ambassador dashboard both show them, and new credits
+          These are the live numbers - the team portal and the ambassador dashboard both show them, and new credits
           are earned at this rate. The goody prices are shared: one catalogue for team members and ambassadors.
           Set the real numbers here.
         </p>
@@ -193,7 +193,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
           {TEAM_GOODIES.map((goody) => (
             <Input
               key={goody}
-              label={`${TEAM_GOODY_LABELS[goody]} — credit price`}
+              label={`${TEAM_GOODY_LABELS[goody]} - credit price`}
               type="number"
               min={0}
               step={1}
@@ -213,7 +213,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
       <Card className="p-6">
         <h2 className="text-lg font-bold text-foreground">Member balances</h2>
         {props.members.length === 0 ? (
-          <p className="text-sm text-muted mt-3">No team members yet — grant team access from the Team section first.</p>
+          <p className="text-sm text-muted mt-3">No team members yet - grant team access from the Team section first.</p>
         ) : (
           <div className="overflow-x-auto mt-4">
             <table className="w-full text-sm">
@@ -233,7 +233,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
                       <p className="font-medium text-foreground">{m.name ?? m.email}</p>
                       <p className="text-xs text-muted">{m.email}{m.status !== 'active' ? ` · ${m.status}` : ''}</p>
                     </td>
-                    <td className="py-2 pr-3 font-mono text-primary-text">{m.code ?? '—'}</td>
+                    <td className="py-2 pr-3 font-mono text-primary-text">{m.code ?? '-'}</td>
                     <td className="py-2 pr-3 text-right font-black text-foreground">{m.balance}</td>
                     <td className="py-2 pr-3 text-right text-muted">{m.held}</td>
                     <td className="py-2 text-right text-muted">{m.earned}</td>
@@ -259,7 +259,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
                 {pending.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 border border-primary/30 rounded-xl p-4">
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} — {r.memberEmail}</p>
+                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} - {r.memberEmail}</p>
                       <p className="text-xs text-muted">Requested {formatDateShort(r.requestedAt)} · {r.creditsSpent} credits held</p>
                     </div>
                     <div className="flex gap-2 shrink-0">
@@ -279,7 +279,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
                 {decided.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 border-b border-dark-border pb-3 last:border-0 last:pb-0">
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} — {r.memberEmail}</p>
+                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} - {r.memberEmail}</p>
                       <p className="text-xs text-muted">Requested {formatDateShort(r.requestedAt)}</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
@@ -302,7 +302,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
         </h2>
         {!props.ambassadorRedemptionReady ? (
           <p className="text-sm text-muted mt-3">
-            Ambassador redemptions are not set up yet — run codebettle-ambassador-redemption-migration.sql in the
+            Ambassador redemptions are not set up yet - run codebettle-ambassador-redemption-migration.sql in the
             Supabase SQL Editor first.
           </p>
         ) : ambassadorPending.length === 0 && ambassadorDecided.length === 0 ? (
@@ -314,7 +314,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
                 {ambassadorPending.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 border border-primary/30 rounded-xl p-4">
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} — {r.ambassadorEmail}</p>
+                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} - {r.ambassadorEmail}</p>
                       <p className="text-xs text-muted">Requested {formatDateShort(r.requestedAt)} · {r.creditsSpent} credits held</p>
                     </div>
                     <div className="flex gap-2 shrink-0">
@@ -334,7 +334,7 @@ export default function CreditsAdminClient(props: CreditsAdminClientProps) {
                 {ambassadorDecided.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 border-b border-dark-border pb-3 last:border-0 last:pb-0">
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} — {r.ambassadorEmail}</p>
+                      <p className="text-sm font-medium text-foreground">{TEAM_GOODY_LABELS[r.goody]} - {r.ambassadorEmail}</p>
                       <p className="text-xs text-muted">Requested {formatDateShort(r.requestedAt)}</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">

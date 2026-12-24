@@ -23,7 +23,7 @@ export default function InstructorAnnouncementsClient({ courses: myCourses, init
   const [announcements, setAnnouncements] = useState(initial);
   const [isOpen, setIsOpen] = useState(false);
   // SECURITY (opaque course key): the announcement form posts the
-  // course's urlKey, never its raw id — the API resolves it the same
+  // course's urlKey, never its raw id - the API resolves it the same
   // way. A course without a key yet (migration not run) has no usable
   // option value, so posting for it fails closed at the API.
   const [form, setForm] = useState({ title: '', content: '', courseId: myCourses[0]?.urlKey || '' });
@@ -49,7 +49,7 @@ export default function InstructorAnnouncementsClient({ courses: myCourses, init
       setIsOpen(false);
       setForm({ title: '', content: '', courseId: myCourses[0]?.urlKey || '' });
     } catch {
-      toast.error('Could not post the announcement — please try again');
+      toast.error('Could not post the announcement - please try again');
     } finally {
       setSaving(false);
     }
@@ -66,7 +66,7 @@ export default function InstructorAnnouncementsClient({ courses: myCourses, init
       setAnnouncements(a => a.filter(a2 => a2.id !== ann.id));
       toast.success('Deleted');
     } catch {
-      toast.error('Could not delete the announcement — please try again');
+      toast.error('Could not delete the announcement - please try again');
     }
   };
 

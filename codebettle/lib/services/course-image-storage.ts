@@ -1,5 +1,5 @@
 /**
- * Course-image storage (Phase 4, Module 2) — Supabase Storage, server-side only.
+ * Course-image storage (Phase 4, Module 2) - Supabase Storage, server-side only.
  *
  * Same pattern as lib/services/avatar-storage.ts (`avatars`) and
  * lib/services/blog-storage.ts (`blog-pdfs`): the service-role key
@@ -82,7 +82,7 @@ export function getCourseImageStorageClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is not set — course image uploads need the Supabase service-role key (server-only env var)',
+      'SUPABASE_SERVICE_ROLE_KEY is not set - course image uploads need the Supabase service-role key (server-only env var)',
     );
   }
   return createClient(url, serviceRoleKey, {
@@ -104,7 +104,7 @@ export async function uploadCourseImage(
   file: CourseImageFile,
   client?: SupabaseClient,
 ): Promise<{ url: string; path: string }> {
-  // NEW-9: the course id becomes a storage-key segment — reject
+  // NEW-9: the course id becomes a storage-key segment - reject
   // anything but letters/digits/`_`/`-` so a caller cannot scatter
   // objects under unexpected prefixes.
   if (!isValidStorageKeySegment(courseId)) {
@@ -142,7 +142,7 @@ export async function deleteCourseImage(path: string, client?: SupabaseClient): 
  * Storage path for a thumbnail URL that lives in the `course-images`
  * bucket (e.g. `courses/<id>/<uuid>.jpg`), or null for anything else
  * (Unsplash / external / relative URLs are never storage paths, so they
- * are never deleted). The path must live under `courses/` — anything
+ * are never deleted). The path must live under `courses/` - anything
  * else in the bucket is not a course thumbnail.
  */
 export function courseImagePathFromUrl(url: string): string | null {
@@ -158,7 +158,7 @@ export function courseImagePathFromUrl(url: string): string | null {
 // Form cover images (Forms Builder GHL upgrade, Worker B).
 // ---------------------------------------------------------------------------
 //
-// Same bucket, same rules as course thumbnails — NO new bucket: a form
+// Same bucket, same rules as course thumbnails - NO new bucket: a form
 // cover is public by nature (it renders in an <img> on the public form
 // page), the `course-images` bucket already exists and is public, and
 // the file-type / 5 MB limits are identical. Covers live under a
@@ -173,10 +173,10 @@ export type FormCoverFile = CourseImageFile;
  * saved to `schema.coverImageUrl`; the path is what
  * deleteFormCoverImage needs. Validation runs before the client is
  * built, so a bad file is a 400 even when the service-role key is
- * missing. No database write happens here — the caller saves the URL
+ * missing. No database write happens here - the caller saves the URL
  * into the form schema (the builder saves it with the rest of the
  * form; an upload that is never saved leaves an orphaned file, which
- * is harmless — it is unreferenced and publicly unreachable without
+ * is harmless - it is unreferenced and publicly unreachable without
  * its UUID URL).
  */
 export async function uploadFormCoverImage(
@@ -184,7 +184,7 @@ export async function uploadFormCoverImage(
   file: FormCoverFile,
   client?: SupabaseClient,
 ): Promise<{ url: string; path: string }> {
-  // NEW-9: the form id becomes a storage-key segment — see uploadCourseImage.
+  // NEW-9: the form id becomes a storage-key segment - see uploadCourseImage.
   if (!isValidStorageKeySegment(formId)) {
     throw new Error('Form id contains characters that are not allowed');
   }
@@ -219,7 +219,7 @@ export async function deleteFormCoverImage(path: string, client?: SupabaseClient
 /**
  * Storage path for a cover URL that lives in the `course-images`
  * bucket (e.g. `forms/<id>/<uuid>.jpg`), or null for anything else.
- * The path must live under `forms/` — a course thumbnail or an
+ * The path must live under `forms/` - a course thumbnail or an
  * external URL is never a form cover.
  */
 export function formCoverImagePathFromUrl(url: string): string | null {
@@ -235,7 +235,7 @@ export function formCoverImagePathFromUrl(url: string): string | null {
 // CEO photo (Success Stories page, admin Settings > Success Stories).
 // ---------------------------------------------------------------------------
 //
-// Same bucket, same rules as course thumbnails and form covers — NO new
+// Same bucket, same rules as course thumbnails and form covers - NO new
 // bucket: the CEO photo is public by nature (it renders in an <img> on
 // the public Success Stories page), the `course-images` bucket already
 // exists and is public, and the 5 MB limit is identical. Two deliberate
@@ -246,7 +246,7 @@ export function formCoverImagePathFromUrl(url: string): string | null {
 //
 // The photo is uploaded first (POST /api/admin/settings/ceo-photo)
 // and the returned public URL is then saved as the `ceoPhotoUrl`
-// setting — the public page reads it from settings, so changing the
+// setting - the public page reads it from settings, so changing the
 // photo needs no code deploy. An upload that is never saved leaves an
 // orphaned file, which is harmless (unreferenced, publicly unreachable
 // without its UUID URL).
@@ -298,7 +298,7 @@ export async function deleteCeoPhotoImage(path: string, client?: SupabaseClient)
 /**
  * Storage path for a CEO photo URL that lives in the `course-images`
  * bucket (e.g. `team/ceo/<uuid>.jpg`), or null for anything else.
- * The path must live under `team/ceo/` — a course thumbnail, a form
+ * The path must live under `team/ceo/` - a course thumbnail, a form
  * cover, or an external URL is never a CEO photo.
  */
 export function ceoPhotoImagePathFromUrl(url: string): string | null {
@@ -314,10 +314,10 @@ export function ceoPhotoImagePathFromUrl(url: string): string | null {
 // Team member photos + student review photos + navbar logo (PR #32).
 // ---------------------------------------------------------------------------
 //
-// Same bucket, same rules as the CEO photo — NO new bucket: all three
+// Same bucket, same rules as the CEO photo - NO new bucket: all three
 // are public by nature (they render in plain <img> tags on public
 // pages), the `course-images` bucket already exists and is public, and
-// the 5 MB limit is identical (the navbar logo is 2 MB — a logo is
+// the 5 MB limit is identical (the navbar logo is 2 MB - a logo is
 // small by nature). Each lives under its own prefix so a photo can
 // never be mistaken for another kind, and vice versa:
 // - team member photos: `team/members/<uuid>.<ext>`
@@ -444,7 +444,7 @@ export async function uploadNavbarLogoImage(
 // Page Builder images (PR #34).
 // ---------------------------------------------------------------------------
 //
-// Same bucket, same rules as course thumbnails and form covers — NO new
+// Same bucket, same rules as course thumbnails and form covers - NO new
 // bucket: a page image is public by nature (it renders in an <img> on
 // the public page), the `course-images` bucket already exists and is
 // public, and the file-type / 5 MB limits are identical. Page images
@@ -459,10 +459,10 @@ export type PageImageFile = CourseImageFile;
  * and the storage path. The URL is what gets saved into the block
  * content; the path is what deletePageImage needs. Validation runs
  * before the client is built, so a bad file is a 400 even when the
- * service-role key is missing. No database write happens here — the
+ * service-role key is missing. No database write happens here - the
  * caller saves the URL into the block (the builder saves it with the
  * rest of the page; an upload that is never saved leaves an orphaned
- * file, which is harmless — it is unreferenced and publicly
+ * file, which is harmless - it is unreferenced and publicly
  * unreachable without its UUID URL).
  */
 export async function uploadPageImage(
@@ -470,7 +470,7 @@ export async function uploadPageImage(
   file: PageImageFile,
   client?: SupabaseClient,
 ): Promise<{ url: string; path: string }> {
-  // NEW-9: the page id comes from the editor form — it becomes a
+  // NEW-9: the page id comes from the editor form - it becomes a
   // storage-key segment, so reject anything but letters/digits/`_`/`-`.
   if (!isValidStorageKeySegment(pageId)) {
     throw new Error('Page id contains characters that are not allowed');

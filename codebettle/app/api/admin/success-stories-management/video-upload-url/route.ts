@@ -3,14 +3,14 @@ import { invalidBody, readJson, requireAdminArea } from '@/lib/api-helpers';
 import { createSuccessStorySignedUpload } from '@/lib/services/success-story-storage';
 
 /**
- * POST /api/admin/success-stories-management/video-upload-url — mint a
+ * POST /api/admin/success-stories-management/video-upload-url - mint a
  * signed upload URL for the Success Stories page video (admin only,
  * `success-stories-management` area). The browser PUTs the file
- * DIRECTLY to Supabase Storage — the video never travels through the
+ * DIRECTLY to Supabase Storage - the video never travels through the
  * API route, which is what makes the 100 MB limit honest (Vercel
  * serverless functions cap request payloads at ~4.5 MB).
  *
- * Body: { mime: string, size: number } — video/mp4, video/webm or
+ * Body: { mime: string, size: number } - video/mp4, video/webm or
  * video/quicktime, max 100 MB. Returns { signedUrl, path, bucket,
  * expiresInSeconds }. The client then calls POST /video with the path
  * to verify the upload and save it as the page video.

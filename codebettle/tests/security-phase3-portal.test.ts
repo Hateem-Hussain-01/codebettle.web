@@ -1,9 +1,9 @@
 /**
- * Security Phase 3 — student portal negative tests (S-1, S-2, S-3, S-4, P-5).
+ * Security Phase 3 - student portal negative tests (S-1, S-2, S-3, S-4, P-5).
  *
  * Each test proves the hole from the Phase 2 audit is closed, and that
  * the deliberate 2-lesson preview still works (a pending student can
- * still mark lessons 1–2 complete). Runs on the fake db.
+ * still mark lessons 1-2 complete). Runs on the fake db.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -193,7 +193,7 @@ test('S-2: review create/update/delete responses contain no zoomLink or urlKey',
   assert.equal('urlKey' in created.course, false);
   assert.equal(JSON.stringify(created.course).includes('zoom.us'), false);
   assert.equal(JSON.stringify(created.course).includes('a'.repeat(48)), false);
-  // Rating stats are still present — that is what the client needs.
+  // Rating stats are still present - that is what the client needs.
   assert.equal(typeof created.course.rating, 'number');
 
   const updated = await updateReviewService(STU2, created.review.id, { rating: 4 });
@@ -311,7 +311,7 @@ test('S-4: listMyAttempts for a course the student is not enrolled in is forbidd
 // ── P-5: placeholder recording URLs + accessible-only count ─────────────────
 
 test('P-5: the content endpoint blanks the placeholder recording URL but keeps real ones', async () => {
-  __setTestSession(STU1); // pending: lessons 1–2 unlocked, 3–4 locked
+  __setTestSession(STU1); // pending: lessons 1-2 unlocked, 3-4 locked
   const params = { params: Promise.resolve({ id: 'course-1' }) };
   const res = await getContent(new NextRequest('http://x/api/student/courses/course-1/content'), params);
   assert.equal(res.status, 200);
@@ -319,13 +319,13 @@ test('P-5: the content endpoint blanks the placeholder recording URL but keeps r
     lessons: Array<{ lessonId: string; recordingUrl: string; locked: boolean }>;
   };
   const byId = new Map(body.lessons.map((l) => [l.lessonId, l]));
-  // Lesson 1 is unlocked but its stored URL is the seed placeholder —
+  // Lesson 1 is unlocked but its stored URL is the seed placeholder -
   // it must come back blank, never as a watch?v=example link.
   assert.equal(byId.get('les-1')?.locked, false);
   assert.equal(byId.get('les-1')?.recordingUrl, '');
-  // Lesson 2 is unlocked with a real URL — untouched.
+  // Lesson 2 is unlocked with a real URL - untouched.
   assert.equal(byId.get('les-2')?.recordingUrl, 'https://drive.example.com/real-recording-2');
-  // Lesson 3 is locked — no URL at all.
+  // Lesson 3 is locked - no URL at all.
   assert.equal(byId.get('les-3')?.locked, true);
   assert.equal(byId.get('les-3')?.recordingUrl, '');
   assert.equal(JSON.stringify(body).includes('watch?v=example'), false);

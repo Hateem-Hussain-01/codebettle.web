@@ -6,11 +6,11 @@ import type { ReviewStatus } from '@/lib/db/types';
 import { adminDeleteReviewService, adminUpdateReviewService } from '@/lib/services/review-service';
 
 /**
- * PATCH /api/admin/course-reviews/[id] — moderate a review: approve /
+ * PATCH /api/admin/course-reviews/[id] - moderate a review: approve /
  * reject (status), or edit it before publishing (rating, title, comment).
  * Guard: requireAdminArea('course-reviews').
  *
- * DELETE — remove a review (real DB delete). Guard: requireFullAdmin
+ * DELETE - remove a review (real DB delete). Guard: requireFullAdmin
  * (destructive, same as the home Reviews admin area).
  */
 const patchSchema = z.object({

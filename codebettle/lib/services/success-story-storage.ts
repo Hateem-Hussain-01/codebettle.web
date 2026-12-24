@@ -1,15 +1,15 @@
 /**
- * Success story file storage — Supabase Storage, server-side only.
+ * Success story file storage - Supabase Storage, server-side only.
  *
  * Two buckets, by sensitivity:
  * - `success-stories` (PUBLIC): profile pictures (`profiles/<uuid>.<ext>`)
  *   and video testimonials (`videos/<uuid>.<ext>`). Both are meant for
  *   publication once the story is approved, so a plain public URL is
- *   correct — same reasoning as the public `avatars` bucket. Before
+ *   correct - same reasoning as the public `avatars` bucket. Before
  *   approval nothing links to them publicly (unpredictable UUID paths).
  * - `application-files` (PRIVATE, existing): achievement evidence
  *   documents (`evidence/<uuid>.<ext>`). Offer letters and
- *   certificates are personal documents — they must never be reachable
+ *   certificates are personal documents - they must never be reachable
  *   from a plain public URL. An admin opens one only through a
  *   short-lived signed URL (createSuccessStoryEvidenceSignedUrl).
  *
@@ -17,7 +17,7 @@
  * browser asks POST /api/success-stories/upload-url for a signed
  * upload URL (validated here: kind + MIME + size), then PUTs the file
  * directly to Supabase Storage. This is what makes the 100 MB video
- * limit honest — Vercel serverless functions cap request payloads at
+ * limit honest - Vercel serverless functions cap request payloads at
  * ~4.5 MB, so a video could never arrive through the API route.
  * The submit endpoint re-validates every referenced file server-side
  * (verifySuccessStoryFile: existence + size + MIME from Storage).
@@ -25,8 +25,8 @@
  * NO live upload happens here or in tests: the key is not available on
  * this VM. Tests pass a mock client instead of calling the getter.
  * Live setup: create the `success-stories` bucket in the Supabase
- * dashboard (Storage -> New bucket, PUBLIC) — or run
- * create-success-stories-bucket.py — and set SUPABASE_SERVICE_ROLE_KEY
+ * dashboard (Storage -> New bucket, PUBLIC) - or run
+ * create-success-stories-bucket.py - and set SUPABASE_SERVICE_ROLE_KEY
  * in .env.local / Vercel env vars.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -95,7 +95,7 @@ export function getSuccessStoryStorageClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is not set — success story uploads need the Supabase service-role key (server-only env var)',
+      'SUPABASE_SERVICE_ROLE_KEY is not set - success story uploads need the Supabase service-role key (server-only env var)',
     );
   }
   return createClient(url, serviceRoleKey, {
@@ -172,7 +172,7 @@ export interface StoredFileInfo {
 
 /**
  * Verify a referenced file actually exists in Storage, with its size
- * and MIME from Storage metadata. Used by the submit endpoint — a
+ * and MIME from Storage metadata. Used by the submit endpoint - a
  * client-supplied path is never trusted on its own.
  */
 export async function verifySuccessStoryFile(
@@ -206,7 +206,7 @@ export async function deleteSuccessStoryFile(
     const storage = client ?? getSuccessStoryStorageClient();
     await storage.storage.from(bucket).remove([path]);
   } catch {
-    // Best-effort cleanup — a leftover file is not a submission failure.
+    // Best-effort cleanup - a leftover file is not a submission failure.
   }
 }
 
@@ -215,7 +215,7 @@ export async function deleteSuccessStoryFile(
 // ---------------------------------------------------------------------------
 //
 // The browser PUTs file bytes DIRECTLY to Supabase through a signed
-// upload URL, so the API never sees the bytes — the mint step can only
+// upload URL, so the API never sees the bytes - the mint step can only
 // check the CLAIMED mime/size. `verifySuccessStoryFile` (above) reads
 // existence/size/MIME from Storage metadata, but that MIME is the
 // Content-Type the uploader declared on the PUT, so it is just as
@@ -225,7 +225,7 @@ export async function deleteSuccessStoryFile(
 //
 // The submit endpoint therefore verifies the ACTUAL bytes server-side
 // before the submission is created: it downloads only the first 16
-// bytes (a Range request — a 100 MB video is never downloaded whole)
+// bytes (a Range request - a 100 MB video is never downloaded whole)
 // and checks the magic bytes against the claimed MIME. On mismatch
 // the object is deleted and the submission is rejected.
 
@@ -272,10 +272,10 @@ export type FileContentsCheck = 'ok' | 'mismatch' | 'unavailable';
 
 /**
  * Verify a stored object's bytes match its claimed MIME (magic bytes).
- * 'ok' — bytes match, or the MIME has no reliable magic bytes
+ * 'ok' - bytes match, or the MIME has no reliable magic bytes
  * (text/plain: MIME + size is the whole check, as in form uploads).
- * 'mismatch' — the bytes contradict the claimed type.
- * 'unavailable' — the bytes could not be read, OR no MIME was supplied
+ * 'mismatch' - the bytes contradict the claimed type.
+ * 'unavailable' - the bytes could not be read, OR no MIME was supplied
  * (U-7, fail-closed: a missing MIME means the byte check cannot run,
  * so the caller rejects rather than trusting unverified content).
  */

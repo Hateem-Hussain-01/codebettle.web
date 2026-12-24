@@ -7,8 +7,8 @@ import {
 } from '@/lib/services/form-service';
 
 /**
- * GET /api/admin/forms/[id]/submissions/[submissionId] — one submission.
- * PATCH — mark it reviewed / unreviewed. Body: { reviewed: boolean }.
+ * GET /api/admin/forms/[id]/submissions/[submissionId] - one submission.
+ * PATCH - mark it reviewed / unreviewed. Body: { reviewed: boolean }.
  *
  * Guard: requireAdminArea('forms').
  */

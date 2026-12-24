@@ -105,7 +105,7 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
     if (!form.zoomLink.trim()) { toast.error('Zoom link is required'); return; }
     if (thumbnailUploading) { toast.error('Wait for the thumbnail upload to finish'); return; }
     // The thumbnail is required at create and comes from the upload
-    // control above — no silent stock-image fallback. The uploaded URL
+    // control above - no silent stock-image fallback. The uploaded URL
     // is a https Supabase Storage URL; anything else is rejected here.
     if (!isValidThumbnailUrl(form.thumbnail)) { toast.error('Upload a course thumbnail image first'); return; }
     setSaving(true);
@@ -197,7 +197,7 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
 
       toast.success(publish
         ? 'Course published!'
-        : 'Course saved as draft — instructor can now add curriculum!');
+        : 'Course saved as draft - instructor can now add curriculum!');
       if (curriculumFailed) toast.error('Course saved, but some curriculum items could not be saved');
       router.push(adminUrl(`/courses/${courseId}`));
     } finally {
@@ -209,7 +209,7 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
 
   // Certificate template placeholders a per-course HTML template is
   // expected to carry (same list as CERTIFICATE_PLACEHOLDERS in
-  // lib/certificates/template.ts — duplicated here so this client
+  // lib/certificates/template.ts - duplicated here so this client
   // component does not pull the server QR/PDF modules into the browser
   // bundle). Missing ones only warn; they never block saving.
   const CERTIFICATE_PLACEHOLDERS = ['{{STUDENT_NAME}}', '{{COURSE_NAME}}', '{{COURSE_ICON}}', '{{BATCH}}', '{{CERTIFICATE_NUMBER}}', '{{SIGNATURE_NAME}}', '{{SIGNATURE_TITLE}}', '{{QR_CODE}}'];
@@ -232,7 +232,7 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
           <Link href={adminUrl("/courses")}><Button variant="ghost" size="sm"><ArrowLeft className="w-4 h-4" /></Button></Link>
           <div>
             <h1 className="text-2xl font-black text-foreground">Create New Course</h1>
-            <p className="text-muted text-sm mt-0.5">Save as draft — instructor will add curriculum, then you publish</p>
+            <p className="text-muted text-sm mt-0.5">Save as draft - instructor will add curriculum, then you publish</p>
           </div>
         </div>
         <div className="flex gap-2">
@@ -246,7 +246,7 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
         <Info className="w-5 h-5 text-primary-text flex-shrink-0 mt-0.5" />
         <div className="text-sm">
           <p className="text-foreground font-medium">Recommended Workflow</p>
-          <p className="text-muted mt-0.5">Save as <span className="text-primary-text">Draft</span> → Instructor adds curriculum → You <span className="text-primary-text">Publish</span>. You can also publish without curriculum — instructor can add it anytime later.</p>
+          <p className="text-muted mt-0.5">Save as <span className="text-primary-text">Draft</span> → Instructor adds curriculum → You <span className="text-primary-text">Publish</span>. You can also publish without curriculum - instructor can add it anytime later.</p>
         </div>
       </FadeIn>
 
@@ -256,7 +256,7 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
         <h2 className="text-foreground font-bold mb-4">Course Details</h2>
         <div className="space-y-4">
           <Input label="Course Title *" placeholder="e.g., Complete React & Next.js Course" value={form.title} onChange={set('title')} />
-          <Textarea label="Short Description" placeholder="Shown on course cards (1–2 sentences)" value={form.description} onChange={set('description')} rows={2} />
+          <Textarea label="Short Description" placeholder="Shown on course cards (1-2 sentences)" value={form.description} onChange={set('description')} rows={2} />
           <Textarea label="Full Description" placeholder="Detailed course overview" value={form.longDescription} onChange={set('longDescription')} rows={4} />
           <div>
             <label className="text-sm font-medium text-foreground/80 block mb-2">Thumbnail *</label>
@@ -320,7 +320,7 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
           <div>
             <label className="text-sm font-medium text-foreground/80 block mb-2">Schedule Type</label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
-              {[{ value: 'weekdays', label: 'Mon – Fri' }, { value: 'weekends', label: 'Weekends' }, { value: 'whole-week', label: 'All 7 Days' }, { value: 'custom', label: 'Custom Days' }].map(opt => (
+              {[{ value: 'weekdays', label: 'Mon - Fri' }, { value: 'weekends', label: 'Weekends' }, { value: 'whole-week', label: 'All 7 Days' }, { value: 'custom', label: 'Custom Days' }].map(opt => (
                 <button
                   key={opt.value}
                   onClick={() => { setSchedule(s => ({ ...s, scheduleType: opt.value, customDays: opt.value !== 'custom' ? SCHEDULE_PRESETS[opt.value] : s.customDays })); }}
@@ -385,11 +385,11 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
       </Card>
       </FadeIn>
 
-      {/* Certificate Template — optional */}
+      {/* Certificate Template - optional */}
       <FadeIn delay={0.22}>
       <Card>
         <h2 className="text-foreground font-bold mb-1">Certificate Template <span className="text-muted text-sm font-normal">(Optional)</span></h2>
-        <p className="text-muted text-xs mb-4">This course&apos;s own certificate design (full HTML). Leave empty to use the default CodeBettle certificate — you can attach a template later from the course page.</p>
+        <p className="text-muted text-xs mb-4">This course&apos;s own certificate design (full HTML). Leave empty to use the default CodeBettle certificate - you can attach a template later from the course page.</p>
         <div className="space-y-3">
           <Textarea
             label="Certificate HTML"
@@ -419,11 +419,11 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
       </Card>
       </FadeIn>
 
-      {/* Course Outline — optional */}
+      {/* Course Outline - optional */}
       <FadeIn delay={0.23}>
       <Card>
         <h2 className="text-foreground font-bold mb-1">Course Outline <span className="text-muted text-sm font-normal">(Optional)</span></h2>
-        <p className="text-muted text-xs mb-4">Public outline PDF for this course (a URL, e.g. a Supabase Storage public link). It shows as a &ldquo;Download Course Outline (PDF)&rdquo; button on the public course page for everyone to see. Leave empty for no outline — you can add one later from the course page.</p>
+        <p className="text-muted text-xs mb-4">Public outline PDF for this course (a URL, e.g. a Supabase Storage public link). It shows as a &ldquo;Download Course Outline (PDF)&rdquo; button on the public course page for everyone to see. Leave empty for no outline - you can add one later from the course page.</p>
         <Input
           label="Outline PDF URL"
           placeholder="https://…/course-outline.pdf"
@@ -433,13 +433,13 @@ export default function NewCourseClient({ instructors: allInstructors }: NewCour
       </Card>
       </FadeIn>
 
-      {/* Curriculum — optional */}
+      {/* Curriculum - optional */}
       <FadeIn delay={0.24}>
       <Card>
         <div className="flex items-center justify-between mb-2">
           <div>
             <h2 className="text-foreground font-bold">Curriculum <span className="text-muted text-sm font-normal">(Optional)</span></h2>
-            <p className="text-muted text-xs mt-0.5">Leave empty — instructor will design the curriculum. Or add modules now if you prefer.</p>
+            <p className="text-muted text-xs mt-0.5">Leave empty - instructor will design the curriculum. Or add modules now if you prefer.</p>
           </div>
           <Button size="sm" variant="secondary" onClick={() => { setShowCurriculum(true); addModule(); }}>
             <Plus className="w-3.5 h-3.5" />Add Module

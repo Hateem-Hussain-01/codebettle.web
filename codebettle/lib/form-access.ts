@@ -6,9 +6,9 @@
  * - Preview (`?preview=1`): admin-only. An admin sees ANY form (draft
  *   or published) exactly as submitters will see it. A non-admin or
  *   anonymous request with `?preview=1` must 404 exactly like an
- *   unknown slug — the draft's existence is never leaked.
+ *   unknown slug - the draft's existence is never leaked.
  * - Embed (`?embed=1`): public, published-only, standalone (no
- *   Navbar/Footer/hero). Framing is allowed for this render only —
+ *   Navbar/Footer/hero). Framing is allowed for this render only -
  *   see shouldAllowFraming in lib/security.ts and the proxy.
  *
  * Kept pure (no next/headers, no DB) so the rules are unit-testable;
@@ -16,7 +16,7 @@
  */
 
 export interface FormAccessSubject {
-  /** Admin capability (isAdmin flag or legacy primary role admin) — see lib/rbac.ts. */
+  /** Admin capability (isAdmin flag or legacy primary role admin) - see lib/rbac.ts. */
   isAdmin?: boolean;
   role?: string;
 }
@@ -38,7 +38,7 @@ export function isEmbedRequest(searchParams: { embed?: string | string[] }): boo
 }
 
 /**
- * Which form, if any, may be rendered for this request — decided
+ * Which form, if any, may be rendered for this request - decided
  * WITHOUT touching the database, from the request mode + the
  * caller's admin status:
  * - preview + admin: any status (draft or published) may render.

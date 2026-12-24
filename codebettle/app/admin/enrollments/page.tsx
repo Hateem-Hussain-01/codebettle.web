@@ -4,7 +4,7 @@ import { getAllCourses } from '@/lib/db/courses';
 import EnrollmentsClient from './enrollments-client';
 
 /**
- * Admin enrollments — server wrapper (Phase 3).
+ * Admin enrollments - server wrapper (Phase 3).
  * The enrolment list itself is fetched client-side from
  * GET /api/admin/enrollments with real pagination. The wrapper only
  * passes the student/course pickers (small tables) for name lookups

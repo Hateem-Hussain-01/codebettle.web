@@ -18,7 +18,7 @@ import { DELETE as adminDelete, PATCH as adminPatch } from '../app/api/admin/mes
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 7 — contact form persistence.
+ * Phase 7 - contact form persistence.
  * Before Phase 7 the form faked the send (timeout + toast, nothing
  * stored) even though the ContactMessage model already existed in the
  * contract. Messages are now stored, listed in the admin inbox, and

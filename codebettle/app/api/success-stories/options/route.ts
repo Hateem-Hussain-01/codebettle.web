@@ -3,7 +3,7 @@ import { getPublishedCourses } from '@/lib/db/courses';
 import { getBatchesByCourse } from '@/lib/db/batches';
 
 /**
- * GET /api/success-stories/options — published courses with their
+ * GET /api/success-stories/options - published courses with their
  * batches, for the form's course + batch dropdowns. Public, no private
  * data: only course id/title/slug and batch id/number/status.
  */

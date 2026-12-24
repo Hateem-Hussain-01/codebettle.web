@@ -34,10 +34,10 @@ const STATUS_LABELS: Record<BatchStatus, string> = {
  * instructor via PATCH /api/admin/batches/[id]. Expanding a batch
  * shows its enrolled students with payment status and an "Issue
  * certificate" button per completed enrolment (POST
- * /api/admin/certificates — the certificate takes its batch from the
+ * /api/admin/certificates - the certificate takes its batch from the
  * enrolment). When the Batch table has not been created yet (the SQL
  * twin has not been run), the section shows a "run the SQL" state
- * instead of failing — the rest of the course page keeps working.
+ * instead of failing - the rest of the course page keeps working.
  */
 export default function CourseBatchesClient({ courseId, instructors, enrollments, studentMap }: CourseBatchesClientProps) {
   const router = useRouter();
@@ -199,7 +199,7 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
         <Card>
           <h2 className="text-foreground font-bold mb-1 text-sm">Batches</h2>
           <p className="text-muted text-sm">
-            The Batch table has not been created yet — run <code className="text-primary-text">codebettle-batch-migration.sql</code> in the
+            The Batch table has not been created yet - run <code className="text-primary-text">codebettle-batch-migration.sql</code> in the
             Supabase SQL Editor, then reload this page. The rest of the course keeps working without it.
           </p>
         </Card>
@@ -215,8 +215,8 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
             <h2 className="text-foreground font-bold text-sm">Batches</h2>
             <p className="text-muted text-xs mt-0.5">
               {batches.length === 0
-                ? 'No batches yet — create the first one. Students enrol in the open batch; certificates take the batch number from the enrolment.'
-                : 'One certificate template per course — only the batch number changes per batch.'}
+                ? 'No batches yet - create the first one. Students enrol in the open batch; certificates take the batch number from the enrolment.'
+                : 'One certificate template per course - only the batch number changes per batch.'}
             </p>
           </div>
           <Button size="sm" onClick={() => setShowCreate(v => !v)}>{showCreate ? 'Cancel' : 'Create Batch'}</Button>
@@ -243,7 +243,7 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
             <label className="block">
               <span className="block text-xs font-medium text-muted mb-1.5">Instructor (optional)</span>
               <select value={instructorId} onChange={e => setInstructorId(e.target.value)} className="w-full px-3 py-2 bg-dark-card border border-dark-border rounded-lg text-sm text-foreground">
-                <option value="">— course instructor —</option>
+                <option value="">- course instructor -</option>
                 {instructors.map(i => (
                   <option key={i.id} value={i.id}>{i.name} ({i.email})</option>
                 ))}
@@ -291,7 +291,7 @@ export default function CourseBatchesClient({ courseId, instructors, enrollments
                         <label className="block">
                           <span className="block text-xs font-medium text-muted mb-1.5">Instructor</span>
                           <select value={editInstructorId} onChange={e => setEditInstructorId(e.target.value)} className="w-full px-3 py-2 bg-dark-card border border-dark-border rounded-lg text-sm text-foreground">
-                            <option value="">— course instructor —</option>
+                            <option value="">- course instructor -</option>
                             {instructors.map(i => (
                               <option key={i.id} value={i.id}>{i.name} ({i.email})</option>
                             ))}

@@ -5,10 +5,10 @@ import { getEnrollmentById } from '@/lib/db/enrollments';
 import { getUserById } from '@/lib/db/users';
 
 /**
- * GET /api/certificates/verify?token=… — public certificate check (Phase 7, states added Phase 2).
+ * GET /api/certificates/verify?token=… - public certificate check (Phase 7, states added Phase 2).
  * Anyone with a certificate's verification token (printed on the
  * certificate itself) can confirm it is genuine. The response carries
- * ONLY public facts — student name, course title, certificate number,
+ * ONLY public facts - student name, course title, certificate number,
  * issued date, course dates (enrolment -> completion). No ids, no
  * email, no token echo: the token is the lookup key, not something to
  * hand back.
@@ -17,7 +17,7 @@ import { getUserById } from '@/lib/db/users';
  * - valid: the certificate is genuine. `valid: true` is kept for
  *   backwards compatibility with the original four-facts response.
  * - revoked: an admin revoked the certificate. HTTP 200 with
- *   valid: false, the certificate number and the revocation date —
+ *   valid: false, the certificate number and the revocation date -
  *   the caller needs to know WHICH certificate is revoked.
  * - not_found: no certificate matches the token. HTTP 404.
  */

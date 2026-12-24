@@ -17,7 +17,7 @@ export default function StudentProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  // Load the real signed-in user — never a hardcoded demo user.
+  // Load the real signed-in user - never a hardcoded demo user.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -38,7 +38,7 @@ export default function StudentProfilePage() {
           avatar: u.avatar ?? '',
         });
       } catch {
-        if (!cancelled) toast.error('Could not load your profile — please try again');
+        if (!cancelled) toast.error('Could not load your profile - please try again');
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -83,7 +83,7 @@ export default function StudentProfilePage() {
       toast.success('Profile updated successfully!');
       router.refresh();
     } catch {
-      toast.error('Could not save your profile — please try again');
+      toast.error('Could not save your profile - please try again');
     } finally {
       setSaving(false);
     }
@@ -108,7 +108,7 @@ export default function StudentProfilePage() {
       toast.success('Profile photo updated!');
       router.refresh();
     } catch {
-      toast.error('Could not upload your photo — please try again');
+      toast.error('Could not upload your photo - please try again');
     } finally {
       setUploading(false);
     }
@@ -143,7 +143,7 @@ export default function StudentProfilePage() {
       toast.success('Password changed!');
       setPasswords({ current: '', new: '', confirm: '' });
     } catch {
-      toast.error('Could not change your password — please try again');
+      toast.error('Could not change your password - please try again');
     } finally {
       setSaving(false);
     }
@@ -205,7 +205,7 @@ export default function StudentProfilePage() {
         <h2 className="text-foreground font-bold mb-4 flex items-center gap-2"><User className="w-4 h-4 text-primary-text" />Personal Info</h2>
         <div className="space-y-4">
           <Input label="Full Name" value={profile.name} onChange={e => setProfile(p => ({ ...p, name: e.target.value }))} icon={<User className="w-4 h-4" />} />
-          <Input label="Email Address" type="email" value={profile.email} disabled title="Email is your login — it cannot be changed here" icon={<Mail className="w-4 h-4" />} />
+          <Input label="Email Address" type="email" value={profile.email} disabled title="Email is your login - it cannot be changed here" icon={<Mail className="w-4 h-4" />} />
           <Input label="Phone Number" value={profile.phone} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} icon={<Phone className="w-4 h-4" />} />
           <Textarea label="Bio" value={profile.bio} onChange={e => setProfile(p => ({ ...p, bio: e.target.value }))} rows={3} placeholder="Tell us a little about yourself..." />
           <Button onClick={handleSaveProfile} loading={saving}><Save className="w-4 h-4" />Save Changes</Button>

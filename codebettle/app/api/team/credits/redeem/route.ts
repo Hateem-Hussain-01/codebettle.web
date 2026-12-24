@@ -14,7 +14,7 @@ const redeemSchema = z.object({
 });
 
 /**
- * POST /api/team/credits/redeem — request a goody for credits.
+ * POST /api/team/credits/redeem - request a goody for credits.
  * Team members only; view-as sessions are view-only (403). The
  * credits are held immediately (ledger hold entry) so the same
  * credits cannot be spent twice; an admin approves or rejects the

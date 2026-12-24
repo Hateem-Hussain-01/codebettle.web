@@ -10,7 +10,7 @@ import {
 import { createTeamFileSignedUrl, deleteTeamFileFromStorage } from '@/lib/services/team-file-storage';
 
 /**
- * GET /api/team/files/[id] — mint a short-lived signed URL (1 hour)
+ * GET /api/team/files/[id] - mint a short-lived signed URL (1 hour)
  * for a shared team file, so a team member can download it from the
  * PRIVATE `team-files` bucket. Team members only.
  */
@@ -39,11 +39,11 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 }
 
 /**
- * DELETE /api/team/files/[id] — remove a shared team file (row +
+ * DELETE /api/team/files/[id] - remove a shared team file (row +
  * storage object). The uploader or an admin. Best-effort on the
  * storage object: the row is gone even if the object delete fails.
  * View-as sessions are view-only (403). The GET (signed-URL
- * download) above stays open to view-as — reading is not a mutation.
+ * download) above stays open to view-as - reading is not a mutation.
  */
 export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireTeamMember();

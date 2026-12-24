@@ -13,25 +13,25 @@ import { decideFormRender, isEmbedRequest } from '@/lib/form-access';
 import { formMaxWidthPx, resolveFormStyle } from '@/lib/form-style';
 
 /**
- * Public form page (Phase 6, Worker C) — /forms/[slug].
+ * Public form page (Phase 6, Worker C) - /forms/[slug].
  * Server wrapper: fetches the published form through the public API
  * (GET /api/forms/[slug], owned by Worker A) and hands it to the client
- * form. Unknown slugs and draft/unpublished forms 404 — a draft is never
+ * form. Unknown slugs and draft/unpublished forms 404 - a draft is never
  * rendered publicly; the API only ever returns published forms.
  * `await connection()` opts out of build-time prerendering (public page,
  * slug only known at request time, and the API route does not exist yet
- * at build time — the build must not try to fetch it).
+ * at build time - the build must not try to fetch it).
  *
- * GHL upgrade (Worker B) — two extra render modes, both driven by the
+ * GHL upgrade (Worker B) - two extra render modes, both driven by the
  * query string:
- * - `?preview=1` (admin only): renders ANY form — draft or published —
+ * - `?preview=1` (admin only): renders ANY form - draft or published -
  *   through the admin DB read, so the admin sees exactly what
  *   submitters will see. A non-admin/anonymous request with
  *   `?preview=1` 404s exactly like an unknown slug (the draft's
  *   existence is never leaked). The preview renders the normal public
  *   page, with its style + cover.
- * - `?embed=1` (public, published only): the form STANDALONE — no
- *   Navbar, no Footer, no hero chrome — for embedding on other sites.
+ * - `?embed=1` (public, published only): the form STANDALONE - no
+ *   Navbar, no Footer, no hero chrome - for embedding on other sites.
  *   Framing is allowed for this render only (proxy.ts + lib/security.ts).
  */
 
@@ -39,7 +39,7 @@ import { formMaxWidthPx, resolveFormStyle } from '@/lib/form-style';
  * Resolve the form for this request. Preview (admin) reads the
  * definition straight from the DB regardless of status; every other
  * request goes through the published-only service. Returns null when
- * the request must 404 — including an anonymous preview attempt,
+ * the request must 404 - including an anonymous preview attempt,
  * which is indistinguishable from an unknown slug by design.
  */
 async function getFormForRequest(
@@ -50,7 +50,7 @@ async function getFormForRequest(
   if (decision.render === 'not-found') return null;
   if (decision.render === 'any-status') {
     // Admin preview: any status renders. Read via the admin DB path,
-    // NOT the public published-only API — a draft must be previewable.
+    // NOT the public published-only API - a draft must be previewable.
     const form = await getFormDefinitionBySlug(slug);
     if (!form) return null;
     return toPublicForm(form);
@@ -94,7 +94,7 @@ export default async function PublicFormPage({
   const style = resolveFormStyle(form.schema.style);
   const maxWidth = formMaxWidthPx(style.formWidth);
 
-  // Embed render: standalone form only — no Navbar, no Footer, no
+  // Embed render: standalone form only - no Navbar, no Footer, no
   // hero chrome. The form's own style + cover still apply (they live
   // in PublicFormClient), and the width follows the form's formWidth.
   if (isEmbedRequest(sp)) {

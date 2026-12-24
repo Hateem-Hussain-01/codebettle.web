@@ -7,17 +7,17 @@ import { listEnabledLinks } from '@/lib/db/links';
 
 export const metadata = {
   title: 'CodeBettle | Links',
-  description: 'CodeBettle — courses, calls and contacts, all in one place.',
+  description: 'CodeBettle - courses, calls and contacts, all in one place.',
 };
 
 /**
- * Public Links page (Linktree-style) — one centered card.
+ * Public Links page (Linktree-style) - one centered card.
  *
  * Reached ONLY by the direct link Eman sends to clients: it is NOT in
  * the navbar, footer, sitemap or robots, and no page on the site links
  * to it. The content is admin-managed (Admin > Links Page): link
  * buttons from the Link table, contact details + tagline from
- * settings, logo from the navbar logo setting. Reads are fail-safe —
+ * settings, logo from the navbar logo setting. Reads are fail-safe -
  * when the table does not exist yet the page shows its honest empty
  * state instead of crashing.
  *
@@ -77,10 +77,10 @@ export default async function LinksPage() {
             {settings.linksLocation}
           </p>
 
-          {/* Link buttons — single column. */}
+          {/* Link buttons - single column. */}
           <div className="mt-7 flex flex-col gap-3">
             {links.length === 0 ? (
-              <p className="text-sm text-muted py-4">Links coming soon — check back shortly.</p>
+              <p className="text-sm text-muted py-4">Links coming soon - check back shortly.</p>
             ) : (
               links.map((link) => {
                 const Icon = LINK_ICONS[link.icon as keyof typeof LINK_ICONS] ?? Link2;

@@ -8,8 +8,8 @@ import {
 import { validateTeamMember, isTeamMemberLevel, normalizeVisibleSocials, serializeVisibleSocials } from '@/lib/management';
 
 /**
- * GET /api/admin/success-stories-management/team — list all team members.
- * POST — add one. Guard: requireAdminArea('success-stories-management').
+ * GET /api/admin/success-stories-management/team - list all team members.
+ * POST - add one. Guard: requireAdminArea('success-stories-management').
  * Includes `tablesReady` so the admin UI can show a "run the SQL" state
  * when the migration has not run yet.
  */

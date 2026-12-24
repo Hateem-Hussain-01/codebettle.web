@@ -5,7 +5,7 @@ import { isUploadValidationError } from '@/lib/services/file-validation';
 import { SettingsValidationError, updateSiteSettings } from '@/lib/services/settings-service';
 
 /**
- * POST /api/admin/navbar-editor/logo — "Change Logo" (admin only,
+ * POST /api/admin/navbar-editor/logo - "Change Logo" (admin only,
  * `navbar-editor` area): multipart/form-data with a single `logo`
  * field. JPG/PNG/WebP only, 2 MB max (validated server-side). The
  * image goes to the public `course-images` bucket

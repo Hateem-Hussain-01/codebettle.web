@@ -1,15 +1,15 @@
 /**
- * Page Builder — block model, slug validation, block parsing/sanitising.
+ * Page Builder - block model, slug validation, block parsing/sanitising.
  *
- * Pure functions only — no Next.js imports, unit-testable. The builder
+ * Pure functions only - no Next.js imports, unit-testable. The builder
  * stores blocks as JSON on the Page row (no per-block tables), so it adds
  * no extra tables and no extra load to the website/hosting. The public
  * page server-renders the blocks; the admin preview renders the same
  * shared component from the editor state.
  *
  * Block shape: { id, type, layout: { width, height }, content }.
- * - layout.width: percent of the page container (25–100, default 100).
- * - layout.height: min-height in px (120–800) or undefined = auto.
+ * - layout.width: percent of the page container (25-100, default 100).
+ * - layout.height: min-height in px (120-800) or undefined = auto.
  * Drag-to-resize in the editor adjusts these two numbers with native
  * pointer events (no library); number inputs are the precise fallback.
  */
@@ -58,9 +58,9 @@ export type PageBlockContent =
   | CtaBlockContent;
 
 export interface PageBlockLayout {
-  /** Percent of the page container, 25–100. */
+  /** Percent of the page container, 25-100. */
   width: number;
-  /** Min-height in px, 120–800. Undefined = auto height. */
+  /** Min-height in px, 120-800. Undefined = auto height. */
   height?: number;
 }
 
@@ -96,7 +96,7 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /**
  * Slugs that would be confusing as /pages/<slug> (admin/auth words and
  * the builder's own section name). Pages live under /pages/, so they
- * cannot collide with top-level routes — this is only about clarity.
+ * cannot collide with top-level routes - this is only about clarity.
  */
 export const RESERVED_PAGE_SLUGS: readonly string[] = [
   'admin',
@@ -184,7 +184,7 @@ function parseBlockContent(type: PageBlockType, raw: unknown): PageBlockContent 
         ctaLink: asString(r.ctaLink, 2000),
       };
     case 'text':
-      // Rich text from the editor — sanitized the same way saved
+      // Rich text from the editor - sanitized the same way saved
       // email/CEO text is (formatting + safe links/images only).
       return { html: sanitizeEmailHtml(asString(r.html, 100_000)) };
     case 'image':
@@ -211,7 +211,7 @@ function parseBlockContent(type: PageBlockType, raw: unknown): PageBlockContent 
  * Parse + sanitise an unknown blocks value (DB Json, API body, editor
  * state) into valid blocks. Unknown block types are dropped, strings
  * are length-capped, layouts are clamped, text HTML is sanitised.
- * Never throws — bad input yields an empty list.
+ * Never throws - bad input yields an empty list.
  */
 export function parsePageBlocks(value: unknown): PageBlock[] {
   if (!Array.isArray(value)) return [];
@@ -243,7 +243,7 @@ export function sanitizePageBlocks(value: unknown): PageBlock[] {
 /**
  * Only http(s) URLs are renderable as images (blocks uploaded images
  * live on the public course-images bucket). Anything else renders as
- * no image — never a javascript: or data: URL.
+ * no image - never a javascript: or data: URL.
  */
 export function safeImageUrl(url: string): string {
   const trimmed = url.trim();

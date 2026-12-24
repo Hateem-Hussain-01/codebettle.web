@@ -2,12 +2,12 @@
  * Course management service (Phase 3).
  *
  * The logic behind /api/admin/courses/* and /api/instructor/courses/*.
- * No Next.js imports — unit-testable with the fake db. Every mutation
+ * No Next.js imports - unit-testable with the fake db. Every mutation
  * writes an audit entry.
  *
  * Ownership (lib/rbac.ts): an admin may touch any course; an instructor
  * may touch ONLY courses they teach; students get 403 on everything here.
- * Instructors may never change a course's status or instructorId — those
+ * Instructors may never change a course's status or instructorId - those
  * are admin-only (publishCourse capability).
  */
 import { randomBytes } from 'node:crypto';
@@ -68,7 +68,7 @@ export function generateCourseUrlKey(): string {
 
 /**
  * Load a course by its opaque instructor-portal key (never by raw id).
- * A raw course id passed here matches nothing and returns notFound —
+ * A raw course id passed here matches nothing and returns notFound -
  * urlKeys are 48 random hex chars, so a short predictable id can never
  * collide with one. Pre-migration (column missing) getCourseByUrlKey
  * returns null, which also lands here as notFound; the page maps that
@@ -84,8 +84,8 @@ async function loadCourseByUrlKey(urlKey: string): Promise<Course | ServiceError
  * Load a course by urlKey and check the actor may edit it (admin, or
  * the owning instructor). The instructor-portal twin of
  * loadCourseForEdit: every instructor page and API route resolves the
- * URL key through this, so a raw course id — or another instructor's
- * key — never reaches the course. The ownership check is the second
+ * URL key through this, so a raw course id - or another instructor's
+ * key - never reaches the course. The ownership check is the second
  * layer (defense in depth) behind the unguessable key.
  */
 export async function loadCourseForEditByUrlKey(
@@ -167,7 +167,7 @@ export async function createCourseService(
     if (err) return err;
   }
   if (await getCourseBySlug(slug)) return badRequest('A course with this slug already exists');
-  // SECURITY (ADM-03): same as updateCourseService — a teacher-only
+  // SECURITY (ADM-03): same as updateCourseService - a teacher-only
   // actor may not attach a certificate template (raw HTML rendered into
   // every student's certificate PDF). Only admins may set it.
   const certificateTemplateHtml = isTeacherOnly(actor)
@@ -175,7 +175,7 @@ export async function createCourseService(
     : input.certificateTemplateHtml;
   // Every new course gets a fresh opaque instructor-portal key. A
   // collision is ~impossible (2^-192 per attempt) but the unique
-  // constraint makes it observable, so retry with a fresh key — only
+  // constraint makes it observable, so retry with a fresh key - only
   // when the violation names the urlKey constraint. A slug collision
   // (or anything else) is rethrown immediately, never retried.
   const MAX_URL_KEY_ATTEMPTS = 5;

@@ -23,7 +23,7 @@ import { DEFAULT_SETTINGS } from '../lib/services/settings-service';
  * server-side (getPublicNavConfig) and provides it to the Navbar, so
  * the first paint already carries the saved items; the client fetch
  * is only a background revalidation. The hardcoded defaults may be
- * used ONLY when the DB truly has no saved config (fromDefaults) —
+ * used ONLY when the DB truly has no saved config (fromDefaults) -
  * never as a visible placeholder while a saved config is loading.
  */
 
@@ -118,7 +118,7 @@ test('GET /api/nav with an empty table returns the defaults + fromDefaults true'
 test('client/server boundary: lib/nav-config-client.ts has zero imports (regression guard)', async () => {
   // The Navbar is a Client Component, so everything it imports lands in
   // the browser bundle. The first version of this fix put the pure helper
-  // in lib/nav-config.ts next to the DB fetch — importing it from the
+  // in lib/nav-config.ts next to the DB fetch - importing it from the
   // Navbar pulled Prisma/pg (Node built-ins dns/fs/net/tls) into the
   // client bundle and broke the production build (CI run 43732441697).
   // The client-safe module must therefore stay import-free: if it ever

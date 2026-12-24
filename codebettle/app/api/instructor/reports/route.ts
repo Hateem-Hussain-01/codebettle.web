@@ -3,7 +3,7 @@ import { requireRoles, serviceError } from '@/lib/api-helpers';
 import { getInstructorReport, parseDateRange } from '@/lib/services/reporting-service';
 
 /**
- * GET /api/instructor/reports — report for the signed-in instructor
+ * GET /api/instructor/reports - report for the signed-in instructor
  * only, over their own courses (Phase 4).
  * Admins are not instructors, so an admin calling this gets 403;
  * students get 403; signed-out callers get 401. Bad dates -> 400.

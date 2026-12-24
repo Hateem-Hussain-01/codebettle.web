@@ -1,15 +1,15 @@
 /**
- * Recruitment service (Phase 2, Modules 19/20/21 — teacher recruitment
+ * Recruitment service (Phase 2, Modules 19/20/21 - teacher recruitment
  * portal, multi-stage tracking, applicant→teacher onboarding, and
  * admin-assisted view-as).
  *
- * No Next.js imports — unit-testable with the fake db. Every function
+ * No Next.js imports - unit-testable with the fake db. Every function
  * re-checks the actor's capability from the passed Actor (routes gate
  * too; the service is the second line of defence).
  *
  * STAGE-COLUMN DECISION: the contract has NO stage column on
  * InstructorApplication (and this worker must not modify the contract),
- * so the current stage is derived from the append-only history — the
+ * so the current stage is derived from the append-only history - the
  * latest history entry's stageName snapshot (see getCurrentStage in
  * lib/db/application-stages.ts). `status` (pending/approved/rejected)
  * stays a SEPARATE column: it is the review decision, while the stage
@@ -18,7 +18,7 @@
  * DUPLICATE-APPLICATION RULE: one PENDING application at a time (per
  * account, mirroring the Module 3 submit-path rule of one pending
  * application per email). A new application is allowed once the
- * previous one is decided (approved or rejected) — including
+ * previous one is decided (approved or rejected) - including
  * approved-but-not-yet-onboarded, so the portal and the public form
  * answer the same way. An approved applicant who has not been
  * onboarded yet may therefore file again, but the earlier application
@@ -27,7 +27,7 @@
  * ONBOARDING SEMANTICS: "Approve & Onboard as Teacher" sets
  * isTeacher=true on the SAME account and moves the PRIMARY role
  * student→instructor (so login lands on the normal Teacher Portal).
- * A primary role of instructor or admin is left untouched — the flag
+ * A primary role of instructor or admin is left untouched - the flag
  * alone confers the teacher capability and the home portal stays what
  * it was. No new account is created, no password is set or changed,
  * sessions are NOT revoked (the session rebuilds role/flags from the
@@ -54,7 +54,7 @@ import { getAmbassadorByUserId } from '../db/ambassadors';
 import { hasTeamAccess } from '../db/team';
 import { listNotificationsForUser } from '../db/notifications';
 import { logAudit } from '../db/audit';
-import { hasAdminCapability, hasTeacherCapability } from '../rbac';
+import { hasAdminCapability, hasTeacherCapability, isAdminAccount } from '../rbac';
 import { mintViewAsToken } from '../view-as';
 import {
   notifyApplicantInfoRequested,
@@ -78,7 +78,7 @@ function requireAdmin(actor: Actor): ServiceError | null {
   return null;
 }
 
-/** The two terminal pipeline names — reached only via review / onboard, never via assignStage. */
+/** The two terminal pipeline names - reached only via review / onboard, never via assignStage. */
 const ONBOARDED_STAGE_NAME = 'Successfully Onboarded';
 const REJECTED_STAGE_NAME = 'Rejected';
 
@@ -109,10 +109,10 @@ export async function createStageService(
   if (!name) return badRequest('Stage name is required');
   // Phase 7 (Caveat #B8): a custom stage named like a terminal stage
   // could never be assigned, and a duplicate name confuses
-  // name-based tracking — reject both (case-insensitive).
+  // name-based tracking - reject both (case-insensitive).
   if (isReservedStageName(name)) {
     return badRequest(
-      `"${name}" is a terminal stage — it is reached by approving / rejecting or onboarding, and cannot be created as a custom stage`,
+      `"${name}" is a terminal stage - it is reached by approving / rejecting or onboarding, and cannot be created as a custom stage`,
     );
   }
   const existing = await listStages();
@@ -137,13 +137,13 @@ export async function updateStageService(
   if (!existingStage) return notFound('Stage');
   if (input.name !== undefined) {
     const name = input.name.trim();
-    // Renaming a stage to its own current name is a no-op — allow it.
+    // Renaming a stage to its own current name is a no-op - allow it.
     // Any other rename gets the same guards as creation (Caveat #B8):
     // terminal names are reserved and names must stay unique.
     if (name.toLowerCase() !== existingStage.name.toLowerCase()) {
       if (isReservedStageName(name)) {
         return badRequest(
-          `"${name}" is a terminal stage — it is reached by approving / rejecting or onboarding, and cannot be used as a custom stage name`,
+          `"${name}" is a terminal stage - it is reached by approving / rejecting or onboarding, and cannot be used as a custom stage name`,
         );
       }
       const stages = await listStages();
@@ -282,9 +282,9 @@ export async function onboardApplication(
   if (!application.userId) {
     // Phase 7 (GAP #B6): signup now links a pre-existing unlinked
     // application automatically, so this only happens while the
-    // applicant has not signed up yet — say so, and what happens next.
+    // applicant has not signed up yet - say so, and what happens next.
     return badRequest(
-      'This applicant has no account yet — once they sign up with the same email, their application links automatically and you can onboard them',
+      'This applicant has no account yet - once they sign up with the same email, their application links automatically and you can onboard them',
     );
   }
   const history = await listHistory(applicationId);
@@ -300,7 +300,7 @@ export async function onboardApplication(
   // primary role student -> instructor so login lands on the Teacher
   // Portal. An instructor/admin primary role is left untouched. The
   // password hash is never read or written here, and no session is
-  // revoked — the next request rebuilds the session from this record.
+  // revoked - the next request rebuilds the session from this record.
   const updated = await updateUser(user.id, {
     isTeacher: true,
     role: user.role === 'student' ? 'instructor' : user.role,
@@ -369,7 +369,7 @@ export async function addApplicationNoteService(
   const application = await getApplicationById(applicationId);
   if (!application) return notFound('Application');
   // isInternal is always true here: internal notes are NEVER shown to
-  // applicants — there is no applicant read path for notes at all.
+  // applicants - there is no applicant read path for notes at all.
   const note = await addNote({ applicationId, authorId: actor.id, body: body.trim(), isInternal: true });
   await logAudit({ actorId: actor.id, action: 'application.note', entity: 'application', entityId: applicationId });
   return { note };
@@ -387,11 +387,11 @@ export async function listApplicationNotesService(
 }
 
 // ---------------------------------------------------------------------------
-// Applicant tracking — the ONLY shape an applicant ever sees.
+// Applicant tracking - the ONLY shape an applicant ever sees.
 // ---------------------------------------------------------------------------
 
 export interface ApplicantTrackingView {
-  /** The applicant's own application (full row — it is theirs). */
+  /** The applicant's own application (full row - it is theirs). */
   application: InstructorApplication;
   /** Current stage (latest history snapshot; 'Submitted' when untouched). */
   currentStage: { name: string; instructions?: string };
@@ -408,7 +408,7 @@ export interface ApplicantTrackingView {
 /**
  * Build the applicant-safe tracking view. ENFORCEMENT LIVES HERE, not
  * in the UI: the return value contains no stage list, no notes, no
- * other application and no stage beyond the immediate next one — so
+ * other application and no stage beyond the immediate next one - so
  * even a caller that renders everything it receives cannot leak the
  * future pipeline.
  */
@@ -449,7 +449,7 @@ export function buildApplicantTrackingView(input: {
       if (next) nextStage = { name: next.name, instructions: next.instructions };
     } else {
       // Current stage is a decision snapshot (e.g. 'Approved'), not a
-      // pipeline stage — the next step is onboarding.
+      // pipeline stage - the next step is onboarding.
       const onboarding = ordered.find((s) => s.name === 'Onboarding');
       if (onboarding) nextStage = { name: onboarding.name, instructions: onboarding.instructions };
     }
@@ -489,7 +489,7 @@ async function buildTrackingFor(
 /**
  * One applicant's tracking view. Ownership is enforced here: the
  * application must be linked to the caller's account, otherwise 404
- * (not 403 — the existence of someone else's application is not
+ * (not 403 - the existence of someone else's application is not
  * disclosed). Internal notes are never included.
  */
 export async function getApplicantTracking(
@@ -537,7 +537,7 @@ export async function listMyApplications(actor: Actor): Promise<{ applications: 
 /**
  * Duplicate rule (see the file header): one PENDING application at a
  * time. A decided application (approved or rejected) does not block a
- * fresh one — this mirrors the Module 3 submit-path rule (one pending
+ * fresh one - this mirrors the Module 3 submit-path rule (one pending
  * per email), so the portal and the public form answer the same way.
  */
 export async function canCreateNewApplication(
@@ -565,14 +565,14 @@ export async function createApplicantApplication(
   }
   const gate = await canCreateNewApplication(actor.id);
   if (!gate.allowed) {
-    return conflict('You already have an active application — you can file a new one once it is decided');
+    return conflict('You already have an active application - you can file a new one once it is decided');
   }
   // Reuses the public submit validation + account linking (owned by
-  // another worker — called, not modified). userId links by email.
+  // another worker - called, not modified). userId links by email.
   const result = await submitApplication(input);
   if ('error' in result) return result;
   // First history entry: the application enters the pipeline at
-  // 'Submitted' (the stage column does not exist — history IS the
+  // 'Submitted' (the stage column does not exist - history IS the
   // stage record, see the file header).
   const stages = await ensureDefaultStages();
   const submitted = stages.find((s) => s.name === 'Submitted');
@@ -600,14 +600,20 @@ export async function startViewAs(
   if (teacherId === actor.id) return badRequest('You cannot view your own portal as a teacher');
   const teacher = await getUserById(teacherId);
   if (!teacher) return notFound('Teacher');
-  // Teacher Portals ONLY — a student (no teacher flag / legacy role)
+  // Audit C2 (25 Dec 2026): view-as must never target an admin
+  // account - a restricted admin viewing-as a founder would
+  // otherwise inherit the founder's admin session overlay.
+  if (isAdminAccount(teacher)) {
+    return forbidden('Admin accounts cannot be viewed with view-as');
+  }
+  // Teacher Portals ONLY - a student (no teacher flag / legacy role)
   // is refused here, and getSession re-checks the flag on every
   // request, so a revoked teacher loses view-as immediately.
   if (!hasTeacherCapability(teacher)) {
-    return forbidden('Only a teacher portal can be viewed — student portals are never opened this way');
+    return forbidden('Only a teacher portal can be viewed - student portals are never opened this way');
   }
   if (teacher.status !== 'active') return badRequest('Only an active teacher account can be viewed');
-  // NO TIME LIMIT (Eman, 16 Nov 2026 — the ADM-02 30-minute TTL is
+  // NO TIME LIMIT (Eman, 16 Nov 2026 - the ADM-02 30-minute TTL is
   // removed): the token carries no expiry. The viewing session ends
   // on Exit, logout, or closing the browser, and dies with the
   // admin's own session (72h idle / 7-day absolute).
@@ -626,7 +632,7 @@ export async function startViewAs(
 }
 
 /**
- * Ambassador view-as (16 Nov 2026 extension) — mint a token for ONE
+ * Ambassador view-as (16 Nov 2026 extension) - mint a token for ONE
  * approved ambassador's dashboard (/student/ambassador). Mirrors
  * startViewAs: admin-only, never yourself, target must exist, be
  * active, and hold an ACTIVE Ambassador row (re-checked by
@@ -646,8 +652,12 @@ export async function startAmbassadorViewAs(
   if (ambassadorUserId === actor.id) return badRequest('You cannot view your own dashboard as an ambassador');
   const user = await getUserById(ambassadorUserId);
   if (!user) return notFound('Ambassador');
+  // Audit C2 (25 Dec 2026): never view-as an admin account.
+  if (isAdminAccount(user)) {
+    return forbidden('Admin accounts cannot be viewed with view-as');
+  }
   if (user.status !== 'active') return badRequest('Only an active ambassador account can be viewed');
-  // Ambassador dashboards ONLY — a student with no active Ambassador
+  // Ambassador dashboards ONLY - a student with no active Ambassador
   // row is refused here (and by getSession on every request).
   const ambassador = await getAmbassadorByUserId(ambassadorUserId);
   if (!ambassador || ambassador.status !== 'active') {
@@ -668,7 +678,7 @@ export async function startAmbassadorViewAs(
 }
 
 /**
- * Team view-as (17 Nov 2026 follow-up) — mint a token for ONE team
+ * Team view-as (17 Nov 2026 follow-up) - mint a token for ONE team
  * member's portal (/team/dashboard). Mirrors startAmbassadorViewAs:
  * admin-only, never yourself, target must exist, be active, and hold
  * ACTIVE team access (re-checked by getSession on every request, so
@@ -688,8 +698,12 @@ export async function startTeamViewAs(
   if (teamMemberUserId === actor.id) return badRequest('You cannot view your own portal as a team member');
   const user = await getUserById(teamMemberUserId);
   if (!user) return notFound('Team member');
+  // Audit C2 (25 Dec 2026): never view-as an admin account.
+  if (isAdminAccount(user)) {
+    return forbidden('Admin accounts cannot be viewed with view-as');
+  }
   if (user.status !== 'active') return badRequest('Only an active team member account can be viewed');
-  // Team portals ONLY — a user with no ACTIVE team access is refused
+  // Team portals ONLY - a user with no ACTIVE team access is refused
   // here (and by getSession on every request). A grant made before
   // the member registered links by email, so a linked userId is what
   // the admin Switch passes; an unlinked grant has no account to view.

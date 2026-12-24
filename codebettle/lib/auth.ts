@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { getUserById } from './db/users';
 import { createSessionRecord, revokeSessionToken, validateSessionToken } from './db/sessions';
 import { toSessionUser } from './services/auth-service';
-import { hasAdminCapability, hasTeacherCapability } from './rbac';
+import { hasAdminCapability, hasTeacherCapability, isAdminAccount } from './rbac';
 import { VIEW_AS_COOKIE, verifyViewAsToken } from './view-as';
 import { getAmbassadorByUserId } from './db/ambassadors';
 import { hasTeamAccess } from './db/team';
@@ -12,10 +12,10 @@ export { changePassword, login, registerUser, toSafeUser } from './services/auth
 export type { RegisterInput, SessionUser } from './services/auth-service';
 
 /**
- * Authentication — cookie/session layer (Phase 2, Prisma-backed sessions).
+ * Authentication - cookie/session layer (Phase 2, Prisma-backed sessions).
  *
  * The session cookie holds ONE opaque random token. The role is read from
- * the server-side session record + user record on every request — never
+ * the server-side session record + user record on every request - never
  * from the cookie. Forging a cookie is useless without a store entry.
  * Suspension revokes sessions, so a suspended user is logged out at once.
  * Pure logic (login, register, change password) lives in
@@ -39,14 +39,14 @@ export function sessionCookieOptions() {
 export async function getSession() {
   const real = await getRealSession();
   if (!real) return null;
-  // Phase 2, Module 21.4 — admin-assisted view-as overlay. When the
+  // Phase 2, Module 21.4 - admin-assisted view-as overlay. When the
   // signed-in admin holds a valid view-as token, the effective session
   // is the VIEWED person (so their portal renders their own data),
   // marked with `viewAs` so write routes refuse mutations and layouts
-  // show the viewing banner. The real (admin) session is untouched —
-  // getRealSession() below still returns it — and a forged/mismatched
+  // show the viewing banner. The real (admin) session is untouched -
+  // getRealSession() below still returns it - and a forged/mismatched
   // token simply yields the admin session.
-  // NO TIME LIMIT (Eman, 16 Nov 2026 — overrides the ADM-02 30-min
+  // NO TIME LIMIT (Eman, 16 Nov 2026 - overrides the ADM-02 30-min
   // TTL): the token carries no expiry. It is re-validated on every
   // request (signature, admin match, target still a teacher / still
   // an active ambassador / still holding active team access), so it
@@ -66,15 +66,21 @@ export async function getSession() {
   if (payload.targetUserId === real.id) return real;
   const target = await getUserById(payload.targetUserId);
   if (!target || target.status !== 'active') return real;
+  // Audit C2 (25 Dec 2026): view-as must never open an admin
+  // account. Minting refuses admin targets; re-check here so a
+  // token minted before that fix (or a target promoted to admin
+  // after minting) dies on the next request instead of carrying
+  // the target's admin capability into the overlay.
+  if (isAdminAccount(target)) return real;
   if (payload.kind === 'team') {
     // Team view-as: the target must hold ACTIVE team access (by
-    // linked userId or by a grant on their email) — re-checked on
+    // linked userId or by a grant on their email) - re-checked on
     // every request, so a revoked member loses view-as at once.
     // Fail-safe: a missing team table reads as no access.
     if (!(await hasTeamAccess(target))) return real;
   } else if (payload.kind === 'ambassador') {
     // Ambassador view-as: the target must be an APPROVED ambassador
-    // (active Ambassador row linked to this student) — re-checked on
+    // (active Ambassador row linked to this student) - re-checked on
     // every request, so a deactivated ambassador loses view-as at once.
     const ambassador = await getAmbassadorByUserId(target.id);
     if (!ambassador || ambassador.status !== 'active') return real;
@@ -83,13 +89,26 @@ export async function getSession() {
   }
   return {
     ...toSessionUser(target),
+    // Audit C2 defence in depth: the overlay never carries admin
+    // capability, whatever the target record says. The primary
+    // role is downgraded too, because hasAdminCapability falls
+    // back to role === 'admin'.
+    role:
+      target.role === 'admin'
+        ? hasTeacherCapability(target)
+          ? 'instructor'
+          : 'student'
+        : target.role,
+    isAdmin: false,
+    adminPermissions: undefined,
+    canViewAuditLog: false,
     viewAs: { adminId: real.id, adminName: real.name, kind: payload.kind },
   };
 }
 
 /**
  * The real session, without the view-as overlay: the user who actually
- * signed in. Use this where the acting admin matters — the view-as
+ * signed in. Use this where the acting admin matters - the view-as
  * exit route (which must clear the cookie as the admin), and anywhere
  * a view-as session must not be mistaken for the admin.
  */

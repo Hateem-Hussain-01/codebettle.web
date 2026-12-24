@@ -43,16 +43,16 @@ test.afterEach(() => {
   delete process.env.RESEND_API_KEY;
 });
 
-/** The instructor message must never mention money — any of these words fails the test. */
+/** The instructor message must never mention money - any of these words fails the test. */
 const FORBIDDEN = ['pkr', 'fee', 'price', 'paid', 'amount', '1500', 'rs ', 'rs.'];
 function assertNoFeeMention(text: string): void {
   const lower = text.toLowerCase();
   for (const word of FORBIDDEN) {
-    assert.ok(!lower.includes(word), `instructor message must not mention money — found "${word}" in: ${text}`);
+    assert.ok(!lower.includes(word), `instructor message must not mention money - found "${word}" in: ${text}`);
   }
 }
 
-test('instructor enrollment: name only — student name + course, never the fee', async () => {
+test('instructor enrollment: name only - student name + course, never the fee', async () => {
   const enrollment = {
     id: 'enr-1', studentId: 'stu-1', courseId: 'course-1', enrolledAt: '2024-05-01',
     isCompleted: false, paymentStatus: 'pending' as const,
@@ -122,6 +122,6 @@ test('instructor enrollment: unknown instructor user fails gracefully (no throw)
     amountPaid: 0, completedLessons: [],
   };
   const result = await onEnrollmentCreatedForInstructor(enrollment);
-  // notifyUser returns user-not-found — the enrolment itself is unaffected.
+  // notifyUser returns user-not-found - the enrolment itself is unaffected.
   assert.equal(result.ok, false);
 });

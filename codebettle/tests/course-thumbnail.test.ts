@@ -108,7 +108,7 @@ test('course thumbnail fallback is a self-contained image data URI', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Storage service (mock client — no live upload)
+// Storage service (mock client - no live upload)
 // ---------------------------------------------------------------------------
 
 test('upload sends the image to the course-images bucket and returns url + path', async () => {
@@ -351,7 +351,7 @@ test('edit page: admin course page renders the thumbnail section with upload + l
   assert.match(client, /\/api\/admin\/courses\/\$\{courseId\}\/thumbnail/);
 });
 
-test('create form: no Thumbnail URL text field, no Unsplash fallback — upload supplies the thumbnail', () => {
+test('create form: no Thumbnail URL text field, no Unsplash fallback - upload supplies the thumbnail', () => {
   const form = read('app/admin/courses/new/new-course-client.tsx');
   assert.doesNotMatch(form, /Thumbnail URL/);
   assert.doesNotMatch(form, /images\.unsplash\.com/);
@@ -382,7 +382,7 @@ test('render sites: every course thumbnail renders through CourseThumbnail (brok
 });
 
 // ---------------------------------------------------------------------------
-// CEO photo (Success Stories) — upload service + route
+// CEO photo (Success Stories) - upload service + route
 // ---------------------------------------------------------------------------
 
 test('ceo photo upload: JPG/PNG/WebP only (no GIF, unlike thumbnails), 5 MB max, team/ceo/ prefix', async () => {
@@ -403,7 +403,7 @@ test('ceo photo upload: JPG/PNG/WebP only (no GIF, unlike thumbnails), 5 MB max,
     uploadCeoPhotoImage({ name: 'ceo.gif', type: 'image/gif', size: 100, arrayBuffer: PNG_BYTES }, mockClient()),
     /Only JPG, PNG or WebP/,
   );
-  // Non-image rejected; oversize rejected — and neither reaches storage.
+  // Non-image rejected; oversize rejected - and neither reaches storage.
   const noCall = mockClient();
   await assert.rejects(
     uploadCeoPhotoImage({ name: 'notes.pdf', type: 'application/pdf', size: 100, arrayBuffer: PNG_BYTES }, noCall),

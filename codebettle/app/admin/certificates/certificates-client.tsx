@@ -18,7 +18,7 @@ interface CertificatesClientProps {
 }
 
 /**
- * Admin certificates — wired to /api/admin/certificates (Phase 3).
+ * Admin certificates - wired to /api/admin/certificates (Phase 3).
  * The list is fetched page by page (25 per page by default). Issuing a
  * certificate posts student + course + enrolment; the enrolment picker
  * only offers completed, certificate-free enrolments, and leaving the
@@ -41,7 +41,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
 
   // Temporary certificate requests (Eman, 28 Nov 2026): Batch 08
   // students submit name + email at /certificates/request; the admin
-  // Allows each one here — Allow ISSUES the real certificate right
+  // Allows each one here - Allow ISSUES the real certificate right
   // away (same gates as the Issue form). The student then claims it at
   // the shared link /certificates/claim with the same name + email.
   const [requests, setRequests] = useState<CertificateRequest[]>([]);
@@ -136,7 +136,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
   };
 
   // Personal certificate link (temporary, Eman, 28 Nov 2026): one
-  // link per student — /certificates/<verificationToken> — which the
+  // link per student - /certificates/<verificationToken> - which the
   // admin sends them directly. The name on the certificate comes from
   // the database, never from the link, so forwarding it cannot change
   // the name. Only valid certificates get a link; revoked ones show
@@ -151,7 +151,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
     }
   };
 
-  // Revoke (Phase 2): two-step confirm — the first click arms the
+  // Revoke (Phase 2): two-step confirm - the first click arms the
   // button, the second calls POST /api/admin/certificates/[id]/revoke.
   // Revoking is permanent (no un-revoke); the verify page then shows
   // the certificate as revoked/invalid.
@@ -173,7 +173,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
   // certificate immediately; Reject leaves the student free to submit
   // a fresh request. A gate failure (no account / no enrollment / not
   // completed / payment not verified) keeps the request pending with
-  // the reason in the toast — fix it, then Allow again.
+  // the reason in the toast - fix it, then Allow again.
   const approveRequest = async (id: string) => {
     setDecidingId(id);
     try {
@@ -224,7 +224,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
       <FadeIn delay={0.04} className="bg-dark-card border border-dark-border rounded-xl overflow-hidden">
         <div className="px-4 py-3 border-b border-dark-border flex items-center justify-between">
           <div>
-            <h2 className="text-foreground font-bold text-sm">Certificate Requests — Temporary</h2>
+            <h2 className="text-foreground font-bold text-sm">Certificate Requests - Temporary</h2>
             <p className="text-muted text-xs mt-0.5">Batch 08 students request at /certificates/request. Allow issues the certificate at once; the student then claims it at /certificates/claim.</p>
           </div>
           <Badge variant="info">{requests.length} pending</Badge>
@@ -237,7 +237,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
         )}
         {!requestsLoading && !requestsError && !requestsTableReady && (
           <p className="text-muted text-sm px-4 py-4">
-            The CertificateRequest table is not set up yet — run <span className="font-mono">npx prisma migrate deploy</span> (migration 20261128T1922_add_certificate_requests) first.
+            The CertificateRequest table is not set up yet - run <span className="font-mono">npx prisma migrate deploy</span> (migration 20261128T1922_add_certificate_requests) first.
           </p>
         )}
         {!requestsLoading && !requestsError && requestsTableReady && requests.length === 0 && (
@@ -324,7 +324,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
                         </td>
                         <td className="py-3 px-4">
                           {cert.revokedAt ? (
-                            <span className="text-muted text-xs">—</span>
+                            <span className="text-muted text-xs">-</span>
                           ) : confirmRevokeId === cert.id ? (
                             <span className="flex items-center gap-2">
                               <Button size="sm" variant="danger" loading={revokingId === cert.id} onClick={() => revokeCertificate(cert.id)}>Confirm revoke</Button>
@@ -393,7 +393,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
               { value: '', label: issueForm.courseId ? 'Select an enrollment' : 'Select a course first' },
               ...eligibleForSelection.map(e => ({
                 value: e.id,
-                label: `${courseMap[e.courseId]?.title ?? 'Course'} — completed ${formatDateShort(e.completedAt ?? e.enrolledAt)}`,
+                label: `${courseMap[e.courseId]?.title ?? 'Course'} - completed ${formatDateShort(e.completedAt ?? e.enrolledAt)}`,
               })),
             ]}
           />
@@ -405,7 +405,7 @@ export default function CertificatesClient({ students, courses, eligibleEnrollme
           />
           <Input
             label="Batch (optional)"
-            placeholder="e.g. BATCH-8 — leave blank for the course default"
+            placeholder="e.g. BATCH-8 - leave blank for the course default"
             value={issueForm.batch}
             onChange={e => setIssueForm(f => ({ ...f, batch: e.target.value }))}
           />

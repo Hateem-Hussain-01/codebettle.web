@@ -1,5 +1,5 @@
 /**
- * Team Portal repository (Eman, 16 Nov 2026) — the 4th portal, for the
+ * Team Portal repository (Eman, 16 Nov 2026) - the 4th portal, for the
  * CodeBettle team (About Us people EXCEPT teachers: management +
  * department heads).
  *
@@ -14,7 +14,7 @@
  * Supabase SQL Editor (migration
  * 20261116T1710_add_team_portal). Until then every read returns its
  * empty fallback and every write throws the "not set up yet" message
- * — the team portal shows a friendly setup notice instead of a 500,
+ * - the team portal shows a friendly setup notice instead of a 500,
  * and post-login landing treats everyone as non-team.
  */
 import { getDb } from './client';
@@ -49,7 +49,7 @@ export function isMissingTeamTableError(error: unknown): boolean {
 }
 
 export const TEAM_TABLE_MISSING_MESSAGE =
-  'The team portal tables are not set up yet — run codebettle-team-portal-migration.sql in the Supabase SQL Editor first.';
+  'The team portal tables are not set up yet - run codebettle-team-portal-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the TeamAccess table exists (migration has run). */
 export async function isTeamTableReady(): Promise<boolean> {
@@ -121,7 +121,7 @@ export async function listTeamAccess(): Promise<TeamAccess[]> {
 }
 
 /**
- * True when the user holds ACTIVE team access — by linked userId, or
+ * True when the user holds ACTIVE team access - by linked userId, or
  * by a grant on their email (covers a grant made before the account
  * existed, before the link-up has run). False when the table is
  * missing (fail-safe: the portal is inert until the SQL runs).
@@ -147,7 +147,7 @@ export interface GrantTeamAccessInput {
 
 /**
  * Grant team access by email. Idempotent: an existing grant for the
- * email is returned (and re-activated when it was revoked — a
+ * email is returned (and re-activated when it was revoked - a
  * re-grant after a revoke is a fresh grant, not a second row). Links
  * the grant to the account when one already exists with the email.
  */
@@ -204,7 +204,7 @@ export async function revokeTeamAccess(email: string): Promise<TeamAccess | null
  * Link a team-access grant to a user account by email. Best-effort and
  * never throws for a missing table: called on login/register, where a
  * linking failure must never block sign-in. Links only when the row
- * is still unlinked (userId null) — an already-linked row is left
+ * is still unlinked (userId null) - an already-linked row is left
  * alone, and a row linked to someone else is never stolen.
  */
 export async function linkTeamAccessToUserByEmail(email: string, userId: string): Promise<TeamAccess | null> {

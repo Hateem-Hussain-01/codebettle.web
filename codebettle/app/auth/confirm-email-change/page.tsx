@@ -9,7 +9,7 @@ import { confirmEmailChange } from '@/lib/services/email-verification-service';
 
 /**
  * Confirm email change page (Security Phase 3, CRITICAL-A2).
- * /auth/confirm-email-change?token=<raw>&email=<new address> — the
+ * /auth/confirm-email-change?token=<raw>&email=<new address> - the
  * link from the email-change confirmation email, sent to the NEW
  * address only. Consuming the token applies the pending email change
  * and revokes ALL of the user's sessions (they must sign in again
@@ -18,7 +18,7 @@ import { confirmEmailChange } from '@/lib/services/email-verification-service';
  * change to a different address. This mirrors
  * /auth/verify-email (same GET-consumes-token server-component
  * pattern). `await connection()` opts out of build-time prerendering
- * — the token is only known at request time, and confirming it writes
+ * - the token is only known at request time, and confirming it writes
  * to the DB.
  */
 export default async function ConfirmEmailChangePage({
@@ -56,7 +56,7 @@ export default async function ConfirmEmailChangePage({
               <p className="text-muted text-sm">
                 Your CodeBettle email address is now{' '}
                 <span className="text-foreground font-semibold">{result.email}</span>. All of
-                your sessions were signed out for security — please sign in again with your new
+                your sessions were signed out for security - please sign in again with your new
                 email address.
               </p>
               <div className="mt-5">

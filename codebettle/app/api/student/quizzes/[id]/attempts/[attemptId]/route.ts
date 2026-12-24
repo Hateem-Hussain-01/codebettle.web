@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireRoles, serviceError } from '@/lib/api-helpers';
 import { getAttemptForStudent } from '@/lib/services/quiz-service';
 
-/** GET /api/student/quizzes/[id]/attempts/[attemptId] — my attempt, key-free quiz. */
+/** GET /api/student/quizzes/[id]/attempts/[attemptId] - my attempt, key-free quiz. */
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ id: string; attemptId: string }> },

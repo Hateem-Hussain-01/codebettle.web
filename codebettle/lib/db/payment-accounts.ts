@@ -39,7 +39,7 @@ export function mapPaymentAccountRow(row: PaymentAccountRow): PaymentAccount {
 /**
  * Frozen copy of an account, taken at submit time and stored on the
  * payment submission. Only the fields a student needs to recognise
- * the account they paid into — never any credential.
+ * the account they paid into - never any credential.
  */
 export function buildAccountSnapshot(account: PaymentAccount): PaymentAccountSnapshot {
   return {
@@ -184,7 +184,7 @@ export async function detachPaymentSubmissionsFromAccount(accountId: string): Pr
  * Delete an account. History is safe: submissions keep their
  * accountSnapshot, so deleting the account never rewrites a past
  * submission. Callers MUST detach referencing submissions first
- * (detachPaymentSubmissionsFromAccount) — the paymentAccountId FK
+ * (detachPaymentSubmissionsFromAccount) - the paymentAccountId FK
  * has no ON DELETE action. False when not found.
  */
 export async function deletePaymentAccount(id: string): Promise<boolean> {

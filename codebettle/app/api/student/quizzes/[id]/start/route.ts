@@ -3,7 +3,7 @@ import { assertNotViewAs, requireRoles, serviceError } from '@/lib/api-helpers';
 import { startAttempt } from '@/lib/services/quiz-service';
 
 /**
- * POST /api/student/quizzes/[id]/start — start a new attempt, or resume
+ * POST /api/student/quizzes/[id]/start - start a new attempt, or resume
  * the in-progress one. The response quiz is the public (key-free) shape.
  */
 export async function POST(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

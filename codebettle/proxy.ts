@@ -11,7 +11,7 @@ import { adminUrl, getAdminBasePath, isAdminPath, isAdminSigninPath, isLegacyAdm
  *    maintenance mode on, every public path is rewritten to
  *    /maintenance. The flag comes from GET /api/settings/public
  *    (public, no auth), fetched with a short cache and fail-open
- *    semantics — on ANY fetch error, timeout or non-OK response the
+ *    semantics - on ANY fetch error, timeout or non-OK response the
  *    site proceeds normally (maintenance OFF), so a down database or
  *    a missing settings migration can never take the site down.
  *    /admin, /auth and /maintenance itself stay open so admins can
@@ -22,7 +22,7 @@ import { adminUrl, getAdminBasePath, isAdminPath, isAdminSigninPath, isLegacyAdm
  * 2. Portal gate (COARSE only): redirects to login when no session
  *    cookie is present at all on /student, /instructor or /admin. It
  *    deliberately does NOT decode the cookie or trust any role from
- *    it — the old code base64-decoded the cookie here and trusted the
+ *    it - the old code base64-decoded the cookie here and trusted the
  *    role inside it, which anyone could forge. Real authorisation
  *    happens server-side in each portal layout via getSession()
  *    (lib/auth.ts), which validates the opaque token against the
@@ -32,7 +32,7 @@ import { adminUrl, getAdminBasePath, isAdminPath, isAdminSigninPath, isLegacyAdm
  *    nonce and a Content-Security-Policy header built by
  *    buildCspHeader() (lib/security.ts). Next.js stamps the nonce on
  *    its own inline scripts during server rendering, so pages must be
- *    dynamically rendered — the proxy runs on every page route, which
+ *    dynamically rendered - the proxy runs on every page route, which
  *    makes previously-static pages dynamic (visible in the build
  *    output as ○ → ƒ). API routes and static assets run through the
  *    proxy too (for the NEW-5 Origin check and NEW-10 headers), and
@@ -40,12 +40,13 @@ import { adminUrl, getAdminBasePath, isAdminPath, isAdminSigninPath, isLegacyAdm
  *    `/api/:path*` matcher entry carries no `missing` clause, so a
  *    `next-router-prefetch` / `purpose: prefetch` header can never
  *    smuggle a cross-origin API mutation past the Origin check.
- *    Page prefetch requests still skip the proxy (first matcher
- *    entry) — that is by design for RSC prefetch performance.
+ *    Page prefetch requests run through the proxy too (audit H2,
+ *    25 Dec 2026): the layout area guards read x-pathname from
+ *    here, and a prefetch exemption left them failing open.
  *
  * NOTE: this function is async (the maintenance check fetches the
  * public settings route). Callers that used to call it synchronously
- * — tests/csp.test.ts — must await it.
+ * - tests/csp.test.ts - must await it.
  */
 
 /** Paths the maintenance gate never rewrites. */
@@ -86,11 +87,11 @@ async function isMaintenanceMode(request: NextRequest): Promise<boolean> {
  * not in next.config.ts: the config's headers() matches paths, not
  * query strings, so it cannot exempt the embed render. The proxy sees
  * the query string, so it is the only layer that can omit DENY for
- * `?embed=1` on /forms/[slug] — and only there. Every other page
+ * `?embed=1` on /forms/[slug] - and only there. Every other page
  * response gets DENY, exactly as the config used to give it.
  *
  * Why the exemption is safe: the embed render is a PUBLIC form only
- * (published forms, no session data, no admin content — a draft or an
+ * (published forms, no session data, no admin content - a draft or an
  * admin page can never render in embed mode). Framing it cannot
  * clickjack anything privileged; it only lets a site embed the same
  * public form a visitor could open directly.
@@ -111,7 +112,7 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // NEW-5 + NEW-10: API + static-asset responses. These never reach
-  // the maintenance/portal logic — API routes authorize themselves,
+  // the maintenance/portal logic - API routes authorize themselves,
   // and the maintenance check's own fetch targets /api/settings/public,
   // so this branch MUST return before any isMaintenanceMode() call or
   // the proxy would recurse on its own fetch.
@@ -143,7 +144,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // Embed render only: /forms/<slug>?embed=1. Draft preview
-  // (?preview=1) is NOT an embed — it stays unframeable.
+  // (?preview=1) is NOT an embed - it stays unframeable.
   const allowFraming = shouldAllowFraming(pathname, request.nextUrl.searchParams.get('embed'));
   const nonce = generateNonce();
   // upgrade-insecure-requests is HTTPS-only: on plain HTTP it makes
@@ -159,14 +160,14 @@ export async function proxy(request: NextRequest) {
 
   // 0. Legacy /admin block (PR #33): the admin area lives at a SECRET
   // base path (ADMIN_BASE_PATH). The old /admin/* URLs must not work
-  // — anyone probing them is sent home. Skipped in local dev, where
+  // - anyone probing them is sent home. Skipped in local dev, where
   // the base path IS 'admin' and the old URLs are the real ones.
   if (adminBase !== 'admin' && isLegacyAdminPath(pathname)) {
     const redirect = NextResponse.redirect(new URL('/', request.url));
     return setPageSecurityHeaders(redirect, csp, false);
   }
 
-  // 1. Maintenance gate — before the portal gate. /maintenance itself
+  // 1. Maintenance gate - before the portal gate. /maintenance itself
   // must be exempt or the rewrite would loop; the admin area (secret
   // base path) and /auth stay open so admins can still sign in and
   // turn maintenance off. /api and static assets never reach this
@@ -193,7 +194,7 @@ export async function proxy(request: NextRequest) {
   const isProtected =
     protectedRoutes.some((r) => pathname.startsWith(r)) || isAdminPath(pathname);
 
-  // The admin sign-in page is public (no session needed) — exempt it
+  // The admin sign-in page is public (no session needed) - exempt it
   // from the portal gate or the redirect below would loop.
   if (isProtected && !session && !isAdminSigninPath(pathname)) {
     // Admin-area visitors go to the secret sign-in page; everyone
@@ -208,10 +209,10 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set('Content-Security-Policy', csp);
   // Item G: the requested path, for the admin layout's per-area guard.
   // The layout reads it via headers() and redirects a restricted admin
-  // away from areas they were not granted. Prefetch requests skip this
-  // proxy (see matcher) — the layout treats a missing header as "cannot
-  // tell" and skips the redirect; dynamic admin pages are not prefetched
-  // (no loading.tsx), so a prefetch can never smuggle a denied page in.
+  // away from areas they were not granted. Audit H2 (25 Dec 2026):
+  // prefetch requests run through this proxy too (see matcher), so
+  // the header is always set; the layout fails closed if it is ever
+  // absent instead of rendering a denied area.
   requestHeaders.set('x-pathname', pathname);
 
   const response = NextResponse.next({
@@ -223,11 +224,12 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
+      // Audit H2 (25 Dec 2026): NO prefetch exemption on pages. The
+      // admin/student layout area guards read x-pathname from this
+      // proxy; skipping prefetch requests left the header absent
+      // and the guards failed open, so a crafted prefetch+RSC
+      // request rendered denied areas read-only.
       source: '/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)',
-      missing: [
-        { type: 'header', key: 'next-router-prefetch' },
-        { type: 'header', key: 'purpose', value: 'prefetch' },
-      ],
     },
     // NEW-10: API + static assets also run through the proxy so they
     // get the restrictive CSP / X-Frame-Options headers (and the
@@ -235,10 +237,10 @@ export const config = {
     //
     // U-8: this entry deliberately has NO `missing` clause. Prefetch
     // headers (`next-router-prefetch` / `purpose: prefetch`) must NOT
-    // exempt /api/* mutations from the Origin check — the proxy must
-    // run for every API request, prefetch-flagged or not. (Page and
-    // static prefetch requests still skip the proxy via their own
-    // entries; that is by design for RSC prefetch performance.)
+    // exempt /api/* mutations from the Origin check - the proxy must
+    // run for every API request, prefetch-flagged or not. (Static
+    // asset prefetch requests still skip the proxy via their own
+    // entries; page prefetch does not - audit H2.)
     {
       source: '/api/:path*',
     },

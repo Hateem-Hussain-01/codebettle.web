@@ -15,7 +15,7 @@ import {
 } from '../lib/certificates/template';
 
 /**
- * Phase 2 — per-course certificate templates.
+ * Phase 2 - per-course certificate templates.
  * Template selection (course's own, else the default Python design),
  * batch rules, placeholder substitution, and the course icon.
  */
@@ -28,7 +28,7 @@ test('toTitleCaseName capitalises every first letter of the student name', () =>
   assert.equal(toTitleCaseName('zainab nadeem'), 'Zainab Nadeem');
   // All-uppercase normalises too.
   assert.equal(toTitleCaseName('MUHAMMAD HATEEM'), 'Muhammad Hateem');
-  // Already mixed-case is left alone — never break a correct "McDonald".
+  // Already mixed-case is left alone - never break a correct "McDonald".
   assert.equal(toTitleCaseName('McDonald'), 'McDonald');
   assert.equal(toTitleCaseName("O'Brien"), "O'Brien");
   // Hyphenated and apostrophe parts capitalise separately.
@@ -85,7 +85,7 @@ test('findMissingPlaceholders lists what a template lacks (warn-only)', () => {
     '{{SIGNATURE_TITLE}}',
     '{{QR_CODE}}',
   ]);
-  // The default template no longer carries {{COURSE_ICON}} — the Python
+  // The default template no longer carries {{COURSE_ICON}} - the Python
   // logo next to the course name was removed at the user's request
   // (13 Nov 2026). The placeholder is still supported for custom
   // templates, so findMissingPlaceholders still lists it as missing.
@@ -154,7 +154,7 @@ test('resolveCourseIcon: Python gets the logo asset, others fall back transparen
 
 test('buildCertificateHtml: sample Python certificate uses the default design', async () => {
   // NOTE: this deliberately uses NON-sample data (not Zohaib Hassan /
-  // CBB8CNo801) — the template body must carry real placeholders, so
+  // CBB8CNo801) - the template body must carry real placeholders, so
   // sample values must never leak into a certificate for someone else.
   const built = await buildCertificateHtml({
     studentName: 'Ayesha Khan',
@@ -168,14 +168,14 @@ test('buildCertificateHtml: sample Python certificate uses the default design', 
   });
   assert.equal(built.isDefaultTemplate, true);
   assert.equal(built.batch, 'BATCH-8');
-  assert.equal(built.verifyUrl, `https://codebettle-web.vercel.app/verify/${TOKEN}`);
+  assert.equal(built.verifyUrl, `https://codebettle.com/verify/${TOKEN}`);
   assert.ok(built.html.includes('Ayesha Khan'));
   assert.ok(built.html.includes('PYTHON'), 'default design prints the course name uppercased');
   assert.ok(built.html.includes('CB-2026-042'));
   assert.ok(built.html.includes('BATCH-8'));
   assert.ok(built.html.includes('data:image/png;base64,'), 'QR data URI must be embedded');
   assert.ok(!built.html.includes('{{'), 'no placeholder may survive');
-  // The header comment still documents the sample values — check the
+  // The header comment still documents the sample values - check the
   // BODY only: no sample value may leak into another student's cert.
   const bodyHtml = built.html.split('<body>')[1];
   assert.ok(bodyHtml.includes('Ayesha Khan'));
@@ -227,7 +227,7 @@ test('buildCertificateHtml strips the batch suffix in a custom template too (as-
     courseSlug: 'ghl-automation',
     courseTitle: 'GHL Automation Batch 02',
     courseThumbnail: '',
-    courseTemplateHtml: '<html><body>{{STUDENT_NAME}} — {{COURSE_NAME}} — {{BATCH}} — {{QR_CODE}}</body></html>',
+    courseTemplateHtml: '<html><body>{{STUDENT_NAME}} - {{COURSE_NAME}} - {{BATCH}} - {{QR_CODE}}</body></html>',
     batch: 'BATCH 2',
     certificateNumber: 'CBAIB1002',
     verificationToken: TOKEN,
@@ -244,7 +244,7 @@ test('buildCertificateHtml: a custom template is used as-is (title casing kept)'
     courseSlug: 'ghl-automation',
     courseTitle: 'GHL Automation',
     courseThumbnail: '',
-    courseTemplateHtml: '<html><body>{{STUDENT_NAME}} — {{COURSE_NAME}} — {{BATCH}} — {{QR_CODE}}</body></html>',
+    courseTemplateHtml: '<html><body>{{STUDENT_NAME}} - {{COURSE_NAME}} - {{BATCH}} - {{QR_CODE}}</body></html>',
     batch: 'BATCH 1',
     certificateNumber: 'CBAIB1002',
     verificationToken: TOKEN,

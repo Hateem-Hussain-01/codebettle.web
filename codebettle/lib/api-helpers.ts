@@ -7,7 +7,7 @@
  * services; these helpers only gate the request and shape the response.
  *
  * Test seam (same pattern as __setDbClient in lib/db/client.ts):
- * tests set an explicit session with __setTestSession — getSession() reads
+ * tests set an explicit session with __setTestSession - getSession() reads
  * cookies() from next/headers, which throws outside a Next request scope,
  * so route handlers cannot be unit-tested without this seam. Production
  * code never calls __setTestSession/__resetTestSession.
@@ -24,7 +24,7 @@ import type { UserRole } from './db/types';
 
 /**
  * Phase 2: admin capability is the isAdmin FLAG (hasAdminCapability),
- * not the primary role alone — a teacher granted admin access keeps
+ * not the primary role alone - a teacher granted admin access keeps
  * the teacher flag and passes these guards. The helper also accepts
  * the legacy primary role 'admin', so pre-flag rows keep working.
  * Exported for layouts and services that need the same check without
@@ -58,11 +58,29 @@ export async function requireSession(): Promise<
   return { session };
 }
 
+/**
+ * Audit C2 (25 Dec 2026): a view-as session must never pass an
+ * admin guard, even if it otherwise looks like an admin. Minting
+ * refuses admin targets and the session overlay strips admin
+ * capability (lib/auth.ts); this is the third layer, so a forged
+ * or pre-fix session still cannot reach admin APIs - including
+ * super-admin-only Admin Access - while viewing as someone else.
+ */
+function viewAsAdminError(session: SessionUser): NextResponse | null {
+  if (!session.viewAs) return null;
+  return NextResponse.json(
+    { error: 'Admin access is not available while viewing as another user' },
+    { status: 403 },
+  );
+}
+
 export async function requireAdmin(): Promise<
   { session: SessionUser } | { error: NextResponse }
 > {
   const session = await getRequestSession();
   if (!session) return { error: NextResponse.json({ error: 'Not signed in' }, { status: 401 }) };
+  const viewAsError = viewAsAdminError(session);
+  if (viewAsError) return { error: viewAsError };
   if (!hasAdminCapability(session)) {
     return { error: NextResponse.json({ error: 'Admin access required' }, { status: 403 }) };
   }
@@ -73,7 +91,7 @@ export async function requireAdmin(): Promise<
  * Team Portal gate (Eman, 16 Nov 2026). Same 401/403 shape as
  * requireAdmin: the session must exist AND hold ACTIVE team access
  * (TeamAccess row, by linked userId or by email grant). A missing
- * team table reads as no access (fail-safe — the portal is inert
+ * team table reads as no access (fail-safe - the portal is inert
  * until the SQL runs), never a 500. Admins do NOT pass this gate by
  * virtue of being admins: team access is a separate grant.
  */
@@ -106,6 +124,8 @@ export async function requireTeamMember(): Promise<
 > {
   const session = await getRequestSession();
   if (!session) return { error: NextResponse.json({ error: 'Not signed in' }, { status: 401 }) };
+  const viewAsError = viewAsAdminError(session);
+  if (viewAsError) return { error: viewAsError };
   if (!hasAdminCapability(session)) {
     return { error: NextResponse.json({ error: 'Admin access required' }, { status: 403 }) };
   }
@@ -121,6 +141,8 @@ export async function requireAdminAreas(areas: readonly AdminAreaKey[]): Promise
 > {
   const session = await getRequestSession();
   if (!session) return { error: NextResponse.json({ error: 'Not signed in' }, { status: 401 }) };
+  const viewAsError = viewAsAdminError(session);
+  if (viewAsError) return { error: viewAsError };
   if (!hasAdminCapability(session)) {
     return { error: NextResponse.json({ error: 'Admin access required' }, { status: 403 }) };
   }
@@ -136,6 +158,12 @@ export async function requireAdminAreas(areas: readonly AdminAreaKey[]): Promise
  * through unchanged. Returns the 403 response when denied, else null.
  */
 export function adminAreaError(session: SessionUser, area: AdminAreaKey): NextResponse | null {
+  // Audit C2: a view-as session that looks like an admin is denied
+  // outright; a plain instructor/ambassador view-as keeps the
+  // pass-through below (their writes are blocked by assertNotViewAs).
+  if (session.viewAs && hasAdminCapability(session)) {
+    return viewAsAdminError(session);
+  }
   if (hasAdminCapability(session) && !hasAdminArea(session.adminPermissions, area)) {
     return NextResponse.json({ error: 'Access to this admin area is not granted' }, { status: 403 });
   }
@@ -145,7 +173,7 @@ export function adminAreaError(session: SessionUser, area: AdminAreaKey): NextRe
 /**
  * Full-admin gate (Item G): admin capability AND no permissions
  * restriction. Only full admins may grant/revoke admin access or edit
- * permissions — a restricted admin must never be able to escalate
+ * permissions - a restricted admin must never be able to escalate
  * themselves.
  */
 export async function requireFullAdmin(): Promise<
@@ -153,6 +181,8 @@ export async function requireFullAdmin(): Promise<
 > {
   const session = await getRequestSession();
   if (!session) return { error: NextResponse.json({ error: 'Not signed in' }, { status: 401 }) };
+  const viewAsError = viewAsAdminError(session);
+  if (viewAsError) return { error: viewAsError };
   if (!hasAdminCapability(session) || !isFullAdmin(session.adminPermissions)) {
     return { error: NextResponse.json({ error: 'Full admin access required' }, { status: 403 }) };
   }
@@ -162,7 +192,7 @@ export async function requireFullAdmin(): Promise<
 /**
  * Official-admin gate (Phase 5, Module 23): the session must exist AND
  * belong to one of the two official administrators (isSuperAdmin in
- * lib/super-admin.ts — the email allowlist, never a label). Same
+ * lib/super-admin.ts - the email allowlist, never a label). Same
  * 401/403 shape as requireFullAdmin. The 403 message is deliberately
  * neutral: the concept exists only as access control, never as a label.
  */
@@ -171,6 +201,8 @@ export async function requireSuperAdmin(): Promise<
 > {
   const session = await getRequestSession();
   if (!session) return { error: NextResponse.json({ error: 'Not signed in' }, { status: 401 }) };
+  const viewAsError = viewAsAdminError(session);
+  if (viewAsError) return { error: viewAsError };
   if (!isSuperAdmin(session)) {
     return {
       error: NextResponse.json(
@@ -185,7 +217,7 @@ export async function requireSuperAdmin(): Promise<
 /**
  * Write an 'admin.audit.view-denied' AuditLog entry for a signed-in
  * user refused somewhere on the audit surface. Best-effort by design:
- * any failure (including no session at all) is swallowed — denial
+ * any failure (including no session at all) is swallowed - denial
  * logging must never break the 403 response it accompanies. Callers
  * that already hold the session pass it; otherwise the session is
  * re-read. The detail names the endpoint, except for the audit log
@@ -217,7 +249,7 @@ export async function logDeniedAuditAttempt(
  * admin capability, AND be an official administrator or carry the
  * explicit canViewAuditLog grant. A signed-in user denied here gets a
  * denial AuditLog entry FIRST (via logDeniedAuditAttempt above) and
- * then the 403 — the entry is written before the error is returned.
+ * then the 403 - the entry is written before the error is returned.
  */
 export async function requireAuditLogAccess(
   endpoint = 'GET /api/admin/audit',
@@ -225,6 +257,8 @@ export async function requireAuditLogAccess(
   const session = await getRequestSession();
   if (!session) return { error: NextResponse.json({ error: 'Not signed in' }, { status: 401 }) };
   if (
+    // Audit C2: view-as never reaches the audit log.
+    session.viewAs ||
     !hasAdminCapability(session) ||
     (!isSuperAdmin(session) && session.canViewAuditLog !== true)
   ) {
@@ -238,7 +272,7 @@ export async function requireAuditLogAccess(
  * Role gate (Phase 2, flags-aware): a requested 'admin' entry is
  * satisfied by the isAdmin flag (or legacy primary role 'admin'), an
  * 'instructor' entry by the isTeacher flag (or legacy primary role
- * 'instructor'); 'student' stays primary-role only — flags never
+ * 'instructor'); 'student' stays primary-role only - flags never
  * confer student identity.
  */
 export async function requireRoles(roles: UserRole[]): Promise<
@@ -248,7 +282,8 @@ export async function requireRoles(roles: UserRole[]): Promise<
   if (!session) return { error: NextResponse.json({ error: 'Not signed in' }, { status: 401 }) };
   const passes = roles.some((role) =>
     role === 'admin'
-      ? hasAdminCapability(session)
+      ? // Audit C2: view-as never satisfies an admin role requirement.
+        !session.viewAs && hasAdminCapability(session)
       : role === 'instructor'
         ? hasTeacherCapability(session)
         : session.role === role,
@@ -260,11 +295,11 @@ export async function requireRoles(roles: UserRole[]): Promise<
 }
 
 /**
- * View-as mutation block (Phase 2, Module 21.4 — admin-assisted
+ * View-as mutation block (Phase 2, Module 21.4 - admin-assisted
  * teacher-portal viewing is VIEW-ONLY).
  *
  * While an admin is viewing a teacher's portal, the effective session
- * is the teacher (see getSession in lib/auth.ts) — so without this
+ * is the teacher (see getSession in lib/auth.ts) - so without this
  * check the admin could mutate the teacher's data through the normal
  * write routes. Every POST/PATCH/DELETE instructor, student and
  * profile route calls this right after its auth gate and returns the
@@ -278,7 +313,7 @@ export function assertNotViewAs(session: SessionUser | null): NextResponse | nul
     return NextResponse.json(
       {
         error:
-          'You are viewing this portal as an admin. Changes are disabled while viewing — return to the Admin Panel to make changes.',
+          'You are viewing this portal as an admin. Changes are disabled while viewing - return to the Admin Panel to make changes.',
       },
       { status: 403 },
     );
@@ -301,7 +336,7 @@ export async function readJson(request: NextRequest): Promise<unknown | null> {
  * null when the request is allowed. Same-origin and header-less
  * requests pass (the SameSite=Lax session cookie is the primary CSRF
  * defence). Enforcement is central in the proxy for every /api/*
- * mutation, so routes do not need to call this — it exists for
+ * mutation, so routes do not need to call this - it exists for
  * route-level use and for tests.
  */
 export function assertSameOrigin(request: NextRequest): NextResponse | null {

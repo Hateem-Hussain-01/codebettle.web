@@ -9,10 +9,10 @@ import { verifyEmail } from '@/lib/services/email-verification-service';
 
 /**
  * Email verification page (auth UX upgrade).
- * /auth/verify-email?token=... — the link from the signup verification
+ * /auth/verify-email?token=... - the link from the signup verification
  * email. Consumes the token and marks the account verified. This is a
  * SEPARATE page from /verify/[token], the public certificate
- * verification page — the two token namespaces never collide.
+ * verification page - the two token namespaces never collide.
  * `await connection()` opts out of build-time prerendering (the token
  * is only known at request time, and verifying it writes to the DB).
  */
@@ -46,7 +46,7 @@ export default async function VerifyEmailPage({
                 <h2 className="text-foreground font-bold">Your email is verified</h2>
               </div>
               <p className="text-muted text-sm">
-                Thanks — your email address is confirmed and your account is
+                Thanks - your email address is confirmed and your account is
                 ready. You can now sign in and start learning.
               </p>
               <div className="mt-5">

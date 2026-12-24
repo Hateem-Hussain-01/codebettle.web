@@ -10,14 +10,14 @@ import {
 /**
  * Small social navbar shown BELOW the auth cards, outside them.
  * Icon-only links for the four profiles, plus a distinct
- * "Join our community" pill for the WhatsApp group — a separate entry
+ * "Join our community" pill for the WhatsApp group - a separate entry
  * from the WhatsApp number icon, not a second identical icon.
  * Every link opens in a new tab.
  *
  * Phase 4, Module 7: the four profile links now come from the ONE
  * shared source in lib/social.ts (the same source the footer reads),
  * so the two can never drift. The rendered links are identical to
- * before — same four platforms, same order, same URLs, same classes.
+ * before - same four platforms, same order, same URLs, same classes.
  * The community pill is NOT a footer social icon and stays here only.
  */
 const AUTH_NAV_PLATFORMS: readonly SocialPlatform[] = SOCIAL_PLATFORMS.filter(

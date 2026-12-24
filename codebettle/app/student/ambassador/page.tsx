@@ -15,14 +15,14 @@ import { Users } from 'lucide-react';
 import AmbassadorDashboardClient from './ambassador-dashboard-client';
 
 /**
- * Ambassador Dashboard (Eman, 16 Nov 2026; redesigned 20 Nov 2026) — /student/ambassador.
+ * Ambassador Dashboard (Eman, 16 Nov 2026; redesigned 20 Nov 2026) - /student/ambassador.
  *
  * Visible ONLY to approved ambassadors (active Ambassador row linked
  * to the signed-in student). Anyone else gets a clear message + a
- * link to apply — never a 500, never another ambassador's data.
+ * link to apply - never a 500, never another ambassador's data.
  *
  * Contents v1: own referral code (students type it on the register
- * form — there is no link tracking any more), the 3 stage numbers
+ * form - there is no link tracking any more), the 3 stage numbers
  * (signups / enrollments / payments), credits earned (100 per
  * referred student on their first enrollment), My Team (level-1
  * direct referrals + level-2 referrals of referrals), the ambassador
@@ -39,7 +39,7 @@ export default async function AmbassadorDashboardPage() {
   const session = await getSession();
   // Dashboard switcher (Eman, 16 Nov 2026): the ambassador page
   // lives in the student portal, but a teacher+ambassador opens it
-  // from the instructor portal too — so teacher-capable sessions pass
+  // from the instructor portal too - so teacher-capable sessions pass
   // this guard as well (the student layout exempts this one path the
   // same way). Anyone who is not an ambassador still gets the
   // friendly message below, never a 500.

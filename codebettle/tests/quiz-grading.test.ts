@@ -1,5 +1,5 @@
 /**
- * Quiz grading tests (Phase 5) — pure functions, all five question
+ * Quiz grading tests (Phase 5) - pure functions, all five question
  * types, both scoring policies, fill-in-the-blank normalisation, and
  * the no-key -> manual-review rule.
  */

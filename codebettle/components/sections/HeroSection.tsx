@@ -10,7 +10,7 @@ import { ArrowRight } from 'lucide-react';
 const TYPEWRITER_WORDS = ['Web Developer', 'Mobile Developer', 'Data Scientist', 'UI/UX Designer', 'DevOps Engineer'];
 
 // The student.py code window types itself out once on page load
-// (Eman, 28 Nov 2026): the code writes start to end, then stops —
+// (Eman, 28 Nov 2026): the code writes start to end, then stops -
 // no loop, no restart. Each line is styled segments, transcribed
 // exactly from the static window (same text, same classes); the
 // render below reveals them character by character.
@@ -18,7 +18,7 @@ const TYPEWRITER_WORDS = ['Web Developer', 'Mobile Developer', 'Data Scientist',
 // Timing: one character every CODE_TYPE_MS, after a short start
 // delay so the window has settled in (its fade-up runs 0.5s in).
 // ~243 characters ≈ 0.5s of typing. Reduced-motion users get the
-// full code at once — no animation.
+// full code at once - no animation.
 type CodeSegment = { text: string; className: string };
 const CODE_LINES: CodeSegment[][] = [
   [
@@ -88,25 +88,25 @@ const CODE_TOTAL = CODE_LINE_LENGTHS.reduce((n, len) => n + len, 0) + (CODE_LINE
 const CODE_TYPE_MS = 2;
 const CODE_TYPE_START_DELAY_MS = 500;
 // The code body is whitespace-nowrap (no pre), so plain spaces
-// would collapse — indentation is non-breaking spaces, exactly as
+// would collapse - indentation is non-breaking spaces, exactly as
 // the old static window's &nbsp; entities were.
 const nbsp = (s: string) => s.replace(/ /g, ' ');
 
 /**
- * Home hero — screenshot redesign (Eman, 17 Nov 2026, from the
- * calm-vs-3D preview): two columns — left the badge, the two-line
+ * Home hero - screenshot redesign (Eman, 17 Nov 2026, from the
+ * calm-vs-3D preview): two columns - left the badge, the two-line
  * headline, the subtext and the two CTAs; right the student.py code
- * window; the stats live only in the StatsSection below the hero —
+ * window; the stats live only in the StatsSection below the hero -
  * the upper hero stats row was REMOVED (Eman, 20 Nov 2026: the same
  * numbers appeared twice, "upper walay stats ko remove kr do").
  *
  * The code window types itself out once on load (Eman, 28 Nov
- * 2026): start to end, then it stops — no loop. See CODE_LINES.
+ * 2026): start to end, then it stops - no loop. See CODE_LINES.
  *
  * The typewriter KEEPS working exactly as before (Eman, 17 Nov 2026,
  * correction): it cycles the role phrases one after another on line 2
  * of the headline ("Become a" stays on line 1, the changing role on
- * line 2) and must NEVER wrap to a third line — the PR #62 approach
+ * line 2) and must NEVER wrap to a third line - the PR #62 approach
  * (whitespace-nowrap + fluid clamp) is kept, re-sized for the narrower
  * left column: clamp(1.9rem, 4.6vw, 3.1rem), the preview's own sizing.
  * The longest role ("Mobile Developer") fits the column at the 3.1rem
@@ -116,7 +116,7 @@ const nbsp = (s: string) => s.replace(/ /g, ' ');
  * Three Fiber, scroll-driven camera, lazy + reduced-motion safe), the
  * Mac-window frame around the hero (address bar, no top dots), the
  * StatsSection below the hero, and the navbar. The scroll indicator
- * stays — it sits in the bottom padding below the stats row, so it
+ * stays - it sits in the bottom padding below the stats row, so it
  * cannot overlap them.
  */
 export default function HeroSection() {
@@ -171,28 +171,28 @@ export default function HeroSection() {
       {/* Shared public-page backdrop (static grid + glows). The hero
           scene already carries the particle field, so no second
           particle canvas here. Hero readability (Eman, 20 Nov 2026
-          — first step: reduce opacity, do NOT remove): the backdrop
+          - first step: reduce opacity, do NOT remove): the backdrop
           sits behind the headline too, so it renders at half
           strength; the 3D scene itself is dimmed to 35% in
           HeroSceneWrapper. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50">
         <PublicPageBackdrop variant="hero" particles={false} />
       </div>
-      {/* Real 3D scene (lazy, desktop + WebGL only — phones and
+      {/* Real 3D scene (lazy, desktop + WebGL only - phones and
           reduced-motion users keep the static backdrop above). */}
       <HeroSceneWrapper scrollYProgress={scrollYProgress} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28 w-full">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
           {/* Left: badge, headline, subtext, CTAs. min-w-0 lets the
-              column shrink below its min-content on narrow phones —
+              column shrink below its min-content on narrow phones -
               without it the code window's longest line would force
               the single-column grid wider than the container and the
               text would run to the viewport edge. */}
           <div className="text-left min-w-0">
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               {/* The badge background is SOLID bg-background (17 Nov 2026
-                  — badge legibility): the pill used to be bg-primary/10,
+                  - badge legibility): the pill used to be bg-primary/10,
                   and the gold 3D icosahedron drifting behind the hero
                   showed through it, hiding the pill's left border and
                   partly obscuring the "A" in "ADMISSIONS" on the live
@@ -201,7 +201,7 @@ export default function HeroSection() {
                   ever show through again. Never make this translucent
                   without re-checking the badge in a real browser. */}
               <span className="inline-flex items-center font-mono text-xs uppercase tracking-[0.16em] px-4 py-2 rounded-full border border-primary/30 bg-background text-primary-text mb-6">
-                ADMISSIONS OPEN — NEW BATCHES
+                ADMISSIONS OPEN - NEW BATCHES
               </span>
             </motion.div>
 
@@ -209,7 +209,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              // NOTE (17 Nov 2026 — two-line headline): line 1 is the
+              // NOTE (17 Nov 2026 - two-line headline): line 1 is the
               // static "Become a", line 2 is the typewriter role. Both
               // lines are whitespace-nowrap with the fluid clamp from
               // the preview (1.9rem floor → 3.1rem cap), so the longest
@@ -233,7 +233,7 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-lg text-muted max-w-xl mb-10 leading-relaxed"
             >
-              Learn by building real projects, with mentors who review your work — from your first line of code to your first job.
+              Learn by building real projects, with mentors who review your work - from your first line of code to your first job.
             </motion.p>
 
             <motion.div
@@ -260,11 +260,11 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right: the student.py code window — the student's first
+          {/* Right: the student.py code window - the student's first
               Python program, exactly as in the preview. The 3 gold
               dots stay (dark + gold); the red/yellow/green dots
               belong to the course cards only. The code types itself
-              out once on load (Eman, 28 Nov 2026) — see CODE_LINES
+              out once on load (Eman, 28 Nov 2026) - see CODE_LINES
               above. Unrevealed characters render opacity-0, so the
               window keeps its final height from the first paint and
               nothing below it shifts as the code appears. */}
@@ -286,7 +286,7 @@ export default function HeroSection() {
                 </div>
                 {/* overflow-x-auto + whitespace-nowrap: on narrow
                     phones the longest line (self.skills.append) is
-                    wider than the window — it scrolls inside the
+                    wider than the window - it scrolls inside the
                     window instead of forcing the grid wider (see the
                     min-w-0 notes) or clipping mid-word. */}
                 <div className="px-5 py-4 font-mono text-sm sm:text-base leading-7 overflow-x-auto whitespace-nowrap">
@@ -294,7 +294,7 @@ export default function HeroSection() {
                     const len = CODE_LINE_LENGTHS[i];
                     const offset = CODE_LINE_OFFSETS[i];
                     const reveal = Math.max(0, Math.min(len, codeTyped - offset));
-                    // The caret sits at the typing position — the
+                    // The caret sits at the typing position - the
                     // first line the stream has reached but not
                     // finished. Once the code is complete it is gone.
                     const isActive =
@@ -330,7 +330,7 @@ export default function HeroSection() {
 
       </div>
 
-      {/* Scroll indicator — sits in the bottom padding. */}
+      {/* Scroll indicator - sits in the bottom padding. */}
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
         animate={{ y: [0, 8, 0] }}

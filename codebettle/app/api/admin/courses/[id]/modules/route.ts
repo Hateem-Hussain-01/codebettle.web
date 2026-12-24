@@ -3,7 +3,7 @@ import { invalidBody, readJson, requireAdminArea, serviceError } from '@/lib/api
 import { moduleCreateSchema } from '@/lib/api-schemas';
 import { createModuleService } from '@/lib/services/course-service';
 
-/** POST /api/admin/courses/[id]/modules — add a module (admin only). */
+/** POST /api/admin/courses/[id]/modules - add a module (admin only). */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireAdminArea('courses');
   if ('error' in auth) return auth.error;

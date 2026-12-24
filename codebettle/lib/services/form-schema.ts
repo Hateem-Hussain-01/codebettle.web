@@ -1,12 +1,12 @@
 /**
- * Form-schema validation helpers (Phase 6 — Forms Builder).
+ * Form-schema validation helpers (Phase 6 - Forms Builder).
  *
- * Pure functions — no database access, unit-testable. Two validators:
+ * Pure functions - no database access, unit-testable. Two validators:
  *
  * - validateFormSchema(schema, opts?): checks a form DEFINITION's shape
  *   (field ids unique, types from the allowed list, select/radio
- *   require non-empty options, checkbox options are optional — a
- *   checkbox without options is a single boolean — validation rules
+ *   require non-empty options, checkbox options are optional - a
+ *   checkbox without options is a single boolean - validation rules
  *   sane). Called on every admin create/update, so no invalid schema is
  *   ever stored. `opts.requireFields` (default true) requires at least
  *   one field: the service passes false for draft writes (a form may
@@ -16,10 +16,10 @@
  *   required fields present, per-field type checks (email format,
  *   number range, valid date, select/radio value in options,
  *   checkbox boolean or array-of-options, minLength/maxLength/
- *   pattern). Unknown/extra fields are REJECTED — a tampered
+ *   pattern). Unknown/extra fields are REJECTED - a tampered
  *   payload that invents fields the form does not have fails.
  *
- * Both return { ok: true } or { ok: false, errors } — the submission
+ * Both return { ok: true } or { ok: false, errors } - the submission
  * validator returns per-field errors ({ [fieldId]: message }) so the
  * public submit route can answer 400 with field-level detail.
  */
@@ -87,8 +87,8 @@ export function validateFormSchema(
     }
   }
   // GHL upgrade: whole-form style + cover image also travel inside the
-  // schema. Colours must be strict 6-digit hex (anything else — url(,
-  // expression(, gradients, named colours — is rejected, so no CSS
+  // schema. Colours must be strict 6-digit hex (anything else - url(,
+  // expression(, gradients, named colours - is rejected, so no CSS
   // injection can reach an inline style); enums are whitelisted; the
   // cover URL must be http(s) or a same-origin path.
   errors.push(...validateFormStyleValue(raw.style));
@@ -112,7 +112,7 @@ export function validateFormSchema(
       errors.push(`${where}: type must be one of ${FORM_FIELD_TYPES.join(', ')}`);
     }
     // A file field's variant, when present, must be one of the four
-    // upload variants (absent means 'files' — the server default).
+    // upload variants (absent means 'files' - the server default).
     if (f.type === 'file' && f.uploadVariant !== undefined && !isUploadVariant(f.uploadVariant)) {
       errors.push(`${where}: uploadVariant must be one of picture, document, video, files`);
     }
@@ -126,7 +126,7 @@ export function validateFormSchema(
       errors.push(`${where}: placeholder must be a string`);
     }
     // Options: select/radio REQUIRE a non-empty options array. A
-    // checkbox may go either way — without options it is a single
+    // checkbox may go either way - without options it is a single
     // boolean ("I agree"); with options it is a multi-select. When
     // options are present on any type they must be non-empty strings.
     if (f.type === 'select' || f.type === 'radio') {
@@ -270,7 +270,7 @@ function validateFieldValue(field: FormField, value: unknown): string | null {
     }
     case 'file': {
       // A file field's value must be the stored file reference
-      // { name, url, size, mime } produced by the server-side upload —
+      // { name, url, size, mime } produced by the server-side upload -
       // never raw bytes, never a bare string. The reference is checked
       // against this field's variant accept list and size limit, and
       // its storage path must be a form-upload path whose extension
@@ -324,7 +324,7 @@ export function validateSubmissionAgainstSchema(
   for (const field of schema.fields) {
     const value = submitted[field.id];
     // A required single checkbox (no options) that is unchecked (false)
-    // is empty — an "I agree" box must be checked to submit.
+    // is empty - an "I agree" box must be checked to submit.
     const empty =
       isEmptyValue(value) ||
       (field.type === 'checkbox' &&

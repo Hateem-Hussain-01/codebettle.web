@@ -11,7 +11,7 @@ import type { TeamFile } from '@/lib/db/types';
  * Team files list + upload (client). Upload posts multipart/form-data
  * to /api/team/files; download opens a signed URL from
  * /api/team/files/[id]. The server enforces the team gate, the file
- * type/size rules and the storage setup — errors come back as plain
+ * type/size rules and the storage setup - errors come back as plain
  * messages, never stack traces.
  */
 export default function TeamFilesClient({ files, myId }: { files: TeamFile[]; myId: string }) {
@@ -73,7 +73,7 @@ export default function TeamFilesClient({ files, myId }: { files: TeamFile[]; my
           Upload
         </Button>
       </form>
-      <p className="text-xs text-muted -mt-3">Images, PDF, Office documents, text/CSV or ZIP — 10 MB max.</p>
+      <p className="text-xs text-muted -mt-3">Images, PDF, Office documents, text/CSV or ZIP - 10 MB max.</p>
       {files.length === 0 ? (
         <p className="text-sm text-muted">No files shared yet.</p>
       ) : (

@@ -151,7 +151,7 @@ test('onEnrollmentCreated and onCourseCompleted notify the student; onApplicatio
 });
 
 test('best-effort: a failing prefs lookup never throws; malformed prefs fall back to defaults', async () => {
-  // Unknown user: prefs lookup finds nothing — no throw, ok:false.
+  // Unknown user: prefs lookup finds nothing - no throw, ok:false.
   const ghost = await notifyUser('ghost-user', { type: 'enrollment', event: 'enrollment', title: 'x', body: 'y' });
   assert.equal(ghost.ok, false);
 
@@ -251,7 +251,7 @@ test('email hook returns not-configured without throwing when RESEND_API_KEY is 
   assert.deepEqual(result, { delivered: false, reason: 'email-not-configured' });
 
   // With email prefs on, the in-app row is still created and the hook
-  // result is reported — the missing provider never blocks the row.
+  // result is reported - the missing provider never blocks the row.
   fake.seed('User', [
     { id: 'stu-1', name: 'Ali', email: 'ali@example.com', passwordHash: '$2b$12$hash', role: 'student', status: 'active', joinedAt: D('2024-01-02'), notificationPrefs: { inApp: true, email: true, events: { ...DEFAULT_EVENTS } } },
   ]);

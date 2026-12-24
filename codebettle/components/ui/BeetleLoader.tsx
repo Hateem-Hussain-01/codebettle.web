@@ -5,12 +5,12 @@ import { motion } from 'framer-motion';
 import images from '@/lib/certificates/assets/images.json';
 
 /**
- * Beetle loading effect (Eman, 20 Nov 2026 — "web mn koi loading
+ * Beetle loading effect (Eman, 20 Nov 2026 - "web mn koi loading
  * effect bhi lagao beetle ko use krty howay").
  *
- * The real CodeBettle bee — the same embedded PNG the intro uses
+ * The real CodeBettle bee - the same embedded PNG the intro uses
  * (lib/certificates/assets/images.json, bundled as a data URI so it
- * renders instantly with no network fetch) — bobs gently with a soft
+ * renders instantly with no network fetch) - bobs gently with a soft
  * gold glow while a portal segment loads. It renders inside the page
  * content area via the segment loading.tsx files, so the sidebar and
  * topbar stay mounted and usable while it shows: no full-screen
@@ -18,12 +18,12 @@ import images from '@/lib/certificates/assets/images.json';
  * instant, the loader is simply brief or never seen.
  *
  * Reduced motion: a plain static bee, no animation. The preference
- * is read in a post-mount effect — the same pattern as PageTransition
+ * is read in a post-mount effect - the same pattern as PageTransition
  * (reading matchMedia during render, or via framer-motion's
  * useReducedMotion(), would disagree with SSR and leave a stale
  * first frame).
  *
- * Dark + gold only. This is a LOADING effect — the cursor is
+ * Dark + gold only. This is a LOADING effect - the cursor is
  * untouched (normal/default per Eman's standing decision, 13 Nov,
  * re-confirmed 14 Nov).
  */
@@ -44,7 +44,7 @@ export default function BeetleLoader({ label = 'Loading…' }: { label?: string 
   const bee = (
     <div className="relative">
       <div aria-hidden="true" className="absolute -inset-6 rounded-full bg-primary/25 blur-2xl" />
-      {/* eslint-disable-next-line @next/next/no-img-element — same reason
+      {/* eslint-disable-next-line @next/next/no-img-element - same reason
           as the intro: bundled data URI, renders instantly, no
           next/image optimiser round-trip. */}
       <img

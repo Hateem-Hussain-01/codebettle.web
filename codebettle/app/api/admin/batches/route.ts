@@ -5,9 +5,9 @@ import { getBatchesByCourse } from '@/lib/db/batches';
 import { createBatchService } from '@/lib/services/batch-service';
 
 /**
- * GET /api/admin/batches?courseId=… — batches of one course, newest batch
+ * GET /api/admin/batches?courseId=… - batches of one course, newest batch
  * number first (admin only). Includes an enrolled count per batch.
- * POST /api/admin/batches — create a batch (admin only).
+ * POST /api/admin/batches - create a batch (admin only).
  * Business logic lives in lib/services/batch-service.ts.
  */
 export async function GET(request: NextRequest) {

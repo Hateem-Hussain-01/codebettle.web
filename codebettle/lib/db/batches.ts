@@ -9,7 +9,7 @@
  * lib/db/certificates.ts): the Batch table arrives via migration
  * 20261113T1232_add_course_batches, which Eman runs himself in the
  * Supabase SQL Editor. Until it runs, the live DB has no Batch table
- * — reads catch the "relation does not exist" error and return
+ * - reads catch the "relation does not exist" error and return
  * empty/null (batches UI shows a "run the SQL" state), and writes
  * return a clear error telling the admin to run the migration SQL
  * first. Existing course/enrolment flows keep working: they treat a
@@ -77,7 +77,7 @@ export async function getBatchesByInstructor(instructorId: string): Promise<Batc
   }, []);
 }
 
-/** Is this error a "column does not exist" failure for the given column? (Local copy of the certificates.ts helper — batches.ts must not import certificates.ts, which would create a cycle.) */
+/** Is this error a "column does not exist" failure for the given column? (Local copy of the certificates.ts helper - batches.ts must not import certificates.ts, which would create a cycle.) */
 function isMissingBatchIdColumn(error: unknown): boolean {
   if (!error || typeof error !== 'object') return false;
   const code = (error as { code?: unknown }).code;
@@ -103,7 +103,7 @@ async function enrollmentCounts(batchIds: string[]): Promise<Map<string, number>
     }
   } catch (error) {
     // The Batch table and the batchId column arrive in one migration,
-    // so this only fires on a partial state — treat as "no counts".
+    // so this only fires on a partial state - treat as "no counts".
     if (!isMissingBatchIdColumn(error)) throw error;
   }
   return counts;
@@ -154,7 +154,7 @@ export async function createBatch(input: CreateBatchInput): Promise<{ batch: Bat
   if (!Number.isInteger(batchNumber) || batchNumber < 1) {
     return { error: 'Batch number must be a positive whole number' };
   }
-  // Explicit duplicate check (the unique constraint is the backstop —
+  // Explicit duplicate check (the unique constraint is the backstop -
   // the check gives a clean error and works the same everywhere).
   const existing = await getBatchesByCourse(input.courseId);
   if (existing.some((b) => b.batchNumber === batchNumber)) {
@@ -175,10 +175,10 @@ export async function createBatch(input: CreateBatchInput): Promise<{ batch: Bat
     if (isMissingBatchTableError(error)) {
       return {
         error:
-          'The batch migration has not run yet — run codebettle-batch-migration.sql in the Supabase SQL Editor, then try again.',
+          'The batch migration has not run yet - run codebettle-batch-migration.sql in the Supabase SQL Editor, then try again.',
       };
     }
-    // Unique (courseId, batchNumber) collision — a batch with this
+    // Unique (courseId, batchNumber) collision - a batch with this
     // number already exists for the course.
     const message = error instanceof Error ? error.message : String(error);
     if (/unique|duplicate/i.test(message)) {
@@ -215,7 +215,7 @@ export async function updateBatch(id: string, input: UpdateBatchInput): Promise<
 export async function deleteBatch(id: string): Promise<{ ok: true } | { error: string }> {
   const counts = await enrollmentCounts([id]);
   if ((counts.get(id) ?? 0) > 0) {
-    return { error: 'This batch has enrolled students — move them to another batch first' };
+    return { error: 'This batch has enrolled students - move them to another batch first' };
   }
   const deleted = await getDb().orm.public.Batch.where({ id }).delete();
   if (!deleted) return { error: 'Batch not found' };

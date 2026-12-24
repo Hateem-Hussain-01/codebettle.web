@@ -3,7 +3,7 @@
  *
  * The logic behind /api/admin/blog*. Admins may touch any post; an
  * instructor may create posts and edit ONLY their own. No Next.js imports
- * — unit-testable with the fake db. Every mutation writes an audit entry.
+ * - unit-testable with the fake db. Every mutation writes an audit entry.
  */
 import { createBlogPost, deleteBlogPost, getBlogPostById, getPostBySlug, updateBlogPost } from '../db/blog';
 import { sanitizeBlogHtml } from '../sanitize';
@@ -61,7 +61,7 @@ export async function createBlogPostService(
   const isPublished = input.isPublished ?? false;
   const publishedAt = isPublished ? (input.publishedAt ?? new Date().toISOString().slice(0, 10)) : (input.publishedAt ?? null);
   // Sanitize on save (SEC-08): the editor stores raw HTML and the public
-  // page renders it with dangerouslySetInnerHTML — pasted script tags,
+  // page renders it with dangerouslySetInnerHTML - pasted script tags,
   // event handlers and iframes must never reach the database.
   const post = await createBlogPost({
     slug,
@@ -159,7 +159,7 @@ export async function deleteBlogPostService(
  * URL, e.g. `https://<ref>.supabase.co/storage/v1/object/public/blog-pdfs/blogs/<uuid>.pdf`
  * → `blogs/<uuid>.pdf`. Returns null when there is no pdfUrl, or when it
  * does not point at the `blog-pdfs` bucket (external PDF links and bare
- * paths are left alone — the delete simply skips storage cleanup).
+ * paths are left alone - the delete simply skips storage cleanup).
  */
 export function blogPdfStoragePath(pdfUrl: string | null | undefined): string | null {
   if (!pdfUrl) return null;

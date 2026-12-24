@@ -8,13 +8,13 @@ import {
 } from '@/lib/services/settings-service';
 
 /**
- * GET /api/admin/settings — current site settings (admin only,
- * `settings` area — same area as the payment accounts and social
+ * GET /api/admin/settings - current site settings (admin only,
+ * `settings` area - same area as the payment accounts and social
  * links managed on the same settings page).
- * PATCH /api/admin/settings — update any subset of the nine settings
+ * PATCH /api/admin/settings - update any subset of the nine settings
  * (admin only). Business logic lives in
  * lib/services/settings-service.ts. Reads are fail-safe (defaults
- * when the table is missing); saves surface errors — a failed save
+ * when the table is missing); saves surface errors - a failed save
  * is never reported as a success.
  */
 export async function GET() {

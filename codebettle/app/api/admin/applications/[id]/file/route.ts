@@ -4,7 +4,7 @@ import { getApplicationById } from '@/lib/db/applications';
 import { createApplicationFileSignedUrl } from '@/lib/services/application-storage';
 
 /**
- * GET /api/admin/applications/[id]/file?kind=cv|demo — mint a short-lived
+ * GET /api/admin/applications/[id]/file?kind=cv|demo - mint a short-lived
  * signed URL (1 hour) for the application's CV or demo recording, so an
  * admin can view/download it from the PRIVATE `application-files`
  * bucket. Admin only. The stored cvUrl / demoRecordingUrl is the

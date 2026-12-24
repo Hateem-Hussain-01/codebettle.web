@@ -5,7 +5,7 @@ import { getUserById } from '@/lib/db/users';
 import CoursesClient from './courses-client';
 
 /**
- * Courses catalogue — server wrapper (Phase 2).
+ * Courses catalogue - server wrapper (Phase 2).
  * Fetches the published courses + instructor names on the server and
  * passes them to the client component, which keeps the interactive
  * search / filter / sort state. `await connection()` opts out of

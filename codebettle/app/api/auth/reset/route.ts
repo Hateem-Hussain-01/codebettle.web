@@ -6,7 +6,7 @@ import { sendPasswordResetEmail } from '@/lib/email/resend';
 import { getUserByEmail } from '@/lib/db/users';
 
 /**
- * POST /api/auth/reset — password reset (Phase 2).
+ * POST /api/auth/reset - password reset (Phase 2).
  *
  * action 'request': ask for a reset link. The response is ALWAYS the
  * same generic success, whether or not the email has an account (no
@@ -17,7 +17,7 @@ import { getUserByEmail } from '@/lib/db/users';
  *
  * The reset link in the email points to /auth/reset?token=..., and the
  * forgot-password page exists at app/auth/reset/page.tsx (LOW-A4: the
- * old comment here claimed no such page existed — it does, and the
+ * old comment here claimed no such page existed - it does, and the
  * link works). The token is never returned in a response.
  * The machinery (token hashing, expiry, single-use, session revocation)
  * is complete and unit-tested.
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email is required' }, { status: 400 });
     }
     // Rate-limited like login (Phase 7, SEC-05): without this, anyone
-    // could request resets endlessly for any email — minting tokens
+    // could request resets endlessly for any email - minting tokens
     // forever and, once Resend is wired, mail-bombing the victim.
     // The 429 still returns the generic message shape (no oracle).
     const limit = await checkRateLimitAsync(
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
     // The deliver callback sends the reset link via Resend. When the
     // key is not configured the send is skipped gracefully (the token
     // is still created and expires in 60 min) and the response stays
-    // the same generic success — no enumeration oracle.
+    // the same generic success - no enumeration oracle.
     await requestPasswordReset(parsed.data.email, {
       deliver: async (email, token) => {
         // Best-effort: a name lookup failure must never break the

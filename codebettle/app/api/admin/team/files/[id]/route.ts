@@ -4,7 +4,7 @@ import { deleteTeamFile, getTeamFileById, isMissingTeamTableError, TEAM_TABLE_MI
 import { deleteTeamFileFromStorage } from '@/lib/services/team-file-storage';
 
 /**
- * DELETE /api/admin/team/files/[id] — remove a shared team file (row +
+ * DELETE /api/admin/team/files/[id] - remove a shared team file (row +
  * storage object), admin `team` area. Best-effort on the storage
  * object: the row is gone even if the object delete fails.
  */

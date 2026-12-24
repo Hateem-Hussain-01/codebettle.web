@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Admin > Reviews (PR #32) — the home page "What Our Students Say"
+ * Admin > Reviews (PR #32) - the home page "What Our Students Say"
  * carousel, managed here. List, enable/disable toggle, add, edit,
  * delete, reorder. Enabled reviews appear in the home carousel;
  * disabled ones stay here, hidden from the public page.
@@ -126,7 +126,7 @@ export default function ReviewsClient() {
       setEditingId(null);
       setShowForm(false);
       await load();
-      flash(editingId ? 'Review updated.' : 'Review added — it shows in the home carousel now.');
+      flash(editingId ? 'Review updated.' : 'Review added - it shows in the home carousel now.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'Could not save the review');
     } finally {
@@ -223,7 +223,7 @@ export default function ReviewsClient() {
         <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 text-yellow-300 text-sm px-4 py-3 flex gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
-            The student review table is not set up yet — run{' '}
+            The student review table is not set up yet - run{' '}
             <code className="font-mono">codebettle-success-stories-mgmt-migration.sql</code> in the Supabase SQL Editor first.
           </span>
         </div>
@@ -235,7 +235,7 @@ export default function ReviewsClient() {
             <Input label="Full name *" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} placeholder="e.g. Ali Raza" />
             <Input label="Role *" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} placeholder="e.g. Python Student" />
             <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground/80">
-              Rating (1–5)
+              Rating (1-5)
               <select
                 value={form.rating}
                 onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })}
@@ -297,7 +297,7 @@ export default function ReviewsClient() {
       <section className="bg-dark-card border border-dark-border rounded-xl p-6">
         {reviews.length === 0 ? (
           <p className="text-sm text-muted">
-            No reviews yet — add real student reviews here. The home carousel stays hidden until you do; no fake reviews are seeded.
+            No reviews yet - add real student reviews here. The home carousel stays hidden until you do; no fake reviews are seeded.
           </p>
         ) : (
           <ul className="divide-y divide-dark-border">

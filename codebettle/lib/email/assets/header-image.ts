@@ -6,7 +6,7 @@
  * base64 characters. Embedded as a data URI so emails never load an
  * external image and nothing has to be saved or hosted anywhere.
  *
- * Aspect ratio is preserved (1200:420 = 600:210) — no distortion.
+ * Aspect ratio is preserved (1200:420 = 600:210) - no distortion.
  * To replace the header, re-encode the new image the same way and
  * paste the new data URI here; every email picks it up automatically
  * through lib/email/templates.ts (EMAIL_HEADER_IMAGE_DATA_URI).

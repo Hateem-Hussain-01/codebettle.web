@@ -1,9 +1,9 @@
-// Phase 3 — notification UI helpers (Worker B).
+// Phase 3 - notification UI helpers (Worker B).
 //
 // Pure-function tests for the login popup, notifications list and admin
 // compose form. The components themselves call Worker A's new APIs
 // (?pending=true, acknowledge, admin compose), which do not exist yet
-// in this tree — these tests cover the client-side logic that does not
+// in this tree - these tests cover the client-side logic that does not
 // depend on those endpoints, plus static wiring checks for the mount
 // point and badge.
 import test from 'node:test';
@@ -169,7 +169,7 @@ test('PortalLayout mounts the login popup and renders the bell badge component',
   assert.match(layout, /import NotificationBadge from '@\/components\/notifications\/NotificationBadge'/);
   assert.match(layout, /<NotificationBadge\s*\/>/);
   // The bell link itself stays in the layout (portal-switch tests
-  // assert the ${portalBase}/notifications link lives there — PR #33:
+  // assert the ${portalBase}/notifications link lives there - PR #33:
   // the admin portal's prefix is the secret base path, not /admin);
   // only the badge's fetch lives in NotificationBadge, so the layout
   // keeps just its pre-existing logout fetch.

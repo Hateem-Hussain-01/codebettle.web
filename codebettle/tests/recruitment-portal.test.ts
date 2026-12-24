@@ -1,11 +1,11 @@
 /**
- * Recruitment portal tests — Phase 2, Modules 19/20/21.
+ * Recruitment portal tests - Phase 2, Modules 19/20/21.
  *
  * Covers what the coordinator asked for:
  * - Applicant portal guard: a non-applicant cannot open tracking for
  *   someone else's application (404); the owner can.
  * - Tracking API hides unassigned future stages: the view carries
- *   only current + completed + the single next stage — no full
+ *   only current + completed + the single next stage - no full
  *   pipeline, no notes, no other application.
  * - Stage transition writes history + audit.
  * - Onboarding sets the teacher flag WITHOUT creating a new account
@@ -137,7 +137,7 @@ test('portal guard: the owner can open tracking; a non-applicant (or another use
   assert.equal(own.tracking.application.id, app.id);
   assert.equal(own.tracking.currentStage.name, 'Submitted');
 
-  // Another user — even a student with no application — learns nothing.
+  // Another user - even a student with no application - learns nothing.
   const stranger = await getApplicantTracking({ id: 'student-1', role: 'student' }, app.id);
   assert.ok('error' in stranger);
   assert.equal(stranger.status, 404);
@@ -161,7 +161,7 @@ test('tracking API hides unassigned future stages: only current + completed + ne
   const tracking = view.tracking;
   assert.equal(tracking.currentStage.name, 'Under Review');
   assert.deepEqual(tracking.completedStages, ['Submitted', 'Under Review']);
-  // The single next stage only — 'Teaching Demo' and everything after
+  // The single next stage only - 'Teaching Demo' and everything after
   // it must never appear anywhere in the payload.
   assert.equal(tracking.nextStage?.name, 'Interview Scheduled');
   const serialised = JSON.stringify(tracking);
@@ -337,7 +337,7 @@ test('onboarding requires an approved application with an account', async () => 
   const blocked = await onboardApplication(ADMIN_ACTOR, noAccount.id);
   assert.ok('error' in blocked);
   assert.equal(blocked.status, 400);
-  // Phase 7 (GAP #B6): the message must promise what actually happens —
+  // Phase 7 (GAP #B6): the message must promise what actually happens -
   // signup links the application automatically, so no manual step is offered.
   assert.match(blocked.error, /links automatically/i);
 });
@@ -379,7 +379,7 @@ test('custom stages reject terminal names and duplicate names (case-insensitive)
   const seeded = await ensureDefaultStages();
   assert.equal(seeded.length, 8);
 
-  // Terminal names can never be created as custom stages — they could
+  // Terminal names can never be created as custom stages - they could
   // never be assigned (assignStage refuses them).
   const rejected = await createStageService(ADMIN_ACTOR, { name: 'Rejected' });
   assert.ok('error' in rejected);
@@ -416,7 +416,7 @@ test('custom stages reject terminal names and duplicate names (case-insensitive)
 // Admin-assisted view-as
 // ---------------------------------------------------------------------------
 
-test('view-as tokens carry NO expiry (Eman, 16 Nov 2026 — ADM-02 TTL removed); forged or legacy-format tokens fail', () => {
+test('view-as tokens carry NO expiry (Eman, 16 Nov 2026 - ADM-02 TTL removed); forged or legacy-format tokens fail', () => {
   const { token } = mintViewAsToken('admin-1', 'teacher-1', 'teacher');
   // New tokens carry no expiry at all.
   const payload = verifyViewAsToken(token);
@@ -429,7 +429,7 @@ test('view-as tokens carry NO expiry (Eman, 16 Nov 2026 — ADM-02 TTL removed);
   // Tampered payload.
   assert.equal(verifyViewAsToken(`${token.slice(0, 10)}x${token.slice(11)}`), null);
   // Legacy token minted in the pre-removal format (teacherId +
-  // expiresAt, no kind) is rejected outright — it never verifies.
+  // expiresAt, no kind) is rejected outright - it never verifies.
   const legacy = mintLegacyViewAsToken('admin-1', 'teacher-1', 1_000_000);
   assert.equal(verifyViewAsToken(legacy), null);
   // Garbage.

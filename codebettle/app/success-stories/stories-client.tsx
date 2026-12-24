@@ -12,7 +12,7 @@ import { visibleCount } from '@/lib/management';
  * Stories grid for /success-stories (PR #32).
  *
  * Featured stories show in full above; the rest start at 5 with a
- * "Load More" button that reveals 5 more per click — client-side, no
+ * "Load More" button that reveals 5 more per click - client-side, no
  * full-page reload. Story cards are visually distinct from team cards:
  * a compact grid card with a circular photo, quote and "Read the full
  * story" link (team cards are large top photos with name, designation

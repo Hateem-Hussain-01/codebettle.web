@@ -7,7 +7,7 @@ import { getUserNotificationPrefs } from '@/lib/db/users';
 import InstructorNotificationsClient from './instructor-notifications-client';
 
 /**
- * Instructor notifications — server wrapper (Phase 4).
+ * Instructor notifications - server wrapper (Phase 4).
  * Fetches the signed-in instructor's real notifications (newest first,
  * paginated) plus their unread count and preferences on the server.
  */

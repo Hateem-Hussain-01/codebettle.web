@@ -6,7 +6,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   error?: string;
   options: { value: string; label: string }[];
   /**
-   * Inline styles for the <label> — see Input's labelStyle: the label
+   * Inline styles for the <label> - see Input's labelStyle: the label
    * class fixes its colour, so a recoloured form passes it here.
    */
   labelStyle?: React.CSSProperties;

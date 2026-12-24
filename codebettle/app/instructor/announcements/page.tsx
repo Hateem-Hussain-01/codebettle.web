@@ -5,10 +5,10 @@ import { listAnnouncements } from '@/lib/db/announcements';
 import InstructorAnnouncementsClient from './instructor-announcements-client';
 
 /**
- * Instructor announcements — server wrapper (Phase 2).
+ * Instructor announcements - server wrapper (Phase 2).
  * Fetches the instructor's courses and their announcements on the server
  * and passes them to the client component. New announcements post to the
- * real POST /api/instructor/announcements endpoint (Phase 7) — they are
+ * real POST /api/instructor/announcements endpoint (Phase 7) - they are
  * no longer local-only. No session is created or revoked here: a missing
  * session just redirects to login.
  */

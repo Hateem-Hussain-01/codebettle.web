@@ -9,11 +9,11 @@ import type { Assignment, AssignmentSubmission } from '@/lib/db/types';
 import { AlertTriangle, ClipboardList, ExternalLink } from 'lucide-react';
 
 /**
- * Student > Assignments — the assignments for the student's enrolled
+ * Student > Assignments - the assignments for the student's enrolled
  * courses, with the student's own Colab link submission and the
  * teacher's marks + feedback once graded.
  *
- * A submission is a Google Colab LINK only — the student pastes the
+ * A submission is a Google Colab LINK only - the student pastes the
  * notebook URL, no file is uploaded. The link can be updated until
  * the teacher grades it; a graded submission cannot be changed.
  */
@@ -110,7 +110,7 @@ export default function StudentAssignmentsClient() {
       <div>
         <h1 className="text-2xl font-black text-foreground">Assignments</h1>
         <p className="text-muted text-sm mt-1">
-          Submit your work as a Google Colab link — no files to upload. You can update the link until the teacher grades it.
+          Submit your work as a Google Colab link - no files to upload. You can update the link until the teacher grades it.
         </p>
       </div>
 
@@ -118,7 +118,7 @@ export default function StudentAssignmentsClient() {
         <Card className="p-4 flex items-start gap-3 border-yellow-500/40">
           <AlertTriangle className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
           <p className="text-sm text-foreground/80">
-            Assignments are not set up yet — please ask the admin to run the assignments migration.
+            Assignments are not set up yet - please ask the admin to run the assignments migration.
           </p>
         </Card>
       )}

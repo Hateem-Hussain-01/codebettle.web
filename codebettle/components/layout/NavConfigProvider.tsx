@@ -8,7 +8,7 @@ import type { PublicNavConfig } from '@/lib/nav-config-client';
  * provides it here, so the Navbar renders the SAVED items on its
  * first paint instead of hardcoded defaults while GET /api/nav loads.
  * The layout persists across SPA navigations, so the value is already
- * there when a new page's Navbar mounts — no re-flash on tab clicks.
+ * there when a new page's Navbar mounts - no re-flash on tab clicks.
  * Null when the Navbar is rendered outside the layout (tests, or a
  * page that bypasses it): the Navbar then fetches /api/nav and shows
  * a skeleton until it answers.

@@ -21,7 +21,7 @@ export default async function StudentDashboard() {
   const certificates = await getCertificatesByStudent(session!.id);
   const announcements = await getSiteWideAnnouncements();
 
-  // Courses fetched in ONE query (Phase 7 perf — was one getCourseById
+  // Courses fetched in ONE query (Phase 7 perf - was one getCourseById
   // per enrolment).
   const coursesById = new Map((await getCoursesByIds(enrollments.map((e) => e.courseId))).map((c) => [c.id, c]));
   const enrolledCourses = enrollments
@@ -47,7 +47,7 @@ export default async function StudentDashboard() {
         <p className="text-muted">Ready to continue your learning journey?</p>
       </FadeIn>
 
-      {/* Stats — the canonical StatCard (V32): muted label, big
+      {/* Stats - the canonical StatCard (V32): muted label, big
           count-up value, tinted icon square. Same real values as
           before (enrolment / completion / certificate counts); the
           stagger comes from StatCard's own entrance delay, so no
@@ -64,7 +64,7 @@ export default async function StudentDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
-        {/* My Courses — heading fades in, then each course row fills
+        {/* My Courses - heading fades in, then each course row fills
             in one by one (V32 staggered entrance). The outer FadeIn
             is gone: it used to fade the whole section AND the rows
             would have faded a second time. */}
@@ -98,8 +98,8 @@ export default async function StudentDashboard() {
                       <div className="flex-1 min-w-0">
                         <p className="text-foreground font-semibold text-sm truncate">{course!.title}</p>
                         <p className="text-muted text-xs">{enrollment.completedLessons.length} lessons accessed</p>
-                        {batch && <p className="text-muted text-xs">Batch {batch.batchNumber}{batch.startDate ? ` — starts ${formatDateShort(batch.startDate)}` : ''}</p>}
-                        {/* Progress — bar + % + next lesson (or complete). The whole card links to the course page, so tapping here continues the course. */}
+                        {batch && <p className="text-muted text-xs">Batch {batch.batchNumber}{batch.startDate ? ` - starts ${formatDateShort(batch.startDate)}` : ''}</p>}
+                        {/* Progress - bar + % + next lesson (or complete). The whole card links to the course page, so tapping here continues the course. */}
                         <div className="mt-2">
                           <ProgressBar
                             percent={progress.percent}
@@ -128,7 +128,7 @@ export default async function StudentDashboard() {
           )}
         </div>
 
-        {/* Announcements — same staggered pattern as My Courses. */}
+        {/* Announcements - same staggered pattern as My Courses. */}
         <div>
           <FadeIn delay={0.15}>
             <div className="flex items-center gap-2 mb-4">

@@ -8,8 +8,8 @@ import {
 import { validateStudentReview } from '@/lib/management';
 
 /**
- * GET /api/admin/reviews — list all student reviews (home carousel).
- * POST — add one. Guard: requireAdminArea('reviews').
+ * GET /api/admin/reviews - list all student reviews (home carousel).
+ * POST - add one. Guard: requireAdminArea('reviews').
  * Includes `tablesReady` so the admin UI can show a "run the SQL" state
  * when the migration has not run yet.
  */

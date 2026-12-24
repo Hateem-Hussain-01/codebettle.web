@@ -4,9 +4,9 @@ import { courseUpdateSchema } from '@/lib/api-schemas';
 import { deleteCourseService, updateCourseService } from '@/lib/services/course-service';
 
 /**
- * PATCH /api/admin/courses/[id] — edit a course (admin only). Any editable
+ * PATCH /api/admin/courses/[id] - edit a course (admin only). Any editable
  * field, including status (draft/published/archived) and instructorId.
- * DELETE — soft-delete a course (admin only).
+ * DELETE - soft-delete a course (admin only).
  * Business logic lives in lib/services/course-service.ts.
  */
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

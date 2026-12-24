@@ -11,7 +11,7 @@ import { getApprovedPublicReviewsByCourse } from '@/lib/db/reviews';
 import CourseDetailClient from './course-detail-client';
 
 /**
- * Course detail — server wrapper (Phase 2).
+ * Course detail - server wrapper (Phase 2).
  * Fetches the course, its instructor and its reviews on the server and
  * passes them to the client component. Coupon validation happens in the
  * client via POST /api/coupons/validate (validateCoupon is server-only).
@@ -45,12 +45,12 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
   if (!course) notFound();
 
   const instructor = await getUserById(course.instructorId);
-  // Only APPROVED student reviews are public — pending/rejected ones
+  // Only APPROVED student reviews are public - pending/rejected ones
   // never show here. The public shape (STU-05) carries the author's
   // display name instead of the internal studentId.
   const reviews = await getApprovedPublicReviewsByCourse(course.id);
   // Already-enrolled students see "Continue Learning" instead of the
-  // enrol button (the page itself stays public — no session = not enrolled).
+  // enrol button (the page itself stays public - no session = not enrolled).
   const session = await getSession();
   const enrolled = session?.role === 'student' ? await isEnrolled(session.id, course.id) : false;
   // Student Progress Tracking: an enrolled student also sees their

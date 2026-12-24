@@ -62,7 +62,7 @@ export default function ApplicantDashboardPage() {
     <div className="space-y-6">
       <FadeIn>
         <h1 className="text-2xl font-black text-foreground">Applicant Dashboard</h1>
-        <p className="text-muted text-sm mt-1">Track your instructor application — no teacher features live here until you are onboarded.</p>
+        <p className="text-muted text-sm mt-1">Track your instructor application - no teacher features live here until you are onboarded.</p>
       </FadeIn>
 
       {loading && <p className="text-muted text-sm">Loading your applications…</p>}
@@ -70,7 +70,7 @@ export default function ApplicantDashboardPage() {
       {!loading && apps.length === 0 && (
         <Card>
           <p className="text-foreground font-semibold mb-1">No application yet</p>
-          <p className="text-muted text-sm mb-4">You have not applied to teach at CodeBettle yet. It takes a few minutes — CV, demo lecture, LinkedIn and a short note on why you are a good fit.</p>
+          <p className="text-muted text-sm mb-4">You have not applied to teach at CodeBettle yet. It takes a few minutes - CV, demo lecture, LinkedIn and a short note on why you are a good fit.</p>
           <Link href="/applicant/new">
             <Button>Start a New Application</Button>
           </Link>

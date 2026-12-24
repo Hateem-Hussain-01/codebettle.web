@@ -1,10 +1,10 @@
 /**
- * Text-import format (Phase 4, Module 8) — the sample quiz text and the
+ * Text-import format (Phase 4, Module 8) - the sample quiz text and the
  * ready-made AI prompt shown on the instructor quiz page.
  *
  * The sample below is the format contract: it must parse with zero
  * warnings (covered by tests/quiz-parser.test.ts). Keep the wording
- * plain and the structure simple — the teacher copies the prompt,
+ * plain and the structure simple - the teacher copies the prompt,
  * fills in the [BRACKETS], gives it to any AI tool, and pastes the
  * result back into the site.
  */

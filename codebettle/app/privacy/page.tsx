@@ -7,7 +7,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: '1. Information We Collect',
     body: [
-      'Account information: when you create an account, we collect your name, email address and phone number (if provided). Your password is stored only as a one-way bcrypt hash — we never store or see your actual password.',
+      'Account information: when you create an account, we collect your name, email address and phone number (if provided). Your password is stored only as a one-way bcrypt hash - we never store or see your actual password.',
       'Learning activity: the courses you enrol in, lessons you complete, quiz attempts, certificates earned and reviews you write.',
       'Messages: anything you send through the contact form or instructor application form.',
       'Technical data: a session cookie that keeps you signed in, plus basic request data (such as IP address) used only for security, for example to block repeated failed sign-in attempts.',
@@ -25,7 +25,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: '3. Cookies and Sessions',
     body: [
-      'We use a single strictly necessary session cookie to keep you signed in. It contains only a random session identifier — no personal data and no account details.',
+      'We use a single strictly necessary session cookie to keep you signed in. It contains only a random session identifier - no personal data and no account details.',
       'Signing out deletes the session immediately. Suspending an account also ends all of its sessions.',
     ],
   },

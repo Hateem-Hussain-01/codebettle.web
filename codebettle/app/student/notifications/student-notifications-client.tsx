@@ -16,7 +16,7 @@ import {
 import toast from 'react-hot-toast';
 
 /**
- * Phase 3 (Worker B) — the shared Notification type does not yet carry
+ * Phase 3 (Worker B) - the shared Notification type does not yet carry
  * the new fields Worker A is adding (category, linkUrl,
  * requiresAcknowledge, acknowledgedAt). Until they land, read them
  * defensively off the row: missing category -> 'general', missing
@@ -46,11 +46,11 @@ const EVENT_LABELS: { key: NotificationEventKey; label: string }[] = [
   { key: 'certificate', label: 'Certificates' },
   { key: 'application', label: 'Instructor applications' },
   { key: 'announcement', label: 'Announcements' },
-  // Phase 3 (Worker B) — new event keys exposed by Worker A's types
+  // Phase 3 (Worker B) - new event keys exposed by Worker A's types
   // (NotificationEventKey): support requests + request updates.
   { key: 'support_request', label: 'Support requests' },
   { key: 'request_update', label: 'Request updates' },
-  // Phase 6 — form submissions (forms for any purpose).
+  // Phase 6 - form submissions (forms for any purpose).
   { key: 'form_submission', label: 'Form submissions' },
 ];
 
@@ -86,7 +86,7 @@ export default function NotificationsClient({
   const [preferences, setPreferences] = useState<NotificationPrefs>(initialPreferences);
   const [showPrefs, setShowPrefs] = useState(false);
   const [busy, setBusy] = useState(false);
-  // Phase 3 (Worker B) — type + category filters (server-side, via
+  // Phase 3 (Worker B) - type + category filters (server-side, via
   // GET /api/notifications?type=&category=, added by Worker A).
   const [typeFilter, setTypeFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
@@ -129,7 +129,7 @@ export default function NotificationsClient({
     }
   };
 
-  // Phase 3 (Worker B) — acknowledge a notification that requires it.
+  // Phase 3 (Worker B) - acknowledge a notification that requires it.
   // The endpoint also marks it read (readAt set when null), so the
   // unread count drops too. Idempotent server-side.
   const acknowledge = async (id: string) => {
@@ -211,7 +211,7 @@ export default function NotificationsClient({
         </div>
       </FadeIn>
 
-      {/* Phase 3 (Worker B) — type + category filters. Server-side via
+      {/* Phase 3 (Worker B) - type + category filters. Server-side via
           GET /api/notifications?type=&category= (Worker A). */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Select
@@ -249,7 +249,7 @@ export default function NotificationsClient({
             />
             Email notifications
           </label>
-          <p className="text-muted text-xs">Email delivery is not configured yet — turning email on has no effect until Resend is connected.</p>
+          <p className="text-muted text-xs">Email delivery is not configured yet - turning email on has no effect until Resend is connected.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
             {EVENT_LABELS.map(({ key, label }) => (
               <label key={key} className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
@@ -309,7 +309,7 @@ export default function NotificationsClient({
                       {categoryLabel(notif.category)}
                     </span>
                     <span className="text-muted text-xs">{formatDateShort(notif.createdAt)}</span>
-                    {/* Phase 3 (Worker B) — acknowledgement. Shown only
+                    {/* Phase 3 (Worker B) - acknowledgement. Shown only
                         when the notification requires it and has not been
                         acknowledged yet; afterwards the acknowledged
                         state (with date) is shown instead. */}

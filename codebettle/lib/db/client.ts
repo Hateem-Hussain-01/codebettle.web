@@ -1,7 +1,7 @@
 /**
  * Database client seam (Phase 2).
  *
- * All repositories go through getDb() — never import the client directly.
+ * All repositories go through getDb() - never import the client directly.
  * In production getDb() returns the real Prisma client from
  * src/prisma/db.ts. Tests swap in an in-memory fake via __setDbClient
  * (tests/fake-db.ts); the cast there is test-only. Never call the

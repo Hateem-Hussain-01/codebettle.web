@@ -7,7 +7,7 @@ import { getAssignmentById, getSubmissionById, gradeSubmission } from '@/lib/db/
 type Params = { params: Promise<{ id: string }> };
 
 /**
- * PATCH /api/instructor/submissions/[id]/grade — grade a submission
+ * PATCH /api/instructor/submissions/[id]/grade - grade a submission
  * (marks + optional feedback). Sets status to 'graded' with the
  * grading time and teacher. Guard: requireRoles(['instructor',
  * 'admin']); the teacher must teach the assignment's course (admins

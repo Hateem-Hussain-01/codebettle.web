@@ -9,15 +9,15 @@ import { getEnrollmentsByStudent } from '@/lib/db/enrollments';
 import { getUserById } from '@/lib/db/users';
 
 /**
- * GET /api/admin/users/[id] — one user plus their enrolments and
+ * GET /api/admin/users/[id] - one user plus their enrolments and
  * certificates (admin only). Enrolments and certificates carry a
  * courseTitle so the admin detail view needs no extra lookups.
- * PUT /api/admin/users/[id] — edit a user's details (admin only).
+ * PUT /api/admin/users/[id] - edit a user's details (admin only).
  * Role changes are student <-> instructor only (never to admin, never
  * your own role); see lib/services/admin-service.ts updateManagedUser.
- * PATCH /api/admin/users/[id] — suspend / activate a user (admin only).
+ * PATCH /api/admin/users/[id] - suspend / activate a user (admin only).
  * Suspending revokes every session immediately, so the user is logged out.
- * DELETE /api/admin/users/[id] — soft-delete a user (admin only).
+ * DELETE /api/admin/users/[id] - soft-delete a user (admin only).
  * The row stays in the database (deletedAt set) so enrolments,
  * certificates and audit history keep their references.
  * Business logic lives in lib/services/admin-service.ts; this route only

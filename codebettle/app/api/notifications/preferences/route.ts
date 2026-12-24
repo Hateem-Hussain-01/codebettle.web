@@ -8,9 +8,9 @@ import {
 } from '@/lib/db/types';
 
 /**
- * GET /api/notifications/preferences — the signed-in user's own
+ * GET /api/notifications/preferences - the signed-in user's own
  * notification preferences (defaults when never set).
- * PUT /api/notifications/preferences — replace/merge the signed-in
+ * PUT /api/notifications/preferences - replace/merge the signed-in
  * user's own preferences. Shape is validated strictly: only the known
  * keys (inApp, email, events + the five event keys), booleans only.
  * Unknown keys or non-boolean values are rejected with 400.

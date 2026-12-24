@@ -28,7 +28,7 @@ const STATUS_CLASS: Record<ReviewStatus, string> = {
 
 interface StudentReviewsClientProps {
   initialReviews: Review[];
-  /** Courses the student is enrolled in — only these can be reviewed. */
+  /** Courses the student is enrolled in - only these can be reviewed. */
   enrolledCourses: PublicCourse[];
   coursesById: Record<string, PublicCourse>;
   studentId: string;
@@ -94,7 +94,7 @@ export default function StudentReviewsClient({ initialReviews, enrolledCourses, 
       setNewRating(5);
       setSelectedCourse('');
     } catch {
-      toast.error('Could not submit your review — please try again');
+      toast.error('Could not submit your review - please try again');
     }
   };
 
@@ -109,7 +109,7 @@ export default function StudentReviewsClient({ initialReviews, enrolledCourses, 
       setMyReviews(r => r.filter(r2 => r2.id !== review.id));
       toast.success('Review deleted');
     } catch {
-      toast.error('Could not delete the review — please try again');
+      toast.error('Could not delete the review - please try again');
     }
   };
 

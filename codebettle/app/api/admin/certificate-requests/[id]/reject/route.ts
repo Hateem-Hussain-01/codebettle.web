@@ -4,7 +4,7 @@ import { rejectCertificateRequest } from '@/lib/db/certificate-requests';
 import { logAudit } from '@/lib/db/audit';
 
 /**
- * POST /api/admin/certificate-requests/[id]/reject — reject a request (admin only).
+ * POST /api/admin/certificate-requests/[id]/reject - reject a request (admin only).
  * The student may submit a fresh request afterwards.
  */
 export async function POST(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

@@ -4,7 +4,7 @@ import { getUserById } from '@/lib/db/users';
 import CoursesClient from './courses-client';
 
 /**
- * Admin courses — server wrapper (Phase 2).
+ * Admin courses - server wrapper (Phase 2).
  * Fetches all courses + instructor names on the server and passes them
  * to the client component, which keeps the local search/filter and
  * status/featured/delete state.

@@ -3,7 +3,7 @@ import { listCoupons } from '@/lib/db/coupons';
 import CouponsClient from './coupons-client';
 
 /**
- * Admin coupons — server wrapper (Phase 2).
+ * Admin coupons - server wrapper (Phase 2).
  * Fetches all coupons on the server and passes them to the client
  * component, which keeps the local add/toggle/delete state.
  */

@@ -5,14 +5,14 @@
  * - Referral codes are ADMIN-ASSIGNED: 6 chars from a 32-char
  *   alphabet (no 0/O/1/I), unique across ambassadors AND team codes.
  *   (Random generation survives only as the backfill path.)
- * - There is NO link tracking any more — no ?ref= capture, no
+ * - There is NO link tracking any more - no ?ref= capture, no
  *   cb_ref cookie, no clicks. A student joins WITH an ambassador's
  *   code, typed into the register form.
  * - Response tracking = 3 stages, derived from source tables (no
  *   counters that can drift): signups (attributions), enrollments
  *   (referred users' enrollments), payments (approved payment
  *   submissions of referred users).
- * - Multi-level tree: A refers B, B refers C — C is level 2 in A's
+ * - Multi-level tree: A refers B, B refers C - C is level 2 in A's
  *   network, level 1 in B's.
  * - Dashboard contents: code (copyable), 3 stat cards, My Credits,
  *   My Team (L1+L2), meeting link, group link + daily member count
@@ -178,19 +178,19 @@ test('resolveReferralForSignup: valid code attributes; unknown, inactive and sel
 test('3-stage counting: signup, then enrollment, then payment each move exactly one stage', async () => {
   seedUsers();
   const ambassador = await seedAmbassadorA();
-  // Stage 2 — signup.
+  // Stage 2 - signup.
   assert.equal(await attributeSignupToAmbassador(ambassador.id, 'user-b'), true);
   let stats = await getAmbassadorStats(ambassador.id);
   assert.deepEqual(stats.stats, { signups: 1, enrollments: 0, payments: 0 });
   assert.equal(stats.teamLevel1[0].stage, 'signed up');
-  // Stage 3 — enrollment (pending, unpaid).
+  // Stage 3 - enrollment (pending, unpaid).
   fake.seed('Enrollment', [
     { id: 'enr-1', studentId: 'user-b', courseId: 'course-1', batchId: null, enrolledAt: D('2026-02-02'), isCompleted: false, completedAt: null, paymentStatus: 'pending', amountPaid: 0, couponUsed: null, deletedAt: null },
   ]);
   stats = await getAmbassadorStats(ambassador.id);
   assert.deepEqual(stats.stats, { signups: 1, enrollments: 1, payments: 0 });
   assert.equal(stats.teamLevel1[0].stage, 'enrolled');
-  // Stage 4 — approved payment submission.
+  // Stage 4 - approved payment submission.
   fake.seed('PaymentSubmission', [
     { id: 'pay-1', enrollmentId: 'enr-1', method: 'jazzcash', amountPkr: 1500, transactionRef: 'REF-1', accountSnapshot: {}, reviewStatus: 'approved', submittedAt: D('2026-02-03'), createdAt: D('2026-02-03'), updatedAt: D('2026-02-03') },
   ]);
@@ -232,7 +232,7 @@ test('attribution is one user, one ambassador (second attribution is refused)', 
 // Multi-level tree: level 1 vs level 2
 // ---------------------------------------------------------------------------
 
-test('tree: A refers B, B refers C — C is level 2 for A, level 1 for B', async () => {
+test('tree: A refers B, B refers C - C is level 2 for A, level 1 for B', async () => {
   seedUsers();
   const a = await seedAmbassadorA();
   // B joins via A, then becomes an ambassador with their own code.
@@ -287,7 +287,7 @@ test('approving an application creates the ambassador + code; backfill covers ol
   assert.equal(ambassador.applicationId, application.id);
   assert.equal(ambassador.email, 'ayesha@example.com');
 
-  // An application approved BEFORE this feature shipped has no row —
+  // An application approved BEFORE this feature shipped has no row -
   // the backfill creates it (idempotent: a second run creates none).
   const old = await createAmbassadorApplication({
     fullName: 'Old One',
@@ -377,7 +377,7 @@ test('meeting link: save/update round-trips; ambassadors always read the current
   assert.equal(await getAmbassadorMeetingLink(), '');
   await updateSiteSettings({ ambassadorMeetingLink: 'https://meet.google.com/abc-defg-hij' });
   assert.equal(await getAmbassadorMeetingLink(), 'https://meet.google.com/abc-defg-hij');
-  // Changing it updates what ambassadors see — no stale value.
+  // Changing it updates what ambassadors see - no stale value.
   await updateSiteSettings({ ambassadorMeetingLink: 'https://meet.google.com/xyz-1234-ab' });
   assert.equal(await getAmbassadorMeetingLink(), 'https://meet.google.com/xyz-1234-ab');
   // Clearing it hides the card again.
@@ -399,7 +399,7 @@ test('missing-table errors are recognised for every referral table', () => {
   for (const table of ['Ambassador', 'ReferralAttribution', 'AmbassadorMessage']) {
     assert.equal(isMissingReferralTableError({ code: '42P01', message: `relation "public"."${table}" does not exist` }), true);
   }
-  // ReferralClick is gone (the redesign drops the table) — a
+  // ReferralClick is gone (the redesign drops the table) - a
   // "relation does not exist" for it is no longer a known missing
   // table. The new ledger table has its own recogniser.
   assert.equal(isMissingReferralTableError({ code: '42P01', message: 'relation "public"."ReferralClick" does not exist' }), false);
@@ -431,7 +431,7 @@ test('wiring: student layout shows the Ambassador nav item only to ambassadors; 
   assert.ok(page.includes('getAmbassadorMeetingLink'));
 });
 
-test('wiring: register reads the referral code from the form field — no cookie, no link capture', () => {
+test('wiring: register reads the referral code from the form field - no cookie, no link capture', () => {
   const route = read('app/api/auth/route.ts');
   // The code arrives in the register body and is resolved server-side.
   assert.ok(route.includes('referralCode'), 'register schema + resolution read the referralCode field');
@@ -451,7 +451,7 @@ test('wiring: register reads the referral code from the form field — no cookie
   assert.ok(form.includes('referralCode'));
 });
 
-test('wiring: group update resolves the ambassador from the session — no ambassador id in the request', () => {
+test('wiring: group update resolves the ambassador from the session - no ambassador id in the request', () => {
   const route = read('app/api/student/ambassador/route.ts');
   assert.ok(route.includes('updateOwnAmbassadorGroup(auth.session.id'));
   assert.ok(!route.includes('ambassadorId'), 'the request carries no ambassador id to forge');
@@ -459,7 +459,7 @@ test('wiring: group update resolves the ambassador from the session — no ambas
   assert.ok(messagesRoute.includes('getAmbassadorByUserId(auth.session.id)'));
 });
 
-test('wiring: no new admin tab — the only ambassador area key is "ambassadors"', () => {
+test('wiring: no new admin tab - the only ambassador area key is "ambassadors"', () => {
   const ambassadorKeys = ADMIN_AREA_KEYS.filter((k) => k.startsWith('ambassador'));
   assert.deepEqual(ambassadorKeys, ['ambassadors']);
   const adminLayout = read('app/admin/layout.tsx');

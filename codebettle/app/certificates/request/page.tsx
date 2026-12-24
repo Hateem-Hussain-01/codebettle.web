@@ -13,9 +13,9 @@ import toast from 'react-hot-toast';
  * Temporary certificate request form (Eman, 28 Nov 2026): Batch 08
  * students submit their first name, last name and the email they
  * enrolled with. The request goes into the admin's approval queue
- * (Admin -> Certificates) — nothing is issued here. After approval,
+ * (Admin -> Certificates) - nothing is issued here. After approval,
  * Sir Hateem sends the student the download URL for their
- * certificate — this page shows NO download button or link (Eman,
+ * certificate - this page shows NO download button or link (Eman,
  * 29 Nov 2026). One link for every student: /certificates/request.
  * The course + batch are fixed server-side (Python Crash Course,
  * BATCH-8).
@@ -67,7 +67,7 @@ export default function CertificateRequestPage() {
             <Award className="w-12 h-12 text-primary-text mx-auto mb-3" />
             <h1 className="text-3xl font-black text-foreground">Request Your Certificate</h1>
             <p className="text-muted mt-2 text-sm">
-              Python Crash Course — Batch 08. Enter your first name, last name and the email you enrolled with.
+              Python Crash Course - Batch 08. Enter your first name, last name and the email you enrolled with.
             </p>
           </FadeIn>
           <FadeIn delay={0.08}>
@@ -111,7 +111,7 @@ export default function CertificateRequestPage() {
                 <p className="text-foreground font-semibold">Thanks, {submittedFirstName}!</p>
                 <p className="text-muted text-sm mt-1">
                   {alreadySubmitted
-                    ? 'A request for this email is already submitted — it is waiting for approval. Sir Hateem will send you the download URL for your certificate.'
+                    ? 'A request for this email is already submitted - it is waiting for approval. Sir Hateem will send you the download URL for your certificate.'
                     : 'Your request is submitted. Sir Hateem will send you the download URL for your certificate.'}
                 </p>
               </Card>

@@ -3,10 +3,10 @@ import { requireAdminArea } from '@/lib/api-helpers';
 import { listSupportRequestsForAdmin } from '@/lib/db/support-requests';
 
 /**
- * GET /api/admin/requests — admin support-request inbox (Phase 3).
+ * GET /api/admin/requests - admin support-request inbox (Phase 3).
  * Query params: page, limit, status, category.
  *
- * Guard: requireAdminArea('requests') — the dedicated 'requests' area
+ * Guard: requireAdminArea('requests') - the dedicated 'requests' area
  * in ADMIN_AREAS (added in Phase 3); restricted admins need that area
  * granted. Full admins pass.
  */

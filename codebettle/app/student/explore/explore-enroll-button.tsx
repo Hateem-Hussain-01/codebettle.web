@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
  *
  * Reuses the exact enrolment path as the public course page
  * (course-detail-client.tsx): POST /api/student/enrollments with only
- * the courseId — the server resolves the open batch, sets
+ * the courseId - the server resolves the open batch, sets
  * paymentStatus to 'free' or 'pending' itself, and returns 409 when
  * the student is already enrolled. No second enrolment path exists.
  */
@@ -35,17 +35,17 @@ export default function ExploreEnrollButton({ courseId, isFree }: { courseId: st
         return;
       }
       if (!res.ok) {
-        toast.error(data.error || 'Enrolment failed — please try again');
+        toast.error(data.error || 'Enrolment failed - please try again');
         return;
       }
       toast.success(
         data.enrollment?.paymentStatus === 'pending'
-          ? 'Enrolled! Your payment is pending — an admin will confirm it.'
+          ? 'Enrolled! Your payment is pending - an admin will confirm it.'
           : 'Enrolled! Welcome to the course.',
       );
       setTimeout(() => window.location.href = `/student/courses/${courseId}`, 800);
     } catch {
-      toast.error('Enrolment failed — please try again');
+      toast.error('Enrolment failed - please try again');
     } finally {
       setEnrolling(false);
     }

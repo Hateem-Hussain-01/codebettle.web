@@ -103,7 +103,7 @@ export default function SuccessStoriesClient() {
             <p className="text-sm text-yellow-200/80 mt-1">
               The success story tables do not exist yet. Run{' '}
               <code className="bg-black/30 px-1.5 py-0.5 rounded text-xs">codebettle-success-story-migration.sql</code>{' '}
-              in the Supabase SQL Editor — submissions will start appearing here afterwards. Nothing
+              in the Supabase SQL Editor - submissions will start appearing here afterwards. Nothing
               else on the site is affected.
             </p>
           </div>

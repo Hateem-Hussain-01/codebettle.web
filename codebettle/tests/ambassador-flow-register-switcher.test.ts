@@ -1,5 +1,5 @@
 /**
- * Ambassador flow — register-first apply, dashboard switcher,
+ * Ambassador flow - register-first apply, dashboard switcher,
  * smart login (Eman, 5 Dec 2026).
  *
  * (1) /become-ambassador requires an account: logged-out visitors
@@ -14,12 +14,12 @@
  *     (Student Portal always, Instructor Portal only with teacher
  *     capability).
  * (3) Smart login (Eman, 5 Dec 2026): the "Login as Ambassador"
- *     link is gone — ambassadors sign in on the same form as
+ *     link is gone - ambassadors sign in on the same form as
  *     everyone else and switch to the Ambassador Dashboard from
  *     inside. /ambassador/login stays as an entry point that
  *     redirects to /student/ambassador after sign-in.
  * (4) Email link-up: an Ambassador row approved before the user
- *     registered (userId null — Areeba Imran) gets linked on
+ *     registered (userId null - Areeba Imran) gets linked on
  *     register/login, and ensureAmbassadorForApplication + the
  *     backfill heal the early-return path.
  *
@@ -30,7 +30,7 @@
  * pattern (tests/phase6-design.test.ts).
  */
 // FIRST import: sets globalThis.AsyncLocalStorage before any Next
-// module loads (see tests/next-request-store.ts) — required for the
+// module loads (see tests/next-request-store.ts) - required for the
 // route tests, which call getSession() via next/headers.
 import { withRequestCookies } from './next-request-store';
 import test from 'node:test';
@@ -228,7 +228,7 @@ test('link-up: registering with the ambassador\u2019s email opens their dashboar
     password: 'Password123',
   });
   assert.ok('user' in created);
-  // The new account is linked — the dashboard resolves by user id.
+  // The new account is linked - the dashboard resolves by user id.
   const resolved = await getAmbassadorByUserId(created.user.id);
   assert.ok(resolved);
   assert.equal(resolved.id, row.id);
@@ -243,7 +243,7 @@ test('link-up: signing in with the ambassador\u2019s email links the row too', a
   });
   assert.ok('user' in created);
   // The row exists and is linked; break the link by hand (as if the
-  // row was created before the account) — signing in must heal it.
+  // row was created before the account) - signing in must heal it.
   const row = await createAmbassador({ email: 'areeba2@example.com', userId: created.user.id });
   assert.equal(row.userId, created.user.id);
   (fake.tables['Ambassador']?.get(row.id) as Record<string, unknown>).userId = null;
@@ -270,7 +270,7 @@ test('link-up: ensureAmbassadorForApplication heals the early-return path (row e
   assert.equal(first.userId, undefined);
 
   // The user registers later (via createUser here, so the auth
-  // service's own link-up does not run — this isolates ensure()).
+  // service's own link-up does not run - this isolates ensure()).
   const user = await createUser({
     name: 'Areeba Imran',
     email: 'areeba3@example.com',
@@ -330,7 +330,7 @@ test('getLatestAmbassadorApplicationByEmail returns the newest application for t
 });
 
 // ---------------------------------------------------------------------------
-// (2) Dashboard switcher — layout + page + client wiring (source inspection)
+// (2) Dashboard switcher - layout + page + client wiring (source inspection)
 // ---------------------------------------------------------------------------
 
 test('switcher: instructor layout shows the Ambassador item only for approved ambassadors', () => {
@@ -366,7 +366,7 @@ test('switcher: dashboard top has Student Portal always, Instructor Portal only 
 });
 
 // ---------------------------------------------------------------------------
-// (1) Register-first page + form — wiring (source inspection)
+// (1) Register-first page + form - wiring (source inspection)
 // ---------------------------------------------------------------------------
 
 test('register-first: page redirects logged-out visitors to register and shows an existing application\u2019s status', () => {
@@ -398,7 +398,7 @@ test('register-first: route guards are in place (401 / 403 / 409)', () => {
 });
 
 // ---------------------------------------------------------------------------
-// (3) Smart login — no separate ambassador sign-in link (source inspection)
+// (3) Smart login - no separate ambassador sign-in link (source inspection)
 // ---------------------------------------------------------------------------
 
 test('login link: smart login has NO separate ambassador sign-in link in LoginForm', () => {

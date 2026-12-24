@@ -1,12 +1,12 @@
 /**
  * Notification service (Phase 4).
  *
- * The only place in-app notifications are created. No Next.js imports —
+ * The only place in-app notifications are created. No Next.js imports -
  * unit-testable with the fake db.
  *
  * Best-effort by design: every function catches its own failures, logs
  * them with console.error, and returns { ok: false } (or a skipped /
- * summary result) instead of throwing — a notification failure must
+ * summary result) instead of throwing - a notification failure must
  * NEVER break the caller's flow (enrolment, certificate issue, ...).
  *
  * Preferences gate every send: the user's prefs are read first; when
@@ -17,12 +17,12 @@
  *
  * Phase 3 exception (judgment call, see the Phase 3 report):
  * important / special_notice notifications BYPASS the per-event toggle
- * — they must reach everyone, otherwise the acknowledge gate is
+ * - they must reach everyone, otherwise the acknowledge gate is
  * meaningless. The bypass skips ONLY the event-toggle check: inApp off
  * still means no in-app row, and email still follows prefs.email.
  *
  * Wiring (coordinator): the event helpers below are exported for the
- * call sites — see the hook call-site list in the Phase 4 report. This
+ * call sites - see the hook call-site list in the Phase 4 report. This
  * file does NOT call into enrollment/application/certificate code.
  */
 import { getCourseById } from '../db/courses';
@@ -99,11 +99,11 @@ function eventAllowed(prefs: NotificationPrefs, event: NotificationEventKey): bo
  * When inApp is off but email is on, the email hook is still attempted.
  *
  * Phase 3: an important / special_notice category BYPASSES the
- * per-event toggle check (see the file header) — the toggle is the
+ * per-event toggle check (see the file header) - the toggle is the
  * only thing skipped; inApp off still means no row is created.
  *
  * Phase 7: when announcementId is set, a row already fanned out from
- * that announcement for this user is NOT created again — a retried or
+ * that announcement for this user is NOT created again - a retried or
  * double publish is a no-op skip ('duplicate-announcement'), so a
  * student never gets the same announcement twice.
  */
@@ -129,7 +129,7 @@ export async function notifyUser(userId: string, input: NotifyInput): Promise<No
 
     let email: EmailDeliveryResult | undefined;
     if (prefs.email) {
-      // Email is attempted even when inApp is off — the two channels are
+      // Email is attempted even when inApp is off - the two channels are
       // independent. The hook itself no-ops until a provider is connected.
       const user = await getUserById(userId);
       if (user) {
@@ -214,7 +214,7 @@ export async function notifyAdmins(input: NotifyInput): Promise<NotifySummary> {
 }
 
 // ---------------------------------------------------------------------------
-// Event helpers — one per event site. The coordinator wires each into its
+// Event helpers - one per event site. The coordinator wires each into its
 // caller (see the Phase 4 report for the exact one-line call sites).
 // Each builds title/body/recipients from real records and never throws.
 // ---------------------------------------------------------------------------
@@ -238,8 +238,8 @@ export async function onEnrollmentCreated(enrollment: Enrollment): Promise<Notif
       event: 'enrollment',
       title: title ? `You're enrolled in ${title}` : "You're enrolled in a new course",
       body: title
-        ? `Welcome to ${title}! Your enrolment is confirmed — head to your dashboard to start learning.`
-        : 'Your enrolment is confirmed — head to your dashboard to start learning.',
+        ? `Welcome to ${title}! Your enrolment is confirmed - head to your dashboard to start learning.`
+        : 'Your enrolment is confirmed - head to your dashboard to start learning.',
     });
   } catch (error) {
     return failure(error, 'onEnrollmentCreated');
@@ -249,7 +249,7 @@ export async function onEnrollmentCreated(enrollment: Enrollment): Promise<Notif
 /**
  * A student was enrolled in a course. Recipient: the course instructor.
  *
- * NAME ONLY — the message carries the student's name and the course
+ * NAME ONLY - the message carries the student's name and the course
  * title, and NEVER any fee / price / amount. Teachers are told a new
  * enrolment arrived; what the student paid is not their business.
  */
@@ -274,7 +274,7 @@ export async function onEnrollmentCreatedForInstructor(
       body: `New enrollment from ${studentName} in ${course.title}${batchLabel}.`,
       // SECURITY (opaque course key): the link carries the urlKey, never
       // the raw course id. Before the urlKey migration runs the course
-      // has no key — then no link is sent (rather than a dead raw-id
+      // has no key - then no link is sent (rather than a dead raw-id
       // link that would 404).
       linkUrl: course.urlKey ? `/instructor/courses/${course.urlKey}` : undefined,
     });
@@ -292,8 +292,8 @@ export async function onCourseCompleted(enrollment: Enrollment): Promise<NotifyR
       event: 'completion',
       title: title ? `Course complete: ${title}` : 'Course complete!',
       body: title
-        ? `Congratulations — you've completed ${title}! Your certificate will be issued once it's reviewed.`
-        : "Congratulations — you've completed a course! Your certificate will be issued once it's reviewed.",
+        ? `Congratulations - you've completed ${title}! Your certificate will be issued once it's reviewed.`
+        : "Congratulations - you've completed a course! Your certificate will be issued once it's reviewed.",
     });
   } catch (error) {
     return failure(error, 'onCourseCompleted');
@@ -346,7 +346,7 @@ export async function onApplicationReviewed(
 // Applicant-facing recruitment notifications (Phase 2, Modules 19/20/21).
 //
 // Unlike onApplicationReviewed above (admins only), these notify the
-// APPLICANT — but only when the application is linked to an account
+// APPLICANT - but only when the application is linked to an account
 // (userId). An applicant who filed before creating an account has no
 // userId, so there is nobody to notify in-app; the function returns
 // { ok: false, reason: 'no-account' } instead of throwing, and the
@@ -369,8 +369,8 @@ export async function notifyApplicantReviewed(
         : 'Your instructor application was not approved',
     body:
       status === 'approved'
-        ? 'Good news — your application to teach at CodeBettle was approved. Our team will contact you about the next onboarding step.'
-        : 'Thank you for applying to teach at CodeBettle. Unfortunately your application was not approved this time — you are welcome to apply again in the future.',
+        ? 'Good news - your application to teach at CodeBettle was approved. Our team will contact you about the next onboarding step.'
+        : 'Thank you for applying to teach at CodeBettle. Unfortunately your application was not approved this time - you are welcome to apply again in the future.',
   });
 }
 
@@ -415,14 +415,14 @@ export async function notifyApplicantOnboarded(
   return notifyUser(application.userId, {
     type: 'application',
     event: 'application',
-    title: 'Welcome to CodeBettle — you are now a teacher!',
+    title: 'Welcome to CodeBettle - you are now a teacher!',
     body: 'Your onboarding is complete. Sign in with your existing account to open the Teacher Portal and start setting up your courses.',
   });
 }
 
 /**
  * A payment submission was approved. Recipient: the student.
- * Event: 'enrollment' (reused — there is no separate `payment`
+ * Event: 'enrollment' (reused - there is no separate `payment`
  * notification event key; payment verification is part of the
  * enrolment lifecycle, so it shares the enrolment toggle).
  */
@@ -445,7 +445,7 @@ export async function onPaymentApproved(
 
 /**
  * A payment submission was rejected. Recipient: the student, with the
- * admin's reason when one was given — and the pending block lifts, so
+ * admin's reason when one was given - and the pending block lifts, so
  * they can submit again. Event: 'enrollment' (reused, see above).
  */
 export async function onPaymentRejected(
@@ -475,7 +475,7 @@ export async function onPaymentRejected(
  * every user. Event: 'announcement'.
  *
  * Phase 7: the fan-out rows carry announcementId (so the receipts
- * endpoint can aggregate read/acknowledged states per recipient —
+ * endpoint can aggregate read/acknowledged states per recipient -
  * previously it was never passed, so receipts were always empty) and,
  * for course announcements, a linkUrl to the course (so the
  * TeacherMessagePopup, which matches linkUrl containing
@@ -511,7 +511,7 @@ export async function onAnnouncementPublished(announcement: Announcement): Promi
 // POST /api/admin/notifications calls sendAdminNotification. One
 // Notification row is created per recipient (the same one-row-per-
 // recipient shape as every other notification); the fan-out is N
-// sequential notifyUser calls via notifyUsers — acceptable at this
+// sequential notifyUser calls via notifyUsers - acceptable at this
 // scale, and each recipient's prefs are still honoured, except that
 // important / special_notice categories bypass the per-event toggle
 // (see notifyUser). A broadcast failure never throws: the summary
@@ -573,7 +573,7 @@ export async function sendAdminNotification(
         template = await getEmailTemplateById(input.templateId);
       } catch (error) {
         if (isEmailTemplateTableMissing(error)) {
-          console.error('[notification-service] EmailTemplate table missing — run the SQL migration first');
+          console.error('[notification-service] EmailTemplate table missing - run the SQL migration first');
           return { ok: false, sent: 0, skipped: 0, failed: 0 };
         }
         throw error;
@@ -607,7 +607,7 @@ export async function sendAdminNotification(
           event: 'announcement',
           title: rendered.subject,
           // The in-app notification (and its email mirror) carry the
-          // resolved plain-text body — same as every other notification.
+          // resolved plain-text body - same as every other notification.
           // The template's rich HTML rendering is what the test email
           // sends and the builder preview shows.
           body: rendered.text,
@@ -707,10 +707,10 @@ export async function onSupportRequestStatusChanged(
 }
 
 // ---------------------------------------------------------------------------
-// Form-submission hook (Phase 6, Module — Forms Builder). Best-effort,
+// Form-submission hook (Phase 6, Module - Forms Builder). Best-effort,
 // like every other hook here: a notification failure never blocks the
 // submission itself (the caller in lib/services/form-service.ts also
-// catches). The submitter is NOT notified — only the admins are, so
+// catches). The submitter is NOT notified - only the admins are, so
 // they can review the submission. Event: 'form_submission'.
 // ---------------------------------------------------------------------------
 

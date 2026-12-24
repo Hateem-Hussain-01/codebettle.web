@@ -19,7 +19,7 @@ export interface TrackingViewShape {
  * the completed stages, the single next stage, the admin's
  * instructions for the current stage, the latest update and the
  * applicant's own notifications. The future pipeline is never
- * rendered because it is never sent — this component cannot leak
+ * rendered because it is never sent - this component cannot leak
  * what it does not receive.
  */
 export default function TrackingTimeline({ tracking }: { tracking: TrackingViewShape }) {
@@ -52,7 +52,7 @@ export default function TrackingTimeline({ tracking }: { tracking: TrackingViewS
           <p className="text-muted text-sm mt-3 flex items-center gap-2">
             <ArrowRight className="w-4 h-4 text-primary-text" />
             Next step: <span className="text-foreground">{nextStage.name}</span>
-            {nextStage.instructions ? ` — ${nextStage.instructions}` : ''}
+            {nextStage.instructions ? ` - ${nextStage.instructions}` : ''}
           </p>
         )}
         {!nextStage && (
@@ -83,8 +83,8 @@ export default function TrackingTimeline({ tracking }: { tracking: TrackingViewS
         </ol>
         {latestUpdate && (
           <p className="text-muted text-xs mt-4 border-t border-dark-border pt-3">
-            Latest update: {latestUpdate.stageName} — {latestUpdate.action.replaceAll('_', ' ')}
-            {latestUpdate.note ? ` — “${latestUpdate.note}”` : ''} · {formatDateShort(latestUpdate.createdAt)}
+            Latest update: {latestUpdate.stageName} - {latestUpdate.action.replaceAll('_', ' ')}
+            {latestUpdate.note ? ` - “${latestUpdate.note}”` : ''} · {formatDateShort(latestUpdate.createdAt)}
           </p>
         )}
       </Card>

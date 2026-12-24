@@ -9,7 +9,7 @@ import CommunicationsClient from './communications-client';
  * with author/course/recipient counts + admin-composed targeted
  * notifications) and hands it to the client component for tabs, search
  * and lazy receipt loading. The admin-area guard lives in
- * app/admin/layout.tsx ('communications' area) — this page adds no
+ * app/admin/layout.tsx ('communications' area) - this page adds no
  * second, weaker check. No send, no inbox, no new store: composing
  * lives on Worker B's page, the request queue on Worker C's.
  */

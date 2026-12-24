@@ -9,13 +9,13 @@ import Card from '@/components/ui/Card';
 import InstructorCourseManageClient from './instructor-course-manage-client';
 
 /**
- * Instructor course management — server wrapper (Phase 2).
+ * Instructor course management - server wrapper (Phase 2).
  * Fetches the course and its enrolled students on the server and passes
  * them to the client component. Local edits (zoom link, recordings,
  * curriculum, mark complete) stay local-only (Phase 3 builds the write APIs).
  *
  * SECURITY (INST-01): this page renders the course's Zoom link and lesson
- * recording URLs — privileged data stripped from the public course API.
+ * recording URLs - privileged data stripped from the public course API.
  * The layout only checks "is a teacher"; this page also enforces the
  * same ownership rule as the write endpoints (loadCourseForEditByUrlKey):
  * an instructor may open ONLY courses they teach; an admin may open any
@@ -24,7 +24,7 @@ import InstructorCourseManageClient from './instructor-course-manage-client';
  *
  * SECURITY (opaque course key): the route param is the course's urlKey,
  * never its raw id. Raw ids (course-3, ...) are predictable and visible
- * in public course data, so a raw id in this URL 404s — as does another
+ * in public course data, so a raw id in this URL 404s - as does another
  * instructor's key. The ownership check is the second layer behind the
  * unguessable key (defense in depth).
  *

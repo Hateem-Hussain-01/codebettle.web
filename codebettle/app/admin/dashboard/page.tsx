@@ -5,7 +5,7 @@ import { listEnrollments } from '@/lib/db/enrollments';
 import DashboardClient from './dashboard-client';
 
 /**
- * Admin dashboard — server wrapper (Phase 2).
+ * Admin dashboard - server wrapper (Phase 2).
  * Fetches students, instructors, courses and enrollments on the server
  * and passes them to the client component, which keeps the charts and
  * recent-enrollments table. listEnrollments returns newest first, so

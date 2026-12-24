@@ -1,25 +1,25 @@
 /**
- * Admin base path — the secret admin URL (PR #33).
+ * Admin base path - the secret admin URL (PR #33).
  *
  * The admin area lives at a SECRET random base path (e.g.
  * `/portal-xK9mQ2vR7tY4wN8sL3pZ6aB1cD5eF/...`) instead of `/admin`.
  * The value comes from the `ADMIN_BASE_PATH` env var (set in Vercel,
- * then redeploy — the rewrite in next.config.ts is built from it).
+ * then redeploy - the rewrite in next.config.ts is built from it).
  * When the env var is absent (local dev, tests) the base path is the
  * dev-only default `admin`, so local development works unchanged.
  *
  * This is an EXTRA layer of obscurity, not a replacement for auth:
  * bots and scanners probing `/admin` / `/login` fail, and the login
- * page is not linked or indexed anywhere — but the real security is
+ * page is not linked or indexed anywhere - but the real security is
  * still the bcrypt login, sessions, rate limiting and RBAC. The
  * secret must therefore NEVER appear in the sitemap, robots.txt, the
  * public navbar/footer, or any public JS bundle. Server code reads it
  * from this module; client code inside the admin portal gets it from
  * the AdminBasePathProvider (components/admin/AdminBasePathContext),
- * which the portal layout renders — never from process.env, which the
+ * which the portal layout renders - never from process.env, which the
  * browser cannot see.
  *
- * Pure string helpers only — no Next.js imports, Edge-safe (the proxy
+ * Pure string helpers only - no Next.js imports, Edge-safe (the proxy
  * imports this module) and unit-testable in node.
  */
 
@@ -122,7 +122,7 @@ export function dashboardUrlForRole(role: string): string {
  * portal. So a pure team member lands on the team portal, a
  * teacher+team user lands on the teacher portal (and uses the
  * in-portal switcher), and an admin always lands on the admin portal.
- * Pure function — the caller supplies `hasTeamAccess` (checked
+ * Pure function - the caller supplies `hasTeamAccess` (checked
  * fail-safe against the team tables by the login route).
  */
 export function landingDashboardUrl(input: {

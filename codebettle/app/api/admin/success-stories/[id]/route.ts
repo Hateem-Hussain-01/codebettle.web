@@ -11,11 +11,11 @@ import {
 import { SUCCESS_STORY_LIMITS } from '@/lib/success-story-validation';
 
 /**
- * GET /api/admin/success-stories/[id] — full submission detail
+ * GET /api/admin/success-stories/[id] - full submission detail
  * (profile picture + video URLs, achievements + evidence, social
  * links, consent flags, admin note). Guard: requireAdminArea.
  *
- * PATCH — review or edit. Body:
+ * PATCH - review or edit. Body:
  *   { status: 'pending'|'under_review'|'approved'|'rejected',
  *     featured?: boolean, adminNote?: string | null }  (review), or
  *   { details: { fullName?, country?, city?, designation?,
@@ -24,7 +24,7 @@ import { SUCCESS_STORY_LIMITS } from '@/lib/success-story-validation';
  *     achievementsAfter?, biggestAchievement?, advice? } } (edit).
  * Guard: requireAdminArea.
  *
- * DELETE — delete the submission and its stored files. Guard:
+ * DELETE - delete the submission and its stored files. Guard:
  * requireFullAdmin (destructive + "when authorized" per spec).
  */
 const reviewSchema = z.object({

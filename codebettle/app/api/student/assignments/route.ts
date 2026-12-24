@@ -9,7 +9,7 @@ import { getEnrollmentsByStudent } from '@/lib/db/enrollments';
 import { getCoursesByIds } from '@/lib/db/courses';
 
 /**
- * GET /api/student/assignments — the assignments for the student's
+ * GET /api/student/assignments - the assignments for the student's
  * enrolled courses, each with the student's own submission (if any).
  * A batch-scoped assignment shows only to students enrolled in that
  * batch; a course-wide assignment shows to every enrolled student.

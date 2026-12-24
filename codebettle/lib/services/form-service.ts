@@ -1,13 +1,13 @@
 /**
- * Forms service (Phase 6 — Forms Builder).
+ * Forms service (Phase 6 - Forms Builder).
  *
  * The logic behind /api/admin/forms* and /api/forms/[slug]*. No Next.js
- * imports — unit-testable with the fake db. Admin callers are gated at
+ * imports - unit-testable with the fake db. Admin callers are gated at
  * the route by requireAdminArea('forms'); the service still checks the
  * actor has the admin capability, so a direct caller cannot skip the
  * guard. Public submission always validates against the STORED schema
  * (never a client-sent one) and fires the form_submission
- * notification hook (best-effort — a notification failure never
+ * notification hook (best-effort - a notification failure never
  * blocks the submission).
  */
 import {
@@ -202,7 +202,7 @@ export async function updateFormService(
   }
   // The effective status after this update decides the field rule:
   // publishing requires ≥1 field (checked against the effective
-  // schema — the incoming one, or the stored one when only the status
+  // schema - the incoming one, or the stored one when only the status
   // changes); draft writes may keep an empty field list.
   const resultingStatus = input.status ?? existing.status;
   if (resultingStatus === 'published') {
@@ -229,7 +229,7 @@ export async function updateFormService(
     }
   }
   // NOTE: renaming a form never changes its slug unless the caller
-  // passes one explicitly — published URLs stay stable.
+  // passes one explicitly - published URLs stay stable.
   const form = await updateFormDefinition(id, {
     name: input.name?.trim(),
     slug,
@@ -265,7 +265,7 @@ export function toPublicForm(form: FormDefinition): PublicForm {
   };
 }
 
-/** Published forms ONLY — drafts and missing slugs both 404. */
+/** Published forms ONLY - drafts and missing slugs both 404. */
 export async function getPublishedFormBySlugService(
   slug: string,
 ): Promise<Result<{ form: PublicForm }>> {
@@ -288,7 +288,7 @@ export interface SubmitFormError {
 
 /**
  * Submit a form (public, unauthenticated). Validates the payload
- * against the STORED schema — a client-sent schema is never trusted —
+ * against the STORED schema - a client-sent schema is never trusted -
  * stores the submission (submitterId from the session when signed
  * in, else null) and fires the admin notification hook best-effort.
  */
@@ -336,7 +336,7 @@ export type MultipartFileInput = FormUploadFile;
  * to the uploaded File for that field. Files are uploaded to the
  * private `application-files` bucket FIRST (server-side validated),
  * and only the file reference { name, url, size, mime } lands in the
- * submission data — never file bytes. The merged payload is then
+ * submission data - never file bytes. The merged payload is then
  * validated against the STORED schema exactly like a JSON submit, so
  * a missing required file is a 400 field error and a forged file
  * reference is rejected. Uploaded files are deleted again
@@ -366,7 +366,7 @@ export async function submitFormMultipartService(
       } catch {
         // Best-effort: a leftover file is inert (private bucket, no
         // public URL, only reachable via an admin signed URL for a
-        // submission that references it — and this submission was
+        // submission that references it - and this submission was
         // never stored).
       }
     }
@@ -374,7 +374,7 @@ export async function submitFormMultipartService(
   for (const field of form.schema.fields) {
     if (field.type !== 'file') continue;
     const file = files[field.id];
-    // No file sent for this field: leave the data value alone — the
+    // No file sent for this field: leave the data value alone - the
     // schema validator reports it when the field is required.
     if (!file) continue;
     try {

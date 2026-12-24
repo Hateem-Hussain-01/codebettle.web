@@ -5,16 +5,16 @@ import { uploadTeamFile } from '@/lib/services/team-file-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 
 /**
- * POST /api/team/files — upload a shared team file.
+ * POST /api/team/files - upload a shared team file.
  * multipart/form-data with a single `file` field. Images, PDF, Office
  * documents, text/CSV or ZIP, 10 MB max. Team members and admins with
- * team access may upload (the gate is requireTeamMember — an admin
+ * team access may upload (the gate is requireTeamMember - an admin
  * without a team grant uses the admin upload route instead). View-as
  * sessions are view-only (403): the guard runs before the form is
  * parsed, so a viewing admin cannot upload as the member.
  *
  * When the Supabase service-role key or the `team-files` bucket is not
- * configured, this returns 503 with a plain message — never a stack
+ * configured, this returns 503 with a plain message - never a stack
  * trace, never the key.
  */
 export async function POST(request: NextRequest) {
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
     }
     if (message.includes('Bucket not found') || message.includes('bucket')) {
       return NextResponse.json(
-        { error: 'The team-files storage bucket is not set up yet — create a private `team-files` bucket in Supabase Storage first' },
+        { error: 'The team-files storage bucket is not set up yet - create a private `team-files` bucket in Supabase Storage first' },
         { status: 503 },
       );
     }

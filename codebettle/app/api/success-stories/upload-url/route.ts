@@ -4,10 +4,10 @@ import { checkRateLimitAsync, getClientIp, successStoryUploadRateLimitKey } from
 import { createSuccessStorySignedUpload } from '@/lib/services/success-story-storage';
 
 /**
- * POST /api/success-stories/upload-url — mint a signed upload URL.
+ * POST /api/success-stories/upload-url - mint a signed upload URL.
  *
  * The browser uploads the file DIRECTLY to Supabase Storage (PUT to
- * the returned signedUrl) — files never travel through the API route,
+ * the returned signedUrl) - files never travel through the API route,
  * which is what makes the 100 MB video limit honest (Vercel serverless
  * functions cap request payloads at ~4.5 MB).
  *
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'File type and size are required' }, { status: 400 });
   }
   // The session is read (and recorded in the audit trail of the
-  // submission itself) but uploads are open to guests — the form
+  // submission itself) but uploads are open to guests - the form
   // accepts guest submissions.
   await getRequestSession();
   try {

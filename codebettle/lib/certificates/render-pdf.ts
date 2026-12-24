@@ -1,31 +1,31 @@
 /**
- * Certificate PDF rendering (Phase 2) — headless Chromium.
+ * Certificate PDF rendering (Phase 2) - headless Chromium.
  *
  * The PDF is rendered from the chosen HTML template (per-course, or
  * the default Python design) with puppeteer-core + @sparticuz/chromium
- * — the standard Vercel serverless Chromium pattern. The Chromium
+ * - the standard Vercel serverless Chromium pattern. The Chromium
  * binary ships inside the @sparticuz/chromium npm package and is
  * extracted to /tmp on first use (chromium.executablePath()); no
  * separate download, no system Chrome needed.
  *
  * The template is a fixed 1122x796 CSS px page (A4 landscape at
  * 96dpi). A4 landscape is 793.7 CSS px tall, so the 796px design
- * overflows the page by ~2px — without correction Chromium would
+ * overflows the page by ~2px - without correction Chromium would
  * paginate onto a blank second page. The render therefore measures
  * the content height and scales to fit one page (scale <= 1, ~0.997
- * for the default template — a 0.3% shrink, invisible). A certificate
+ * for the default template - a 0.3% shrink, invisible). A certificate
  * is a single page by definition, so shrinking to fit is always
  * right; content is never upscaled.
  *
- * The PDF is generated on demand and returned as bytes — never stored
+ * The PDF is generated on demand and returned as bytes - never stored
  * on disk, never served as HTML. All fonts/images in the default
  * template are embedded data URIs, so rendering needs no network.
  * (A per-course template may reference its course thumbnail, which
- * is embedded as a data URI before this point — see template.ts.)
+ * is embedded as a data URI before this point - see template.ts.)
  *
  * VERCEL NOTES (certificate PDF fix, 13 Nov 2026): two things the
  * download route needs on Vercel that local development does not.
- * 1. BUNDLING — Next's file tracer cannot see the Chromium binary:
+ * 1. BUNDLING - Next's file tracer cannot see the Chromium binary:
  *    @sparticuz/chromium reads its .br archives off disk at request
  *    time through a dynamically computed path, so the tracer packs
  *    the function WITHOUT the binary and the route throws at launch.
@@ -33,7 +33,7 @@
  *    `serverExternalPackages` (so the bundler does not relocate it)
  *    and `outputFileTracingIncludes` for the download route
  *    (so the bin/ archives are traced into the function bundle).
- * 2. TIMEOUT — a cold start extracts ~70 MB of .br archives to /tmp,
+ * 2. TIMEOUT - a cold start extracts ~70 MB of .br archives to /tmp,
  *    launches Chromium, then renders; that easily exceeds Vercel's
  *    Hobby 10s default. The download route sets
  *    `export const maxDuration = 60` (the Hobby maximum).
@@ -49,7 +49,7 @@ const A4_LANDSCAPE_HEIGHT_PX = 793.7;
  * only) so the cause can be read from the Vercel dashboard without
  * leaking internals to the student.
  * - 'binary': the Chromium binary could not be found or extracted
- *   (executablePath) — the bundle is missing the .br archives.
+ *   (executablePath) - the bundle is missing the .br archives.
  * - 'launch': the browser process would not start.
  * - 'content': the page could not be built from the HTML.
  * - 'pdf': the PDF itself could not be produced.
@@ -63,7 +63,7 @@ export const CERTIFICATE_PDF_ERROR_MESSAGE =
 /**
  * The user-facing message when the Chromium binary itself is missing
  * (stage 'binary'). Distinct from the generic message so the student
- * — and the support trail — can tell "the service is down" apart
+ * - and the support trail - can tell "the service is down" apart
  * from "this render failed".
  */
 export const CERTIFICATE_SERVICE_UNAVAILABLE_MESSAGE =
@@ -136,7 +136,7 @@ export async function renderCertificatePdf(html: string): Promise<Buffer> {
       page = await browser.newPage();
       // SECURITY (ADM-03): a certificate template is admin-authored HTML
       // rendered server-side into a PDF. JavaScript is never needed for
-      // a static certificate, so it stays off — a <script> in a template
+      // a static certificate, so it stays off - a <script> in a template
       // (malicious or pasted by accident) cannot execute in Chromium
       // during any student's download. page.evaluate below still works:
       // it is driven over CDP, not by page JavaScript.

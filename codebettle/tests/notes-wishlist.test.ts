@@ -14,10 +14,10 @@ import { DELETE as deleteWishlistRoute } from '../app/api/student/wishlist/[id]/
 import type { SessionUser } from '../lib/services/auth-service';
 
 /**
- * Phase 0d — real Notes & Wishlist (Module 4).
+ * Phase 0d - real Notes & Wishlist (Module 4).
  * Before this, both features were hardcoded frontend constants
  * (INITIAL_NOTES, INITIAL_WISHLIST = ['course-3', 'course-5']) with no
- * models, no APIs and no persistence — every student saw the same data.
+ * models, no APIs and no persistence - every student saw the same data.
  * Now: student-scoped routes backed by the Note/Wishlist tables, with
  * ownership enforced by session id (never a userId from the body).
  */
@@ -105,7 +105,7 @@ test('POST /api/student/notes: creates a note owned by the session user; userId 
   assert.equal(unknownCourse.status, 404);
 });
 
-test('PATCH/DELETE /api/student/notes/[id]: owner only — another student gets 404', async () => {
+test('PATCH/DELETE /api/student/notes/[id]: owner only - another student gets 404', async () => {
   __setTestSession(STU2);
   const patchOther = await updateNoteRoute(
     jsonReq('http://localhost/api/student/notes/note-1', 'PATCH', { title: 'Hacked' }),
@@ -181,7 +181,7 @@ test('POST /api/student/wishlist: duplicate add is idempotent, not an error', as
   assert.equal(unknown.status, 404);
 });
 
-test('DELETE /api/student/wishlist/[id]: owner only — another student’s entry is 404', async () => {
+test('DELETE /api/student/wishlist/[id]: owner only - another student’s entry is 404', async () => {
   __setTestSession(STU1);
   const others = await deleteWishlistRoute(
     new NextRequest('http://localhost/api/student/wishlist/wish-1', { method: 'DELETE' }),

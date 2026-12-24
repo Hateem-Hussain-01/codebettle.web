@@ -6,7 +6,7 @@ import {
 } from '@/lib/services/settings-service';
 
 /**
- * PATCH /api/admin/success-stories-management/stats — save the three
+ * PATCH /api/admin/success-stories-management/stats - save the three
  * wide stat cards shown on /success-stories above the stories grid
  * (admin only, `success-stories-management` area). Body: any subset of
  * { activeStudents, certificatesIssued, averageRating }
