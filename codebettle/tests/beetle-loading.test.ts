@@ -283,6 +283,22 @@ const BEETLE_ALLOWLIST = [
   'codebettle/lib/success-story-validation.ts',
   'codebettle/tests/success-story-form.test.ts',
   'codebettle/tests/success-stories.test.ts',
+  // Ambassador leaderboard PR (25 Dec 2026): public /ambassadors
+  // page ranked by paid referrals then credits earned; footer,
+  // dashboard and sitemap links. This branch touches allowlisted
+  // files (app/sitemap.ts, the ambassador dashboard client), so
+  // every file it changes is listed here, same pattern as PR #122.
+  'codebettle/app/ambassadors/page.tsx',
+  'codebettle/app/sitemap.ts',
+  'codebettle/app/student/ambassador/ambassador-dashboard-client.tsx',
+  'codebettle/components/layout/Footer.tsx',
+  'codebettle/lib/ambassador-leaderboard.ts',
+  'codebettle/lib/services/ambassador-leaderboard-service.ts',
+  'codebettle/tests/ambassador-leaderboard.test.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/dashboard-followup.test.ts',
+  'codebettle/tests/dashboard-v32.test.ts',
+  'codebettle/tests/website-intro.test.ts',
 
 ];
 
