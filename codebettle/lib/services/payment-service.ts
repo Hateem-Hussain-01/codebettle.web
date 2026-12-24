@@ -2,7 +2,7 @@
  * Payment-verification service (Phase 1b/1c).
  *
  * The logic behind POST /api/student/payments and
- * GET/PATCH /api/admin/payments. No Next.js imports — unit-testable
+ * GET/PATCH /api/admin/payments. No Next.js imports - unit-testable
  * with the fake db. Every review writes a distinct audit entry
  * (`payment.approve` / `payment.reject`, never a silent
  * `paymentStatus` flip) and notifies the student (best-effort, via
@@ -31,6 +31,7 @@ import {
 } from '../db/payments';
 import { getPaymentProofStorageClient, PAYMENT_PROOFS_BUCKET } from './payment-proof-storage';
 import { maybeAwardTeamCreditsForEnrollment } from '../db/team-credits';
+import { maybeAwardAmbassadorCreditsForEnrollment } from '../db/ambassador-credits';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { can } from '../rbac';
 import type { Course, Enrollment, PaymentSubmission } from '../db/types';
@@ -54,7 +55,7 @@ export interface SubmitPaymentServiceInput {
  * The exact amount a student must pay for an enrolment (Phase 3,
  * P-3 / MEDIUM-B2). Without a coupon it is the course price; with a
  * coupon the server computes the discounted price from the coupon
- * record (type/value, expiry, usage, course applicability) — the
+ * record (type/value, expiry, usage, course applicability) - the
  * submitted amount must equal this, exactly, at both submit time and
  * approval time. A coupon that is no longer valid has no expected
  * amount, so the payment cannot proceed at all.
@@ -68,7 +69,7 @@ async function expectedAmountForEnrollment(
   if (!coupon) {
     return {
       error:
-        'The coupon on this enrolment is no longer valid (expired, fully used, deactivated, or not for this course) — ask an admin to update the enrolment before paying',
+        'The coupon on this enrolment is no longer valid (expired, fully used, deactivated, or not for this course) - ask an admin to update the enrolment before paying',
     };
   }
   return { expected: expectedDiscountedPrice(course.price, coupon) };
@@ -77,14 +78,14 @@ async function expectedAmountForEnrollment(
 /**
  * Is this a storage path the payment-proof upload route itself could
  * have returned? Only paths matching this shape are ever accepted as
- * a pre-uploaded proof — a student can never point a submission at
+ * a pre-uploaded proof - a student can never point a submission at
  * another bucket, another file, or an arbitrary string (Phase 3,
  * U-4). Same shape family as isSupportRequestAttachmentPath /
  * isFormUploadPath / isApplicationFilePath.
  *
  * Deliberately a storage-key segment, not UUID-only: the upload route
  * mints `<uuid>.<ext>`, but older clients/tests use short segments
- * (e.g. `payment-proofs/abc.png`) — the segment rule still rejects
+ * (e.g. `payment-proofs/abc.png`) - the segment rule still rejects
  * traversal (`..`), slashes, other buckets, and URLs.
  */
 export const PAYMENT_PROOF_PATH_PATTERN =
@@ -101,12 +102,12 @@ export function isPaymentProofPath(path: string): boolean {
  * by the file name, then match exactly.
  *
  * The folder matters (Phase 4 regression): uploadPaymentProof stores
- * objects at key `payment-proofs/<uuid>.png` — inside a folder of
- * that name in the bucket — so listing the bucket ROOT returns only
+ * objects at key `payment-proofs/<uuid>.png` - inside a folder of
+ * that name in the bucket - so listing the bucket ROOT returns only
  * the folder entry and every real proof reads as missing. List the
  * folder, not the root.
  *
- * Returns 'unavailable' when no storage client can be built — i.e.
+ * Returns 'unavailable' when no storage client can be built - i.e.
  * the service-role key is not configured, in which case the upload
  * route itself 503s and no legitimate proof path can exist. The
  * caller then falls back to the shape + reuse checks and logs a
@@ -124,7 +125,7 @@ async function checkPaymentProofExists(
     storage = storageClient ?? getPaymentProofStorageClient();
   } catch {
     console.warn(
-      '[payment] SUPABASE_SERVICE_ROLE_KEY is not set — skipping payment-proof existence check for submit; shape and reuse checks still apply',
+      '[payment] SUPABASE_SERVICE_ROLE_KEY is not set - skipping payment-proof existence check for submit; shape and reuse checks still apply',
     );
     return 'unavailable';
   }
@@ -142,7 +143,7 @@ async function checkPaymentProofExists(
  * (createPaymentSubmission) and surfaces here as a 409.
  *
  * Phase 3 checks, in order: the amount must equal the server-computed
- * expected amount (course price, or the coupon's discounted price —
+ * expected amount (course price, or the coupon's discounted price -
  * P-3); the transaction reference must never have been used by any
  * other submission (P-2); and a proof path must match the expected
  * shape, exist in the payment-proofs bucket, and not already be
@@ -166,7 +167,7 @@ export async function submitPaymentService(
   const course = await getCourseById(enrollment.courseId);
   if (!course) return notFound('Course');
   if (course.isFree) {
-    return badRequest('This course is free — no payment is needed');
+    return badRequest('This course is free - no payment is needed');
   }
   if (!Number.isInteger(input.amountPkr) || input.amountPkr <= 0) {
     return badRequest('Amount must be a positive number of rupees');
@@ -176,20 +177,20 @@ export async function submitPaymentService(
     return badRequest('Transaction ID / reference is required');
   }
   // P-2: one transaction reference pays for one enrolment, ever. Any
-  // other submission already carrying this ref — any enrolment, any
-  // review status — blocks the submit. (The database unique index is
+  // other submission already carrying this ref - any enrolment, any
+  // review status - blocks the submit. (The database unique index is
   // the backstop for the concurrent-submit race.)
   const refReuse = await listPaymentSubmissionsByTransactionRef(transactionRef);
   if (refReuse.length > 0) {
     return conflict('This transaction reference has already been used for another payment submission');
   }
-  // P-3: the amount must equal the server-computed expected amount —
+  // P-3: the amount must equal the server-computed expected amount -
   // exact match, no "any amount up to the price" with a coupon.
   const expected = await expectedAmountForEnrollment(enrollment.couponUsed, course);
   if ('error' in expected) return badRequest(expected.error);
   if (expected.expected === 0) {
     return badRequest(
-      'This coupon covers the full course price — no payment is needed. Ask an admin to confirm the enrolment instead of submitting a payment',
+      'This coupon covers the full course price - no payment is needed. Ask an admin to confirm the enrolment instead of submitting a payment',
     );
   }
   if (input.amountPkr !== expected.expected) {
@@ -208,14 +209,14 @@ export async function submitPaymentService(
     }
     const exists = await checkPaymentProofExists(input.proofPath, input.storageClient);
     if (exists === 'missing') {
-      return badRequest('Payment proof could not be found — upload it again from the payment page');
+      return badRequest('Payment proof could not be found - upload it again from the payment page');
     }
   }
   if (input.paymentAccountId) {
     const account = await getPaymentAccountById(input.paymentAccountId);
     if (!account) return notFound('Payment account');
     if (!account.isActive) {
-      return badRequest('This payment account is no longer active — pick another one');
+      return badRequest('This payment account is no longer active - pick another one');
     }
   }
   const created = await createPaymentSubmission({
@@ -258,8 +259,8 @@ function auditDetail(
 
 /**
  * Validate the submitted amount against the course price (Phase 3,
- * P-3 / MEDIUM-B2). The coupon is re-validated at approval time —
- * expiry, usage, deactivation, and course applicability — and the
+ * P-3 / MEDIUM-B2). The coupon is re-validated at approval time -
+ * expiry, usage, deactivation, and course applicability - and the
  * server computes the expected discounted price from the coupon
  * record. Without a coupon the student must have paid exactly the
  * course price; with a coupon exactly the discounted price. The old
@@ -282,25 +283,25 @@ async function amountMatchesCoursePrice(
 
 /**
  * Approve or reject a pending payment submission. Only a `submitted`
- * row can be reviewed — an already-reviewed submission is a 409.
+ * row can be reviewed - an already-reviewed submission is a 409.
  *
  * Approve: the linked enrolment becomes paid AND amountPaid is set
  * from the submission's amountPkr (validated against the course
  * price), a distinct `payment.approve` audit entry is written, and
  * the student is notified. Reject: a `payment.reject` audit entry is
  * written, the student is notified with the reason, the enrolment is
- * untouched — and the pending block lifts, so the student may submit
+ * untouched - and the pending block lifts, so the student may submit
  * again.
  *
  * LOW-B2 (approval atomicity): the approve step and the enrolment
- * flip are two separate repository calls — the Prisma client does
+ * flip are two separate repository calls - the Prisma client does
  * offer `db.transaction()`, but no repository function takes a
  * transaction handle (and the flip lives in lib/db/enrollments.ts,
  * outside this phase's file scope), and the in-memory fake db used
  * by tests has no transaction support. So a true transaction is not
  * feasible in this PR. The ordering is deliberate and safe:
  * approve FIRST, then flip. If the flip fails, the submission stays
- * approved (never the reverse — a paid enrolment with no approved
+ * approved (never the reverse - a paid enrolment with no approved
  * payment), the admin gets a 500 naming the recovery, and the
  * enrolment can be flipped afterwards via the admin enrolment PATCH,
  * which accepts a flip once an approved submission exists. The
@@ -327,9 +328,9 @@ export async function reviewPaymentService(
 
   if (input.decision === 'approved') {
     if (course.isFree) {
-      return badRequest('This course is free — there is nothing to verify');
+      return badRequest('This course is free - there is nothing to verify');
     }
-    // P-2: this ref must not collide with any other submission — a
+    // P-2: this ref must not collide with any other submission - a
     // second enrolment paid with the same transaction can never be
     // approved, even if it slipped past the submit-time check.
     const refCollision = await listPaymentSubmissionsByTransactionRef(
@@ -338,7 +339,7 @@ export async function reviewPaymentService(
     );
     if (refCollision.length > 0) {
       return conflict(
-        'This transaction reference was already used for another payment submission — it cannot be approved twice',
+        'This transaction reference was already used for another payment submission - it cannot be approved twice',
       );
     }
     // P-3: re-validate the coupon and the amount at approval time.
@@ -354,15 +355,15 @@ export async function reviewPaymentService(
     });
     if (!updated) {
       // LOW-B2 residual: the submission is approved but the enrolment
-      // is still pending. Never silently return 404 here — the payment
+      // is still pending. Never silently return 404 here - the payment
       // IS recorded, and the admin recovers by flipping the enrolment
       // via the admin enrolment PATCH (an approved submission exists).
       console.error(
-        `[payment] Approved submission ${reviewed.id} but enrolment ${enrollment.id} could not be flipped to paid — admin must flip it via PATCH /api/admin/enrollments/${enrollment.id}`,
+        `[payment] Approved submission ${reviewed.id} but enrolment ${enrollment.id} could not be flipped to paid - admin must flip it via PATCH /api/admin/enrollments/${enrollment.id}`,
       );
       return {
         error:
-          'Payment approved, but the enrolment could not be updated to paid. The approved payment is recorded — flip the enrolment to paid from the admin enrolments page (it now has an approved payment).',
+          'Payment approved, but the enrolment could not be updated to paid. The approved payment is recorded - flip the enrolment to paid from the admin enrolments page (it now has an approved payment).',
         status: 500,
       };
     }
@@ -375,10 +376,11 @@ export async function reviewPaymentService(
     });
     // Notify the student (best-effort, never throws).
     await onPaymentApproved(updated, reviewed, course.title);
-    // Team credits (PR B): the enrollment just became paid — award
-    // when the admin setting says credits are earned on approved
-    // payment. Best-effort, never throws (see the function doc).
+    // Referral credits (audit H4, 25 Dec 2026): the enrollment just
+    // became paid - this is when team and ambassador credits earn.
+    // Best-effort, never throws (see the function docs).
     await maybeAwardTeamCreditsForEnrollment(updated.id, 'payment');
+    await maybeAwardAmbassadorCreditsForEnrollment(updated.id);
     return { submission: reviewed, enrollment: updated };
   }
 
@@ -413,7 +415,7 @@ export async function listPaymentSubmissionsForAdmin(
 }
 
 /**
- * The approved submission for an enrolment, if one exists — the proof
+ * The approved submission for an enrolment, if one exists - the proof
  * the admin-enrolment PATCH guard (lib/services/enrollment-service.ts)
  * requires before an enrolment may be flipped to `paid`.
  */

@@ -4,11 +4,11 @@
  * SINGLE SOURCE OF TRUTH for the seeded team + stories: the Prisma
  * migration (`migrations/app/20261113T17*_team_hierarchy_seed_data`)
  * and the SQL twin (`codebettle-success-stories-mgmt-migration.sql`,
- * run in the Supabase SQL Editor) insert exactly these rows — same
- * fixed ids, same names, same text — with ON CONFLICT DO NOTHING, so
+ * run in the Supabase SQL Editor) insert exactly these rows - same
+ * fixed ids, same names, same text - with ON CONFLICT DO NOTHING, so
  * re-running the SQL never duplicates them.
  *
- * These are PLACEHOLDER rows so Eman can see the layout — realistic
+ * These are PLACEHOLDER rows so Eman can see the layout - realistic
  * common Pakistani names, as he asked. They are not real people: he
  * will disable/delete them from admin once he has seen the pages.
  * No photos (the cards fall back to initials).
@@ -17,7 +17,7 @@
  *   the Management → Departments → Trainers order.
  * - 5 success stories, approved + enabled, so the Success Stories
  *   page shows the grid exactly like real stories. Story seeding is
- *   NOT held — Eman confirmed 13 Nov ~22:24 PKT to seed them.
+ *   NOT held - Eman confirmed 13 Nov ~22:24 PKT to seed them.
  */
 import type { TeamMemberLevel } from './db/types';
 

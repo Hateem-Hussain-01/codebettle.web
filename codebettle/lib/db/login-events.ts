@@ -1,7 +1,7 @@
 /**
  * Login events (Phase 2, Prisma-backed).
  *
- * One row per login attempt (success or failure) — the login history the
+ * One row per login attempt (success or failure) - the login history the
  * plan requires for suspicious-activity monitoring. Written by the auth
  * route, which has the client IP and user agent. Never contains a
  * password or a token.

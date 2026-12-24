@@ -3,10 +3,10 @@ import type { UserRole } from './db/types';
 /**
  * Role-based access control matrix (transformation plan §4).
  * Authorisation is enforced server-side: in route guards, in API routes,
- * and — from Phase 2 — per record in every query (ownership scoping).
+ * and - from Phase 2 - per record in every query (ownership scoping).
  * The frontend only hides controls; it never grants access.
  *
- * Phase 2 — flags role model (user-confirmed): multi-role is boolean
+ * Phase 2 - flags role model (user-confirmed): multi-role is boolean
  * on/off switches on the User record (`isAdmin`, `isTeacher`), NOT a
  * separate role table. `role` stays as the PRIMARY role (home portal /
  * landing portal). Semantics:
@@ -18,8 +18,8 @@ import type { UserRole } from './db/types';
  * - TRANSITIONAL FALLBACK: the helpers also treat the legacy primary
  *   role as a capability (`role === 'admin'` counts as admin,
  *   `role === 'instructor'` as teacher). This is what keeps pre-flag
- *   rows — the seed, and any row created before the Phase 2 migration's
- *   backfill ran — working. Once the backfill has run everywhere, the
+ *   rows - the seed, and any row created before the Phase 2 migration's
+ *   backfill ran - working. Once the backfill has run everywhere, the
  *   flags and the primary role agree and the fallback is a no-op; do
  *   not remove it without a data check that every admin/teacher row
  *   carries its flag.
@@ -63,6 +63,25 @@ export function hasAdminCapability(
   return user.isAdmin === true || user.role === 'admin';
 }
 
+/**
+ * Is this account an admin account at all - full or restricted?
+ * Wider than hasAdminCapability: a restricted admin carries an
+ * adminPermissions map, so its presence also marks the account as
+ * an admin account even if the flag/role were ever out of sync.
+ * Used where admin accounts need protection as TARGETS (view-as
+ * must never open an admin account - audit C2, 25 Dec 2026; a
+ * restricted admin must not manage admin accounts - audit H1).
+ */
+export function isAdminAccount(
+  user:
+    | (CapabilitySubject & { adminPermissions?: unknown })
+    | null
+    | undefined,
+): boolean {
+  if (!user) return false;
+  return hasAdminCapability(user) || user.adminPermissions != null;
+}
+
 /** Teacher capability: the isTeacher flag, or (transitional fallback) primary role instructor. */
 export function hasTeacherCapability(
   user: CapabilitySubject | null | undefined,
@@ -71,7 +90,7 @@ export function hasTeacherCapability(
   return user.isTeacher === true || user.role === 'instructor';
 }
 
-/** Student identity is the PRIMARY role only — flags never confer it. */
+/** Student identity is the PRIMARY role only - flags never confer it. */
 export function isStudent(user: CapabilitySubject | null | undefined): boolean {
   return user?.role === 'student';
 }
@@ -85,7 +104,7 @@ export type LoginPortal = 'student' | 'instructor' | 'admin';
 /**
  * Login role-mismatch guard: does this account hold the capability the
  * sign-in tab asks for? Checked server-side in the login route AFTER
- * the password is verified — never before, so the result cannot be
+ * the password is verified - never before, so the result cannot be
  * used to enumerate accounts (a wrong password still returns the
  * generic invalid-credentials error).
  * - 'admin' tab (secret admin sign-in page): ONLY admin capability
@@ -93,7 +112,7 @@ export type LoginPortal = 'student' | 'instructor' | 'admin';
  *   to use the public sign-in instead.
  * - 'student' tab: the primary role must be student, OR the account
  *   is an admin. Admins sign in through the public page too (they
- *   pass BOTH tabs there) — otherwise admins would be locked out
+ *   pass BOTH tabs there) - otherwise admins would be locked out
  *   entirely.
  * - 'instructor' tab: the account must hold the teacher capability
  *   (isTeacher flag or legacy instructor role), OR be an admin.
@@ -167,7 +186,7 @@ export function can(
   return effectiveRoles(roleOrSubject).some((role) => MATRIX[capability].includes(role));
 }
 
-/** Does the session user (if any) have one of the given PRIMARY roles? Role-only on purpose — capability checks use hasAdminCapability / hasTeacherCapability. */
+/** Does the session user (if any) have one of the given PRIMARY roles? Role-only on purpose - capability checks use hasAdminCapability / hasTeacherCapability. */
 export function hasRole(
   session: { role: UserRole } | null,
   roles: UserRole[]

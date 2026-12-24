@@ -1,5 +1,5 @@
 /**
- * Quiz grading (Phase 5) — pure functions, no database.
+ * Quiz grading (Phase 5) - pure functions, no database.
  *
  * Rules (master prompt §6G):
  * - MCQ: exactly one selection; correct iff it is the marked option.
@@ -10,14 +10,14 @@
  *   the correct set. Under the default `exact` policy a wrong set
  *   scores 0. Under the `partial` policy a question scores
  *   points * max(0, correctSelected - wrongSelected) / correctTotal,
- *   rounded to the nearest whole point — the policy is the teacher's
+ *   rounded to the nearest whole point - the policy is the teacher's
  *   explicit choice on the quiz, never a silent default change.
  * - A question with no answer key (no correct option / no key text)
  *   cannot be auto-graded: it scores 0 and is flagged
  *   needsManualReview so the teacher can grade it by hand.
  * - Selection-count violations (e.g. one option picked for Choose Two)
  *   score 0 here; the submit path rejects them with 400 first, so a
- *   graded attempt should never contain one — the grader stays safe
+ *   graded attempt should never contain one - the grader stays safe
  *   even if it does.
  */
 import type { QuizQuestion, QuizScoringPolicy } from '../db/types';

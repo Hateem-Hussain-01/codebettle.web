@@ -1,5 +1,5 @@
 /**
- * Shared upload file validation — magic-byte (file signature) checks.
+ * Shared upload file validation - magic-byte (file signature) checks.
  *
  * Security fix (UPLOAD-01 / NEW-4): every upload helper used to trust
  * the client-supplied Content-Type (`file.type`) and nothing else. A
@@ -20,14 +20,14 @@
  *     reports image/jpeg for it (MIME comes from the extension) but
  *     the bytes do not start with a JPEG signature. Plain-text types
  *     (text/plain) have no reliable magic bytes, so for those the MIME
- *     + size check is the whole defence — an executable renamed to
+ *     + size check is the whole defence - an executable renamed to
  *     .txt is still just text to any reader, and the stored file is
  *     never executed.
  *
  * The magic-byte table lives here (moved from lib/services/form-upload.ts,
- * which now reuses it) so every upload helper — avatars, course images,
+ * which now reuses it) so every upload helper - avatars, course images,
  * blog PDFs, payment proofs, application files, support-request
- * attachments, success-story files — validates content the same way.
+ * attachments, success-story files - validates content the same way.
  *
  * Pure module (no server imports) so it is unit-testable with the
  * plain Node test runner.
@@ -60,7 +60,7 @@ function startsWithBytes(bytes: Buffer, prefix: number[]): boolean {
 /**
  * Magic-byte check for one MIME type. Returns true when the bytes are
  * consistent with the claimed type, false when they contradict it.
- * Returns null for types with no reliable magic bytes (plain text) —
+ * Returns null for types with no reliable magic bytes (plain text) -
  * the caller treats null as "no signal, MIME + size decide".
  */
 export function magicBytesMatch(mime: string, bytes: Buffer): boolean | null {
@@ -96,7 +96,7 @@ export function magicBytesMatch(mime: string, bytes: Buffer): boolean | null {
     case 'video/webm':
       return startsWithBytes(bytes, [0x1a, 0x45, 0xdf, 0xa3]);
     default:
-      // text/plain and anything else: no reliable magic bytes — MIME
+      // text/plain and anything else: no reliable magic bytes - MIME
       // + size is the whole check.
       return null;
   }
@@ -108,7 +108,7 @@ export function magicBytesMatch(mime: string, bytes: Buffer): boolean | null {
  * `typeError` / `sizeError` messages are the endpoint's own wording
  * (kept identical to the pre-fix messages so existing clients and
  * tests see the same text for MIME/size failures). Pure apart from
- * the byte read — unit-testable.
+ * the byte read - unit-testable.
  *
  * Checks, in order (cheap first): declared MIME in the allowlist;
  * declared size within the limit; actual byte length within the limit;
@@ -141,7 +141,7 @@ export function validateUploadedBytes(
   }
   const magic = magicBytesMatch(mime, bytes);
   if (magic === false) {
-    return `The file contents do not match its type (${mime}) — a renamed file is not accepted`;
+    return `The file contents do not match its type (${mime}) - a renamed file is not accepted`;
   }
   return null;
 }
@@ -169,7 +169,7 @@ export async function validateUploadedFile(
 
 /**
  * Messages `validateUploadedBytes` / `validateUploadedFile` return when
- * the FILE itself fails validation — the bytes are empty, unreadable,
+ * the FILE itself fails validation - the bytes are empty, unreadable,
  * or do not match the claimed type. These are client errors (HTTP
  * 400), not server errors: before this fix every upload route fell
  * through to a generic 500 ("Photo upload failed") for them, because
@@ -177,7 +177,7 @@ export async function validateUploadedFile(
  *
  * Upload routes check `isUploadValidationError(message)` in their
  * catch block (before the generic 500) and return the validation
- * message with status 400. The validation OUTCOME is unchanged —
+ * message with status 400. The validation OUTCOME is unchanged -
  * a mismatched file is still rejected; only the status code changes.
  * Messages that are not validation failures (missing service-role
  * key, missing bucket, storage errors) are unaffected.
@@ -201,7 +201,7 @@ export function isUploadValidationError(message: string): boolean {
 // ---------------------------------------------------------------------------
 
 /**
- * Storage keys are object keys, not filesystem paths — but an
+ * Storage keys are object keys, not filesystem paths - but an
  * unsanitized ID segment (`pageId`, `courseId`, `formId`) still lets a
  * caller scatter objects under unexpected prefixes (e.g.
  * `pages/../../x/<uuid>.jpg`). IDs in this app are CUIDs (lowercase

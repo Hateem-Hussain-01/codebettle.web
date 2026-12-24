@@ -4,7 +4,7 @@
  * Single sending seam for the whole app: password-reset emails,
  * notification emails and signup verification emails all go through
  * `sendEmail` here. The `resend` package is installed; the key and the
- * sender address come from env only — never from code.
+ * sender address come from env only - never from code.
  *
  * Graceful degradation by design: when RESEND_API_KEY is not set, or a
  * send fails, the function logs a warning and returns
@@ -13,12 +13,12 @@
  * treat the result as informational.
  *
  * Env:
- * - RESEND_API_KEY — Resend API key (Eman adds it in Vercel; never commit it).
- * - EMAIL_FROM — sender address on the verified domain, e.g.
+ * - RESEND_API_KEY - Resend API key (Eman adds it in Vercel; never commit it).
+ * - EMAIL_FROM - sender address on the verified domain, e.g.
  *   "CodeBettle <noreply@codebettle.com>". Falls back to the
  *   noreply@codebettle.com address; that only delivers once Eman has
  *   verified the codebettle.com domain in Resend.
- * - NEXT_PUBLIC_APP_URL — public site URL used for links in emails
+ * - NEXT_PUBLIC_APP_URL - public site URL used for links in emails
  *   (defaults to the production site).
  */
 import { Resend } from 'resend';
@@ -74,7 +74,7 @@ export function getAppBaseUrl(origin?: string): string {
   if (origin) return origin.replace(/\/$/, '');
   const envUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '');
   if (envUrl) return envUrl;
-  return 'https://codebettle-web.vercel.app';
+  return 'https://codebettle.com';
 }
 
 let notConfiguredLogged = false;
@@ -103,7 +103,7 @@ export async function sendEmail(
     if (!notConfiguredLogged) {
       notConfiguredLogged = true;
       console.warn(
-        '[email] RESEND_API_KEY is not set — skipping email to ' +
+        '[email] RESEND_API_KEY is not set - skipping email to ' +
           `${input.to} (subject: "${input.subject}"). ` +
           'Add the key to Vercel env vars to enable email delivery.',
       );
@@ -193,7 +193,7 @@ export function buildInvitationUrl(baseUrl: string, token: string): string {
 
 /**
  * Secret admin sign-in page URL (PR #33). Built from the
- * ADMIN_BASE_PATH env var (via adminUrl) — the admin area is not
+ * ADMIN_BASE_PATH env var (via adminUrl) - the admin area is not
  * linked anywhere public, so this is the link a new admin must save.
  * Sent only to invited admins (in the invitation email) and shown
  * only inside the admin area; never in a public page or email.
@@ -205,7 +205,7 @@ export function buildAdminPortalUrl(baseUrl: string): string {
 /**
  * Book-a-call recipients (PR #33), confirmed by Eman 13 Nov 2026
  * ~22:01 PKT. Ahmad Hassan's address came from memory
- * (ahmad.hassan.hnd@gmail.com) — flag for confirmation before relying
+ * (ahmad.hassan.hnd@gmail.com) - flag for confirmation before relying
  * on it. The booking is saved first and the email is best-effort
  * (Resend may not be configured); a failed send never blocks the save.
  */
@@ -250,7 +250,7 @@ export async function sendBookACallEmail(
 /**
  * Admin invitation email (Phase 2, Module 18). Best-effort like the
  * other senders: when Resend is not configured the send is skipped and
- * the caller gets { sent: false, reason: 'email-not-configured' } — the
+ * the caller gets { sent: false, reason: 'email-not-configured' } - the
  * invitation itself is still created and the admin copies the link
  * from the create response instead. Never throws.
  */

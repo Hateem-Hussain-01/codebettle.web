@@ -6,24 +6,24 @@
  * Mode, and the Success Stories texts (CEO message + vision, both
  * plain text, empty = the page shows its placeholder). Settings are
  * stored as key/value rows (SiteSetting model,
- * lib/db/settings.ts); NO seed rows exist — the defaults below are
+ * lib/db/settings.ts); NO seed rows exist - the defaults below are
  * the source of truth and the service falls back to them whenever a
  * row is missing.
  *
  * FAIL-SAFE (the whole point of this fix): getSiteSettings() and
  * isMaintenanceMode() NEVER throw. Every DB call is wrapped in
- * try/catch; on ANY error — the table does not exist yet because Eman
+ * try/catch; on ANY error - the table does not exist yet because Eman
  * has not run the migration, the connection fails, a stored value is
- * unusable — they return DEFAULT_SETTINGS / false. The site keeps
+ * unusable - they return DEFAULT_SETTINGS / false. The site keeps
  * working (with the hardcoded values it always had) until the
  * migration runs and an admin saves real values.
  *
  * updateSiteSettings() is the opposite: it DOES surface errors and
  * never pretends a failed save succeeded. It throws:
- * - SettingsValidationError (below) for invalid input — callers map
+ * - SettingsValidationError (below) for invalid input - callers map
  *   this to HTTP 400. Validation runs BEFORE any write, so a bad
  *   patch writes nothing (no partial state).
- * - any DB error, rethrown as-is — callers map this to HTTP 500.
+ * - any DB error, rethrown as-is - callers map this to HTTP 500.
  * It returns the full settings as stored after the write (re-read
  * from the DB), never the patch echoed back.
  *
@@ -93,7 +93,7 @@ export type SiteSettings = {
    */
   navbarLogoUrl: string;
   /**
-   * Links page (/links, Linktree-style — managed from Admin > Links
+   * Links page (/links, Linktree-style - managed from Admin > Links
    * Page). The tagline under the company name, and the contact details
    * shown on the card: phone + email on ONE line (separated by a dot),
    * location on its own line below. Empty stored values fall back to
@@ -105,13 +105,13 @@ export type SiteSettings = {
   linksLocation: string;
   /**
    * Security Phase 3 (MEDIUM-A2): when true, login requires a verified
-   * email (User.emailVerifiedAt set). DEFAULT FALSE — behaviour is
+   * email (User.emailVerifiedAt set). DEFAULT FALSE - behaviour is
    * unchanged until an admin enables it, because Resend is not
    * configured yet and verification emails cannot be delivered.
    * Rollout: 1) configure Resend + verify the domain, 2) have
    * existing users verify (they can request a link from sign-in),
    * 3) flip this on. The verification-gated EMAIL CHANGE flow does
-   * NOT depend on this flag — it is always enforced.
+   * NOT depend on this flag - it is always enforced.
    */
   requireEmailVerification: boolean;
   /**
@@ -123,7 +123,7 @@ export type SiteSettings = {
   ambassadorMeetingLink: string;
   /**
    * Team Credit System (PR B, Eman 16 Nov 2026): the numbers are
-   * PLACEHOLDERS — Eman sets the real ones himself from Credits
+   * PLACEHOLDERS - Eman sets the real ones himself from Credits
    * Management. `teamCreditsPerEnrollment` = credits earned per
    * referred student enrollment. `teamCreditsEarnOn` = when the
    * credit is earned: 'enrollment' (default) or 'approved_payment'.
@@ -183,7 +183,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   // Ambassador meeting link: empty until an admin sets it from
   // /admin/ambassadors.
   ambassadorMeetingLink: '',
-  // Team credits (PR B placeholders — Eman sets the real numbers
+  // Team credits (PR B placeholders - Eman sets the real numbers
   // himself from Credits Management).
   teamCreditsPerEnrollment: 10,
   teamCreditsEarnOn: 'enrollment',
@@ -265,7 +265,7 @@ function isEmailLike(value: string): boolean {
 /**
  * Fields that hold RICH TEXT (HTML from the RichTextEditor). Saved
  * sanitized (same sanitizer the email builder uses) and rendered as
- * sanitized HTML on the public Success Stories page — never raw.
+ * sanitized HTML on the public Success Stories page - never raw.
  */
 const RICH_TEXT_FIELDS: Array<keyof SiteSettings> = ['ceoMessage', 'visionText'];
 
@@ -329,7 +329,7 @@ function validatePatch(patch: Partial<SiteSettings>): Array<{ field: keyof SiteS
     }
     const value = raw.trim();
     // ceoPhotoUrl: a public image URL, or empty (falls back to the
-    // default photo on read). Anything else is rejected — no
+    // default photo on read). Anything else is rejected - no
     // javascript:/data:/relative URLs, ever.
     if (field === 'ceoPhotoUrl') {
       if (!value) {
@@ -355,7 +355,7 @@ function validatePatch(patch: Partial<SiteSettings>): Array<{ field: keyof SiteS
       cleaned.push({ field, stored: value });
       continue;
     }
-    // videoUrl: a public video URL, or empty (no video yet — the page
+    // videoUrl: a public video URL, or empty (no video yet - the page
     // shows its placeholder). Any http(s) URL is accepted (a video
     // is not an image, so the thumbnail check does not apply).
     if (field === 'videoUrl') {
@@ -370,7 +370,7 @@ function validatePatch(patch: Partial<SiteSettings>): Array<{ field: keyof SiteS
       continue;
     }
     // ambassadorMeetingLink: the recurring ambassador meeting link
-    // (Google Meet / Zoom), or empty (no meeting link set — the
+    // (Google Meet / Zoom), or empty (no meeting link set - the
     // ambassador dashboard hides the card).
     if (field === 'ambassadorMeetingLink') {
       if (!value) {
@@ -408,7 +408,7 @@ function validatePatch(patch: Partial<SiteSettings>): Array<{ field: keyof SiteS
     }
     // ceoMessage / visionText are RICH TEXT: sanitize on save (same
     // sanitizer the email builder uses) and normalize a blank editor
-    // ('<p><br></p>') to '' — empty means "no custom text stored" and
+    // ('<p><br></p>') to '' - empty means "no custom text stored" and
     // the Success Stories page shows its placeholder. Every other
     // string field must stay non-empty.
     if (RICH_TEXT_FIELDS.includes(field)) {
@@ -426,7 +426,7 @@ function validatePatch(patch: Partial<SiteSettings>): Array<{ field: keyof SiteS
   return cleaned;
 }
 
-/** Team credit number fields (PR B) — stored as decimal strings, validated as numbers. */
+/** Team credit number fields (PR B) - stored as decimal strings, validated as numbers. */
 const TEAM_CREDIT_NUMBER_FIELDS: Array<keyof SiteSettings> = [
   'teamCreditsPerEnrollment',
   'teamCreditsGoodyPriceBottle',
@@ -446,7 +446,7 @@ function rowsToSettings(rows: Array<{ key: string; value: string }>): SiteSettin
   const byKey = new Map(rows.map((r) => [r.key, r.value]));
   const pickString = (field: keyof SiteSettings): string => {
     const stored = byKey.get(SETTING_KEYS[field]);
-    // A missing row — or a stored blank — falls back to the default
+    // A missing row - or a stored blank - falls back to the default
     // for that field, so one corrupt row never breaks the whole page.
     return stored !== undefined && stored.trim() !== '' ? stored : DEFAULT_SETTINGS[field] as string;
   };
@@ -463,7 +463,7 @@ function rowsToSettings(rows: Array<{ key: string; value: string }>): SiteSettin
     ceoMessage: pickString('ceoMessage'),
     visionText: pickString('visionText'),
     ceoPhotoUrl: pickString('ceoPhotoUrl'),
-    // Video URL default is '' (no video yet — the page shows its
+    // Video URL default is '' (no video yet - the page shows its
     // placeholder); the other video fields and the stats fall back to
     // their defaults when a row is missing or blank.
     videoUrl: byKey.get(SETTING_KEYS.videoUrl) ?? '',
@@ -526,7 +526,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
  * Apply a partial update and return the full stored settings.
  * Validates the whole patch first (no partial writes on bad input).
  * THROWS SettingsValidationError on invalid input and rethrows any
- * DB error — a failed save is never reported as a success.
+ * DB error - a failed save is never reported as a success.
  */
 export async function updateSiteSettings(patch: Partial<SiteSettings>): Promise<SiteSettings> {
   const cleaned = validatePatch(patch);
@@ -543,7 +543,7 @@ export async function updateSiteSettings(patch: Partial<SiteSettings>): Promise<
 
 /**
  * Whether maintenance mode is on. NEVER throws: false on any error
- * (fail-open for the public site — a broken settings read must not
+ * (fail-open for the public site - a broken settings read must not
  * take the whole site down).
  */
 export async function isMaintenanceMode(): Promise<boolean> {
@@ -557,7 +557,7 @@ export async function isMaintenanceMode(): Promise<boolean> {
 
 /**
  * Whether login requires a verified email (MEDIUM-A2). NEVER throws:
- * false on any error — fail-open, so a broken settings read can never
+ * false on any error - fail-open, so a broken settings read can never
  * lock every user out of sign-in. Default false (no stored row).
  * Only read when login enforcement is being decided; the email-change
  * flow does not use this flag.
@@ -573,7 +573,7 @@ export async function isEmailVerificationRequired(): Promise<boolean> {
 
 /**
  * The ambassador meeting link (Eman, 16 Nov 2026). NEVER throws: ''
- * on any error (no link set yet — the dashboard hides the card).
+ * on any error (no link set yet - the dashboard hides the card).
  * Read fresh from the DB on every dashboard load, so an admin change
  * is visible to ambassadors immediately (no stale value).
  */
@@ -589,7 +589,7 @@ export async function getAmbassadorMeetingLink(): Promise<string> {
 /** When a team referral credit is earned (PR B admin setting). */
 export type TeamCreditEarnOn = 'enrollment' | 'approved_payment';
 
-/** The team credit settings, typed — every credit number in the product reads from here. */
+/** The team credit settings, typed - every credit number in the product reads from here. */
 export interface TeamCreditSettings {
   creditsPerEnrollment: number;
   earnOn: TeamCreditEarnOn;

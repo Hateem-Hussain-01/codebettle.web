@@ -1,9 +1,9 @@
 /**
- * Public navbar config — SERVER-ONLY half (DB fetch).
+ * Public navbar config - SERVER-ONLY half (DB fetch).
  *
  * WARNING: never import this file from a Client Component. It imports
  * lib/db/nav-items.ts, which pulls in the Prisma client and the `pg`
- * driver — Node-only code that breaks the browser bundle (Turbopack:
+ * driver - Node-only code that breaks the browser bundle (Turbopack:
  * "Module not found: Can't resolve 'dns'"; CI run 43732441697,
  * 15 Nov 2026). Client code (Navbar, NavConfigProvider) must import
  * ONLY from ./nav-config-client (pure types + pure helper, zero
@@ -19,7 +19,7 @@
  * it to the Navbar through NavConfigProvider, so the first paint
  * already carries the saved items; the client fetch is only a
  * background revalidation. The hardcoded defaults are used ONLY when
- * the DB truly has no saved config (fromDefaults) — never as a
+ * the DB truly has no saved config (fromDefaults) - never as a
  * visible placeholder while a saved config is loading.
  */
 import { listNavItems } from './db/nav-items';
@@ -34,7 +34,7 @@ export type { NavItemLink, PublicNavConfig } from './nav-config-client';
  * + the navbar logo setting. NEVER throws: on any DB error (table
  * missing, DB unreachable) it returns the hardcoded defaults, so a
  * page rendering the navbar from this config can never 500 on nav
- * data — exactly the fail-safe the client fetch used to provide.
+ * data - exactly the fail-safe the client fetch used to provide.
  */
 export async function getPublicNavConfig(): Promise<PublicNavConfig> {
   try {

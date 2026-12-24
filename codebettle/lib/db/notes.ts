@@ -2,7 +2,7 @@
  * Note repository (Phase 0/1, Module 4).
  *
  * Replaces the hardcoded INITIAL_NOTES on the student notes page.
- * Every read/write is scoped to one userId — a user can only ever
+ * Every read/write is scoped to one userId - a user can only ever
  * see, edit or delete their own rows. Ownership is enforced here
  * (userId in the where clause), so a caller that passes another
  * user's id gets null/false, never the row.

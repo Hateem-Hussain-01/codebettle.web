@@ -1,11 +1,11 @@
 /**
- * Public navbar config — CLIENT-SAFE half (pure types + pure helper).
+ * Public navbar config - CLIENT-SAFE half (pure types + pure helper).
  *
  * This file MUST stay import-free: it must never import anything from
  * lib/db, lib/services, lib/management, or any other module that (even
  * transitively) pulls in Prisma / the `pg` driver. The Navbar is a
  * Client Component ('use client'), so everything it imports lands in
- * the browser bundle — and `pg` needs Node built-ins (dns, fs, net,
+ * the browser bundle - and `pg` needs Node built-ins (dns, fs, net,
  * tls) that do not exist in the browser. Importing the server half
  * (lib/nav-config.ts) from the Navbar broke the production build
  * exactly this way (Turbopack: "Module not found: Can't resolve
@@ -26,7 +26,7 @@ export interface PublicNavConfig {
   logoUrl: string | undefined;
   /**
    * True when no nav config is saved in the DB (empty NavItem table)
-   * — the items are the hardcoded defaults. False whenever the admin
+   * - the items are the hardcoded defaults. False whenever the admin
    * has saved anything (even if every item is disabled, in which case
    * items is [] and the navbar correctly shows no links).
    */
@@ -35,7 +35,7 @@ export interface PublicNavConfig {
 
 /**
  * The navbar's first-paint items. Precedence: an explicit prop wins,
- * then the server-provided config, then NOTHING (still loading — the
+ * then the server-provided config, then NOTHING (still loading - the
  * Navbar renders a skeleton, not links). The hardcoded defaults are
  * NEVER returned here: returning them while loading is exactly what
  * flashed a deleted item (e.g. Instructors) on every navigation.

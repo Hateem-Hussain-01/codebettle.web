@@ -7,12 +7,12 @@
  * issues (or a count that no longer matched the highest used number)
  * could collide on the unique certificateNumber constraint. This service
  * checks getCertificateByNumber before creating and retries with the next
- * seq when the number is taken — including when the create itself throws
+ * seq when the number is taken - including when the create itself throws
  * (unique violation on the real DB; the test fake does not enforce unique
  * constraints, so the existence check is what tests exercise).
  *
  * The low-level create stays in lib/db/certificates.ts (issueCertificate);
- * this is the retry wrapper around it. No Next.js imports — unit-testable
+ * this is the retry wrapper around it. No Next.js imports - unit-testable
  * with the fake db.
  */
 import { countCertificates, getCertificateByNumber, issueCertificate } from '../db/certificates';
@@ -54,7 +54,7 @@ export async function issueCertificateWithRetry(
   // Batch: an explicit batch wins; otherwise the enrolment's Batch
   // supplies it ("BATCH-<n>"), so new certificates store the batch
   // the student actually enrolled in. Pre-batch enrolments (no batch
-  // linked) store nothing here — the PDF falls back to the enrolment
+  // linked) store nothing here - the PDF falls back to the enrolment
   // batch, then the legacy Python default.
   const batch =
     input.batch ??

@@ -2,7 +2,7 @@
  * Notification repository (Phase 4, Prisma-backed).
  *
  * In-app notifications live in the Notification table. Every read/write
- * is scoped to one userId — a user can only ever see, mark or delete
+ * is scoped to one userId - a user can only ever see, mark or delete
  * their own rows. Ownership is enforced here (userId in the where
  * clause), so a caller that passes another user's id gets null/false,
  * never the row.
@@ -52,7 +52,7 @@ export interface ListNotificationsOptions {
    * Phase 3: when true, return ONLY notifications with
    * requiresAcknowledge=true that have NOT been acknowledged yet,
    * oldest first (the login acknowledge popup).
-   * Phase 7: acknowledgement — not read state — is the gate. Marking
+   * Phase 7: acknowledgement - not read state - is the gate. Marking
    * an ack-required notification read (card click, Mark All Read)
    * must NOT silently discharge it: it stays pending until
    * acknowledgedAt is set, so the login popup shows it again.
@@ -116,7 +116,7 @@ export async function markNotificationRead(
     .where((n) => n.readAt.isNull())
     .update({ readAt: new Date() });
   if (!row) {
-    // Either missing/not own, or already read — return the row as-is
+    // Either missing/not own, or already read - return the row as-is
     // when it exists so callers can tell "already read" from "not found".
     return getNotificationForUser(userId, id);
   }
@@ -143,7 +143,7 @@ export async function deleteNotification(userId: string, id: string): Promise<bo
 /**
  * Acknowledge one notification (Phase 3). Only the owner's row; null
  * when not found / not own. Idempotent: acknowledging again returns
- * the same row with the original acknowledgedAt — the first
+ * the same row with the original acknowledgedAt - the first
  * acknowledgement is never overwritten. Sets readAt too when it is
  * still null (acknowledging implies reading).
  */
@@ -176,7 +176,7 @@ export async function listNotificationsByAnnouncement(
 /**
  * Phase 7: does this user already have a notification fanned out from
  * this announcement? notifyUser uses this to dedupe a retried or
- * double publish — one row per (userId, announcementId).
+ * double publish - one row per (userId, announcementId).
  */
 export async function notificationExistsForAnnouncement(
   userId: string,

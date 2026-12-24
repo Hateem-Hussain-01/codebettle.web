@@ -1,7 +1,7 @@
 /**
  * CSV export builder (Phase 4 reporting).
  *
- * Pure functions — no database access. Callers fetch the data first
+ * Pure functions - no database access. Callers fetch the data first
  * (see getExportData in lib/services/reporting-service.ts) and pass
  * the already-fetched rows in.
  *

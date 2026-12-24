@@ -2,7 +2,7 @@
  * Wishlist repository (Phase 0/1, Module 4).
  *
  * Replaces the hardcoded INITIAL_WISHLIST (['course-3', 'course-5'])
- * on the student wishlist pages. One row per (student, course) —
+ * on the student wishlist pages. One row per (student, course) -
  * the database unique constraint is the backstop, and addToWishlist
  * checks first so a second add returns the existing row instead of
  * creating a duplicate (the check-then-create pattern used by

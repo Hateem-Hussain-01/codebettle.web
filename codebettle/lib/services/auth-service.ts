@@ -2,7 +2,7 @@
  * Authentication service (Phase 2, Prisma-backed).
  *
  * Same behaviour as the Phase 1 lib/auth-core.ts, now reading/writing
- * Postgres through the repositories. No Next.js imports — unit-testable
+ * Postgres through the repositories. No Next.js imports - unit-testable
  * with the fake db. Cookie handling lives in lib/auth.ts.
  *
  * Security rules (unchanged from Phase 1):
@@ -38,7 +38,7 @@ export interface SessionUser {
   avatar?: string;
   /**
    * Phase 2 flags, read fresh from the user record on every request
-   * (see getSession in lib/auth.ts) — a flag change takes effect on the
+   * (see getSession in lib/auth.ts) - a flag change takes effect on the
    * next request, same as a role change. Guards read these, never
    * `role` alone (see lib/rbac.ts hasAdminCapability /
    * hasTeacherCapability). Optional so hand-built test sessions that
@@ -52,7 +52,7 @@ export interface SessionUser {
    * Per-area admin permissions (Item G), read fresh from the user record
    * on every request (see getSession in lib/auth.ts). Undefined = full
    * admin (every area granted). A map grants only the listed areas.
-   * Guards read this directly — no extra query is needed.
+   * Guards read this directly - no extra query is needed.
    */
   adminPermissions?: AdminPermissions;
   /**
@@ -67,10 +67,10 @@ export interface SessionUser {
    * Phase 2, Module 21.4 (admin-assisted view-as): set ONLY when an
    * admin is viewing this person's portal through a valid view-as
    * token (see lib/auth.ts getSession). The session user is then the
-   * VIEWED person (a teacher, or — since 16 Nov 2026 — an approved
-   * ambassador, or — since 17 Nov 2026 — a team member), and this
+   * VIEWED person (a teacher, or - since 16 Nov 2026 - an approved
+   * ambassador, or - since 17 Nov 2026 - a team member), and this
    * marker names the admin doing the viewing plus which portal kind
-   * is open — so write routes can refuse mutations while viewing
+   * is open - so write routes can refuse mutations while viewing
    * (see assertNotViewAs in lib/api-helpers.ts) and layouts can show
    * the viewing banner and keep view-as out of portals it must not
    * open. `kind` is absent on tokens minted before the ambassador
@@ -100,8 +100,8 @@ export function toSessionUser(user: User | SafeUser): SessionUser {
 
 /**
  * Verify credentials. Returns null on any failure (unknown email, wrong
- * password, suspended, or — when email-verification enforcement is
- * enabled — unverified email). MEDIUM-A2: enforcement is gated behind
+ * password, suspended, or - when email-verification enforcement is
+ * enabled - unverified email). MEDIUM-A2: enforcement is gated behind
  * the `security.requireEmailVerification` site setting, default OFF,
  * so behaviour is unchanged until Resend is live and existing users
  * have verified. The route distinguishes the unverified case (via
@@ -121,7 +121,7 @@ export async function login(email: string, password: string): Promise<SessionUse
   // Ambassador referral (Eman, 16 Nov 2026): a user whose email
   // matches an ambassador row gets linked to it on sign-in, so an
   // ambassador approved before their account existed still gets
-  // their dashboard. Best-effort — a linking failure must never
+  // their dashboard. Best-effort - a linking failure must never
   // block sign-in.
   try {
     await linkAmbassadorToUserByEmail(user.email, user.id);
@@ -139,14 +139,14 @@ export interface RegisterInput {
   /**
    * Ambassador referral (Eman, 16 Nov 2026): the ambassador id
    * resolved SERVER-SIDE from the `cb_ref` cookie by the auth route
-   * — never a client-sent field. When set, the signup is attributed
+   * - never a client-sent field. When set, the signup is attributed
    * to that ambassador (stage 2). The route already guards
    * self-referral (the ambassador's own email never attributes).
    */
   referredByAmbassadorId?: string;
   /**
    * Team referral (PR B, Eman 16 Nov 2026): the team access id
-   * resolved SERVER-SIDE from the same `cb_ref` cookie — the cookie
+   * resolved SERVER-SIDE from the same `cb_ref` cookie - the cookie
    * may hold a team member's code instead of an ambassador's. When
    * set, the signup is attributed to that team member (so their
    * later enrollments can earn credits). Same guards as above.
@@ -157,7 +157,7 @@ export interface RegisterInput {
 /**
  * Register a new student. Returns the safe user, or an error message.
  * Role is forced to student. MEDIUM-A1: when the email is already
- * registered the caller gets `{ duplicate: true }` — NOT an error —
+ * registered the caller gets `{ duplicate: true }` - NOT an error -
  * so the route can return the same generic 201 success as a fresh
  * signup, with no second account created and no "already exists"
  * distinction (no enumeration oracle).
@@ -188,7 +188,7 @@ export async function registerUser(
   // become-instructor form BEFORE creating an account (userId null).
   // Link any still-unlinked applications filed under this email to
   // the new account, so the applicant portal, stage notifications
-  // and onboarding can find them. Best-effort — a linking failure
+  // and onboarding can find them. Best-effort - a linking failure
   // must never fail signup.
   try {
     await linkUnlinkedApplicationsToUser(email, user.id);
@@ -199,7 +199,7 @@ export async function registerUser(
   // the ambassador from the `cb_ref` cookie (stage 2), and link the
   // new account to its ambassador row when the email matches one
   // (an ambassador who registers after being approved). Both are
-  // best-effort — neither may ever fail signup.
+  // best-effort - neither may ever fail signup.
   try {
     if (input.referredByAmbassadorId) {
       await attributeSignupToAmbassador(input.referredByAmbassadorId, user.id);
@@ -221,7 +221,7 @@ export async function registerUser(
   }
   // Team referral (PR B, Eman 16 Nov 2026): attribute the signup to
   // the team member from the `cb_ref` cookie, so their later
-  // enrollments can earn credits. Best-effort — never fails signup.
+  // enrollments can earn credits. Best-effort - never fails signup.
   try {
     if (input.referredByTeamAccessId) {
       await attributeSignupToTeamMember(input.referredByTeamAccessId, user.id);
@@ -237,7 +237,7 @@ export async function registerUser(
  * Change a password. Requires the current password; revokes every session
  * (including the current one) and returns a fresh token for the caller to set.
  * LOW-A1: the new password must differ from the current one (bcrypt
- * compare) and stay >= 8 chars (validatePassword). No complexity rules —
+ * compare) and stay >= 8 chars (validatePassword). No complexity rules -
  * those would break UX for no meaningful gain at bcrypt cost 12.
  */
 export async function changePassword(

@@ -1,7 +1,7 @@
 /**
  * Footer social-link repository (Phase 4, Module 7).
  *
- * Admin-managed footer icons (SocialLink model): one row per icon —
+ * Admin-managed footer icons (SocialLink model): one row per icon -
  * Icon Name + Icon Link, an enable flag and a display order. The icon
  * itself is auto-fetched from the name (lib/social.ts), never stored.
  * Only enabled links are shown in the footer, ordered by displayOrder

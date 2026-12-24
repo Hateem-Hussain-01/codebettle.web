@@ -1,5 +1,5 @@
 /**
- * Payment-proof storage (Phase 1b) — Supabase Storage, server-side only.
+ * Payment-proof storage (Phase 1b) - Supabase Storage, server-side only.
  *
  * Same pattern as lib/services/application-storage.ts
  * (application-files), lib/services/blog-storage.ts (blog-pdfs) and
@@ -8,7 +8,7 @@
  * var, and the upload route maps that to HTTP 503.
  *
  * The `payment-proofs` bucket must be PRIVATE, like `application-files`:
- * transaction screenshots/receipts are personal financial documents —
+ * transaction screenshots/receipts are personal financial documents -
  * they must never be reachable from a plain public URL. What gets
  * stored on the PaymentSubmission is the storage PATH
  * (e.g. `payment-proofs/<uuid>.png`), not a URL; an admin mints a
@@ -58,7 +58,7 @@ export function getPaymentProofStorageClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is not set — payment proof uploads need the Supabase service-role key (server-only env var)',
+      'SUPABASE_SERVICE_ROLE_KEY is not set - payment proof uploads need the Supabase service-role key (server-only env var)',
     );
   }
   return createClient(url, serviceRoleKey, {
@@ -71,7 +71,7 @@ export async function uploadPaymentProof(
   client?: SupabaseClient,
 ): Promise<{ path: string }> {
   // Magic-byte validation (UPLOAD-01): the bytes must match the
-  // claimed image/PDF type — a renamed file is rejected.
+  // claimed image/PDF type - a renamed file is rejected.
   const body = await readUploadedBytes(file);
   const problem = validateUploadedBytes(
     file.type,

@@ -1,6 +1,6 @@
 /**
- * Public form rendering — shared types + client-side validation
- * (Phase 6, Worker C — public rendering only).
+ * Public form rendering - shared types + client-side validation
+ * (Phase 6, Worker C - public rendering only).
  *
  * These types mirror the API contract exactly (Worker A owns the API):
  *   GET  /api/forms/[slug]        -> { form: PublicForm } (published only; 404 otherwise)
@@ -13,19 +13,19 @@
  * live routes (app/api/forms/[slug]/route.ts, .../submit/route.ts):
  * - The 400 body carries `fieldErrors`, not `errors` (both are read).
  * - Success message / submit-button text live inside `schema`
- *   (schema.successMessage / schema.submitButtonText) — the builder
+ *   (schema.successMessage / schema.submitButtonText) - the builder
  *   stores them there and the public API passes the stored schema
  *   through wholesale.
  * - Checkbox with options is a multi-select (value: string[]); without
  *   options it is a single boolean. A required single checkbox is
  *   treated as "must be checked" here even though the server's
- *   isEmptyValue lets `false` through — an unchecked "I agree" box
+ *   isEmptyValue lets `false` through - an unchecked "I agree" box
  *   should not submit.
  *
  * Client validation here is UX only: the POST endpoint validates every
  * submission against the stored schema server-side. This module just
  * mirrors the schema rules so the visitor gets inline errors before
- * submitting — it must never be treated as the enforcement point.
+ * submitting - it must never be treated as the enforcement point.
  */
 
 /**
@@ -80,7 +80,7 @@ export interface PublicForm {
   type: string;
   schema: PublicFormSchema;
   /**
-   * NOT in the API contract — read opportunistically only. If Worker A
+   * NOT in the API contract - read opportunistically only. If Worker A
    * adds form-level settings (e.g. a custom success message), the public
    * page honours them; otherwise the default below is used.
    */
@@ -93,9 +93,9 @@ export const DEFAULT_SUCCESS_MESSAGE =
 export const DEFAULT_SUBMIT_BUTTON_TEXT = 'Submit';
 
 /**
- * Custom success message when the form carries one — first from
+ * Custom success message when the form carries one - first from
  * `schema.successMessage` (where the builder stores it), then from a
- * top-level `settings` object if Worker A ever adds one — else the
+ * top-level `settings` object if Worker A ever adds one - else the
  * default. The brief's contract lists no settings shape, so both
  * locations are read opportunistically.
  */
@@ -136,7 +136,7 @@ export function isFieldEmpty(field: PublicFormField, value: unknown): boolean {
     return value === undefined || value === null || value === '';
   }
   if (field.type === 'checkbox') {
-    // Multi-checkbox (with options): an array of chosen options — empty
+    // Multi-checkbox (with options): an array of chosen options - empty
     // when nothing is chosen. Single checkbox (no options): a boolean.
     if (field.options && field.options.length > 0) {
       return !Array.isArray(value) || value.length === 0;
@@ -153,7 +153,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /**
  * Validate one field value against its schema rules.
  * Returns the error message, or null when the value is acceptable.
- * An empty optional field always passes — only `required` rejects it.
+ * An empty optional field always passes - only `required` rejects it.
  */
 export function validateFieldValue(field: PublicFormField, value: unknown): string | null {
   if (isFieldEmpty(field, value)) {
@@ -161,7 +161,7 @@ export function validateFieldValue(field: PublicFormField, value: unknown): stri
   }
 
   if (field.type === 'file') {
-    // Client-side hint only — the server re-checks type, size and
+    // Client-side hint only - the server re-checks type, size and
     // contents on upload. A File object is what the picker produces.
     if (typeof File !== 'undefined' && value instanceof File) {
       const config = uploadVariantConfig(field.uploadVariant);
@@ -207,7 +207,7 @@ export function validateFieldValue(field: PublicFormField, value: unknown): stri
       re = new RegExp(v.pattern);
     } catch {
       // An unparseable pattern is a server-side schema problem, not the
-      // visitor's fault — skip the client check; the server enforces it.
+      // visitor's fault - skip the client check; the server enforces it.
       return null;
     }
     if (!re.test(str)) return 'Enter a value in the required format.';
@@ -260,7 +260,7 @@ export function emptyFormData(fields: PublicFormField[]): Record<string, unknown
 /**
  * Shape the payload for POST /api/forms/[slug]/submit: number fields are
  * sent as numbers (when filled in and numeric), everything else as-is.
- * File fields are EXCLUDED — the client sends them as `file:<fieldId>`
+ * File fields are EXCLUDED - the client sends them as `file:<fieldId>`
  * parts of a multipart request instead (prepareSubmitData only builds
  * the JSON `data` part). The server still validates every value
  * against the stored schema.
@@ -316,7 +316,7 @@ export type SubmitOutcome =
 /**
  * Interpret a submit response (status + parsed JSON body) into the state
  * the form shows. Pure, so the success / 400 / 429 branches are unit
- * tested without a DOM. A network failure never reaches this function —
+ * tested without a DOM. A network failure never reaches this function -
  * the client shows the network message for a thrown fetch.
  */
 export function interpretSubmitResponse(
@@ -332,7 +332,7 @@ export function interpretSubmitResponse(
   }
   if (status === 400) {
     // The live route answers 400 with `fieldErrors` (the brief's
-    // contract wording said `errors` — accept both).
+    // contract wording said `errors` - accept both).
     const bodyObj = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
     const raw = bodyObj.fieldErrors ?? bodyObj.errors;
     const errors =

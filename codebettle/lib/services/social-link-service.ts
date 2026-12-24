@@ -1,14 +1,14 @@
 /**
  * Footer social-link management service (Phase 4, Module 7).
  *
- * The logic behind /api/admin/social-links/*. No Next.js imports —
+ * The logic behind /api/admin/social-links/*. No Next.js imports -
  * unit-testable with the fake db. Every mutation writes an audit entry.
  *
  * Authorisation is enforced here as well as in the route guard
  * (requireAdminArea('settings')): only admins hold the
  * `manageSettings` capability (lib/rbac.ts), so a non-admin can never
  * create, edit or delete a footer icon even if a route guard were
- * bypassed. Footer icons are public profile URLs, not secrets — but
+ * bypassed. Footer icons are public profile URLs, not secrets - but
  * writes are admin-only all the same, because they change what every
  * visitor sees.
  *

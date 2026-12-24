@@ -1,11 +1,11 @@
 /**
- * Shared portal search (Eman, 18 Nov 2026 — dashboard follow-up:
+ * Shared portal search (Eman, 18 Nov 2026 - dashboard follow-up:
  * page transitions, expandable submenus, top-bar search).
  *
  * ONE search implementation, ONE index: the sidebar search (below the
  * profile section) and the top-bar search (PortalLayout header) both
- * search the same thing — the permission-filtered navItems the server
- * layout passed, including submenu children — and they share these
+ * search the same thing - the permission-filtered navItems the server
+ * layout passed, including submenu children - and they share these
  * helpers so the two surfaces can never drift apart (two competing
  * searches with different results was the thing to avoid).
  *
@@ -17,7 +17,7 @@
  * ⌘K focuses whichever is visible (PortalLayout owns the shortcut
  * and picks: top-bar input on desktop, sidebar input otherwise).
  *
- * Pure helpers only — no Next.js imports here so this module is
+ * Pure helpers only - no Next.js imports here so this module is
  * unit-testable with the plain Node test runner (same pattern as
  * lib/sidebar.ts). Generic over the item type so callers keep their
  * full NavItem (icon, badge) in the hits.
@@ -25,13 +25,13 @@
 
 /**
  * The shape search works on. NavItem (components/layout/
- * CollapsibleSidebar.tsx) extends this with its icon + badge — the
+ * CollapsibleSidebar.tsx) extends this with its icon + badge - the
  * search never needs those, so it stays structural and testable.
  */
 export interface NavItemNode {
   href: string;
   label: string;
-  /** Submenu children — real sub-pages only, never invented. */
+  /** Submenu children - real sub-pages only, never invented. */
   children?: NavItemNode[];
 }
 
@@ -58,7 +58,7 @@ export function flattenNavItems<T extends NavItemNode>(items: readonly T[]): Nav
 
 /**
  * One hit matches when the query appears in its label, its href, or
- * (for a child) its parent's label — so "courses" also finds the
+ * (for a child) its parent's label - so "courses" also finds the
  * "New Course" child, and "new" finds it by label.
  */
 export function matchesNavHit<T extends NavItemNode>(hit: NavSearchHit<T>, query: string): boolean {
@@ -74,7 +74,7 @@ export function matchesNavHit<T extends NavItemNode>(hit: NavSearchHit<T>, query
 /**
  * Search the nav tree. Empty query returns every hit (the palette
  * doubles as a quick-jump list); a query returns only matches, in
- * nav order. Results are always a subset of the passed navItems —
+ * nav order. Results are always a subset of the passed navItems -
  * never a hardcoded dummy list, never another role's pages.
  */
 export function searchNavItems<T extends NavItemNode>(items: readonly T[], query: string): NavSearchHit<T>[] {

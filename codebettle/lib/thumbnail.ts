@@ -1,5 +1,5 @@
 /**
- * Course thumbnail helpers — shared by the admin upload clients, the
+ * Course thumbnail helpers - shared by the admin upload clients, the
  * course-image storage service, and the render sites.
  *
  * Client-safe: pure string functions only, no node imports, so both

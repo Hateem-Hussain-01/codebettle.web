@@ -3,7 +3,7 @@
  *
  * Placeholders look like {{STUDENT_NAME}} and are resolved per
  * recipient at send time from real DB data (the student portal /
- * enrolment / course rows) — never from client input. User-supplied
+ * enrolment / course rows) - never from client input. User-supplied
  * values are HTML-escaped before substitution, so a student name
  * can never break the email HTML. Unknown placeholders are left
  * untouched (never a crash), and a known placeholder with no value
@@ -64,7 +64,7 @@ export function resolveTemplateContent(
   values: PlaceholderValues,
 ): { subject: string; htmlBody: string } {
   return {
-    // Subjects are plain text — no HTML escaping needed there.
+    // Subjects are plain text - no HTML escaping needed there.
     subject: resolvePlaceholders(input.subject, values, { escape: false }),
     htmlBody: resolvePlaceholders(input.htmlBody, values, { escape: true }),
   };
@@ -73,7 +73,7 @@ export function resolveTemplateContent(
 /**
  * Build the placeholder values for one recipient from real records.
  * Everything here comes from the DB (user / course / enrolment /
- * certificate rows) — callers pass the rows they already have, so no
+ * certificate rows) - callers pass the rows they already have, so no
  * extra queries happen inside the engine.
  */
 export interface PlaceholderContext {

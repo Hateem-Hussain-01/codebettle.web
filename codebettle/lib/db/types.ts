@@ -1,14 +1,14 @@
 /**
  * Domain types (Phase 2).
  *
- * These are the shapes the application works with — deliberately the same
+ * These are the shapes the application works with - deliberately the same
  * shapes the old lib/data/*.ts interfaces used, so pages change minimally
  * (import path + await). The Prisma contract uses different storage shapes
  * (pricePkr, Web_Development, timestamptz, nested tables); the mapping
  * lives in lib/db/mappers.ts and the repositories.
  *
  * Row types (Db*Row) are scalar-only picks of the generated contract
- * models — the shapes a plain Prisma query returns (no relations loaded).
+ * models - the shapes a plain Prisma query returns (no relations loaded).
  */
 import type { Models } from '../../src/prisma/contract.d';
 import type { AdminPermissions } from '../admin-access';
@@ -50,11 +50,11 @@ export interface SocialLinks {
  * Notification preferences (Phase 4). Stored as a nullable Json column
  * (`User.notificationPrefs`); NULL means the defaults below. Declared as
  * a `type` (not an `interface`) on purpose: Prisma's JsonValue requires
- * an index signature, which interfaces do not carry implicitly — as a
+ * an index signature, which interfaces do not carry implicitly - as a
  * type alias this shape is assignable to JsonValue, so repositories can
  * store it in the Json column (same reason as CourseSchedule).
  *
- * The `email` flag is informational only until Resend exists — the email
+ * The `email` flag is informational only until Resend exists - the email
  * hook never attempts delivery while no provider is configured.
  */
 export type NotificationEventKey =
@@ -111,7 +111,7 @@ export const DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
 
 /**
  * Notification category (Phase 3). Stored as a String on the
- * Notification row, like `type` — no Prisma enum, matching the
+ * Notification row, like `type` - no Prisma enum, matching the
  * codebase pattern. IMPORTANT / SPECIAL NOTICE bypass the per-event
  * prefs toggle (see lib/services/notification-service.ts): they must
  * reach everyone, otherwise the acknowledge gate is meaningless.
@@ -163,7 +163,7 @@ export interface User {
   notificationPrefs?: NotificationPrefs;
   /**
    * Per-area admin permissions (Item G). Stored as a nullable Json column
-   * (`User.adminPermissions`); NULL / undefined means a FULL admin — every
+   * (`User.adminPermissions`); NULL / undefined means a FULL admin - every
    * area granted, including future areas. A map grants only the areas set
    * to `true`. Only meaningful when role is `admin`.
    */
@@ -183,13 +183,13 @@ export interface User {
   wishlist?: string[];
 }
 
-/** A user with the password hash removed — the only shape pages and API responses may carry. */
+/** A user with the password hash removed - the only shape pages and API responses may carry. */
 export type SafeUser = Omit<User, 'passwordHash'>;
 
 /**
  * A course schedule. Declared as a `type` (not an `interface`) on purpose:
  * Prisma's JsonValue requires an index signature, which interfaces do not
- * carry implicitly — as a type alias this shape is assignable to JsonValue,
+ * carry implicitly - as a type alias this shape is assignable to JsonValue,
  * so repositories can store it in the Course.schedule Json column.
  */
 export type CourseSchedule = {
@@ -252,7 +252,7 @@ export interface Course {
   /**
    * Opaque per-course key for INSTRUCTOR URLs only
    * (/instructor/courses/<urlKey>, /api/instructor/courses/<urlKey>/...).
-   * 48 random hex chars, unrelated to the id — it cannot be guessed or
+   * 48 random hex chars, unrelated to the id - it cannot be guessed or
    * derived from it. Null on rows read before the urlKey migration ran
    * (fail-safe: the mapper treats a missing value as null). NEVER sent
    * to public or student surfaces (see toPublicCourse); the only client
@@ -264,7 +264,7 @@ export interface Course {
 /**
  * The public course shape: everything a visitor may see, minus the Zoom
  * link. Zoom links are for enrolled students only (see the student course
- * page) — the public catalogue API, the public course pages and every
+ * page) - the public catalogue API, the public course pages and every
  * client component they feed must use this shape, never the full Course.
  * Admin and instructor surfaces keep the full shape (they are behind
  * auth and need the link to run the class).
@@ -308,7 +308,7 @@ export interface Batch {
   enrolledCount?: number;
 }
 
-/** "BATCH-8" — the certificate label for a batch number. */
+/** "BATCH-8" - the certificate label for a batch number. */
 export function formatBatchLabel(batchNumber: number): string {
   return `BATCH-${batchNumber}`;
 }
@@ -327,7 +327,7 @@ export interface Certificate {
   revokedAt?: string | null;
 }
 
-// Temporary certificate request (Eman, 28 Nov 2026) — Batch 08 students
+// Temporary certificate request (Eman, 28 Nov 2026) - Batch 08 students
 // fill a public form (name + email); the admin Allows each one in
 // Admin -> Certificates, which issues the real certificate immediately.
 // The request row is the approval queue; the issued Certificate row is
@@ -391,7 +391,7 @@ export interface Review {
 
 /**
  * A course review as served to the public course page (STU-05). The
- * author's internal studentId never leaves the server — only the display
+ * author's internal studentId never leaves the server - only the display
  * name (avatar initial + byline). Admin paths and the student's own
  * reviews keep using Review (with studentId).
  */
@@ -410,7 +410,7 @@ export interface PublicReview {
 /**
  * A message sent through the public contact form (Phase 7). The model
  * already existed in the Prisma contract (migration 1) but nothing ever
- * wrote to it — the form faked the send. Messages are admin-only to
+ * wrote to it - the form faked the send. Messages are admin-only to
  * read; there is no public listing.
  */
 export interface ContactMessage {
@@ -436,7 +436,7 @@ export interface Subscriber {
 
 /**
  * A free career-guidance call request (PR #33). Form on /book-a-call
- * asks student questions only — no budget question, the call is free.
+ * asks student questions only - no budget question, the call is free.
  * The booking is saved first; the email to the 3 recipients is
  * best-effort (Resend may not be configured) and never blocks the save.
  */
@@ -457,7 +457,7 @@ export interface BookACall {
 
 /**
  * A campus ambassador application (PR #33). EXACT fields from Eman's
- * Google Form 'CodeBettle Ambassador' (13 Nov 2026 ~22:19 PKT) — all 8
+ * Google Form 'CodeBettle Ambassador' (13 Nov 2026 ~22:19 PKT) - all 8
  * required: Name, WhatsApp, Email, University / Institute Name,
  * Department & Semester (ONE field), leadership position (radio),
  * promotion plan (long text), prior ambassador experience (Yes/No).
@@ -483,7 +483,7 @@ export interface AmbassadorApplication {
 /**
  * Ambassador referral tracking (Eman, 16 Nov 2026; redesigned
  * 20 Nov 2026). One row per approved ambassador. `referralCode` is
- * assigned BY THE ADMIN (6 chars, unique) — it replaced the random
+ * assigned BY THE ADMIN (6 chars, unique) - it replaced the random
  * auto-generated code at approval. `userId` links to the student
  * account when one exists with the same email; `applicationId` is
  * set when they came through the form, null for directly-granted
@@ -558,7 +558,7 @@ export interface AmbassadorWithStats extends Ambassador {
   teamLevel2: ReferralTeamMember[];
 }
 
-// Ambassador Credit System (Eman, 20 Nov 2026) — 100 credits per
+// Ambassador Credit System (Eman, 20 Nov 2026) - 100 credits per
 // referred student, awarded on the referred student's FIRST
 // enrollment. A member's balance is SUM(AmbassadorCreditLedger.amount);
 // there is NO balance column anywhere. Redemption landed 21 Nov
@@ -577,7 +577,7 @@ export interface AmbassadorCreditLedgerEntry {
   updatedAt: string;
 }
 
-// Ambassador redemption (Eman, 21 Nov 2026) — the same goody
+// Ambassador redemption (Eman, 21 Nov 2026) - the same goody
 // catalogue + prices as the team system (TeamGoody, prices from the
 // admin's Credits Management settings). Status reuses
 // TeamRedemptionStatus: pending / approved / rejected.
@@ -595,7 +595,7 @@ export interface AmbassadorRedemption {
 }
 
 /**
- * Team Portal (Eman, 16 Nov 2026) — the 4th portal, for the CodeBettle
+ * Team Portal (Eman, 16 Nov 2026) - the 4th portal, for the CodeBettle
  * team (About Us people EXCEPT teachers: management + department
  * heads). Access is by email grant (TeamAccess), revocable; members
  * sign in with their own email + password. Credits live in their own
@@ -660,7 +660,7 @@ export interface TeamFile {
   updatedAt: string;
 }
 
-// Team Credit System (PR B, Eman 16 Nov 2026) — credits live ONLY in
+// Team Credit System (PR B, Eman 16 Nov 2026) - credits live ONLY in
 // the Team Portal, earned ONLY on student referral enrollment. A
 // member's balance is SUM(TeamCreditLedger.amount); there is NO
 // balance column anywhere. See src/prisma/contract.prisma for the
@@ -818,7 +818,7 @@ export interface SuccessStorySubmission {
 }
 
 /**
- * The public view of an approved story — the ONLY shape the public API
+ * The public view of an approved story - the ONLY shape the public API
  * returns. No email, no idempotency key, no admin note, no reviewer
  * fields, no private evidence file paths. Evidence links (public URLs
  * the student chose to share) are included; evidence files are not.
@@ -859,7 +859,7 @@ export interface PublicSuccessStory {
   videoDescription?: string;
   featured: boolean;
   submittedAt: string;
-  /** Distinct achievement categories, in the canonical category order. Derived from the achievements — there is no separate categories column. */
+  /** Distinct achievement categories, in the canonical category order. Derived from the achievements - there is no separate categories column. */
   categories: string[];
   achievements: {
     id: string;
@@ -914,7 +914,7 @@ export interface TeamMember {
   /**
    * Hierarchy level: 'management' → 'department' → 'trainer'. Stored
    * (the admin form keeps it) but NO LONGER used for grouping or
-   * ordering on the public About page — the page shows one flat list
+   * ordering on the public About page - the page shows one flat list
    * in sortOrder (Eman's 14 Nov 2026 change).
    */
   level: TeamMemberLevel;
@@ -928,7 +928,7 @@ export interface TeamMember {
   updatedAt: string;
 }
 
-/** Team level (stored; no longer used for grouping or ordering — the About page is one flat list in sortOrder). */
+/** Team level (stored; no longer used for grouping or ordering - the About page is one flat list in sortOrder). */
 export type TeamMemberLevel = 'management' | 'department' | 'trainer';
 
 /** One review in the home page "What Our Students Say" carousel. */
@@ -986,7 +986,7 @@ export type SubmissionStatus = 'submitted' | 'graded' | 'late';
 
 /**
  * An assignment set by a teacher for a course (optionally one batch).
- * Submissions are Google Colab LINKS only — never files.
+ * Submissions are Google Colab LINKS only - never files.
  */
 export interface Assignment {
   id: string;
@@ -1128,7 +1128,7 @@ export interface Notification {
   body: string;
   /** Phase 3: general | important | warning | special_notice. */
   category: NotificationCategory;
-  /** Phase 3: the Announcement this row was fanned out from (receipts). Nullable like readAt — the DB column is nullable. */
+  /** Phase 3: the Announcement this row was fanned out from (receipts). Nullable like readAt - the DB column is nullable. */
   announcementId?: string | null;
   /** Phase 3: optional deep link the notification points to. */
   linkUrl?: string;
@@ -1141,7 +1141,7 @@ export interface Notification {
 }
 
 // ---------------------------------------------------------------------------
-// Prisma row shapes (scalar fields only — what a plain query returns).
+// Prisma row shapes (scalar fields only - what a plain query returns).
 // ---------------------------------------------------------------------------
 export type UserRow = Pick<
   Models.public_User,
@@ -1635,7 +1635,7 @@ export type NotificationRow = Pick<
 >;
 
 // ---------------------------------------------------------------------------
-// Quiz (Phase 5) — domain types and row shapes.
+// Quiz (Phase 5) - domain types and row shapes.
 // ---------------------------------------------------------------------------
 export type QuizStatus = 'draft' | 'published' | 'archived';
 export type QuizQuestionType = 'mcq' | 'fill_blank' | 'checkbox' | 'choose_two' | 'choose_three';
@@ -1880,7 +1880,7 @@ export type QuizAnswerRow = Pick<
 >;
 
 // ---------------------------------------------------------------------------
-// Phase 0/1 — Notes, Wishlist, PaymentSubmission, PaymentAccount.
+// Phase 0/1 - Notes, Wishlist, PaymentSubmission, PaymentAccount.
 // ---------------------------------------------------------------------------
 export type PaymentMethod = 'bank' | 'easypaisa' | 'jazzcash' | 'wallet' | 'other';
 export type PaymentSubmissionStatus = 'submitted' | 'approved' | 'rejected';
@@ -1896,7 +1896,7 @@ export const PAYMENT_METHODS: readonly PaymentMethod[] = [
 /**
  * A student's own note (Phase 0/1, Module 4). Replaces the hardcoded
  * INITIAL_NOTES on the student notes page. Every read/write is scoped
- * to one userId in the repository — a user can never see another
+ * to one userId in the repository - a user can never see another
  * user's notes. courseId is a loose link to a course (nullable);
  * the note survives if the course is deleted (no cascade).
  */
@@ -1939,7 +1939,7 @@ export type PaymentAccountSnapshot = {
  * A published payment account students pay into (Phase 0/1, Module 16).
  * Only active accounts are shown to students, ordered by displayOrder.
  * Only one of accountNumber / iban / walletNumber is expected to be set,
- * depending on the method — the repository does not enforce which.
+ * depending on the method - the repository does not enforce which.
  */
 export interface PaymentAccount {
   id: string;
@@ -1961,7 +1961,7 @@ export interface PaymentAccount {
  * An admin-managed footer social icon (Phase 4, Module 7).
  * ONLY two things are required per icon: Icon Name (e.g. LinkedIn)
  * and Icon Link (the profile URL). The icon itself is auto-fetched
- * from the name (resolvePlatformKey in lib/social.ts) — there is no
+ * from the name (resolvePlatformKey in lib/social.ts) - there is no
  * image upload. Only enabled icons are shown in the footer, in
  * displayOrder. While no rows exist, the footer falls back to the
  * hardcoded defaults in lib/social.ts.
@@ -2054,7 +2054,7 @@ export type SocialLinkRow = Pick<
 >;
 
 // ---------------------------------------------------------------------------
-// Phase 2 — Roles & recruitment (Module 22): flags role model + contract
+// Phase 2 - Roles & recruitment (Module 22): flags role model + contract
 // models. See src/prisma/contract.prisma for the storage semantics.
 // ---------------------------------------------------------------------------
 
@@ -2095,7 +2095,7 @@ export interface ApplicationStageHistory {
 
 /**
  * An admin note on an application. `isInternal: true` notes are
- * admin-only; nothing exposes notes to applicants today — a future
+ * admin-only; nothing exposes notes to applicants today - a future
  * applicant-visible note would set this false and needs its own read
  * path (do not just flip the flag).
  */
@@ -2114,7 +2114,7 @@ export interface ApplicationNote {
  * Prisma's JsonValue. `adminPermissions: null` means full admin;
  * undefined/absent means no per-area restriction is recorded (the
  * accept flow treats a missing map as full admin only when isAdmin is
- * granted — see the invitation service, Phase 2 feature work).
+ * granted - see the invitation service, Phase 2 feature work).
  */
 export type InvitationGrants = {
   isAdmin?: boolean;
@@ -2124,7 +2124,7 @@ export type InvitationGrants = {
 
 /**
  * An invite to join as staff. Only the SHA-256 hash of the token is
- * stored (same pattern as PasswordReset / EmailVerification) — the raw
+ * stored (same pattern as PasswordReset / EmailVerification) - the raw
  * token is never persisted. Single-use (`usedAt`) and expiring.
  */
 export interface Invitation {
@@ -2173,12 +2173,12 @@ export type InvitationRow = Pick<
 >;
 
 // ---------------------------------------------------------------------------
-// Phase 3 — Notifications & Requests (Module 7): support requests.
+// Phase 3 - Notifications & Requests (Module 7): support requests.
 // ---------------------------------------------------------------------------
 
 /**
  * Support-request category slugs (Phase 3). Stored as the slug value in
- * the DB (String, like Notification.type — no Prisma enum); the display
+ * the DB (String, like Notification.type - no Prisma enum); the display
  * label is the map below. ContactMessage stays the anonymous public
  * inbox and is never overloaded with these.
  */
@@ -2239,7 +2239,7 @@ export const SUPPORT_REQUEST_TERMINAL_STATUSES: readonly SupportRequestStatus[] 
  * request body). `courseId` is set only for a course the student is
  * enrolled in. `attachmentUrl` is the private-bucket storage PATH
  * (e.g. `support-requests/<uuid>.pdf`) in the `application-files`
- * bucket — never a public URL; admins open it via a signed-URL
+ * bucket - never a public URL; admins open it via a signed-URL
  * endpoint. `adminReply` is the admin's visible reply to the student.
  */
 export interface SupportRequest {
@@ -2276,12 +2276,12 @@ export type SupportRequestRow = Pick<
 >;
 
 // ---------------------------------------------------------------------------
-// Phase 6 — Forms Builder (forms for any purpose).
+// Phase 6 - Forms Builder (forms for any purpose).
 // ---------------------------------------------------------------------------
 
 /**
  * One field in a form. This is the SHARED shape every Phase 6 worker
- * uses — do not invent a different one. `type` is the input kind;
+ * uses - do not invent a different one. `type` is the input kind;
  * `options` is required (non-empty) for select/radio/checkbox;
  * `validation` holds the per-field rules; `styling.width` is 'full'
  * (default) or 'half'. There is deliberately NO file-upload type in
@@ -2341,7 +2341,7 @@ export interface FormField {
   /**
    * File fields only: which upload variant the field accepts
    * ('picture' | 'document' | 'video' | 'files', default 'files').
-   * Stored inside the schema Json — no model change. The variant
+   * Stored inside the schema Json - no model change. The variant
    * decides the server-enforced accept list (lib/form-uploads.ts).
    */
   uploadVariant?: import('../form-uploads').UploadVariant;
@@ -2353,7 +2353,7 @@ export interface FormField {
  * success message inside the schema (next to `fields`) so they round-
  * trip to the public form through `toFormSchema` / `toPublicForm`.
  * GHL upgrade (Worker B): `style` (whole-form colours / button shape /
- * font / width) and `coverImageUrl` also live here — no model change,
+ * font / width) and `coverImageUrl` also live here - no model change,
  * no migration. When absent, the public form renders the current
  * dark + gold defaults.
  */
@@ -2370,7 +2370,7 @@ export interface FormSchema {
 }
 
 /**
- * A form's purpose — free text, any non-empty string up to 50 chars
+ * A form's purpose - free text, any non-empty string up to 50 chars
  * (e.g. 'Registration', 'Survey', 'Feedback', 'Job Application').
  * Stored as a plain `text` column; there is no enum or check
  * constraint. Existing 'registration'/'survey' values keep working
@@ -2387,7 +2387,7 @@ export const FORM_STATUSES: readonly FormStatus[] = ['draft', 'published'] as co
 /**
  * A form definition (Phase 6) for any purpose. `slug` is the
  * URL-safe public key (/forms/[slug]); `schema` is the stored
- * { fields: FormField[] } — submissions are ALWAYS validated against
+ * { fields: FormField[] } - submissions are ALWAYS validated against
  * this stored schema, never a client-sent one.
  */
 export interface FormDefinition {
@@ -2403,7 +2403,7 @@ export interface FormDefinition {
   updatedAt: string;
 }
 
-/** The public shape of a published form — no internal fields. */
+/** The public shape of a published form - no internal fields. */
 export interface PublicForm {
   id: string;
   name: string;
@@ -2453,7 +2453,7 @@ export type FormSubmissionRow = Pick<
 /**
  * An admin email template (email builder, GHL-style).
  * `type` is 'broadcast' (admin-composed, sent via the notifications
- * broadcast) or 'system' (a code template mirrored here for editing —
+ * broadcast) or 'system' (a code template mirrored here for editing -
  * system emails still render from lib/email/templates.ts).
  * `htmlBody` is the email body HTML; placeholders like {{STUDENT_NAME}}
  * are resolved per recipient at send time (lib/email/placeholders.ts).
@@ -2488,7 +2488,7 @@ export type EmailTemplateRow = Pick<
 
 /**
  * A custom page built in Admin > Page Builder (PR #34). `blocks` is the
- * stored JSON array of PageBlock values (lib/page-builder.ts) — parsed
+ * stored JSON array of PageBlock values (lib/page-builder.ts) - parsed
  * and sanitised on read by mapPageRow, never trusted as-is. `status`
  * is 'draft' (not publicly accessible) or 'published' (live at
  * /pages/<slug>).

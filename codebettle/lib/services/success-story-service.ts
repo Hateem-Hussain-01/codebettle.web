@@ -1,5 +1,5 @@
 /**
- * Success story service — submission flow, review workflow, public view.
+ * Success story service - submission flow, review workflow, public view.
  *
  * Business rules:
  * - Submission numbers are `SS-YYYY-XXXX` (sequential per year, unique
@@ -122,7 +122,7 @@ async function verifyReferencedFiles(input: SuccessStorySubmitInput): Promise<st
   for (const check of checks) {
     const bucket = bucketForSuccessStoryPath(check.path) ?? check.bucket;
     const info = await verifySuccessStoryFile(bucket, check.path);
-    if (!info.exists) return `${check.label} could not be found — please upload it again`;
+    if (!info.exists) return `${check.label} could not be found - please upload it again`;
     if (info.mime && !check.mimes.includes(info.mime)) {
       return `${check.label} has an unsupported file type`;
     }
@@ -136,10 +136,10 @@ async function verifyReferencedFiles(input: SuccessStorySubmitInput): Promise<st
     if (contents === 'mismatch') {
       // Delete the bad object so it never lingers in the bucket.
       await deleteSuccessStoryFile(bucket, check.path);
-      return `${check.label} contents do not match its file type — please upload it again`;
+      return `${check.label} contents do not match its file type - please upload it again`;
     }
     if (contents === 'unavailable') {
-      return `${check.label} could not be verified — please upload it again`;
+      return `${check.label} could not be verified - please upload it again`;
     }
   }
   return null;
@@ -303,7 +303,7 @@ export function toPublicSuccessStory(s: SuccessStorySubmission): PublicSuccessSt
     featured: s.featured,
     submittedAt: s.submittedAt,
     // Distinct achievement categories, in the canonical category order
-    // (there is no separate categories column — achievements carry them).
+    // (there is no separate categories column - achievements carry them).
     categories: SUCCESS_STORY_CATEGORY_VALUES.filter((c) =>
       s.achievements.some((a) => a.category === c),
     ) as string[],
@@ -333,11 +333,11 @@ export async function getPublicSuccessStory(id: string): Promise<PublicSuccessSt
 
 /**
  * Admin-created story (PR #32, Success Stories Management): an admin
- * adds a story directly — same publication fields as a submission,
+ * adds a story directly - same publication fields as a submission,
  * marked adminCreated and created already approved. No submitter
  * consent is involved (the admin is publishing on the student's
  * behalf with their permission); the admin's email is recorded as
- * the contact email. Minimal required fields only — the rest default
+ * the contact email. Minimal required fields only - the rest default
  * to empty, like a submission with only the required steps filled.
  */
 export interface AdminCreateStoryInput {

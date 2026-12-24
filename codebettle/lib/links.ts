@@ -1,14 +1,14 @@
 /**
- * Links page (Linktree-style) helpers — pure functions, unit-testable.
+ * Links page (Linktree-style) helpers - pure functions, unit-testable.
  *
  * The public /links page shows one centered card with the company logo,
  * contact details and full-width link buttons. It is NOT in the navbar,
- * footer, sitemap or robots — it is reached only by the direct link
+ * footer, sitemap or robots - it is reached only by the direct link
  * Eman sends to clients.
  */
 
 /** Production URL of the public Links page (never a localhost/dev URL). */
-export const LINKS_PAGE_URL = 'https://codebettle-web.vercel.app/links';
+export const LINKS_PAGE_URL = 'https://codebettle.com/links';
 
 /** One seed link: label, URL, icon key, display order. */
 export interface DefaultLink {
@@ -20,15 +20,15 @@ export interface DefaultLink {
 
 /**
  * The 6 seed links, in display order. All URLs are verified real:
- * site pages on the live Vercel URL, the WhatsApp number link and the
+ * site pages on the production domain, the WhatsApp number link and the
  * WhatsApp community invite. Seeded idempotently (SQL twin +
  * seedDefaultLinks) so the page works as soon as the SQL runs.
  */
 export const DEFAULT_LINKS: readonly DefaultLink[] = [
-  { label: 'Explore Our Courses', url: 'https://codebettle-web.vercel.app/courses', icon: 'courses', order: 0 },
-  { label: 'Book a Call', url: 'https://codebettle-web.vercel.app/book-a-call', icon: 'call', order: 1 },
-  { label: 'Our Success Stories', url: 'https://codebettle-web.vercel.app/success-stories', icon: 'stories', order: 2 },
-  { label: 'Become a Campus Ambassador', url: 'https://codebettle-web.vercel.app/become-ambassador', icon: 'ambassador', order: 3 },
+  { label: 'Explore Our Courses', url: 'https://codebettle.com/courses', icon: 'courses', order: 0 },
+  { label: 'Book a Call', url: 'https://codebettle.com/book-a-call', icon: 'call', order: 1 },
+  { label: 'Our Success Stories', url: 'https://codebettle.com/success-stories', icon: 'stories', order: 2 },
+  { label: 'Become a Campus Ambassador', url: 'https://codebettle.com/become-ambassador', icon: 'ambassador', order: 3 },
   { label: 'Chat on WhatsApp', url: 'https://wa.me/923055261893', icon: 'whatsapp', order: 4 },
   { label: 'Join Our WhatsApp Community', url: 'https://chat.whatsapp.com/GDclFx0AVxn2uxxAdwDVj2', icon: 'community', order: 5 },
 ];
@@ -74,7 +74,7 @@ export function validateLink(input: { label: string; url: string; icon?: string 
   } else if (!isHttpUrl(url)) {
     return 'Link must be a site path (starting with /) or a full http(s) URL';
   }
-  if (input.icon !== undefined && !isLinkIconKey(input.icon)) return 'Unknown icon — pick one from the list';
+  if (input.icon !== undefined && !isLinkIconKey(input.icon)) return 'Unknown icon - pick one from the list';
   return null;
 }
 

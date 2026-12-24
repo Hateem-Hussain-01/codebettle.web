@@ -1,12 +1,12 @@
 /**
- * Forms repository (Phase 6 — Forms Builder, Prisma-backed).
+ * Forms repository (Phase 6 - Forms Builder, Prisma-backed).
  *
  * Form definitions are admin-created content; submissions are public
- * (anonymous allowed — submitterId is null when signed out). Every
+ * (anonymous allowed - submitterId is null when signed out). Every
  * admin read/write is gated at the route by requireAdminArea('forms');
  * the public submit route only ever touches the one published form
  * named by its slug and validates the payload against that form's
- * STORED schema (see lib/services/form-schema.ts) — a client-sent
+ * STORED schema (see lib/services/form-schema.ts) - a client-sent
  * schema is never trusted.
  */
 import { getDb } from './client';
@@ -138,7 +138,7 @@ export async function createFormSubmission(
   return mapFormSubmissionRow(row);
 }
 
-/** One submission, admin view (no scoping — the route is admin-only). */
+/** One submission, admin view (no scoping - the route is admin-only). */
 export async function getFormSubmissionById(id: string): Promise<FormSubmission | null> {
   const row = await getDb().orm.public.FormSubmission.where({ id }).first();
   if (!row) return null;

@@ -1,11 +1,11 @@
 /**
  * File-upload field configuration for the Forms Builder (GHL upgrade,
- * Worker C — file-upload field type).
+ * Worker C - file-upload field type).
  *
  * Pure, client-safe module: no server imports, so the builder, the
  * public form and the server validators all share ONE definition of
  * what each upload variant accepts. The server never trusts this
- * client-side list on its own — lib/services/form-upload.ts re-checks
+ * client-side list on its own - lib/services/form-upload.ts re-checks
  * MIME + extension + size + magic bytes on every upload.
  *
  * Variants:
@@ -13,24 +13,24 @@
  * - document: PDF / Word documents only
  * - video:    MP4 / WebM / MOV only
  * - files:    a broad SAFE list (images, PDF, Office docs, plain text)
- *             — executables, scripts, HTML and archives are NOT on the
+ *             - executables, scripts, HTML and archives are NOT on the
  *             list, so they are rejected by the allowlist (there is no
  *             separate denylist to keep in sync).
  *
  * Size limit: 5 MB per file for EVERY variant. The upload transport is
  * the API route (multipart/form-data through /api/forms/[slug]/submit,
  * mirroring the avatar / application-file upload routes), and Vercel
- * serverless functions cap request payloads at ~4.5 MB — a larger
+ * serverless functions cap request payloads at ~4.5 MB - a larger
  * video limit would be a lie on this transport. A bigger video limit
  * would need direct-to-storage signed uploads, which is not built
  * here.
  *
  * Stored reference shape (the ONLY thing saved in
- * FormSubmission.data[fieldId] — never file bytes):
+ * FormSubmission.data[fieldId] - never file bytes):
  *   { name, url, size, mime }
  * where `url` is the PRIVATE storage path
  * (`form-uploads/<formId>/<uuid>.<ext>`) in the existing private
- * `application-files` bucket — NOT a public URL. An admin opens it
+ * `application-files` bucket - NOT a public URL. An admin opens it
  * only through the signed-URL route
  * (GET /api/admin/forms/[id]/submissions/[submissionId]/file).
  */
@@ -98,7 +98,7 @@ const DOCUMENT_MIMES = [
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ] as const;
 const VIDEO_MIMES = ['video/mp4', 'video/webm', 'video/quicktime'] as const;
-/** The broad safe list for the generic variant — no executables, no scripts, no HTML, no archives. */
+/** The broad safe list for the generic variant - no executables, no scripts, no HTML, no archives. */
 const FILES_MIMES = [
   ...PICTURE_MIMES,
   ...DOCUMENT_MIMES,
@@ -201,7 +201,7 @@ export function formIdOfUploadPath(path: string): string | null {
   return parts.length === 3 && parts[0] === 'form-uploads' ? parts[1] : null;
 }
 
-/** Is this value a stored file reference (shape check only — the server re-validates it)? */
+/** Is this value a stored file reference (shape check only - the server re-validates it)? */
 export function isFileReference(value: unknown): value is FormFileReference {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   const v = value as Record<string, unknown>;
@@ -218,7 +218,7 @@ export function isFileReference(value: unknown): value is FormFileReference {
 
 /** Human-readable byte size ("4.2 MB", "820 KB", "512 B"). */
 export function formatFileSize(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes < 0) return '—';
+  if (!Number.isFinite(bytes) || bytes < 0) return '-';
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes % 1024 === 0 ? 0 : 1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;

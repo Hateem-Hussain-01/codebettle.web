@@ -236,7 +236,7 @@ export interface QuizQuestionInput {
 /**
  * Replace a quiz's questions wholesale (question edits, text re-import).
  * Deletes existing options + questions first (the real DB cascades
- * options, the test fake does not — explicit deletes keep both honest),
+ * options, the test fake does not - explicit deletes keep both honest),
  * then inserts the new set at contiguous 1-based positions.
  */
 export async function replaceQuizQuestions(quizId: string, questions: QuizQuestionInput[]): Promise<QuizQuestion[]> {

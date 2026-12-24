@@ -1,9 +1,9 @@
 /**
- * Invitation repository (Phase 2, Module 22 — roles & recruitment).
+ * Invitation repository (Phase 2, Module 22 - roles & recruitment).
  *
  * Same token pattern as lib/db/password-resets.ts and
  * lib/db/email-verifications.ts: only the SHA-256 hash of the raw token
- * is stored (see hashToken in lib/security.ts) — never the raw token.
+ * is stored (see hashToken in lib/security.ts) - never the raw token.
  * An invitation is single-use (usedAt) and expires (expiresAt). The
  * single-use rule is enforced in markInvitationUsed, which only
  * matches rows whose usedAt is still NULL, so a second accept of the
@@ -93,7 +93,7 @@ export async function getInvitationById(id: string): Promise<Invitation | null> 
 
 /**
  * Mark an invitation used. Only matches rows whose usedAt is still
- * NULL, so a second accept of the same token returns false — the
+ * NULL, so a second accept of the same token returns false - the
  * single-use guarantee, enforced here as well as in the service.
  */
 export async function markInvitationUsed(id: string): Promise<boolean> {
@@ -115,7 +115,7 @@ export async function listInvitations(): Promise<Invitation[]> {
 /**
  * Delete an invitation row (Module 18: a full admin revoking an unused
  * invitation). Returns false when the invitation does not exist. Only
- * the service calls this, and only for unused invitations — a used
+ * the service calls this, and only for unused invitations - a used
  * invitation is history, not something to erase.
  */
 export async function deleteInvitation(id: string): Promise<boolean> {

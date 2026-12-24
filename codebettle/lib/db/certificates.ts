@@ -9,12 +9,12 @@
  * FAIL-SAFE (Phase 2 migration): the `batch` and `revokedAt` columns
  * arrive via migration 20261112T1945_add_certificate_batch_revoked_at,
  * which Eman runs himself in the Supabase SQL Editor. Until it runs,
- * the live table has neither column — but the generated client selects
+ * the live table has neither column - but the generated client selects
  * them, so a plain lookup would throw Postgres 42703 (undefined
  * column). The public read paths (getCertificateByToken,
  * getCertificateById) catch exactly that error and retry selecting
  * only the pre-migration columns, treating the certificate as
- * "no batch / not revoked" — the same fail-safe shape as the settings
+ * "no batch / not revoked" - the same fail-safe shape as the settings
  * service (lib/services/settings-service.ts). The revoke write is the
  * exception: it needs the column and fails with a clear message
  * (see revokeCertificate) instead of pretending it worked.
@@ -51,7 +51,7 @@ export function isMissingColumnError(error: unknown, columns: string[]): boolean
   return /column .* does not exist/i.test(text) && namesColumn;
 }
 
-/** Phase 2 Certificate columns — the ones a pre-migration table lacks. */
+/** Phase 2 Certificate columns - the ones a pre-migration table lacks. */
 const PHASE2_CERTIFICATE_COLUMNS = ['batch', 'revokedAt'];
 
 /**
@@ -106,7 +106,7 @@ export async function getCertificateByCourseAndStudent(
 
 /**
  * Fetch one student's certificates for several courses in ONE query
- * (Phase 7 perf — the student courses page used to ask once per
+ * (Phase 7 perf - the student courses page used to ask once per
  * enrolment). Unknown / missing courses are simply absent.
  */
 export async function getCertificatesByStudentAndCourses(
@@ -157,7 +157,7 @@ export async function getCertificateByToken(
  *
  * This write NEEDS the Phase 2 migration: unlike the reads above it
  * cannot fall back, so a missing revokedAt column surfaces as a clear
- * error telling the admin to run the migration SQL first — never a
+ * error telling the admin to run the migration SQL first - never a
  * silent success.
  */
 export async function revokeCertificate(
@@ -176,7 +176,7 @@ export async function revokeCertificate(
     if (isMissingColumnError(error, PHASE2_CERTIFICATE_COLUMNS)) {
       return {
         error:
-          'The certificate migration has not run yet — run codebettle-certificate-migration.sql in the Supabase SQL Editor, then try revoking again.',
+          'The certificate migration has not run yet - run codebettle-certificate-migration.sql in the Supabase SQL Editor, then try revoking again.',
       };
     }
     throw error;
@@ -201,7 +201,7 @@ export async function listCertificates(opts: ListCertificatesOptions = {}): Prom
   return toPage(rows.map(mapCertificateRow), total, params);
 }
 
-/** Total certificate count — used to generate the next CB-<year>-<seq> number. */
+/** Total certificate count - used to generate the next CB-<year>-<seq> number. */
 export async function countCertificates(): Promise<number> {
   const rows = await getDb().orm.public.Certificate.all();
   return rows.length;
@@ -227,7 +227,7 @@ export async function issueCertificate(
   if (!enrollment) return { error: 'Enrollment not found' };
   if (!enrollment.isCompleted) return { error: 'Course is not completed yet' };
   // SECURITY (NEW-1): a certificate is proof of a PAID completion. A
-  // pending-payment enrolment must never receive one — not via the admin
+  // pending-payment enrolment must never receive one - not via the admin
   // issue form, not via auto-issue. 'free' covers free courses.
   if (enrollment.paymentStatus !== 'paid' && enrollment.paymentStatus !== 'free') {
     return { error: 'Payment has not been verified for this enrollment' };

@@ -6,7 +6,7 @@
  * title / status / updatedAt in migration
  * 20261114T1428_add_course_review_moderation. Until that SQL runs, the
  * reads below fall back to the pre-migration columns (legacy select) so
- * the course page and student page never crash — a review then reads as
+ * the course page and student page never crash - a review then reads as
  * approved with updatedAt = createdAt (see mapReviewRow). The public
  * course page only ever reads APPROVED reviews.
  */
@@ -48,7 +48,7 @@ export async function getReviewsByCourse(courseId: string): Promise<Review[]> {
   return rows.map(mapReviewRow);
 }
 
-/** Only APPROVED reviews — the public course page reads through this. */
+/** Only APPROVED reviews - the public course page reads through this. */
 export async function getApprovedReviewsByCourse(courseId: string): Promise<Review[]> {
   const rows = await withReviewColumnFallback(async (legacyOnly) => {
     const base = getDb().orm.public.Review.where({ courseId });
@@ -85,7 +85,7 @@ export async function getApprovedPublicReviewsByCourse(courseId: string): Promis
 }
 
 /**
- * Fetch reviews for several courses in ONE query (Phase 7 perf —
+ * Fetch reviews for several courses in ONE query (Phase 7 perf -
  * replaces the per-course getReviewsByCourse loops in the instructor
  * dashboard / reviews pages).
  */

@@ -1,31 +1,31 @@
 /**
- * Rate limiter (Phase 3) — fixed-window, keyed per IP / IP+email.
+ * Rate limiter (Phase 3) - fixed-window, keyed per IP / IP+email.
  *
  * Two entry points with the SAME result shape ({ allowed, remaining,
  * resetAt }):
  *
- * - `checkRateLimit(key, limit, windowMs, now?)` — SYNCHRONOUS, backed
+ * - `checkRateLimit(key, limit, windowMs, now?)` - SYNCHRONOUS, backed
  *   by a process-local Map. This is the ORIGINAL Phase 1 API and its
  *   signature/behaviour are preserved exactly: it is the in-memory
  *   fallback inside `checkRateLimitAsync`, and the remaining direct
  *   call sites are the per-user upload limits (avatar / payment-proof),
  *   whose keys carry no IP at all. Its limitation is honest and
  *   unchanged: state lives in one server process, is lost on restart,
- *   and is NOT shared across Vercel instances — so on Vercel it
+ *   and is NOT shared across Vercel instances - so on Vercel it
  *   throttles weakly (findings U-1 / HIGH-A3). New call sites MUST
  *   use `checkRateLimitAsync` instead.
  *
- * - `checkRateLimitAsync(key, limit, windowMs, now?)` — ASYNC. When
+ * - `checkRateLimitAsync(key, limit, windowMs, now?)` - ASYNC. When
  *   `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` are set it
  *   counts in Upstash Redis via the REST API (shared across every
  *   Vercel instance, so the limit actually fires in production).
- *   When they are unset — or Redis is unreachable / errors — it falls
+ *   When they are unset - or Redis is unreachable / errors - it falls
  *   back to the in-memory limiter and logs a warning, so the app
  *   never fails closed because the store is down. The Redis call is a
  *   plain HTTPS `fetch` against the Upstash REST `/pipeline`
  *   endpoint (INCR + PEXPIRE NX + PTTL in one round trip); there is
  *   no `@upstash/redis` dependency and no new credential is invented
- *   here — Eman must add the two env vars in Vercel for
+ *   here - Eman must add the two env vars in Vercel for
  *   cross-instance enforcement to activate.
  *
  * `getClientIp()` (HIGH-A3 / U-2) is the single trusted-IP helper:
@@ -75,7 +75,7 @@ export interface ClientIpRequest {
  *   entries are whatever the client sent (anyone can send
  *   `X-Forwarded-For: 1.2.3.4` and get a fresh rate-limit bucket
  *   per request), while the rightmost entry is the hop closest to
- *   our edge — appended by infrastructure the client cannot forge.
+ *   our edge - appended by infrastructure the client cannot forge.
  *   (On Vercel itself the header holds a single, overwritten IP, so
  *   first == last there; the last-entry rule is what keeps the
  *   helper safe behind any extra proxy or in local dev.)
@@ -154,7 +154,7 @@ function warnMissingUpstashOnce(): void {
   if (globalForRateLimitWarnings.__cbRateLimitWarnedMissingUpstash) return;
   globalForRateLimitWarnings.__cbRateLimitWarnedMissingUpstash = true;
   console.warn(
-    '[rate-limit] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN are not set — ' +
+    '[rate-limit] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN are not set - ' +
       'using the in-memory limiter, which is NOT shared across Vercel instances. ' +
       'Set both vars in Vercel for cross-instance rate limiting.'
   );
@@ -228,7 +228,7 @@ async function checkRateLimitUpstash(
   }
   const count = incr.result;
   const ttlMs = typeof pttl?.result === 'number' ? pttl.result : -1;
-  // PTTL -1 (no expiry — should not happen after PEXPIRE NX) or -2
+  // PTTL -1 (no expiry - should not happen after PEXPIRE NX) or -2
   // (key vanished mid-flight): fall back to a full window.
   const resetAt = ttlMs >= 0 ? now + ttlMs : now + windowMs;
   if (count > limit) {
@@ -238,7 +238,7 @@ async function checkRateLimitUpstash(
 }
 
 /**
- * Async rate-limit check — the one new call sites should use.
+ * Async rate-limit check - the one new call sites should use.
  * Shared Upstash store when configured, in-memory fallback otherwise
  * (same windows, same result shape as `checkRateLimit`). A Redis
  * failure never blocks the request: it degrades to the in-memory
@@ -305,7 +305,7 @@ export function formSubmitRateLimitKey(ip: string): string {
   return `form-submit:${ip}`;
 }
 
-/** Application-file uploads: 10 per 15 minutes, keyed by IP (spam guard — files cost storage). */
+/** Application-file uploads: 10 per 15 minutes, keyed by IP (spam guard - files cost storage). */
 export function applicationUploadRateLimitKey(ip: string): string {
   return `application-upload:${ip}`;
 }
@@ -330,7 +330,7 @@ export function becomeAmbassadorRateLimitKey(ip: string): string {
   return `become-ambassador:${ip}`;
 }
 
-/** Success story signed-upload requests: 20 per 15 minutes, keyed by IP (spam guard — files cost storage). */
+/** Success story signed-upload requests: 20 per 15 minutes, keyed by IP (spam guard - files cost storage). */
 export function successStoryUploadRateLimitKey(ip: string): string {
   return `success-story-upload:${ip}`;
 }

@@ -2,26 +2,26 @@
  * Team Credit System repository (PR B, Eman, 16 Nov 2026).
  *
  * Credits live ONLY in the Team Portal, earned ONLY on student
- * referral enrollment — never for tasks, assignments or submissions.
+ * referral enrollment - never for tasks, assignments or submissions.
  * Each team member has their OWN random 6-char referral code
  * (ambassador pattern, same alphabet) that is checked against
  * ambassador codes too, so one code belongs to exactly one referrer.
  * The shared `?ref=` capture + `cb_ref` cookie attributes a signup
  * to whichever owns the code.
  *
- * LEDGER (append-only — there is NO balance column anywhere):
+ * LEDGER (append-only - there is NO balance column anywhere):
  * - earn: +N when a referred student enrolls (or pays, per the admin
  *   setting `teamCredits.earnOn`), referenceId = the enrollment id.
  *   One earn per enrollment, ever (explicit check + the
  *   (kind, referenceId) unique constraint as backstop).
  * - hold: -N when a redemption is requested, referenceId = the
- *   redemption id. Pending requests HOLD credits — no double-spend.
+ *   redemption id. Pending requests HOLD credits - no double-spend.
  * - release: +N when a redemption is rejected, referenceId = the
  *   redemption id. An approved redemption needs no new entry: the
  *   hold IS the permanent deduction.
  * A member's balance is SUM(amount) over their ledger rows.
  *
- * NUMBERS (Eman sets the real ones himself — the values in
+ * NUMBERS (Eman sets the real ones himself - the values in
  * lib/services/settings-service.ts are PLACEHOLDERS): every earn
  * amount and goody price is read from the live admin setting at the
  * moment it is used. Nothing in this file hard-codes a credit number.
@@ -31,7 +31,7 @@
  * exist only after Eman runs codebettle-team-credits-migration.sql
  * (migration 20261116T2151_add_team_credits). Until then every read
  * returns its empty fallback, attribution returns false, and award
- * calls return false — the team portal keeps working, credits just
+ * calls return false - the team portal keeps working, credits just
  * show as "not set up yet". No existing table is touched.
  */
 import { getDb } from './client';
@@ -70,7 +70,7 @@ export function isMissingTeamCreditTableError(error: unknown): boolean {
 }
 
 export const TEAM_CREDIT_TABLE_MISSING_MESSAGE =
-  'The team credit tables are not set up yet — run codebettle-team-credits-migration.sql in the Supabase SQL Editor first.';
+  'The team credit tables are not set up yet - run codebettle-team-credits-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the TeamReferralCode table exists (migration has run). */
 export async function isTeamCreditTableReady(): Promise<boolean> {
@@ -105,8 +105,8 @@ function throwIfTableMissing(error: unknown): never {
 // ---------------------------------------------------------------------------
 
 /**
- * A fresh team referral code that NO referrer holds yet — neither a
- * team member nor an ambassador. Regenerates on collision (10 tries —
+ * A fresh team referral code that NO referrer holds yet - neither a
+ * team member nor an ambassador. Regenerates on collision (10 tries -
  * with 32^6 combinations a collision is already near-impossible; the
  * DB unique constraints are the backstop). `rand` is injectable for
  * tests (defaults to crypto.randomInt).
@@ -122,7 +122,7 @@ export async function generateUniqueTeamReferralCode(
     ]);
     if (!team && !ambassador) return code;
   }
-  throw new Error('Could not generate a unique referral code — please try again.');
+  throw new Error('Could not generate a unique referral code - please try again.');
 }
 
 export async function getTeamReferralCodeByCode(code: string): Promise<TeamReferralCode | null> {
@@ -168,7 +168,7 @@ export async function ensureTeamReferralCode(
     return mapTeamReferralCodeRow(row as never);
   } catch (error) {
     if (isMissingTeamCreditTableError(error)) throw new Error(TEAM_CREDIT_TABLE_MISSING_MESSAGE);
-    // Race backstop: a concurrent mint for the same member — re-read
+    // Race backstop: a concurrent mint for the same member - re-read
     // and return the winner instead of a raw 500.
     if (error instanceof Error && /duplicate key value violates unique constraint/i.test(error.message)) {
       const winner = await getTeamReferralCodeByTeamAccessId(teamAccessId);
@@ -180,7 +180,7 @@ export async function ensureTeamReferralCode(
 
 /**
  * Backfill: every ACTIVE team grant gets a referral code. Idempotent
- * — already-covered grants are skipped. Called (best-effort) when the
+ * - already-covered grants are skipped. Called (best-effort) when the
  * admin Credits Management page loads, so members granted before this
  * feature shipped get codes without Eman running anything extra.
  * Returns how many codes were created.
@@ -228,7 +228,7 @@ export async function listTeamReferralAttributionsForMember(teamAccessId: string
 }
 
 /**
- * Resolve a referral code for a signup — the TEAM half of the shared
+ * Resolve a referral code for a signup - the TEAM half of the shared
  * `?ref=` capture. Returns the teamAccessId to attribute, or null
  * when the code is not a team code / the grant is not active / the
  * registering email IS the team member's own email (self-referral is
@@ -246,11 +246,11 @@ export async function resolveTeamReferralForSignup(code: string, email: string):
 }
 
 /**
- * Store the referrer for a newly registered user — server-side only.
+ * Store the referrer for a newly registered user - server-side only.
  * Called from registerUser with the team access id resolved from the
  * `cb_ref` cookie (never a client-sent field). Best-effort: a missing
  * table or a duplicate (the user already attributed) must never fail
- * signup — returns false in both cases. One user, one referrer: an
+ * signup - returns false in both cases. One user, one referrer: an
  * existing ambassador attribution wins over a team one.
  */
 export async function attributeSignupToTeamMember(teamAccessId: string, userId: string): Promise<boolean> {
@@ -259,7 +259,7 @@ export async function attributeSignupToTeamMember(teamAccessId: string, userId: 
     if (!access || access.status !== 'active') return false;
     const existing = await getTeamReferralAttributionByUserId(userId);
     if (existing) return false;
-    // An ambassador attribution for the same user wins — the cookie
+    // An ambassador attribution for the same user wins - the cookie
     // holds a single code, so this is a backstop, not a normal path.
     // A missing ambassador table (their SQL not run yet) means there
     // is no ambassador attribution to defer to.
@@ -281,7 +281,7 @@ export async function attributeSignupToTeamMember(teamAccessId: string, userId: 
 }
 
 // ---------------------------------------------------------------------------
-// Ledger — balance is SUM(amount); there is no balance column.
+// Ledger - balance is SUM(amount); there is no balance column.
 // ---------------------------------------------------------------------------
 
 /** All ledger entries, newest first. Empty when the table is missing. */
@@ -321,7 +321,7 @@ export async function getTeamCreditBalances(teamAccessIds: string[]): Promise<Ma
 
 /**
  * Balance breakdown for one member: available balance (holds already
- * subtracted — a pending redemption's credits are NOT spendable),
+ * subtracted - a pending redemption's credits are NOT spendable),
  * credits currently held by pending redemptions, and total earned.
  */
 export async function getTeamCreditSummary(teamAccessId: string): Promise<{
@@ -355,42 +355,49 @@ async function getLedgerEntryByKindAndReference(
 }
 
 /**
- * Award credits for an enrollment — the single choke point for ALL
+ * Award credits for an enrollment - the single choke point for ALL
  * credit earning. Best-effort and NEVER throws: a failure must never
  * break enrollment creation or payment approval.
  *
- * - trigger 'enrollment': award when the admin setting says credits
- *   are earned on enrollment. When the setting says 'approved_payment',
- *   a FREE-course enrollment still awards here — there is no payment
- *   to wait for, so waiting would mean free courses never earn.
- * - trigger 'payment': award only when the setting says
- *   'approved_payment' AND the enrollment is paid.
+ * Audit H4 (25 Dec 2026): eligibility is PAID, or FREE + COMPLETED,
+ * whatever the trigger - the old earn-on-enrollment setting let alt
+ * accounts farm credits with unpaid enrollments, and free courses
+ * awarded instantly. The earnOn setting no longer changes timing;
+ * free-course referrals earn on completion instead. Callers invoke
+ * this on enrollment creation, payment approval and completion
+ * flips; the eligibility check here is the choke point.
  *
- * Idempotent: one earn entry per enrollment, ever (explicit check +
- * the (kind, referenceId) unique constraint as backstop). The amount
- * is read from the live admin setting at award time.
+ * Idempotent and ONCE PER REFERRED STUDENT (was: per enrollment, so
+ * one alt in N courses earned N times): the earn entry's
+ * referenceId is the student's userId, with the (kind, referenceId)
+ * unique constraint as backstop. A legacy per-enrollment entry for
+ * this same enrollment also blocks re-award. The amount is read
+ * from the live admin setting at award time.
  */
 export async function maybeAwardTeamCreditsForEnrollment(
   enrollmentId: string,
-  trigger: 'enrollment' | 'payment',
+  _trigger: 'enrollment' | 'payment',
 ): Promise<boolean> {
   try {
     const enrollment = await getEnrollmentById(enrollmentId);
     if (!enrollment) return false;
     const attribution = await getTeamReferralAttributionByUserId(enrollment.studentId);
     if (!attribution) return false;
+    // Audit H4: paid, or free + completed - never on bare enrollment.
+    const eligible =
+      enrollment.paymentStatus === 'paid' ||
+      (enrollment.paymentStatus === 'free' && enrollment.isCompleted);
+    if (!eligible) return false;
     const settings = await getTeamCreditSettings();
-    if (trigger === 'enrollment') {
-      if (settings.earnOn === 'approved_payment' && enrollment.paymentStatus !== 'free') return false;
-    } else {
-      if (settings.earnOn !== 'approved_payment') return false;
-      if (enrollment.paymentStatus !== 'paid') return false;
-    }
     const amount = settings.creditsPerEnrollment;
     if (!Number.isInteger(amount) || amount <= 0) return false;
-    const existing = await getLedgerEntryByKindAndReference('earn', enrollmentId);
+    // Once per referred student, ever (referenceId = studentId);
+    // a legacy per-enrollment entry for this enrollment also blocks.
+    const existing =
+      (await getLedgerEntryByKindAndReference('earn', enrollment.studentId)) ??
+      (await getLedgerEntryByKindAndReference('earn', enrollmentId));
     if (existing) return false;
-    // A human-readable line for the history view (best-effort — the
+    // A human-readable line for the history view (best-effort - the
     // entry is valid without it).
     let note: string | undefined;
     try {
@@ -407,7 +414,7 @@ export async function maybeAwardTeamCreditsForEnrollment(
         teamAccessId: attribution.teamAccessId,
         kind: 'earn',
         amount,
-        referenceId: enrollmentId,
+        referenceId: enrollment.studentId,
         note: note ?? null,
       });
       return true;
@@ -462,7 +469,7 @@ export async function getTeamRedemptionById(id: string): Promise<TeamRedemption 
  * enough credits, goody unpriced, not a team member).
  *
  * Double-spend guard: after creating the hold, the balance is
- * re-read — if it went negative (two requests racing the same
+ * re-read - if it went negative (two requests racing the same
  * credits), the request is rolled back (hold + redemption deleted)
  * and refused. A perfect race fails BOTH requests and the member
  * retries; credits can never go negative.
@@ -474,13 +481,13 @@ export async function requestTeamRedemption(
   const settings = await getTeamCreditSettings();
   const price = settings.goodyPrices[goody];
   if (!Number.isInteger(price) || price <= 0) {
-    return { error: 'This goody has no credit price yet — an admin sets its price in Credits Management first.' };
+    return { error: 'This goody has no credit price yet - an admin sets its price in Credits Management first.' };
   }
   const access = await getTeamAccessById(teamAccessId);
   if (!access || access.status !== 'active') return { error: 'Team access required' };
   const balance = await getTeamCreditBalance(teamAccessId);
   if (balance < price) {
-    return { error: `Not enough credits — this goody costs ${price} credits and the balance is ${balance}.` };
+    return { error: `Not enough credits - this goody costs ${price} credits and the balance is ${balance}.` };
   }
   try {
     const row = await getDb().orm.public.TeamRedemption.create({
@@ -501,7 +508,7 @@ export async function requestTeamRedemption(
       });
       holdId = (hold as { id: string }).id;
     } catch (error) {
-      // The hold is the whole point — without it the credits could be
+      // The hold is the whole point - without it the credits could be
       // spent twice. Delete the redemption and refuse.
       try {
         await getDb().orm.public.TeamRedemption.where({ id: redemption.id }).delete();
@@ -512,18 +519,18 @@ export async function requestTeamRedemption(
         console.error('[team-credits] Redemption created but hold failed and cleanup failed', redemption.id, error);
       }
       throwIfTableMissing(error);
-      return { error: 'Could not hold the credits — please try again.' };
+      return { error: 'Could not hold the credits - please try again.' };
     }
     const after = await getTeamCreditBalance(teamAccessId);
     if (after < 0) {
-      // Two requests raced the same credits — roll this one back.
+      // Two requests raced the same credits - roll this one back.
       try {
         if (holdId) await getDb().orm.public.TeamCreditLedger.where({ id: holdId }).delete();
         await getDb().orm.public.TeamRedemption.where({ id: redemption.id }).delete();
       } catch (error) {
         console.error('[team-credits] Rollback of a raced redemption failed', redemption.id, error);
       }
-      return { error: 'Not enough credits — another request used them first. Please try again.' };
+      return { error: 'Not enough credits - another request used them first. Please try again.' };
     }
     return { redemption };
   } catch (error) {
@@ -534,7 +541,7 @@ export async function requestTeamRedemption(
 
 /**
  * Decide a pending redemption (admin). Approve: the hold IS the
- * deduction — no new ledger entry; the redemption flips to approved.
+ * deduction - no new ledger entry; the redemption flips to approved.
  * Reject: a release entry returns the held credits. The status flip
  * is a conditional update (status must still be pending), which
  * closes the double-decide race. Returns the updated redemption, or
@@ -542,7 +549,7 @@ export async function requestTeamRedemption(
  *
  * Repair: deciding an already-REJECTED redemption whose release entry
  * is missing (a failed release at decide time) creates the release
- * instead of returning null — so "run the reject again" repairs it.
+ * instead of returning null - so "run the reject again" repairs it.
  */
 export async function decideTeamRedemption(
   id: string,
@@ -589,7 +596,7 @@ export async function decideTeamRedemption(
           });
         } catch (error) {
           // The redemption IS rejected; the release failed. Log loudly
-          // — deciding it rejected again repairs the missing release
+          // - deciding it rejected again repairs the missing release
           // (see the repair path above).
           console.error('[team-credits] Redemption rejected but credit release failed', id, error);
         }

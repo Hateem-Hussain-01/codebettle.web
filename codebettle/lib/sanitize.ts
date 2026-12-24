@@ -1,13 +1,13 @@
 /**
- * HTML sanitization (Phase 7 — SEC-08 XSS fix).
+ * HTML sanitization (Phase 7 - SEC-08 XSS fix).
  *
  * Blog posts are written in the admin rich-text editor (contentEditable
  * + execCommand) and rendered to every visitor with
  * dangerouslySetInnerHTML. The editor's own toolbar only produces
- * headings, bold/italic, lists and links — but pasted content can carry
+ * headings, bold/italic, lists and links - but pasted content can carry
  * anything (script tags, event handlers, iframes), and the stored HTML
  * was saved verbatim. So: sanitize on SAVE (blog service) and again on
- * RENDER (public blog page + admin preview) — the render pass covers
+ * RENDER (public blog page + admin preview) - the render pass covers
  * posts stored before this fix.
  *
  * Allowlist is deliberately narrow: the formatting the editor can
@@ -53,13 +53,13 @@ export function sanitizeBlogHtml(html: string): string {
 // ---------------------------------------------------------------------------
 // Email HTML (admin email builder).
 //
-// Same idea as the blog sanitizer, but images ARE allowed — the builder's
+// Same idea as the blog sanitizer, but images ARE allowed - the builder's
 // image-insert embeds them as base64 data URIs (self-contained emails,
 // no external image loads). Only data:image/* sources survive; an
 // external (http/https) img src is removed entirely, so a template can
 // never phone home or break on a dead link. No style attributes, no
 // event handlers, links only to http/https/mailto. Sanitized on SAVE
-// (email-template service) and again on RENDER (renderEmailTemplate) —
+// (email-template service) and again on RENDER (renderEmailTemplate) -
 // the render pass covers templates stored before this fix.
 // ---------------------------------------------------------------------------
 
@@ -73,7 +73,7 @@ const EMAIL_ALLOWED_TAGS = [
 const EMAIL_ALLOWED_ATTRIBUTES: Record<string, string[]> = {
   a: ['href', 'target', 'rel'],
   // 'style' is listed only so the transform-added max-width style
-  // survives — the transform overwrites any input style with the safe
+  // survives - the transform overwrites any input style with the safe
   // value, so an admin-authored style can never pass through.
   img: ['src', 'alt', 'width', 'height', 'style'],
 };
@@ -102,7 +102,7 @@ export function sanitizeEmailHtml(html: string): string {
       }),
       // Constrain embedded images to the email width (no overflow on
       // narrow screens). The style is added here, never accepted from
-      // input — style attributes are not in the allowlist.
+      // input - style attributes are not in the allowlist.
       img: (tagName, attribs) => ({
         tagName,
         attribs: {

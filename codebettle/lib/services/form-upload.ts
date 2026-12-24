@@ -1,21 +1,21 @@
 /**
- * Form-submission file storage — Supabase Storage, server-side only.
+ * Form-submission file storage - Supabase Storage, server-side only.
  *
  * Mirrors lib/services/application-storage.ts (same private
  * `application-files` bucket, same service-role client, same
  * fail-before-touching-storage validation order). Submission files
- * live under `form-uploads/<formId>/<uuid>.<ext>` in that bucket —
+ * live under `form-uploads/<formId>/<uuid>.<ext>` in that bucket -
  * NO new bucket: applicant uploads are already private there, and
  * form uploads get the same privacy for free. What gets stored on
  * the submission is the storage PATH (see lib/form-uploads.ts), not
  * a URL; an admin mints a short-lived signed URL for it through
  * createFormFileSignedUrl (see the admin file route).
  *
- * Validation is server-side and mandatory — the browser's `accept`
+ * Validation is server-side and mandatory - the browser's `accept`
  * attribute is only a hint. A file must pass ALL of:
  *  1. declared MIME in the variant's allowlist,
  *  2. filename extension present and matching that MIME
- *     (MIME_TO_EXTENSION — a .pdf must BE application/pdf, etc.),
+ *     (MIME_TO_EXTENSION - a .pdf must BE application/pdf, etc.),
  *  3. declared size AND actual byte length within the 5 MB limit,
  *  4. magic bytes matching the claimed type, where the format has
  *     reliable magic bytes (PDF, images, Office docs, MP4/WebM/MOV).
@@ -24,12 +24,12 @@
  *     and the extension agrees, but the bytes start with MZ, not
  *     %PDF. Plain-text types (txt/csv/md/rtf) have no reliable magic
  *     bytes, so for those the MIME + extension check is the whole
- *     defence — an executable renamed to .txt is still just text to
+ *     defence - an executable renamed to .txt is still just text to
  *     any reader, and the stored file is never executed.
  *
  * NO live upload happens here or in tests: the key is not available
  * on this VM. Tests pass a mock client instead of calling the getter.
- * Live setup: none — the `application-files` bucket already exists
+ * Live setup: none - the `application-files` bucket already exists
  * (private) and SUPABASE_SERVICE_ROLE_KEY is already set for the
  * application uploads. If the bucket is missing on live Supabase,
  * uploads fail with a clear "Bucket not found" 503 (see the route).
@@ -92,7 +92,7 @@ async function readBytes(file: FormUploadFile): Promise<Buffer> {
  * Validate one uploaded file against its field's variant. Returns an
  * error message, or null when the file passes. Reads the bytes (for
  * the size + magic checks) only after the cheap MIME/extension
- * checks pass. Pure apart from the byte read — unit-testable.
+ * checks pass. Pure apart from the byte read - unit-testable.
  */
 export async function validateFormUploadFile(
   variant: UploadVariant,
@@ -100,14 +100,14 @@ export async function validateFormUploadFile(
 ): Promise<string | null> {
   const config = uploadVariantConfig(variant);
   if (!file.type || !(config.mimes as readonly string[]).includes(file.type)) {
-    return `Only ${config.description} — this file type is not allowed`;
+    return `Only ${config.description} - this file type is not allowed`;
   }
   const ext = fileExtensionOf(file.name);
   if (!ext) {
     return 'The file needs a filename extension';
   }
   if (!(config.extensions as readonly string[]).includes(ext)) {
-    return `Only ${config.description} — .${ext} files are not allowed`;
+    return `Only ${config.description} - .${ext} files are not allowed`;
   }
   // The extension must be the one this MIME type maps to: a file
   // called x.pdf that declares image/png (or vice versa) is rejected.
@@ -134,7 +134,7 @@ export async function validateFormUploadFile(
   }
   const magic = magicBytesMatch(file.type, bytes);
   if (magic === false) {
-    return `The file contents do not match its type (${file.type}) — a renamed file is not accepted`;
+    return `The file contents do not match its type (${file.type}) - a renamed file is not accepted`;
   }
   return null;
 }
@@ -209,7 +209,7 @@ export async function deleteFormUploadFile(path: string, client?: SupabaseClient
  * Mint a short-lived signed URL for a stored form file, so an admin
  * can view/download it from the private bucket. `expiresInSeconds`
  * defaults to 1 hour. The path MUST be one this feature wrote, and
- * MUST belong to the given form — anything else is refused before
+ * MUST belong to the given form - anything else is refused before
  * storage is touched, so the signed URL can never be pointed at
  * another form's (or another feature's) files.
  */

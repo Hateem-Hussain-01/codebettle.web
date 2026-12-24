@@ -2,13 +2,13 @@
  * Admin user management service (Phase 2, Prisma-backed).
  *
  * Same behaviour as the Phase 1 lib/admin-users.ts, now against Postgres.
- * The logic behind /api/admin/users. No Next.js imports — unit-testable
+ * The logic behind /api/admin/users. No Next.js imports - unit-testable
  * with the fake db. Passwords are hashed server-side; the caller can
  * never create an admin through these functions (admins come only from
  * the first-run setup flow).
  *
  * Phase 2 change: delete is now a SOFT delete (deletedAt set, sessions
- * revoked) — the user row stays for audit and enrolment history.
+ * revoked) - the user row stays for audit and enrolment history.
  */
 import { hashPassword, normalizeEmail, validatePassword } from '../security';
 import { createUser, getUserByEmail, getUserById, setUserStatusDb, softDeleteUser, updateUser } from '../db/users';
@@ -16,7 +16,8 @@ import { revokeAllSessionsForUser } from '../db/sessions';
 import { logAudit } from '../db/audit';
 import type { SafeUser, SocialLinks, UserRole } from '../db/types';
 import { badRequest, forbidden, notFound, type ServiceError } from './errors';
-import { hasAdminCapability } from '../rbac';
+import { hasAdminCapability, isAdminAccount } from '../rbac';
+import { isFullAdmin } from '../admin-access';
 import { isSuperAdmin } from '../super-admin';
 import { isOfficialAdminEmail } from './first-run';
 import { requestEmailChange } from './email-verification-service';
@@ -25,7 +26,7 @@ export type ManagedRole = 'student' | 'instructor';
 export type { SafeUser } from '../db/types';
 
 /**
- * LOW-B3 — service-level admin re-check. The route guard is not the
+ * LOW-B3 - service-level admin re-check. The route guard is not the
  * only enforcement: every user-management function re-checks that the
  * actor actually holds admin capability, so a future mis-wired route
  * cannot silently grant user management. Returns the actor row, or
@@ -35,6 +36,27 @@ async function requireAdminActor(actorId: string): Promise<SafeUser | null> {
   const actor = await getUserById(actorId);
   if (!actor || !hasAdminCapability(actor)) return null;
   return actor;
+}
+
+/**
+ * Audit H1 (25 Dec 2026) - admin-target protection. The users/[id]
+ * route is area-gated only, so a restricted admin (e.g. students
+ * area only) could suspend, soft-delete or edit ANY account,
+ * including full and super admins - and soft-deleting an admin
+ * reopens the first-run setup claim for their email. Only a full
+ * admin (no permissions restriction) or a super-admin may act on
+ * an admin account; restricted admins keep managing normal
+ * student/instructor accounts within their areas. Self-edits stay
+ * allowed (role and official-email changes have their own guards).
+ */
+function canActOnAdminTarget(actor: SafeUser): boolean {
+  return isSuperAdmin(actor) || isFullAdmin(actor.adminPermissions);
+}
+
+function adminTargetDenied(actor: SafeUser, target: SafeUser): boolean {
+  return (
+    target.id !== actor.id && isAdminAccount(target) && !canActOnAdminTarget(actor)
+  );
 }
 
 export interface CreateManagedUserInput {
@@ -55,7 +77,7 @@ export async function createManagedUser(
   if (!name) return { error: 'Name is required' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Valid email required' };
   // CRITICAL-A2: an official administrator email can never be created
-  // here — those accounts come only from the first-run setup flow.
+  // here - those accounts come only from the first-run setup flow.
   if (isOfficialAdminEmail(email)) {
     return { error: 'Official administrator accounts can only be created through first-run setup' };
   }
@@ -88,10 +110,14 @@ export async function setUserStatus(
   userId: string,
   status: 'active' | 'suspended',
 ): Promise<{ status: 'active' | 'suspended' } | { error: string }> {
-  if (!(await requireAdminActor(actorId))) return { error: 'Admin access required' };
+  const actor = await requireAdminActor(actorId);
+  if (!actor) return { error: 'Admin access required' };
   const user = await getUserById(userId);
   if (!user) return { error: 'User not found' };
   if (user.id === actorId) return { error: 'You cannot suspend your own account' };
+  if (adminTargetDenied(actor, user)) {
+    return { error: 'Only a full admin can suspend or activate an admin account' };
+  }
   const updated = await setUserStatusDb(userId, status);
   if (!updated) return { error: 'User not found' };
   if (status === 'suspended') {
@@ -115,10 +141,14 @@ export async function deleteManagedUser(
   actorId: string,
   userId: string,
 ): Promise<{ success: true } | { error: string }> {
-  if (!(await requireAdminActor(actorId))) return { error: 'Admin access required' };
+  const actor = await requireAdminActor(actorId);
+  if (!actor) return { error: 'Admin access required' };
   const user = await getUserById(userId);
   if (!user) return { error: 'User not found' };
   if (user.id === actorId) return { error: 'You cannot delete your own account' };
+  if (adminTargetDenied(actor, user)) {
+    return { error: 'Only a full admin can delete an admin account' };
+  }
   const removed = await softDeleteUser(userId);
   if (!removed) return { error: 'User not found' };
   await revokeAllSessionsForUser(userId);
@@ -150,20 +180,20 @@ export interface UpdateManagedUserOptions {
 
 /**
  * Edit a managed user's details (Phase 3, PUT /api/admin/users/[id]).
- * Role changes are the only restricted part: student <-> instructor only —
+ * Role changes are the only restricted part: student <-> instructor only -
  * never to admin, never for an admin account, never your own role. Email
  * must stay unique across accounts. Passwords are never changed here.
  *
- * CRITICAL-A2 — email changes are NEVER applied directly here:
+ * CRITICAL-A2 - email changes are NEVER applied directly here:
  * (a) changing an email TO or FROM an official-admin email requires a
  * super-admin actor (otherwise the caller could steal super-admin
  * status, which is derived from the email); (b) a self-email change
- * goes through the verification flow like any other — the new address
+ * goes through the verification flow like any other - the new address
  * takes effect ONLY after confirmation via a link sent to the NEW
  * address (requestEmailChange), and (c) when the change takes effect
  * ALL of the target user's sessions are revoked. The function applies
  * every other requested field immediately and returns the user with
- * `emailChangePending: true` — the email itself is unchanged until
+ * `emailChangePending: true` - the email itself is unchanged until
  * the confirmation link is clicked. Callers (the PUT route) should
  * surface the pending state; until they do, the 200 response carries
  * the unchanged email and the confirmation email is still sent.
@@ -181,6 +211,9 @@ export async function updateManagedUser(
   if (!actor) return forbidden('Admin access required');
   const target = await getUserById(userId);
   if (!target) return notFound('User');
+  if (adminTargetDenied(actor, target)) {
+    return forbidden('Only a full admin can edit an admin account');
+  }
   if (input.role !== undefined) {
     // Phase 2: an admin-capability account (flag or legacy role) can never have its role changed here.
     if (hasAdminCapability(target)) return forbidden('Cannot change the role of an admin account');
@@ -200,7 +233,7 @@ export async function updateManagedUser(
     }
     if (email !== target.email) {
       // CRITICAL-A2 (a): TO or FROM an official-admin email needs a
-      // super-admin actor — a restricted admin must never be able to
+      // super-admin actor - a restricted admin must never be able to
       // hand themselves (or anyone) super-admin status via an email
       // swap, nor hijack an official account by moving its email.
       if (
@@ -213,7 +246,7 @@ export async function updateManagedUser(
       // goes to the NEW address; the change (and session revocation)
       // happens only when it is clicked (confirmEmailChange). The
       // super-admin authorization (for a TO/FROM official change) is
-      // bound into the token so the confirm step can honour it — a
+      // bound into the token so the confirm step can honour it - a
       // restricted admin can never mint such a token.
       const change = await requestEmailChange(userId, email, opts.baseUrl ?? '', {
         allowOfficialAdminEmail: isSuperAdmin(actor),

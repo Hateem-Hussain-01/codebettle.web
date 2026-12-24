@@ -1,7 +1,7 @@
 /**
  * Reporting service (Phase 4, §4 E: analytics and reporting).
  *
- * Pure service functions over the repositories / read queries — no
+ * Pure service functions over the repositories / read queries - no
  * Next.js imports, unit-testable with the fake db. Every number comes
  * from real records; nothing is fabricated.
  *
@@ -177,7 +177,7 @@ export async function getAdminOverview(rangeInput: DateRangeInput): Promise<Resu
   const completed = enrollments.filter((e) => e.isCompleted);
   const certificates = data.certificates.filter((c) => inRange(c.issuedAt, range));
   const reviews = data.reviews.filter((r) => inRange(r.createdAt, range));
-  // Phase 2 note: these counts are by PRIMARY role, deliberately —
+  // Phase 2 note: these counts are by PRIMARY role, deliberately -
   // a teacher+admin is counted once, under their primary role. They
   // are a headcount breakdown, not capability counts.
   const usersByRole = {
@@ -378,7 +378,7 @@ export async function getInstructorReport(
   const instructor = await getUserById(instructorId);
   // Phase 2: anyone with the teacher capability (flag or legacy role).
   if (!instructor || !hasTeacherCapability(instructor)) return notFound('Instructor');
-  // Ownership scope: ONLY courses this instructor teaches — enforced
+  // Ownership scope: ONLY courses this instructor teaches - enforced
   // here, so no caller can widen it by passing a different id.
   const ownCourses = await getCoursesByInstructor(instructorId);
   const ownCourseIds = new Set(ownCourses.map((c) => c.id));
@@ -508,7 +508,7 @@ export async function getDataIntegritySummary(): Promise<DataIntegritySummary> {
 }
 
 // ---------------------------------------------------------------------------
-// Export data (uncapped — the export routes build CSV from this)
+// Export data (uncapped - the export routes build CSV from this)
 // ---------------------------------------------------------------------------
 
 export interface ExportData {

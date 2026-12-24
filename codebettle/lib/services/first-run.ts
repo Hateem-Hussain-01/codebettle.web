@@ -2,7 +2,7 @@
  * First-run admin setup (master prompt §8, Phase 2).
  *
  * The two official administrators set their own passwords through this
- * flow. Passwords are NEVER invented or hardcoded — not here, not in
+ * flow. Passwords are NEVER invented or hardcoded - not here, not in
  * seed data, not in INITIAL_CREDENTIALS.txt. The seed admin-1
  * 'Ahmad Hassan' <admin@codebettle.com> is a DEMO account, not the real
  * CEO; the real Ahmad Hassan claims his account here with his real

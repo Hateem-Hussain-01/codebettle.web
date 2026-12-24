@@ -1,17 +1,17 @@
 /**
  * Quiz text parsing (Phase 5 PDF format, Phase 4 Module 8 text import)
- * — pure functions, no database.
+ * - pure functions, no database.
  *
  * Two input formats share one validator (`finalizeParsedQuestion`), so
  * both get the same "flag, never guess" treatment:
  *
  * 1. The legacy PDF format (`parseQuizText`), kept for the text it
- *    already parses — questions start with a line like
+ *    already parses - questions start with a line like
  *    "Q1 [MCQ] (2 points)", options are "A. …" lines, and the answers
  *    live in a trailing "Answer Key:" section. PDF *extraction* is
  *    gone (Module 8 removed the PDF upload workflow), so this parser
  *    only ever sees plain text now.
- * 2. The text-import format (`parseQuizTextImport`, Module 8) — the
+ * 2. The text-import format (`parseQuizTextImport`, Module 8) - the
  *    format teachers paste after asking any AI tool for a quiz:
  *
  *      Question 1: What is the capital of France?
@@ -31,11 +31,11 @@
  * - Question types come from the [Type] tag when present. When the tag
  *   is missing, the type is inferred from the correct answer and the
  *   prompt wording. The PDF parser flags inferred types needsReview
- *   (the tag was expected there); the text-import parser does not —
+ *   (the tag was expected there); the text-import parser does not -
  *   inferring from "Correct Answer:" is how that format works.
  * - Missing keys, duplicate numbering, malformed options, wrong
  *   selection counts for Choose Two / Choose Three, and incomplete
- *   questions are all flagged as warnings — never silently guessed,
+ *   questions are all flagged as warnings - never silently guessed,
  *   never silently dropped.
  * - Sanitisation: control characters are stripped; text is capped.
  */
@@ -70,7 +70,7 @@ export interface ParseResult {
   warnings: ParseWarning[];
   /**
    * Legacy PDF flag: true when the input had (almost) no readable text.
-   * Always false for text import — pasted text has no "scanned" state;
+   * Always false for text import - pasted text has no "scanned" state;
    * an empty paste is reported as a "no questions found" error instead.
    */
   isScanned: boolean;
@@ -84,9 +84,9 @@ export interface ParseResult {
 
 const HEADER_RE = /^(?:Q|Question)\s*(\d+)\s*(?:\[(.*?)\])?\s*(?:\(\s*(\d+)\s*points?\s*\))?\s*$/i;
 const ANSWER_KEY_HEADER_RE = /^(?:answer\s*key|answers)\s*:?\s*$/i;
-const KEY_LINE_RE = /^(?:Q|Question)\s*(\d+)\s*[:\-–.]\s*(.+)$/i;
+const KEY_LINE_RE = /^(?:Q|Question)\s*(\d+)\s*[:\--.]\s*(.+)$/i;
 const OPTION_RE = /^([A-J])\s*[.)]\s+(.+)$/;
-const SECTION_HEADING_RE = /^Section\s+\d+\s*[-–:]/i;
+const SECTION_HEADING_RE = /^Section\s+\d+\s*[--:]/i;
 const LETTERS_ONLY_RE = /^[A-Z](\s*[, ]\s*[A-Z])*$/i;
 
 function normalizeTypeTag(tag: string | undefined): QuizQuestionType | null {
@@ -139,7 +139,7 @@ export function parseQuizText(rawText: string): ParseResult {
       warnings: [
         {
           message:
-            'No readable text was found — add the questions manually below instead.',
+            'No readable text was found - add the questions manually below instead.',
           severity: 'error',
         },
       ],
@@ -171,7 +171,7 @@ export function parseQuizText(rawText: string): ParseResult {
     }
     const num = Number(m[1]);
     if (keyByNumber.has(num)) {
-      warnings.push({ questionNumber: num, message: `Duplicate answer-key entry for Q${num} — the first entry was kept.`, severity: 'warning' });
+      warnings.push({ questionNumber: num, message: `Duplicate answer-key entry for Q${num} - the first entry was kept.`, severity: 'warning' });
       continue;
     }
     keyByNumber.set(num, parseKeyValue(m[2]));
@@ -183,7 +183,7 @@ export function parseQuizText(rawText: string): ParseResult {
   for (const line of bodyLines) {
     if (!line) continue;
     // A "Section N - ..." heading ends the current question and is
-    // skipped — it is layout, not question text (section headings are
+    // skipped - it is layout, not question text (section headings are
     // part of the template format, §6A). Anything between it and the
     // next question header is ignored the same way, because there is
     // no question to attach it to.
@@ -212,7 +212,7 @@ export function parseQuizText(rawText: string): ParseResult {
   if (blocks.length === 0) {
     warnings.push({
       message:
-        'No questions were found in this text. Questions must start with a line like "Q1 [MCQ] (2 points)" — see the sample format on the quiz page for the expected layout.',
+        'No questions were found in this text. Questions must start with a line like "Q1 [MCQ] (2 points)" - see the sample format on the quiz page for the expected layout.',
       severity: 'error',
     });
     return { questions: [], warnings, isScanned: false, answerKeyEntries: keyByNumber.size };
@@ -224,13 +224,13 @@ export function parseQuizText(rawText: string): ParseResult {
     if (seen.has(block.number)) {
       warnings.push({
         questionNumber: block.number,
-        message: `Duplicate question number Q${block.number} — the second copy was ignored, the first was kept.`,
+        message: `Duplicate question number Q${block.number} - the second copy was ignored, the first was kept.`,
         severity: 'error',
       });
       const kept = questions.find((q) => q.number === block.number);
       if (kept) {
         kept.needsReview = true;
-        kept.reviewNote = 'Duplicate question number in the PDF — kept the first copy; check this question.';
+        kept.reviewNote = 'Duplicate question number in the PDF - kept the first copy; check this question.';
       }
       continue;
     }
@@ -246,7 +246,7 @@ export function parseQuizText(rawText: string): ParseResult {
         if (seenLetters.has(letter)) {
           warnings.push({
             questionNumber: block.number,
-            message: `Option ${letter} appears twice in Q${block.number} — the second copy was ignored.`,
+            message: `Option ${letter} appears twice in Q${block.number} - the second copy was ignored.`,
             severity: 'warning',
           });
           continue;
@@ -265,7 +265,7 @@ export function parseQuizText(rawText: string): ParseResult {
     if (block.typeTag && !type) {
       warnings.push({
         questionNumber: block.number,
-        message: `Unknown question-type tag "[${block.typeTag}]" on Q${block.number} — the type was inferred from the answer key instead.`,
+        message: `Unknown question-type tag "[${block.typeTag}]" on Q${block.number} - the type was inferred from the answer key instead.`,
         severity: 'warning',
       });
     }
@@ -286,16 +286,16 @@ export function parseQuizText(rawText: string): ParseResult {
     };
     if (inferred) {
       question.needsReview = true;
-      question.reviewNote = `Question type was inferred (${type}) — please confirm it in review.`;
+      question.reviewNote = `Question type was inferred (${type}) - please confirm it in review.`;
     }
 
     // Apply the answer key.
     if (!key) {
       question.needsReview = true;
-      question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'No answer-key entry — set the correct answer in review.';
+      question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'No answer-key entry - set the correct answer in review.';
       warnings.push({
         questionNumber: block.number,
-        message: `Q${block.number} has no answer-key entry — the correct answer must be set in review.`,
+        message: `Q${block.number} has no answer-key entry - the correct answer must be set in review.`,
         severity: 'warning',
       });
     } else if (type === 'fill_blank') {
@@ -304,20 +304,20 @@ export function parseQuizText(rawText: string): ParseResult {
       } else {
         question.correctText = key.letters.join(', ');
         question.needsReview = true;
-        question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'The answer key looks like option letters, but this is a fill-in-the-blank — check the answer.';
+        question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'The answer key looks like option letters, but this is a fill-in-the-blank - check the answer.';
         warnings.push({
           questionNumber: block.number,
-          message: `Q${block.number} is a fill-in-the-blank but its answer key looks like option letters — check the answer in review.`,
+          message: `Q${block.number} is a fill-in-the-blank but its answer key looks like option letters - check the answer in review.`,
           severity: 'warning',
         });
       }
     } else {
       if (!('letters' in key)) {
         question.needsReview = true;
-        question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'The answer key is text, but this question has options — check the correct option.';
+        question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'The answer key is text, but this question has options - check the correct option.';
         warnings.push({
           questionNumber: block.number,
-          message: `Q${block.number} has options but its answer key is text, not option letters — check it in review.`,
+          message: `Q${block.number} has options but its answer key is text, not option letters - check it in review.`,
           severity: 'warning',
         });
       } else {
@@ -348,7 +348,7 @@ export function parseQuizText(rawText: string): ParseResult {
       question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'Fewer than 2 answer options.';
       warnings.push({
         questionNumber: block.number,
-        message: `Q${block.number} has ${options.length} answer option(s) — at least 2 are needed.`,
+        message: `Q${block.number} has ${options.length} answer option(s) - at least 2 are needed.`,
         severity: 'warning',
       });
     }
@@ -417,7 +417,7 @@ export function parseQuizText(rawText: string): ParseResult {
     if (!seen.has(num)) {
       warnings.push({
         questionNumber: num,
-        message: `The answer key has an entry for Q${num} but no such question was found — it was ignored.`,
+        message: `The answer key has an entry for Q${num} but no such question was found - it was ignored.`,
         severity: 'warning',
       });
     }
@@ -428,21 +428,21 @@ export function parseQuizText(rawText: string): ParseResult {
 }
 
 // ---------------------------------------------------------------------------
-// Text import (Module 8) — paste AI-generated quiz text, no PDF.
+// Text import (Module 8) - paste AI-generated quiz text, no PDF.
 // ---------------------------------------------------------------------------
 
 /**
  * A "Question N: …" header. The prompt may start on the same line, and
- * an optional "[Type]" tag / "(N points)" may follow the number — both
+ * an optional "[Type]" tag / "(N points)" may follow the number - both
  * are honoured when present, never required.
  */
-const IMPORT_HEADER_RE = /^(?:Question|Q)\s*(\d+)\s*(?:\[(.*?)\])?\s*(?:\(\s*(\d+)\s*points?\s*\))?\s*[-–:.]?\s*(.*)$/i;
+const IMPORT_HEADER_RE = /^(?:Question|Q)\s*(\d+)\s*(?:\[(.*?)\])?\s*(?:\(\s*(\d+)\s*points?\s*\))?\s*[--:.]?\s*(.*)$/i;
 /** Option markers: "A.", "A)" and "A:" are all accepted. */
 const IMPORT_OPTION_RE = /^([A-J])\s*[.):]\s+(.+)$/;
-/** "Correct Answer: B" — also accepts a bare "Answer:" line. */
+/** "Correct Answer: B" - also accepts a bare "Answer:" line. */
 const IMPORT_ANSWER_RE = /^(?:Correct\s+Answer|Answer)\s*:\s*(.+)$/i;
 const IMPORT_EXPLANATION_RE = /^Explanation\s*:\s*(.+)$/i;
-/** "B. Paris" — a letter followed by its option text, not a text answer. */
+/** "B. Paris" - a letter followed by its option text, not a text answer. */
 const IMPORT_LETTER_TEXT_RE = /^([A-Z])\s*[.)]\s+.+$/i;
 const IMPORT_LETTERS_AND_RE = /^[A-Z](\s*(,|and)\s*[A-Z])+$/i;
 
@@ -468,7 +468,7 @@ function parseImportKeyValue(raw: string): { letters: string[] } | { text: strin
   if (letterText) return { letters: [letterText[1].toUpperCase()] };
   if (LETTERS_ONLY_RE.test(value) || IMPORT_LETTERS_AND_RE.test(value)) {
     // Keep every letter (even one past the options, like Z) so the
-    // unknown-option check below can flag it — never drop it silently.
+    // unknown-option check below can flag it - never drop it silently.
     return { letters: value.toUpperCase().split(/[\s,]+|and/i).filter((l) => /^[A-Z]$/.test(l)) };
   }
   return { text: value };
@@ -480,7 +480,7 @@ function parseImportKeyValue(raw: string): { letters: string[] } | { text: strin
  * PDF parser, an inferred type is NOT flagged here: inferring the type
  * from "Correct Answer:" is how the text format works, so flagging
  * every question would be noise. A question with no usable key is
- * still flagged — it cannot be published until the teacher fixes it.
+ * still flagged - it cannot be published until the teacher fixes it.
  */
 function finalizeImportQuestion(block: ImportBlock, warnings: ParseWarning[]): ParsedQuestion {
   const prompt = block.promptLines.join(' ').replace(/\s+/g, ' ').trim();
@@ -492,7 +492,7 @@ function finalizeImportQuestion(block: ImportBlock, warnings: ParseWarning[]): P
   if (block.typeTag && !type) {
     warnings.push({
       questionNumber: block.number,
-      message: `Unknown question-type tag "[${block.typeTag}]" on Q${block.number} — the type was inferred from the correct answer instead.`,
+      message: `Unknown question-type tag "[${block.typeTag}]" on Q${block.number} - the type was inferred from the correct answer instead.`,
       severity: 'warning',
     });
   }
@@ -512,10 +512,10 @@ function finalizeImportQuestion(block: ImportBlock, warnings: ParseWarning[]): P
   // Apply the correct answer.
   if (!key) {
     question.needsReview = true;
-    question.reviewNote = 'No "Correct Answer:" line — set the correct answer when editing the question.';
+    question.reviewNote = 'No "Correct Answer:" line - set the correct answer when editing the question.';
     warnings.push({
       questionNumber: block.number,
-      message: `Q${block.number} has no "Correct Answer:" line — the correct answer must be set when editing the question.`,
+      message: `Q${block.number} has no "Correct Answer:" line - the correct answer must be set when editing the question.`,
       severity: 'warning',
     });
   } else if (type === 'fill_blank') {
@@ -524,20 +524,20 @@ function finalizeImportQuestion(block: ImportBlock, warnings: ParseWarning[]): P
     } else {
       question.correctText = key.letters.join(', ');
       question.needsReview = true;
-      question.reviewNote = 'The correct answer looks like option letters, but this is a fill-in-the-blank — check the answer.';
+      question.reviewNote = 'The correct answer looks like option letters, but this is a fill-in-the-blank - check the answer.';
       warnings.push({
         questionNumber: block.number,
-        message: `Q${block.number} is a fill-in-the-blank but its correct answer looks like option letters — check the answer.`,
+        message: `Q${block.number} is a fill-in-the-blank but its correct answer looks like option letters - check the answer.`,
         severity: 'warning',
       });
     }
   } else {
     if (!('letters' in key)) {
       question.needsReview = true;
-      question.reviewNote = 'The correct answer is text, but this question has options — check the correct option.';
+      question.reviewNote = 'The correct answer is text, but this question has options - check the correct option.';
       warnings.push({
         questionNumber: block.number,
-        message: `Q${block.number} has options but its correct answer is text, not option letters — check it.`,
+        message: `Q${block.number} has options but its correct answer is text, not option letters - check it.`,
         severity: 'warning',
       });
     } else {
@@ -557,7 +557,7 @@ function finalizeImportQuestion(block: ImportBlock, warnings: ParseWarning[]): P
     }
   }
 
-  // Structural validation (flag, never guess) — same rules as the PDF parser.
+  // Structural validation (flag, never guess) - same rules as the PDF parser.
   if (!prompt) {
     question.needsReview = true;
     question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'No question text was found.';
@@ -568,7 +568,7 @@ function finalizeImportQuestion(block: ImportBlock, warnings: ParseWarning[]): P
     question.reviewNote = (question.reviewNote ? question.reviewNote + ' ' : '') + 'Fewer than 2 answer options.';
     warnings.push({
       questionNumber: block.number,
-      message: `Q${block.number} has ${options.length} answer option(s) — at least 2 are needed.`,
+      message: `Q${block.number} has ${options.length} answer option(s) - at least 2 are needed.`,
       severity: 'warning',
     });
   }
@@ -635,7 +635,7 @@ function finalizeImportQuestion(block: ImportBlock, warnings: ParseWarning[]): P
 /**
  * Parse pasted quiz text in the "Question N: … / A. … / Correct Answer:
  * … / Explanation: …" format. Returns the questions plus a warning for
- * every incomplete or misformatted question — the teacher sees the
+ * every incomplete or misformatted question - the teacher sees the
  * warnings in the UI and fixes the flagged questions before publishing.
  * An empty paste, or text with no "Question N:" header at all, is an
  * error with zero questions (never a silent empty import).
@@ -679,7 +679,7 @@ export function parseQuizTextImport(rawText: string): ParseResult {
     }
     if (!current) {
       // Text before the first "Question N:" header is layout, not a
-      // question — ignore it (AI output often starts with a title line).
+      // question - ignore it (AI output often starts with a title line).
       continue;
     }
     const answer = IMPORT_ANSWER_RE.exec(line);
@@ -687,7 +687,7 @@ export function parseQuizTextImport(rawText: string): ParseResult {
       if (current.keyRaw !== undefined) {
         warnings.push({
           questionNumber: current.number,
-          message: `Q${current.number} has two "Correct Answer:" lines — the first one was kept.`,
+          message: `Q${current.number} has two "Correct Answer:" lines - the first one was kept.`,
           severity: 'warning',
         });
       } else {
@@ -712,7 +712,7 @@ export function parseQuizTextImport(rawText: string): ParseResult {
       if (current.options.some((o) => o.letter === letter)) {
         warnings.push({
           questionNumber: current.number,
-          message: `Option ${letter} appears twice in Q${current.number} — the second copy was ignored.`,
+          message: `Option ${letter} appears twice in Q${current.number} - the second copy was ignored.`,
           severity: 'warning',
         });
         continue;
@@ -734,7 +734,7 @@ export function parseQuizTextImport(rawText: string): ParseResult {
   if (blocks.length === 0) {
     warnings.push({
       message:
-        'No questions were found in the pasted text. Each question must start with a line like "Question 1: …" — see the sample format on this page for the exact layout.',
+        'No questions were found in the pasted text. Each question must start with a line like "Question 1: …" - see the sample format on this page for the exact layout.',
       severity: 'error',
     });
     return { questions: [], warnings, isScanned: false, answerKeyEntries: 0 };
@@ -747,13 +747,13 @@ export function parseQuizTextImport(rawText: string): ParseResult {
     if (seen.has(block.number)) {
       warnings.push({
         questionNumber: block.number,
-        message: `Duplicate question number Q${block.number} — the second copy was ignored, the first was kept.`,
+        message: `Duplicate question number Q${block.number} - the second copy was ignored, the first was kept.`,
         severity: 'error',
       });
       const kept = questions.find((q) => q.number === block.number);
       if (kept) {
         kept.needsReview = true;
-        kept.reviewNote = 'Duplicate question number — kept the first copy; check this question.';
+        kept.reviewNote = 'Duplicate question number - kept the first copy; check this question.';
       }
       continue;
     }

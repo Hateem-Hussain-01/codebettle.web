@@ -3,15 +3,15 @@
  *
  * Before Phase 7 the student reviews page faked submit/delete in
  * local state, and nothing ever updated Course.rating / reviewCount
- * (CB-12 rating drift — the displayed rating was seed data forever).
+ * (CB-12 rating drift - the displayed rating was seed data forever).
  * Reviews are now real: a student may review only a course they are
  * enrolled in, once per course; deleting a review recomputes the
  * course stats too. The course rating is the mean of all its reviews,
  * rounded to one decimal; with no reviews it is 0 with count 0.
  *
  * Course Reviews (moderated): a new review starts `pending` and only
- * counts toward the course rating — and only shows on the public course
- * page — once an admin approves it. Editing your own review sends it
+ * counts toward the course rating - and only shows on the public course
+ * page - once an admin approves it. Editing your own review sends it
  * back to `pending`. Admin approve/reject/edit/delete live in the
  * Course Reviews admin section (consistent with Success Stories).
  */
@@ -68,7 +68,7 @@ export async function createReviewService(
   const course = await getCourseById(input.courseId);
   if (!course) return notFound('Course');
   // SECURITY (STU-03): a review is social proof that the student took
-  // the course — it requires a VERIFIED payment, not just an enrolment.
+  // the course - it requires a VERIFIED payment, not just an enrolment.
   // A pending-payment enrolment may not review (it also may not see the
   // paid content yet, so its review would be meaningless).
   const enrollment = await getEnrollmentByStudentAndCourse(actor.id, input.courseId);
@@ -99,7 +99,7 @@ export async function createReviewService(
   // not live yet (legacy rows read as approved).
   const updatedCourse = await recomputeCourseRating(input.courseId);
   // SECURITY (S-2): never return the full internal Course row to a
-  // student — it carries zoomLink and the instructor-portal urlKey.
+  // student - it carries zoomLink and the instructor-portal urlKey.
   // The public shape keeps rating/reviewCount (what the client needs).
   return { review: created.review, course: updatedCourse ? toPublicCourse(updatedCourse) : null };
 }
@@ -150,7 +150,7 @@ export async function updateReviewService(
     detail: `${existing.courseId} rating ${updated.rating} (back to pending)`,
   });
   const updatedCourse = await recomputeCourseRating(existing.courseId);
-  // SECURITY (S-2): public shape only — see createReviewService.
+  // SECURITY (S-2): public shape only - see createReviewService.
   return { review: updated, course: updatedCourse ? toPublicCourse(updatedCourse) : null };
 }
 
@@ -175,7 +175,7 @@ export async function deleteReviewService(
     entityId: reviewId,
   });
   const updatedCourse = await recomputeCourseRating(existing.courseId);
-  // SECURITY (S-2): public shape only — see createReviewService.
+  // SECURITY (S-2): public shape only - see createReviewService.
   return { success: true, course: updatedCourse ? toPublicCourse(updatedCourse) : null };
 }
 
@@ -184,7 +184,7 @@ export async function deleteReviewService(
 // ---------------------------------------------------------------------------
 
 function requireAdmin(actor: Actor): ServiceError | null {
-  // SECURITY (NEW-13): capability flags, not the primary role — a
+  // SECURITY (NEW-13): capability flags, not the primary role - a
   // flag-admin (isAdmin, primary role instructor) must be able to
   // moderate reviews, matching the route guard.
   if (!hasAdminCapability(actor)) return forbidden('Only admins can moderate reviews');

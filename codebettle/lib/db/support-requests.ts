@@ -5,7 +5,7 @@
  * Every read/write is scoped (studentId in the where clause for the
  * student's own paths), so a student can only ever see or touch their
  * own rows. Admin reads are unscoped but admin-only at the route.
- * ContactMessage stays the anonymous public inbox — nothing here
+ * ContactMessage stays the anonymous public inbox - nothing here
  * touches it.
  */
 import { getDb } from './client';
@@ -45,7 +45,7 @@ export async function getSupportRequestForStudent(
   return mapSupportRequestRow(row);
 }
 
-/** One request, admin view (no student scoping — the route is admin-only). */
+/** One request, admin view (no student scoping - the route is admin-only). */
 export async function getSupportRequestById(id: string): Promise<SupportRequest | null> {
   const row = await getDb().orm.public.SupportRequest.where({ id }).first();
   if (!row) return null;

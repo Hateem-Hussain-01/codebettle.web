@@ -1,10 +1,10 @@
 /**
- * Email notification hook (Phase 4) — now wired to Resend.
+ * Email notification hook (Phase 4) - now wired to Resend.
  *
  * This module is the single place the notification service asks for an
  * email to be sent. Sending goes through lib/email/resend.ts, which
  * fails gracefully when RESEND_API_KEY is not set (Eman adds it in
- * Vercel and verifies the sending domain in Resend — see RUNBOOK §6).
+ * Vercel and verifies the sending domain in Resend - see RUNBOOK §6).
  *
  * Behaviour:
  * - RESEND_API_KEY absent  -> log once, return { delivered: false,
@@ -14,7 +14,7 @@
  *   reason: 'email-send-failed' }.
  *
  * It never throws, and a failed/unsent email never blocks the in-app
- * notification — the caller treats the result as informational.
+ * notification - the caller treats the result as informational.
  */
 import { sendNotificationEmail } from '../email/resend';
 

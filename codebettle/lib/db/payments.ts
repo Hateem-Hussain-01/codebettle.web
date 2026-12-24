@@ -8,18 +8,18 @@
  * paid|failed|refunded) and stays untouched for future gateway use.
  *
  * Rules enforced here:
- * - One pending (submitted) submission per enrolment at most — a
+ * - One pending (submitted) submission per enrolment at most - a
  *   second submit while one awaits review is rejected (the same
  *   check-then-create pattern as createReview / createEnrollment).
  * - A transaction reference may be used by ONE submission ever
  *   (Phase 3, P-2): the service checks for reuse, and the database
- *   enforces it with a unique index on `transactionRef` — a
+ *   enforces it with a unique index on `transactionRef` - a
  *   concurrent duplicate insert surfaces as the same clean error.
  * - Only a submitted row can move to approved/rejected (the where
  *   clause enforces it); the transition records reviewedBy,
  *   reviewedAt and the review note.
- * - Every submission carries accountSnapshot — a frozen copy of the
- *   payment account at submit time — so deleting/deactivating the
+ * - Every submission carries accountSnapshot - a frozen copy of the
+ *   payment account at submit time - so deleting/deactivating the
  *   account never damages history.
  */
 import { getDb } from './client';
@@ -76,7 +76,7 @@ export async function listPaymentSubmissionsByTransactionRef(
  * (Phase 3, U-4). `excludeEnrollmentId` skips submissions for one
  * enrolment, so a student re-submitting for their OWN enrolment
  * (e.g. after a rejection) does not trip the cross-enrolment reuse
- * check — only another enrolment's use of the same proof is a reuse.
+ * check - only another enrolment's use of the same proof is a reuse.
  */
 export async function listPaymentSubmissionsByProofUrl(
   proofUrl: string,
@@ -193,7 +193,7 @@ export async function createPaymentSubmission(
   } catch (err) {
     // Race backstop for the P-2 unique index: two concurrent submits
     // with the same transaction ref can both pass the service-level
-    // check — the database rejects the second insert. Surface that as
+    // check - the database rejects the second insert. Surface that as
     // the same clean duplicate-ref error, never a raw 500.
     if (
       err instanceof Error &&
@@ -216,7 +216,7 @@ export interface ReviewPaymentSubmissionInput {
 
 /**
  * Approve or reject a submission. Only a pending (submitted) row can
- * be reviewed — an already-reviewed submission returns null, so it
+ * be reviewed - an already-reviewed submission returns null, so it
  * cannot be reviewed twice. Records reviewedBy, reviewedAt and the
  * review note on the transition.
  */

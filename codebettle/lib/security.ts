@@ -28,7 +28,7 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 
 /**
  * A bcrypt hash (cost 12) of a random value, generated once with
- * bcryptjs — used to keep login timing uniform when the email does not
+ * bcryptjs - used to keep login timing uniform when the email does not
  * exist. It is a hash of an UNKNOWN random value, not a credential:
  * no password can ever match it, and it is never used to grant access.
  * The previous value was 62 chars (a valid bcrypt hash is 60), so
@@ -79,22 +79,22 @@ export function getSafeRedirect(raw: string | null | undefined, fallback = '/'):
 }
 
 // ---------------------------------------------------------------------------
-// Content-Security-Policy (Phase 7 — SEC-09).
+// Content-Security-Policy (Phase 7 - SEC-09).
 // ---------------------------------------------------------------------------
 
 /**
  * Build the Content-Security-Policy header value for one request.
- * Pure function — unit-tested. The proxy (proxy.ts) generates one fresh
+ * Pure function - unit-tested. The proxy (proxy.ts) generates one fresh
  * nonce per request; Next.js reads the nonce out of the CSP header
  * during server rendering and stamps it on the framework's own inline
  * scripts, so a nonce-based policy works without 'unsafe-inline' on
  * script-src.
  *
- * Deliberate exception — style-src keeps 'unsafe-inline': React and
+ * Deliberate exception - style-src keeps 'unsafe-inline': React and
  * framer-motion set inline `style="..."` attributes, which a nonce
  * does NOT cover (nonces only apply to <style> blocks). A nonce-only
  * style-src would break the app's styling, so inline styles stay
- * allowed; scripts — the XSS vector that matters — are nonce-locked.
+ * allowed; scripts - the XSS vector that matters - are nonce-locked.
  *
  * img-src allows https: because course thumbnails (Unsplash) and
  * avatars (DiceBear) are hot-linked in the seed data (SEC-10, still
@@ -106,7 +106,7 @@ export function getSafeRedirect(raw: string | null | undefined, fallback = '/'):
  * `upgrade-insecure-requests` is sent ONLY when
  * `opts.upgradeInsecureRequests` is true: on a plain-HTTP deployment
  * the directive makes browsers upgrade every subresource URL (CSS,
- * JS, images) to HTTPS, which fails against a plaintext port — this
+ * JS, images) to HTTPS, which fails against a plaintext port - this
  * broke the Oracle deployment (http://137.23.48.167:8082) on 11 Dec
  * 2026, rendering the site unstyled. The proxy passes the flag only
  * for HTTPS requests (see isHttpsRequest), so Vercel keeps the
@@ -120,7 +120,7 @@ export function buildCspHeader(
   // Embed exemption (Forms GHL upgrade): the standalone embed render
   // (?embed=1 on /forms/[slug]) is designed to be framed by other
   // sites, so for that render ONLY frame-ancestors is '*' instead of
-  // 'none'. Everything else keeps 'none' — see shouldAllowFraming()
+  // 'none'. Everything else keeps 'none' - see shouldAllowFraming()
   // and proxy.ts, which is the only caller that ever passes
   // allowFraming: true.
   const frameAncestors = opts?.allowFraming ? 'frame-ancestors *;' : "frame-ancestors 'none';";
@@ -146,8 +146,8 @@ export function buildCspHeader(
 /**
  * Is this request the standalone embed render, which alone may be
  * framed? True only for a /forms/<slug> page request with exactly
- * `?embed=1`. Every other path — including /forms itself without the
- * param, and the admin preview (`?preview=1`) — stays unframeable.
+ * `?embed=1`. Every other path - including /forms itself without the
+ * param, and the admin preview (`?preview=1`) - stays unframeable.
  * Pure so the proxy and the tests share the rule.
  */
 export function shouldAllowFraming(pathname: string, embedParam: string | null): boolean {
@@ -155,7 +155,7 @@ export function shouldAllowFraming(pathname: string, embedParam: string | null):
 }
 
 // ---------------------------------------------------------------------------
-// Same-origin check (NEW-5 — CSRF defence-in-depth) + API CSP (NEW-10).
+// Same-origin check (NEW-5 - CSRF defence-in-depth) + API CSP (NEW-10).
 // ---------------------------------------------------------------------------
 
 /**
@@ -163,14 +163,27 @@ export function shouldAllowFraming(pathname: string, embedParam: string | null):
  * judge by). A cross-site form POST or fetch carries an Origin header
  * naming the attacker's site; a same-origin request names this app's
  * own origin. Requests with NO Origin and NO Referer (curl,
- * server-side fetches, non-browser clients) are allowed — the absence
+ * server-side fetches, non-browser clients) are allowed - the absence
  * of the header is not proof of forgery, and the SameSite=Lax session
  * cookie is the primary CSRF defence for those. A literal "null"
  * Origin (sandboxed iframe / file:// page) is never same-origin.
  *
  * `request` only needs `url` + `headers.get`, so the proxy (Edge) and
- * the API helpers (Node) share the rule — and unit tests can pass a
+ * the API helpers (Node) share the rule - and unit tests can pass a
  * plain object.
+ *
+ * Proxy-aware (25 Dec 2026): behind Caddy on codebettle.com the app
+ * sees plain HTTP upstream, so request.url's origin is
+ * http://codebettle.com while the browser Origin is
+ * https://codebettle.com - every mutation (login included) was
+ * rejected as cross-origin. When x-forwarded-proto is present, the
+ * effective origin is rebuilt from it (first value, mirroring
+ * isHttpsRequest) plus x-forwarded-host (falling back to the Host
+ * header, then the URL host). This stays a true same-origin check,
+ * not a domain allowlist: the candidate must equal the origin the
+ * client actually connected to. Forwarded headers are trusted the
+ * same way isHttpsRequest trusts them - only Caddy/nginx/Vercel
+ * front the app, and the app port is not publicly reachable.
  */
 export function isSameOriginRequest(request: {
   url: string;
@@ -183,7 +196,22 @@ export function isSameOriginRequest(request: {
   if (candidate === 'null') return false;
   let requestOrigin: string;
   try {
-    requestOrigin = new URL(request.url).origin;
+    const url = new URL(request.url);
+    const forwardedProto = request.headers.get('x-forwarded-proto');
+    if (forwardedProto) {
+      const proto = forwardedProto.split(',')[0].trim().toLowerCase();
+      if (proto !== 'http' && proto !== 'https') return false;
+      const host =
+        request.headers.get('x-forwarded-host')?.split(',')[0].trim() ||
+        request.headers.get('host')?.trim() ||
+        url.host;
+      // A host with whitespace or a path separator is not a host -
+      // fail closed rather than build a nonsense origin.
+      if (!host || /[\s/]/.test(host)) return false;
+      requestOrigin = new URL(`${proto}://${host}`).origin;
+    } else {
+      requestOrigin = url.origin;
+    }
   } catch {
     return false;
   }
@@ -226,7 +254,7 @@ export function isHttpsRequest(request: {
 
 /**
  * Restrictive CSP for API + static responses (NEW-10). API responses
- * are JSON, never documents — but if one is ever navigated to directly
+ * are JSON, never documents - but if one is ever navigated to directly
  * or served with a sniffable type, this stops it becoming an XSS
  * vector: nothing may load, nothing may frame it, and `sandbox`
  * treats it as a unique origin with no script execution. Static

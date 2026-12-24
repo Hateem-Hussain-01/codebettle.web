@@ -2,7 +2,7 @@
  * Password-reset service (Phase 2).
  *
  * Token machinery, fully implemented and tested. Only SHA-256 hashes of
- * tokens are stored — never the raw token. A token is single-use
+ * tokens are stored - never the raw token. A token is single-use
  * (usedAt) and expires after 60 minutes. Requesting a new reset
  * invalidates earlier unused tokens for the same user. A successful
  * reset revokes every session, so a stolen session dies with the old
@@ -11,9 +11,9 @@
  * Email delivery is wired: the reset API route passes a `deliver`
  * callback that sends the reset link via Resend (see
  * lib/email/resend.ts). When RESEND_API_KEY is not set, the send is
- * skipped gracefully and the token simply expires unused — the
+ * skipped gracefully and the token simply expires unused - the
  * request still returns the generic success response. Do NOT surface
- * the token in an HTTP response — that would let anyone reset
+ * the token in an HTTP response - that would let anyone reset
  * anyone's password.
  */
 import { randomBytes, createHash } from 'node:crypto';
@@ -40,7 +40,7 @@ export interface RequestResetOptions {
 }
 
 /**
- * Request a password reset. Always returns ok — never reveals whether
+ * Request a password reset. Always returns ok - never reveals whether
  * the email has an account (no enumeration oracle).
  */
 export async function requestPasswordReset(

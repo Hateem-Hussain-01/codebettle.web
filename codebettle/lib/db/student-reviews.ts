@@ -1,12 +1,12 @@
 /**
- * Student review repository (PR #32 — home "What Our Students Say"
+ * Student review repository (PR #32 - home "What Our Students Say"
  * carousel). Same fail-safe shape as lib/db/team-members.ts: the
  * table arrives via migration 20261113T1640_success_stories_management;
  * until Eman runs it, reads return empty/null and writes return a
  * clear error.
  *
  * NOTE: this is NOT the per-course `Review` model (a student rating
- * tied to a User + Course) — StudentReview is a standalone,
+ * tied to a User + Course) - StudentReview is a standalone,
  * admin-managed carousel card.
  */
 import { getDb } from './client';
@@ -32,7 +32,7 @@ async function withStudentReviewTableFallback<T>(fetch: () => Promise<T>, fallba
 }
 
 export const STUDENT_REVIEW_TABLES_MISSING_MESSAGE =
-  'Student review table is not set up yet — run codebettle-success-stories-mgmt-migration.sql in the Supabase SQL Editor first.';
+  'Student review table is not set up yet - run codebettle-success-stories-mgmt-migration.sql in the Supabase SQL Editor first.';
 
 function throwIfTablesMissing(error: unknown): never {
   if (isMissingStudentReviewTableError(error)) {

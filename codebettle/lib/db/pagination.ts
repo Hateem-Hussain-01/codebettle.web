@@ -1,5 +1,5 @@
 /**
- * Pagination helpers (Phase 2). Pure functions — unit-tested.
+ * Pagination helpers (Phase 2). Pure functions - unit-tested.
  *
  * List endpoints and admin lists use server-side pagination (25 per page
  * by default, max 100). Every list API returns a Page<T> so the UI can

@@ -2,12 +2,12 @@
  * Email-verification tokens (auth UX upgrade, Prisma-backed).
  *
  * Same pattern as lib/db/password-resets.ts: only SHA-256 hashes of
- * tokens are stored — never the raw token. A token is single-use
+ * tokens are stored - never the raw token. A token is single-use
  * (usedAt) and expires after 24 hours. Requesting a new verification
  * invalidates earlier unused tokens for the same user. Consuming a
  * token sets User.emailVerifiedAt (see markUserEmailVerified).
  *
- * Login is NOT blocked for unverified users — verification is
+ * Login is NOT blocked for unverified users - verification is
  * informational only.
  */
 import { getDb } from './client';
@@ -81,7 +81,7 @@ export async function markUserEmailVerified(userId: string): Promise<boolean> {
  * (the User type / mapUserRow do not surface the column, so login
  * enforcement reads it here instead of through the user record).
  * False when the user does not exist. Never throws for a missing
- * column — callers treat false as unverified.
+ * column - callers treat false as unverified.
  */
 export async function getUserEmailVerifiedAt(userId: string): Promise<Date | null> {
   const row = await getDb()

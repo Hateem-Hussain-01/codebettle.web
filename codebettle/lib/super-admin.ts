@@ -1,14 +1,14 @@
 /**
- * Super-admin identity (Phase 5, Module 23 — Super Admin & Audit).
+ * Super-admin identity (Phase 5, Module 23 - Super Admin & Audit).
  *
  * The two official administrators (OFFICIAL_ADMINS in
  * lib/services/first-run.ts) are the super-admins. There is no separate
  * super-admin table or flag: super-admin status is the email, checked
  * case-insensitively. This is the single source of truth for the
- * Phase 5 workers (audit API/routes, admin layout gating) — every
+ * Phase 5 workers (audit API/routes, admin layout gating) - every
  * super-admin check goes through isSuperAdmin / isSuperAdminEmail.
  *
- * No Next.js imports — unit-testable with the fake db.
+ * No Next.js imports - unit-testable with the fake db.
  */
 import { normalizeEmail } from './security';
 import { isOfficialAdminEmail } from './services/first-run';

@@ -4,7 +4,7 @@
  * FAIL-SAFE (same shape as the batch repository in lib/db/batches.ts):
  * the tables arrive via migration 20261113T1442_add_success_story_submissions,
  * which Eman runs himself in the Supabase SQL Editor. Until it runs, the
- * live DB has no SuccessStorySubmission table — reads catch the
+ * live DB has no SuccessStorySubmission table - reads catch the
  * "relation does not exist" error and return empty/null (the public page
  * and the admin section show a "run the SQL" state), and writes return a
  * clear error telling the caller to run the migration SQL first. Nothing
@@ -53,7 +53,7 @@ async function withSuccessStoryTableFallback<T>(fetch: () => Promise<T>, fallbac
 }
 
 export const SUCCESS_STORY_TABLES_MISSING_MESSAGE =
-  'Success story tables are not set up yet — run codebettle-success-story-migration.sql in the Supabase SQL Editor first.';
+  'Success story tables are not set up yet - run codebettle-success-story-migration.sql in the Supabase SQL Editor first.';
 
 /** Cheap probe: true when the tables exist (migration has run). Used by the public page + admin section to show a "run the SQL" state instead of an empty list. */
 export async function areSuccessStoryTablesReady(): Promise<boolean> {
@@ -153,7 +153,7 @@ export interface CreateSuccessStorySubmissionInput {
   consentContact: boolean;
   idempotencyKey: string;
   achievements: (SuccessStoryAchievementInput & { evidence: SuccessStoryEvidenceInput[] })[];
-  // PR #32 — admin-created stories: created already approved, marked
+  // PR #32 - admin-created stories: created already approved, marked
   // adminCreated, with an explicit display order. Student submissions
   // omit these (pending, not admin-created, order 0).
   status?: SuccessStoryStatus;
@@ -168,7 +168,7 @@ export async function createSuccessStorySubmission(
   input: CreateSuccessStorySubmissionInput,
 ): Promise<SuccessStorySubmission> {
   try {
-    // Every field is a value or `?? null` — no undefined values, so no
+    // Every field is a value or `?? null` - no undefined values, so no
     // stripUndefined wrapper is needed (its Partial<T> return type does
     // not satisfy the create input type).
     const row = await getDb().orm.public.SuccessStorySubmission.create({
@@ -327,7 +327,7 @@ export async function listApprovedSuccessStories(): Promise<SuccessStorySubmissi
     const mapped = rows.map((r) => toSubmission(r, achievements));
     // `enabled` is filtered here (not in the query): rows written
     // before the PR #32 migration have no enabled value yet, and the
-    // mapper defaults those to true — a query-level `enabled = true`
+    // mapper defaults those to true - a query-level `enabled = true`
     // would hide them.
     return mapped
       .filter((s) => s.enabled)
@@ -384,7 +384,7 @@ export interface UpdateSuccessStorySubmissionInput {
   displayOrder?: number;
   adminNote?: string | null;
   reviewedBy?: string | null;
-  // Admin edit before publication (story fields only — never the
+  // Admin edit before publication (story fields only - never the
   // submitter's identity or consent flags).
   fullName?: string;
   country?: string;
