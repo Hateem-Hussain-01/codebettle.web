@@ -117,7 +117,7 @@ export default async function SuccessStoriesPage() {
             </p>
             <div className="mt-8">
               <Link
-                href="/success-stories/submit"
+                href="/success-story-form"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-ink font-bold text-sm hover:opacity-90 hover:-translate-y-0.5 transition-all shadow-[0_0_30px_-8px_rgba(250,204,21,0.6)] hover:shadow-[0_0_40px_-8px_rgba(250,204,21,0.7)]"
@@ -258,7 +258,7 @@ export default async function SuccessStoriesPage() {
                 your journey could inspire the next student to start.
               </p>
               <Link
-                href="/success-stories/submit"
+                href="/success-story-form"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-ink font-bold text-sm hover:opacity-90 hover:-translate-y-0.5 transition-all"

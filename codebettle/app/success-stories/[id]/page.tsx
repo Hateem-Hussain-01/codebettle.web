@@ -260,7 +260,7 @@ export default async function SuccessStoryDetailPage({ params }: { params: Promi
                 <Sparkles className="w-4 h-4 text-primary-text" /> Inspired? Your story could be next.
               </p>
               <Link
-                href="/success-stories/submit"
+                href="/success-story-form"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-ink font-bold text-sm hover:opacity-90 transition-opacity"

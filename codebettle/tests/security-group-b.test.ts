@@ -185,8 +185,8 @@ test('UPLOAD-01: validateUploadedBytes rejects a MIME/extension mismatch and an 
 // ---------------------------------------------------------------------------
 
 const STORY_FILES: Record<string, { name: string; size: number; mimetype: string }[]> = {
-  profiles: [{ name: 'test-photo.jpg', size: 1200, mimetype: 'image/jpeg' }],
-  evidence: [{ name: 'cert.pdf', size: 5000, mimetype: 'application/pdf' }],
+  profiles: [{ name: '11111111-1111-4111-8111-111111111111.jpg', size: 1200, mimetype: 'image/jpeg' }],
+  evidence: [{ name: '22222222-2222-4222-8222-222222222222.pdf', size: 5000, mimetype: 'application/pdf' }],
 };
 
 function storyStorageClient(removed: string[]): SupabaseClient {
@@ -225,7 +225,7 @@ function storyPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
   return {
     fullName: 'Ayesha Khan',
     email: 'ayesha@example.com',
-    profilePicturePath: 'profiles/test-photo.jpg',
+    profilePicturePath: 'profiles/11111111-1111-4111-8111-111111111111.jpg',
     country: 'Pakistan',
     city: 'Faisalabad',
     designation: 'Junior Software Engineer',
@@ -257,7 +257,7 @@ function storyPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
         description: 'Full-time role after the course.',
         achievedAt: '2026-09-01',
         evidence: [
-          { kind: 'file', url: 'evidence/cert.pdf', label: 'Offer letter', fileName: 'cert.pdf', mime: 'application/pdf', size: 5000 },
+          { kind: 'file', url: 'evidence/22222222-2222-4222-8222-222222222222.pdf', label: 'Offer letter', fileName: 'cert.pdf', mime: 'application/pdf', size: 5000 },
           { kind: 'link', url: 'https://github.com/ayesha/project', label: 'Final project' },
         ],
       },
@@ -293,7 +293,7 @@ test('NEW-2: a signed upload of text bytes claimed as image/jpeg is rejected at 
     assert.equal(result.status, 400);
     assert.match(result.error ?? '', /contents do not match/);
     // The bad object was deleted so it never lingers in the bucket.
-    assert.ok(removed.includes('profiles/test-photo.jpg'), `removed: ${removed.join(',')}`);
+    assert.ok(removed.includes('profiles/11111111-1111-4111-8111-111111111111.jpg'), `removed: ${removed.join(',')}`);
   } finally {
     restoreFetch();
     __resetDbClient();

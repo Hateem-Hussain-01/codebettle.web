@@ -330,9 +330,9 @@ export function becomeAmbassadorRateLimitKey(ip: string): string {
   return `become-ambassador:${ip}`;
 }
 
-/** Success story signed-upload requests: 20 per 15 minutes, keyed by IP (spam guard - files cost storage). */
-export function successStoryUploadRateLimitKey(ip: string): string {
-  return `success-story-upload:${ip}`;
+/** Success story signed-upload requests: per-kind limits per 15 minutes, keyed by IP + kind (spam guard - files cost storage). */
+export function successStoryUploadRateLimitKey(ip: string, kind?: string): string {
+  return kind ? `success-story-upload:${kind}:${ip}` : `success-story-upload:${ip}`;
 }
 
 /** Test helper: clear all windows (and reset the warning flags). Never call in production code. */

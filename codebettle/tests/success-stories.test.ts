@@ -36,9 +36,9 @@ import {
 // URLs. `list(dir)` returns the files in that directory with metadata.
 // ---------------------------------------------------------------------------
 const STORED_FILES: Record<string, { name: string; size: number; mimetype: string }[]> = {
-  profiles: [{ name: 'test-photo.jpg', size: 1200, mimetype: 'image/jpeg' }],
-  evidence: [{ name: 'cert.pdf', size: 5000, mimetype: 'application/pdf' }],
-  videos: [{ name: 'testimonial.mp4', size: 8000000, mimetype: 'video/mp4' }],
+  profiles: [{ name: '11111111-1111-4111-8111-111111111111.jpg', size: 1200, mimetype: 'image/jpeg' }],
+  evidence: [{ name: '22222222-2222-4222-8222-222222222222.pdf', size: 5000, mimetype: 'application/pdf' }],
+  videos: [{ name: '33333333-3333-4333-8333-333333333333.mp4', size: 8000000, mimetype: 'video/mp4' }],
 };
 
 function mockStorageClient(): SupabaseClient {
@@ -74,7 +74,7 @@ function validPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
   return {
     fullName: 'Ayesha Khan',
     email: 'ayesha@example.com',
-    profilePicturePath: 'profiles/test-photo.jpg',
+    profilePicturePath: 'profiles/11111111-1111-4111-8111-111111111111.jpg',
     country: 'Pakistan',
     city: 'Faisalabad',
     designation: 'Junior Software Engineer',
@@ -106,7 +106,7 @@ function validPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
         description: 'Full-time role after the course.',
         achievedAt: '2026-09-01',
         evidence: [
-          { kind: 'file', url: 'evidence/cert.pdf', label: 'Offer letter', fileName: 'cert.pdf', mime: 'application/pdf', size: 5000 },
+          { kind: 'file', url: 'evidence/22222222-2222-4222-8222-222222222222.pdf', label: 'Offer letter', fileName: 'cert.pdf', mime: 'application/pdf', size: 5000 },
           { kind: 'link', url: 'https://github.com/ayesha/project', label: 'Final project' },
         ],
       },
@@ -246,13 +246,13 @@ test('storage: signed upload rejects a wrong MIME and an oversize video before t
 });
 
 test('storage: public URL points at the public success-stories bucket', () => {
-  const url = getSuccessStoryPublicUrl('profiles/test-photo.jpg', mockStorageClient());
-  assert.ok(url.includes('success-stories/profiles/test-photo.jpg'));
+  const url = getSuccessStoryPublicUrl('profiles/11111111-1111-4111-8111-111111111111.jpg', mockStorageClient());
+  assert.ok(url.includes('success-stories/profiles/11111111-1111-4111-8111-111111111111.jpg'));
 });
 
 test('storage: admin evidence signed URL is minted for a private file', async () => {
-  const url = await createSuccessStoryEvidenceSignedUrl('evidence/cert.pdf', 3600, mockStorageClient());
-  assert.ok(url.includes('application-files/evidence/cert.pdf'));
+  const url = await createSuccessStoryEvidenceSignedUrl('evidence/22222222-2222-4222-8222-222222222222.pdf', 3600, mockStorageClient());
+  assert.ok(url.includes('application-files/evidence/22222222-2222-4222-8222-222222222222.pdf'));
 });
 
 // ---------------------------------------------------------------------------
@@ -306,7 +306,7 @@ test('service: same email + course within 24h is a 409, but a rejected story nev
 
 test('service: submission with a missing profile picture file is rejected', async () => {
   const result = await submitSuccessStory(
-    validPayload({ profilePicturePath: 'profiles/does-not-exist.jpg' }),
+    validPayload({ profilePicturePath: 'profiles/99999999-9999-4999-8999-999999999999.jpg' }),
     null,
   );
   assert.equal(result.ok, false);
@@ -356,9 +356,9 @@ test('service: public list shows approved stories only, featured first, with no 
   // Evidence FILES are private - only shared LINKS are public.
   assert.equal(pub.achievements[0].links.length, 1);
   assert.equal(pub.achievements[0].links[0].url, 'https://github.com/ayesha/project');
-  assert.ok(!JSON.stringify(pub).includes('evidence/cert.pdf'), 'private evidence path must not leak');
+  assert.ok(!JSON.stringify(pub).includes('evidence/22222222-2222-4222-8222-222222222222.pdf'), 'private evidence path must not leak');
   // The public picture URL is present (public bucket).
-  assert.ok(pub.profilePictureUrl?.includes('success-stories/profiles/test-photo.jpg'));
+  assert.ok(pub.profilePictureUrl?.includes('success-stories/profiles/11111111-1111-4111-8111-111111111111.jpg'));
 });
 
 test('service: toPublicSuccessStory derives categories from achievements in canonical order', () => {

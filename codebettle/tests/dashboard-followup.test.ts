@@ -593,7 +593,22 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/tests/cards-coming-soon.test.ts',
   'codebettle/tests/course-outline.test.ts',
   'codebettle/tests/public-course-dto.test.ts',
-  'codebettle/tests/recording-leak.test.ts',
+  'codebettle/tests/recording-leak.test.ts',  // Success story form PR (25 Dec 2026): permanent /success-story-form
+  // route, honeypot + audit M3 upload hardening. This branch touches
+  // app/success-stories/page.tsx (an allowlisted file), so every file
+  // it changes is listed here, same pattern as PR #79/#81.
+  'codebettle/app/admin/forms/forms-client.tsx',
+  'codebettle/app/api/success-stories/route.ts',
+  'codebettle/app/api/success-stories/upload-url/route.ts',
+  'codebettle/app/success-story-form/page.tsx',
+  'codebettle/app/success-stories/[id]/page.tsx',
+  'codebettle/app/success-stories/submit/success-story-form.tsx',
+  'codebettle/lib/rate-limit.ts',
+  'codebettle/lib/services/success-story-storage.ts',
+  'codebettle/lib/success-story-validation.ts',
+  'codebettle/tests/success-story-form.test.ts',
+  'codebettle/tests/success-stories.test.ts',
+
 ];
 
 

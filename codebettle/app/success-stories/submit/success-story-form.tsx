@@ -46,10 +46,10 @@ const STEPS = [
   { title: 'Personal Information', description: 'Tell us who you are.' },
   { title: 'Learning Experience', description: 'Your journey with CodeBettle.' },
   { title: 'Success Story', description: 'Your story, in your words.' },
-  { title: 'Achievements & Category', description: 'What did you achieve?' },
-  { title: 'Professional & Social Profiles', description: 'Where can people find you? (optional)' },
+  { title: 'Achievements', description: 'What did you achieve?' },
+  { title: 'Profiles', description: 'Where can people find you? (optional)' },
   { title: 'Video Testimonial', description: 'Show your story on camera (optional).' },
-  { title: 'Permissions, Consent & Review', description: 'Check everything, then submit.' },
+  { title: 'Permissions & Review', description: 'Check everything, then submit.' },
 ] as const;
 
 const CONSENT_TEXT = {
@@ -102,11 +102,12 @@ async function uploadFile(
   kind: 'profile' | 'evidence' | 'video',
   file: File,
   onProgress: (percent: number) => void,
+  website: string,
 ): Promise<string> {
   const res = await fetch('/api/success-stories/upload-url', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ kind, mime: file.type, size: file.size }),
+    body: JSON.stringify({ kind, mime: file.type, size: file.size, website }),
   });
   const json = (await res.json()) as { signedUrl?: string; path?: string; error?: string };
   if (!res.ok || !json.signedUrl || !json.path) {
@@ -169,6 +170,11 @@ export default function SuccessStoryForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<{ submissionNumber: string; submittedAt: string } | null>(null);
   const [dirty, setDirty] = useState(false);
+  // Honeypot: hidden from humans, filled by bots that complete every
+  // field in the DOM. Sent with uploads and the submission; the
+  // server silently drops anything with a value here.
+  const [honeypot, setHoneypot] = useState('');
+  const [videoChoice, setVideoChoice] = useState<'yes' | 'no'>('no');
 
   // Course + batch options for the step-2 dropdowns.
   useEffect(() => {
@@ -251,6 +257,7 @@ export default function SuccessStoryForm() {
         })),
       })),
       idempotencyKey,
+      website: honeypot,
     };
   }
 
@@ -290,7 +297,7 @@ export default function SuccessStoryForm() {
     }
     setProfileUpload({ progress: 0, error: null });
     try {
-      const path = await uploadFile('profile', file, (p) => setProfileUpload({ progress: p, error: null }));
+      const path = await uploadFile('profile', file, (p) => setProfileUpload({ progress: p, error: null }), honeypot);
       setField('profilePicturePath', path);
       setProfilePreview(URL.createObjectURL(file));
       setProfileUpload(EMPTY_UPLOAD);
@@ -307,7 +314,7 @@ export default function SuccessStoryForm() {
     }
     setVideoUpload({ progress: 0, error: null });
     try {
-      const path = await uploadFile('video', file, (p) => setVideoUpload({ progress: p, error: null }));
+      const path = await uploadFile('video', file, (p) => setVideoUpload({ progress: p, error: null }), honeypot);
       setField('videoPath', path);
       setField('videoUrl', null);
       setVideoUpload(EMPTY_UPLOAD);
@@ -373,7 +380,7 @@ export default function SuccessStoryForm() {
     }
     setEvidenceUpload({ progress: 0, error: null });
     try {
-      const path = await uploadFile('evidence', file, (p) => setEvidenceUpload({ progress: p, error: null }));
+      const path = await uploadFile('evidence', file, (p) => setEvidenceUpload({ progress: p, error: null }), honeypot);
       addEvidence(achievementIndex, {
         kind: 'file',
         url: path,
@@ -562,7 +569,21 @@ export default function SuccessStoryForm() {
         </div>
       )}
 
-      <div className="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8">
+      <div className="relative bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8">
+        {/* Honeypot: invisible to humans, never tabbed to. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+          <label>
+            Website
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </label>
+        </div>
         <h2 className="text-xl font-bold text-foreground">{STEPS[step].title}</h2>
         <p className="text-sm text-muted mb-6">{STEPS[step].description}</p>
 
@@ -650,7 +671,7 @@ export default function SuccessStoryForm() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <Input
-                label="Designation"
+                label="Current Designation"
                 value={data.designation ?? ''}
                 onChange={(e) => setField('designation', e.target.value)}
                 placeholder="e.g. Junior Software Engineer at XYZ"
@@ -703,7 +724,7 @@ export default function SuccessStoryForm() {
               <>
                 {selectedCourse.batches.length > 0 ? (
                   <Select
-                    label="Batch *"
+                    label="Batch Number *"
                     value={data.batchId ?? ''}
                     options={[
                       { value: '', label: 'Select your batch' },
@@ -728,13 +749,13 @@ export default function SuccessStoryForm() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <Input
-                label="Join Date"
+                label="When Did You Join?"
                 type="date"
                 value={data.joinedAt ?? ''}
                 onChange={(e) => setField('joinedAt', e.target.value)}
               />
               <Input
-                label="Instructor Name"
+                label="Instructor"
                 value={data.instructorName ?? ''}
                 onChange={(e) => setField('instructorName', e.target.value)}
                 placeholder="e.g. Ahmad Hassan"
@@ -834,10 +855,10 @@ export default function SuccessStoryForm() {
                   </button>
                 </div>
                 <Select
-                  label="Success Category *"
+                  label="Achievement Type *"
                   value={a.category}
                   options={[
-                    { value: '', label: 'Choose a category' },
+                    { value: '', label: 'Choose a type' },
                     ...SUCCESS_STORY_CATEGORIES.map((c) => ({ value: c.value, label: `${c.label} - ${c.hint}` })),
                   ]}
                   onChange={(e) => updateAchievement(i, { category: e.target.value })}
@@ -856,7 +877,7 @@ export default function SuccessStoryForm() {
                     placeholder="e.g. TechCorp Pvt Ltd"
                   />
                   <Input
-                    label="Date Achieved"
+                    label="Date"
                     type="date"
                     value={a.achievedAt ?? ''}
                     onChange={(e) => updateAchievement(i, { achievedAt: e.target.value })}
@@ -959,8 +980,38 @@ export default function SuccessStoryForm() {
         {step === 5 && (
           <div className="space-y-5">
             <h3 className="text-base font-bold text-foreground">Share Your Experience With CodeBettle</h3>
+            <p className="text-sm font-medium text-foreground/80">
+              Would you like to add a video testimonial?
+            </p>
+            <div className="flex gap-3" role="radiogroup" aria-label="Add a video testimonial?">
+              {(['yes', 'no'] as const).map((choice) => (
+                <button
+                  key={choice}
+                  type="button"
+                  role="radio"
+                  aria-checked={videoChoice === choice}
+                  onClick={() => {
+                    setVideoChoice(choice);
+                    if (choice === 'no') {
+                      setField('videoPath', null);
+                      setField('videoUrl', null);
+                      setField('videoDescription', null);
+                    }
+                  }}
+                  className={`px-6 py-2.5 rounded-lg border text-sm font-bold capitalize transition-colors ${
+                    videoChoice === choice
+                      ? 'bg-primary text-ink border-primary'
+                      : 'bg-background text-muted border-dark-border hover:border-primary/40'
+                  }`}
+                >
+                  {choice}
+                </button>
+              ))}
+            </div>
+            {videoChoice === 'yes' && (
+              <>
             <p className="text-sm text-muted">
-              Optional - upload a short video testimonial <strong className="text-foreground">or</strong> paste
+              Upload a short video testimonial <strong className="text-foreground">or</strong> paste
               a YouTube link. Recommended length: <strong className="text-foreground">30-90 seconds</strong>.
               Supported formats: MP4, WebM, MOV - max 100 MB.
             </p>
@@ -1029,6 +1080,8 @@ export default function SuccessStoryForm() {
               onChange={(e) => setField('videoDescription', e.target.value)}
               placeholder="A short description of what you talk about in the video. (optional)"
             />
+              </>
+            )}
           </div>
         )}
 
@@ -1072,7 +1125,7 @@ export default function SuccessStoryForm() {
                 <ReviewRow label="Email" value={payload.email} />
                 <ReviewRow label="Country" value={payload.country} />
                 <ReviewRow label="City" value={payload.city ?? undefined} />
-                <ReviewRow label="Designation" value={payload.designation ?? undefined} />
+                <ReviewRow label="Current designation" value={payload.designation ?? undefined} />
                 <ReviewRow label="LinkedIn" value={payload.linkedinUrl ?? undefined} />
                 <ReviewRow label="Profile picture" value={payload.profilePicturePath ? 'Uploaded ✓' : undefined} />
               </ReviewSection>
@@ -1111,7 +1164,7 @@ export default function SuccessStoryForm() {
                   ))
                 )}
               </ReviewSection>
-              <ReviewSection title="Social Profiles" stepIndex={4} onEdit={() => setStep(4)}>
+              <ReviewSection title="Profiles" stepIndex={4} onEdit={() => setStep(4)}>
                 <ReviewRow label="GitHub" value={payload.githubUrl ?? undefined} />
                 <ReviewRow label="Instagram" value={payload.instagramUrl ?? undefined} />
                 <ReviewRow label="YouTube" value={payload.youtubeUrl ?? undefined} />
