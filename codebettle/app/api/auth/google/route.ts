@@ -8,6 +8,7 @@ import {
   encodeGoogleOAuthState,
   getGoogleAuthConfig,
   googleRedirectUri,
+  publicOrigin,
 } from '@/lib/google-auth';
 import { checkRateLimitAsync, getClientIp, googleAuthRateLimitKey } from '@/lib/rate-limit';
 import { getSafeRedirect } from '@/lib/security';
@@ -24,7 +25,7 @@ import { getSafeRedirect } from '@/lib/security';
  */
 export async function GET(request: NextRequest) {
   const config = getGoogleAuthConfig();
-  const loginUrl = new URL('/auth/login', request.url);
+  const loginUrl = new URL('/auth/login', publicOrigin(request.url, request.headers));
   if (!config) {
     loginUrl.searchParams.set('error', 'google_unavailable');
     return NextResponse.redirect(loginUrl);
@@ -49,7 +50,7 @@ export async function GET(request: NextRequest) {
   const response = NextResponse.redirect(
     buildGoogleAuthUrl({
       clientId: config.clientId,
-      redirectUri: googleRedirectUri(request.url),
+      redirectUri: googleRedirectUri(request.url, request.headers),
       state,
       codeChallenge: challenge,
     }),

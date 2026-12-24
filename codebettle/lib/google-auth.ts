@@ -70,12 +70,38 @@ export function isGoogleAuthConfigured(
  * the www variant. Any other host (local dev, preview) uses its own
  * origin, which the developer registers separately if needed.
  */
-export function googleRedirectUri(requestUrl: string): string {
+export function googleRedirectUri(
+  requestUrl: string,
+  headers?: { get(name: string): string | null },
+): string {
+  return `${publicOrigin(requestUrl, headers)}/api/auth/callback/google`;
+}
+
+/**
+ * The public origin of this deployment, for building redirect URLs.
+ * Behind the Oracle reverse proxy the app itself sees
+ * http://localhost:3002, so the request URL alone would produce a
+ * localhost redirect_uri that Google rejects (and a localhost
+ * post-login redirect). The proxy's x-forwarded-host / Host header
+ * carries the real domain; on codebettle.com (apex or www) the
+ * canonical apex origin is always used. Any other host (local dev)
+ * keeps the request origin.
+ */
+export function publicOrigin(
+  requestUrl: string,
+  headers?: { get(name: string): string | null },
+): string {
+  const forwardedHost =
+    headers?.get('x-forwarded-host')?.split(',')[0].trim().toLowerCase() ||
+    headers?.get('host')?.split(',')[0].trim().toLowerCase();
+  if (forwardedHost === 'codebettle.com' || forwardedHost === 'www.codebettle.com') {
+    return 'https://codebettle.com';
+  }
   const url = new URL(requestUrl);
   if (url.hostname === 'codebettle.com' || url.hostname === 'www.codebettle.com') {
-    return 'https://codebettle.com/api/auth/callback/google';
+    return 'https://codebettle.com';
   }
-  return `${url.origin}/api/auth/callback/google`;
+  return url.origin;
 }
 
 const base64url = (buf: Buffer): string => buf.toString('base64url');
