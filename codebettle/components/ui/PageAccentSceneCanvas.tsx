@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { PageAccentLayout } from './PageAccentScene';
 
 /**
- * Gold accent canvas for the About / Spotlight / Contact heroes —
+ * Gold accent canvas for the About / Spotlight / Contact heroes -
  * fully-3D public site, Step 3 (Eman, 17 Nov 2026). A few small
  * gold shapes floating slowly at the hero edges plus a sparse gold
  * particle field. Never mounted directly (PageAccentScene lazy-loads
@@ -15,14 +15,14 @@ import type { PageAccentLayout } from './PageAccentScene';
  * no reduced motion).
  *
  * Quiet on purpose: the shapes are small and dimmer than the Home
- * hero scene, they drift on drei Float (speed 0.5–0.7), and the
- * whole group only sways gently (rotation.y oscillates ±0.18 rad) —
+ * hero scene, they drift on drei Float (speed 0.5-0.7), and the
+ * whole group only sways gently (rotation.y oscillates ±0.18 rad) -
  * no spin, no flashing. Dark + gold only (#F5C518 / #FDE68A theme
  * tokens).
  *
- * Cheap on purpose: 2–3 shapes, ~25 particles, dpr capped at 1.5,
+ * Cheap on purpose: 2-3 shapes, ~25 particles, dpr capped at 1.5,
  * and the render loop pauses (Canvas frameloop 'never') while the
- * hero is outside the viewport — an IntersectionObserver resumes it
+ * hero is outside the viewport - an IntersectionObserver resumes it
  * when scrolled back into view.
  */
 
@@ -39,9 +39,9 @@ interface AccentShape {
   speed: number;
 }
 
-/** Shape placement per page — always at the edges, never over the
+/** Shape placement per page - always at the edges, never over the
  * centred hero text. About gets both edges, Spotlight the right,
- * Contact the left (sparser — a utilitarian page). */
+ * Contact the left (sparser - a utilitarian page). */
 const SHAPES_BY_LAYOUT: Record<PageAccentLayout, AccentShape[]> = {
   split: [
     { position: [-5.4, 1.2, -1.5], kind: 'icosahedron', size: 0.45, wireframe: false, speed: 0.6 },
@@ -86,7 +86,7 @@ function AccentShape({ position, kind, size, wireframe, speed }: AccentShape) {
   );
 }
 
-/** Gentle sway: the shape group rocks ±0.18 rad on a slow sine —
+/** Gentle sway: the shape group rocks ±0.18 rad on a slow sine -
  * alive, but never spinning. */
 function SwayGroup({ children }: { children: React.ReactNode }) {
   const ref = useRef<THREE.Group>(null);

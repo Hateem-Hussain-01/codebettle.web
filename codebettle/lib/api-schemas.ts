@@ -5,7 +5,7 @@
  * schemas live here once instead of drifting between two route files.
  * Routes still own the auth gate and the service call; these only shape
  * the request body. Instructor routes accept status/instructorId in the
- * update schema on purpose — the service rejects those changes with 403
+ * update schema on purpose - the service rejects those changes with 403
  * instead of silently dropping them.
  */
 import { z } from 'zod';
@@ -23,7 +23,7 @@ export const courseLevels = ['beginner', 'intermediate', 'advanced'] as const;
 export const courseStatuses = ['draft', 'published', 'archived'] as const;
 
 /**
- * A thumbnail URL must be an absolute http(s) URL — no relative paths,
+ * A thumbnail URL must be an absolute http(s) URL - no relative paths,
  * no javascript:/data: URLs, nothing unparseable. Mirrors
  * isValidThumbnailUrl in lib/thumbnail.ts (the client-side check); the
  * schema is the server-side enforcement for PATCH.
@@ -31,7 +31,7 @@ export const courseStatuses = ['draft', 'published', 'archived'] as const;
  * NOTE: applied to the UPDATE schema only. The CREATE schema keeps the
  * plain min(1) string because existing route tests create courses with
  * the test-only relative path '/t.png' (tests/admin-write-apis.test.ts)
- * — the create form enforces the http(s) rule client-side instead (its
+ * - the create form enforces the http(s) rule client-side instead (its
  * thumbnail can only come from the storage upload, which returns an
  * https URL). Do not tighten the create schema without updating those
  * tests first.
@@ -105,7 +105,7 @@ export const courseUpdateSchema = z.object({
 
 /**
  * SECURITY (ADM-03): the instructor course-update schema. Identical to
- * courseUpdateSchema EXCEPT it has no certificateTemplateHtml — the
+ * courseUpdateSchema EXCEPT it has no certificateTemplateHtml - the
  * template is raw HTML rendered (via headless Chromium) into every
  * student's certificate PDF, so only admins may set it. An instructor
  * sending the field gets it silently dropped at the route boundary
@@ -156,7 +156,7 @@ export const enrollmentCreateSchema = z.object({
   courseId: z.string().min(1),
   batchId: z.string().min(1).optional(),
   // Phase 2 (paid-with-no-proof fix): an admin creating an enrolment
-  // directly may NOT set it to 'paid' — a brand-new enrolment cannot
+  // directly may NOT set it to 'paid' - a brand-new enrolment cannot
   // have a linked approved payment submission yet. 'paid' is only
   // reachable through the payment verification flow (approve a submitted
   // payment, or PATCH with an approved submission). Create as 'pending'
@@ -177,7 +177,7 @@ export const enrollmentUpdateSchema = z.object({
 
 /**
  * Phase 3 (MEDIUM-B1): complimentary access to a paid course. The
- * reason is required — it is recorded in the `enrollment.comp` audit
+ * reason is required - it is recorded in the `enrollment.comp` audit
  * entry. This is the only route to a free enrolment in a paid course;
  * the admin enrolment create/PATCH paths reject `paymentStatus:
  * 'free'` for paid courses server-side.
@@ -206,10 +206,10 @@ export const batchUpdateSchema = z.object({
 
 /**
  * Module 3 (Phase 2): LinkedIn, CV, demo recording and whyGoodFit are
- * REQUIRED — the become-instructor form requires them and the service
+ * REQUIRED - the become-instructor form requires them and the service
  * enforces the same set. expertise/experience/message stay optional
  * here on purpose: the form UI marks them required (HTML required +
- * disabled-until-valid), but the server tolerates their absence — a
+ * disabled-until-valid), but the server tolerates their absence - a
  * committed test pins message as optional in this schema, and older
  * direct callers submit without them. additionalInfo and phone are
  * optional end to end.
@@ -234,7 +234,7 @@ export const applicationReviewSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
-// Recruitment pipeline — Modules 19/20/21 (Phase 2)
+// Recruitment pipeline - Modules 19/20/21 (Phase 2)
 // ---------------------------------------------------------------------------
 
 /** Admin-managed pipeline stage (create/update). */
@@ -259,7 +259,7 @@ export const applicationRequestInfoSchema = z.object({
   note: z.string().min(1).max(1000),
 });
 
-/** Internal admin note — always stored internal, never shown to applicants. */
+/** Internal admin note - always stored internal, never shown to applicants. */
 export const applicationNoteSchema = z.object({
   body: z.string().min(1).max(2000),
 });
@@ -277,7 +277,7 @@ export const ambassadorViewAsSchema = z.object({
 /**
  * Admin-assisted view-as: mint a token for one team member's portal.
  * `teamMemberId` is the linked User id (the TeamAccess row's userId)
- * — not the TeamAccess row id. Only linked accounts can be viewed;
+ * - not the TeamAccess row id. Only linked accounts can be viewed;
  * an unlinked grant has no account yet.
  */
 export const teamViewAsSchema = z.object({
@@ -447,7 +447,7 @@ export const paymentMethods = ['bank', 'easypaisa', 'jazzcash', 'wallet', 'other
 /**
  * Receiving-account details (bank / Easypaisa / JazzCash / wallet) that
  * students pay into. These are account numbers and holder names, not
- * secrets — but writes are admin-only (managePaymentAccounts).
+ * secrets - but writes are admin-only (managePaymentAccounts).
  * At least one of accountNumber / iban / walletNumber must be present.
  */
 const paymentAccountRefPresent = (d: {
@@ -494,7 +494,7 @@ export const paymentAccountUpdateSchema = z.object({
 /**
  * An admin-managed footer social icon. ONLY two things are required:
  * Icon Name (e.g. LinkedIn) and Icon Link (the profile URL). The icon
- * itself is auto-fetched from the name — no image upload. URLs must be
+ * itself is auto-fetched from the name - no image upload. URLs must be
  * http(s) or mailto: (see isValidSocialUrl in lib/social.ts).
  */
 const socialLinkUrlSchema = z
@@ -523,7 +523,7 @@ export const socialLinkUpdateSchema = z.object({
 
 /**
  * Partial update of the six site-wide settings on the Admin Settings
- * page. Every field is optional — PATCH accepts any subset — but a
+ * page. Every field is optional - PATCH accepts any subset - but a
  * field that IS present must be a non-empty string (and a valid email
  * for contactEmail). Rejects unknown-shape input at the route, before
  * the service ever sees it.

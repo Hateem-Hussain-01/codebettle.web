@@ -13,7 +13,7 @@ interface FeaturedCoursesClientProps {
 /**
  * Featured-courses grid (client half). The server half fetches the
  * courses; this half adds the wishlist heart for signed-in students
- * (signed-out visitors see no heart — Phase 0d).
+ * (signed-out visitors see no heart - Phase 0d).
  * The price is hidden here on purpose: the fee is revealed only when a
  * student opens the course (course detail page), not on the home page.
  */
@@ -32,7 +32,7 @@ export default function FeaturedCoursesClient({ courses, instructorNames }: Feat
             onWishlist={signedIn && loaded ? toggle : undefined}
             showPrice={false}
             // Mac-window design (Eman, 17 Nov 2026): each featured
-            // card is a mini code-editor window — 3 dots + a filename
+            // card is a mini code-editor window - 3 dots + a filename
             // derived from the course's own subject.
             editorFileName={courseEditorFilename(course)}
           />

@@ -1,12 +1,12 @@
 import { cn } from '@/lib/utils';
 
 /**
- * Course progress bar (Student Progress Tracking) — gold fill on a
+ * Course progress bar (Student Progress Tracking) - gold fill on a
  * dark track, with an optional label. Pure presentational component:
  * the % is computed by lib/services/progress-service.ts and passed in.
  */
 interface ProgressBarProps {
-  /** 0–100. Values outside the range are clamped. */
+  /** 0-100. Values outside the range are clamped. */
   percent: number;
   /** Small label shown to the right of the bar (e.g. "50% complete"). */
   label?: string;

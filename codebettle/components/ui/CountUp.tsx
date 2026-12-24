@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 interface CountUpProps {
-  /** The final value to count up to (always a real computed value — never invented). */
+  /** The final value to count up to (always a real computed value - never invented). */
   to: number;
   /** One decimal place (e.g. an average rating like 4.5). Defaults to false. */
   decimal?: boolean;
@@ -20,7 +20,7 @@ interface CountUpProps {
  * slow, damped ~1.8s / 60-step count as the hero stats
  * (HeroLoadCounter in components/sections/HeroSection.tsx), starting
  * on mount. The video's fast tick and its code-snippet values were
- * the idea only — the character (duration, steps, easing) is the
+ * the idea only - the character (duration, steps, easing) is the
  * hero's, so the dashboards feel like CodeBettle, not a copy of
  * "Mercato".
  *

@@ -6,7 +6,7 @@ import CourseThumbnail from '@/components/ui/CourseThumbnail';
 import { ALLOWED_COURSE_IMAGE_TYPES, MAX_COURSE_IMAGE_BYTES, isValidThumbnailUrl } from '@/lib/thumbnail';
 
 interface CourseThumbnailUploaderProps {
-  /** Upload endpoint — the edit page posts to its course's thumbnail route, the create form to the standalone upload route. */
+  /** Upload endpoint - the edit page posts to its course's thumbnail route, the create form to the standalone upload route. */
   uploadUrl: string;
   /** Thumbnail to preview initially (the course's current one, or '' on create). */
   initialUrl?: string;
@@ -23,7 +23,7 @@ interface CourseThumbnailUploaderProps {
  * stores it in the public `course-images` bucket and returns the public
  * URL, which the parent saves (edit route saves it directly; the create
  * form sends it with the create call). No URL text field and no stock
- * fallback — the thumbnail comes from an uploaded image only.
+ * fallback - the thumbnail comes from an uploaded image only.
  */
 export default function CourseThumbnailUploader({ uploadUrl, initialUrl = '', onUploaded, onUploadingChange }: CourseThumbnailUploaderProps) {
   const [preview, setPreview] = useState(initialUrl);
@@ -55,14 +55,14 @@ export default function CourseThumbnailUploader({ uploadUrl, initialUrl = '', on
         return;
       }
       if (!isValidThumbnailUrl(body.url)) {
-        toast.error('Thumbnail upload failed — the server returned an invalid image URL');
+        toast.error('Thumbnail upload failed - the server returned an invalid image URL');
         return;
       }
       setPreview(body.url);
       onUploaded(body.url, body.path);
       toast.success('Thumbnail uploaded');
     } catch {
-      toast.error('Thumbnail upload failed — check your connection and try again');
+      toast.error('Thumbnail upload failed - check your connection and try again');
     } finally {
       setUploadingState(false);
     }

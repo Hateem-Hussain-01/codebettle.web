@@ -7,9 +7,9 @@ import PremiumBackdrop from '@/components/ui/PremiumBackdrop';
 import { shouldRenderScene } from '@/lib/hero-scene';
 
 /**
- * Shared public-page backdrop — fully-3D public site, Step 2 (Eman,
+ * Shared public-page backdrop - fully-3D public site, Step 2 (Eman,
  * 17 Nov 2026). ONE component for all four public pages (Home,
- * About, Spotlight, Contact) — not four copies.
+ * About, Spotlight, Contact) - not four copies.
  *
  * - Always: the static PremiumBackdrop (gold glows + faint grid),
  *   so every public page has the same grid/glow treatment on every
@@ -18,12 +18,12 @@ import { shouldRenderScene } from '@/lib/hero-scene';
  *   particle field (PublicPageParticles, code-split with
  *   next/dynamic ssr:false) drifting slowly over the grid. Phones,
  *   reduced-motion users and no-WebGL browsers keep the static
- *   backdrop — never an empty or broken layer.
+ *   backdrop - never an empty or broken layer.
  * - Hydration-safe: the first client render matches the server (no
- *   particles) — the media/WebGL checks run in useEffect after
+ *   particles) - the media/WebGL checks run in useEffect after
  *   hydration, exactly like HeroSceneWrapper.
  *
- * `particles` — the Home hero passes false: its hero scene already
+ * `particles` - the Home hero passes false: its hero scene already
  * carries the particle field, and a second particle canvas in the
  * same region would be wasted GPU.
  */

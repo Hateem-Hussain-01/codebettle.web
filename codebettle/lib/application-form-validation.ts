@@ -1,7 +1,7 @@
 /**
  * Become-instructor form validity (Module 3, Phase 2).
  *
- * Pure, client-safe helpers — no server imports, so the form page can
+ * Pure, client-safe helpers - no server imports, so the form page can
  * use them and node tests can exercise the exact logic that enables
  * the Submit button. The button stays DISABLED until every required
  * field validates, including both files being present with no file
@@ -16,7 +16,7 @@
  * Note the deliberate asymmetry with the server: expertise /
  * experience / message are required here (the UI demands them) but
  * stay optional in the zod schema and the service (see the schema
- * comment) — the client is stricter than the server for those three
+ * comment) - the client is stricter than the server for those three
  * legacy fields, never looser.
  */
 
@@ -52,7 +52,7 @@ export function isValidProfileUrl(value: string, host: string): boolean {
   }
 }
 
-/** True only when every required field validates — this is what enables Submit. */
+/** True only when every required field validates - this is what enables Submit. */
 export function isApplicationFormValid(input: ApplicationFormValidityInput): boolean {
   if (input.name.trim() === '') return false;
   if (!isValidApplicationEmail(input.email)) return false;

@@ -1,5 +1,5 @@
 /**
- * Assignments & Grading helpers — pure functions, unit-testable.
+ * Assignments & Grading helpers - pure functions, unit-testable.
  *
  * A submission is a Google Colab LINK, never a file: there is no file
  * upload, no Storage bucket and no file handling anywhere in this
@@ -17,7 +17,7 @@ export const COLAB_HOST = 'colab.research.google.com';
  * True when `value` is a valid HTTPS URL on colab.research.google.com
  * (e.g. https://colab.research.google.com/drive/<notebook-id>). Any
  * other host, any http:// URL, or anything that is not a URL is
- * rejected — generic file hosts and other sites are never accepted.
+ * rejected - generic file hosts and other sites are never accepted.
  */
 export function isValidColabUrl(value: string): boolean {
   if (!value || typeof value !== 'string') return false;
@@ -31,7 +31,7 @@ export function isValidColabUrl(value: string): boolean {
   }
   if (url.protocol !== 'https:') return false;
   if (url.hostname.toLowerCase() !== COLAB_HOST) return false;
-  // NEW-14: pinning the host is not enough — a bare
+  // NEW-14: pinning the host is not enough - a bare
   // https://colab.research.google.com/foo is not a notebook. Colab
   // notebook URLs live under /drive/ (a Drive file) or /github/ (a
   // GitHub file); anything else is rejected.
@@ -90,7 +90,7 @@ export function validateGrade(marks: number, maxMarks: number): string | null {
 
 /**
  * True when a submission made at `submittedAt` is past the due date.
- * Accepts ISO strings or Dates — callers mix both (mapped types carry
+ * Accepts ISO strings or Dates - callers mix both (mapped types carry
  * ISO strings, the DB carries Dates).
  */
 export function isLateSubmission(

@@ -8,10 +8,10 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
   fullWidth?: boolean;
   /**
-   * Phase 6 — selective neon accent (travelling gold border arc).
+   * Phase 6 - selective neon accent (travelling gold border arc).
    * Opt-in and reserved for high-value actions only: hero CTA,
    * Enroll Now, Start quiz, Publish quiz, Submit quiz. Do not set
-   * this on ordinary buttons — restraint is the design rule.
+   * this on ordinary buttons - restraint is the design rule.
    */
   neon?: boolean;
 }

@@ -8,7 +8,7 @@
  * this helper with every uploaded storage path on any such failure.
  *
  * Best-effort by design: a cleanup failure is swallowed, never thrown
- * — it must never mask the real submit error shown to the applicant.
+ * - it must never mask the real submit error shown to the applicant.
  * The server only deletes paths the upload route itself returned
  * (see isApplicationFilePath), so a bad path here is a harmless 400.
  */
@@ -20,7 +20,7 @@ export async function cleanupUploadedApplicationFiles(paths: string[]): Promise<
           method: 'DELETE',
         });
       } catch {
-        // Best-effort cleanup — never surface to the applicant.
+        // Best-effort cleanup - never surface to the applicant.
       }
     }),
   );

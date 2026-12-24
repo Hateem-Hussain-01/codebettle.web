@@ -2,7 +2,7 @@
  * Admin access control (Item G).
  *
  * The admin portal has one area per sidebar section. A full admin (role
- * `admin` with NO permissions restriction — `adminPermissions` NULL in the
+ * `admin` with NO permissions restriction - `adminPermissions` NULL in the
  * DB) can see everything, exactly as before. A restricted admin has an
  * explicit per-area map stored as JSON on the User row
  * (`User.adminPermissions`, same nullable-Json pattern as
@@ -20,7 +20,7 @@
  * permissions) is NOT grantable: only full admins can open /admin/access
  * or call its API, so a restricted admin can never escalate themselves.
  *
- * Pure functions only — no Next.js imports, unit-testable.
+ * Pure functions only - no Next.js imports, unit-testable.
  */
 
 /** One checkbox in the access UI, one sidebar section, one guard. */
@@ -69,7 +69,7 @@ export type AdminAreaKey =
   | 'page-builder';
 
 /**
- * Every admin area, in sidebar order — this list is the single source of
+ * Every admin area, in sidebar order - this list is the single source of
  * truth for the nav (app/admin/layout.tsx), the checkboxes
  * (app/admin/access), and the guards. It must cover every page under
  * /admin (see ADMIN_AREA_PATHS below for the sub-page mapping). If a new
@@ -95,7 +95,7 @@ export const ADMIN_AREAS: readonly AdminArea[] = [
   // separate from the student-request queue.
   { key: 'requests', label: 'Requests', href: '/admin/requests', description: 'Student support requests (complaints, feedback, course issues)' },
   { key: 'notifications', label: 'Notifications', href: '/admin/notifications', description: 'In-app notifications' },
-  // Phase 3 (Module 14): the centralized communications dashboard —
+  // Phase 3 (Module 14): the centralized communications dashboard -
   // announcements, targeted notifications, read receipts and request
   // summaries, read/aggregated over the data the other Phase 3 workers
   // create. Restricted admins do NOT get it by default (secure default:
@@ -118,7 +118,7 @@ export const ADMIN_AREAS: readonly AdminArea[] = [
   // get it by default (secure default: missing keys are denied).
   { key: 'success-stories', label: 'Success Stories', href: '/admin/success-stories', description: 'Student success story submissions (review, approve, feature)' },
   // Success Stories Management (PR #32): the single management surface
-  // for the whole /success-stories page — video & vision layout, team,
+  // for the whole /success-stories page - video & vision layout, team,
   // stats, and story visibility/ordering. Separate from
   // 'success-stories' (the submission review queue) because it manages
   // the published page, not individual submissions.
@@ -150,21 +150,21 @@ export const ADMIN_AREAS: readonly AdminArea[] = [
   { key: 'book-a-call', label: 'Book a Call', href: '/admin/book-a-call', description: 'Free career-guidance call requests (review, mark contacted/done)' },
   { key: 'ambassadors', label: 'Ambassadors', href: '/admin/ambassadors', description: 'Campus ambassador applications (review, approve/reject)' },
   // Referral Codes (Eman, 20 Nov 2026): the DEDICATED referral-code
-  // section — every ambassador's code, owner, uses, credits awarded
+  // section - every ambassador's code, owner, uses, credits awarded
   // and discounts given, plus create/assign/deactivate. A NEW area
   // (not folded into 'ambassadors') because codes are money-adjacent
   // admin work with their own review workflow, like coupons. Restricted
   // admins do NOT get it by default (secure default: missing keys are
   // denied).
   { key: 'referral-codes', label: 'Referral Codes', href: '/admin/referral-codes', description: 'Ambassador referral codes: assign, deactivate, uses, credits awarded, discounts given' },
-  // Team Portal (Eman, 16 Nov 2026): the 4th portal's admin surface —
+  // Team Portal (Eman, 16 Nov 2026): the 4th portal's admin surface -
   // team access grants, tasks, announcements, meetings, files. A NEW
   // area (not folded into 'ambassadors') because team access is a
   // separate grant with its own content workflow. Restricted admins do
   // NOT get it by default (secure default: missing keys are denied).
   { key: 'team', label: 'Team', href: '/admin/team', description: 'Team portal: access grants, tasks, announcements, meetings, files' },
   // Credits Management (PR B, Eman 16 Nov 2026): the DEDICATED credits
-  // section — earn rate + goody prices, member balances, redemption
+  // section - earn rate + goody prices, member balances, redemption
   // requests, ledger. A NEW area (not folded into 'team') because
   // credits are money-adjacent admin work with their own review
   // workflow. Restricted admins do NOT get it by default (secure
@@ -180,7 +180,7 @@ export const ADMIN_AREAS: readonly AdminArea[] = [
   { key: 'settings', label: 'Settings', href: '/admin/settings', description: 'Site settings' },
   // Page Builder: block-based custom pages (title + slug + blocks,
   // published live at /pages/<slug>). A NEW area, placed LAST in the
-  // sidebar by Eman's instruction (13 Nov 2026) — its own section, not
+  // sidebar by Eman's instruction (13 Nov 2026) - its own section, not
   // mixed into another one. Restricted admins do NOT get it by default
   // (secure default: missing keys are denied).
   { key: 'page-builder', label: 'Page Builder', href: '/admin/page-builder', description: 'Block-based custom pages (published live at /pages/<slug>)' },
@@ -193,12 +193,12 @@ export const ADMIN_AREA_KEYS: readonly AdminAreaKey[] = ADMIN_AREAS.map((a) => a
  */
 export interface AdminSubPage {
   label: string;
-  /** Internal /admin/... href — the layout maps it through toExternalAdminPath. */
+  /** Internal /admin/... href - the layout maps it through toExternalAdminPath. */
   href: string;
 }
 
 /**
- * Static sub-pages per admin area (Eman, 18 Nov 2026 — dashboard
+ * Static sub-pages per admin area (Eman, 18 Nov 2026 - dashboard
  * follow-up: expandable sidebar submenus). Only the static sibling
  * routes that really exist as pages:
  * - Courses → New Course (/admin/courses/new)
@@ -206,7 +206,7 @@ export interface AdminSubPage {
  * - Notifications → Compose (/admin/notifications/compose)
  * - Email Templates → New Template (/admin/email-templates/new)
  *
- * Dynamic detail pages ([id], builder, submissions) are NOT listed —
+ * Dynamic detail pages ([id], builder, submissions) are NOT listed -
  * they are per-record pages, not siblings to jump between. Areas
  * without an entry here get no submenu. Children inherit the
  * parent's area permission (areaForAdminPath maps each sub-page to
@@ -279,7 +279,7 @@ export function hasAnyAdminArea(
   return areas.some((area) => hasAdminArea(permissions, area));
 }
 
-/** The first area this admin may open — used as the redirect target when they hit a denied area. Null when no area is granted. */
+/** The first area this admin may open - used as the redirect target when they hit a denied area. Null when no area is granted. */
 export function firstGrantedArea(
   permissions: AdminPermissions | undefined | null,
 ): AdminArea | null {

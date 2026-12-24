@@ -10,7 +10,7 @@ interface StatCardProps {
   title: string;
   /**
    * The stat value. A NUMBER counts up on mount (CodeBettle's own
-   * ~1.8s CountUp — see components/ui/CountUp.tsx); a STRING renders
+   * ~1.8s CountUp - see components/ui/CountUp.tsx); a STRING renders
    * as-is (e.g. a pre-formatted label that cannot count up).
    */
   value: string | number;
@@ -31,8 +31,8 @@ interface StatCardProps {
   /**
    * Optional destination for the "View more" link under the value
    * (V32 reference: every stat card links onward; Eman, 20 Nov 2026
-   * — dashboard items lacked the reference's hierarchy). Only real
-   * routes the user can open — never invented. Absent = no link.
+   * - dashboard items lacked the reference's hierarchy). Only real
+   * routes the user can open - never invented. Absent = no link.
    */
   href?: string;
 }
@@ -53,10 +53,10 @@ export default function StatCard({ title, value, subtitle, icon, color = 'yellow
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
     >
-      {/* Equal-height stat cards (Eman, 20 Nov 2026 — "ye cards ka
+      {/* Equal-height stat cards (Eman, 20 Nov 2026 - "ye cards ka
           size same kro"): the grid item (this motion.div) stretches
           to the row height, but the Card inside sized to its own
-          content — so a card whose title wrapped ("Teacher-authored")
+          content - so a card whose title wrapped ("Teacher-authored")
           or that carried a subtitle ("1 read (2%)") stuck out below
           the rest. h-full on BOTH keeps every card's bottom aligned
           in any grid row, on every dashboard that uses StatCard. */}

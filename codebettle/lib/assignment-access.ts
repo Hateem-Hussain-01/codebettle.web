@@ -3,7 +3,7 @@
  *
  * A teacher may manage an assignment only when they teach its course.
  * An admin may manage any assignment. Students never manage
- * assignments — they only submit (see the student submit route).
+ * assignments - they only submit (see the student submit route).
  */
 import type { SessionUser } from './auth';
 import { hasAdminCapability } from './rbac';

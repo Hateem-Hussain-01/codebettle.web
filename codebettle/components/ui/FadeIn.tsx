@@ -15,7 +15,7 @@ interface FadeInProps {
 /**
  * Site-wide light entrance animation (item 5, Phase 6 style).
  *
- * Fade + small rise, once, on scroll into view — matching the existing
+ * Fade + small rise, once, on scroll into view - matching the existing
  * `initial={{ opacity: 0, y: 30 }} whileInView` pattern used by the
  * homepage sections (HeroSection, HowItWorks, StatsSection, ...).
  *
