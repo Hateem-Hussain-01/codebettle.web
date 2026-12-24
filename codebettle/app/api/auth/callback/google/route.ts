@@ -5,6 +5,7 @@ import {
   decodeGoogleOAuthState,
   getGoogleAuthConfig,
   googleRedirectUri,
+  publicOrigin,
   statesMatch,
   verifyGoogleIdToken,
 } from '@/lib/google-auth';
@@ -35,7 +36,8 @@ import { VIEW_AS_COOKIE } from '@/lib/view-as';
  * never logged or sent to the client.
  */
 export async function GET(request: NextRequest) {
-  const loginUrl = new URL('/auth/login', request.url);
+  const origin = publicOrigin(request.url, request.headers);
+  const loginUrl = new URL('/auth/login', origin);
   const fail = (error: string) => {
     loginUrl.searchParams.set('error', error);
     const response = NextResponse.redirect(loginUrl);
@@ -76,7 +78,7 @@ export async function GET(request: NextRequest) {
         code,
         client_id: config.clientId,
         client_secret: config.clientSecret,
-        redirect_uri: googleRedirectUri(request.url),
+        redirect_uri: googleRedirectUri(request.url, request.headers),
         grant_type: 'authorization_code',
         code_verifier: stored.verifier,
       }),
@@ -149,7 +151,7 @@ export async function GET(request: NextRequest) {
   }
   const target = getSafeRedirect(stored.redirect, dashboardUrl);
 
-  const response = NextResponse.redirect(new URL(target, request.url));
+  const response = NextResponse.redirect(new URL(target, origin));
   response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
   response.cookies.delete({ name: GOOGLE_OAUTH_COOKIE, path: '/api/auth' });
   // A fresh sign-in ends any stale view-as state (same as login).

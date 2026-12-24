@@ -30,6 +30,7 @@ import {
   encodeGoogleOAuthState,
   getGoogleAuthConfig,
   googleRedirectUri,
+  publicOrigin,
   isGoogleAuthConfigured,
   statesMatch,
   verifyGoogleIdToken,
@@ -178,6 +179,22 @@ test('redirect URI: www canonicalises to the registered apex URI', () => {
     googleRedirectUri('http://localhost:3000/api/auth/google'),
     'http://localhost:3000/api/auth/callback/google',
   );
+});
+
+test('redirect URI: behind the Oracle proxy the forwarded host wins over localhost', () => {
+  // The app sees http://localhost:3002 behind the reverse proxy;
+  // x-forwarded-host carries the real domain (live check 25 Dec).
+  const headers = new Headers({ 'x-forwarded-host': 'www.codebettle.com', host: 'localhost:3002' });
+  assert.equal(
+    googleRedirectUri('http://localhost:3002/api/auth/google', headers),
+    'https://codebettle.com/api/auth/callback/google',
+  );
+  assert.equal(publicOrigin('http://localhost:3002/api/auth/google', headers), 'https://codebettle.com');
+  const apex = new Headers({ host: 'codebettle.com' });
+  assert.equal(publicOrigin('http://localhost:3002/', apex), 'https://codebettle.com');
+  // An unrelated forwarded host never hijacks the origin.
+  const evil = new Headers({ 'x-forwarded-host': 'evil.example.com' });
+  assert.equal(publicOrigin('http://localhost:3000/', evil), 'http://localhost:3000');
 });
 
 // ---------------------------------------------------------------------------
