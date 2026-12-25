@@ -6,6 +6,7 @@ import {
   CERTIFICATE_PDF_ERROR_MESSAGE,
   CERTIFICATE_SERVICE_UNAVAILABLE_MESSAGE,
   CertificateRenderError,
+  chromiumExecutablePathFromEnv,
   classifyRenderError,
   type CertificateRenderStage,
 } from '../lib/certificates/render-pdf';
@@ -97,4 +98,22 @@ test('classifyRenderError: a non-Error thrown value is unknown, never leaks the 
   assert.equal(stage, 'unknown');
   assert.equal(userMessage, CERTIFICATE_PDF_ERROR_MESSAGE);
   assert.ok(!userMessage.includes('some-internal-detail'));
+});
+
+/**
+ * Oracle ARM fix (25 Dec 2026): the bundled @sparticuz/chromium
+ * binary is x86_64 and cannot launch on the aarch64 Oracle server,
+ * so CHROMIUM_EXECUTABLE_PATH points the renderer at a native
+ * arm64 headless shell there. Vercel leaves it unset.
+ */
+test('chromiumExecutablePathFromEnv: returns the trimmed env path when set', () => {
+  assert.equal(
+    chromiumExecutablePathFromEnv({ CHROMIUM_EXECUTABLE_PATH: ' /opt/chromium/chrome-headless-shell ' }),
+    '/opt/chromium/chrome-headless-shell',
+  );
+});
+
+test('chromiumExecutablePathFromEnv: null when unset or blank (bundled binary path)', () => {
+  assert.equal(chromiumExecutablePathFromEnv({}), null);
+  assert.equal(chromiumExecutablePathFromEnv({ CHROMIUM_EXECUTABLE_PATH: '   ' }), null);
 });

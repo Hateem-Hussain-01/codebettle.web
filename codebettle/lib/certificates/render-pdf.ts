@@ -23,6 +23,15 @@
  * (A per-course template may reference its course thumbnail, which
  * is embedded as a data URI before this point - see template.ts.)
  *
+ * ORACLE NOTE (25 Dec 2026): the Oracle server is ARM (aarch64)
+ * while the @sparticuz/chromium binary is x86_64, so launching it
+ * there fails and downloads returned 500. On such a host set
+ * CHROMIUM_EXECUTABLE_PATH to a native Chromium/Chrome headless
+ * shell binary (arm64 Chrome for Testing under /opt/chromium on
+ * Oracle); when the env var is set it wins and the bundled binary
+ * is never touched. Vercel leaves it unset and keeps the bundled
+ * binary.
+ *
  * VERCEL NOTES (certificate PDF fix, 13 Nov 2026): two things the
  * download route needs on Vercel that local development does not.
  * 1. BUNDLING - Next's file tracer cannot see the Chromium binary:
@@ -105,22 +114,47 @@ export function classifyRenderError(error: unknown): {
   return { stage: 'unknown', userMessage: CERTIFICATE_PDF_ERROR_MESSAGE };
 }
 
+/**
+ * Native Chromium path from the environment, or null when unset.
+ * Set on hosts where the bundled @sparticuz/chromium binary cannot
+ * run (Oracle is aarch64, the bundled binary is x86_64).
+ */
+export function chromiumExecutablePathFromEnv(
+  env: Record<string, string | undefined> = process.env,
+): string | null {
+  const value = env.CHROMIUM_EXECUTABLE_PATH?.trim();
+  return value ? value : null;
+}
+
 export async function renderCertificatePdf(html: string): Promise<Buffer> {
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | null = null;
+  const nativeExecutablePath = chromiumExecutablePathFromEnv();
   let executablePath: string;
-  try {
-    executablePath = await chromium.executablePath();
-  } catch (error) {
-    throw new CertificateRenderError(
-      'binary',
-      'Chromium binary could not be found or extracted',
-      { cause: error },
-    );
+  if (nativeExecutablePath) {
+    executablePath = nativeExecutablePath;
+  } else {
+    try {
+      executablePath = await chromium.executablePath();
+    } catch (error) {
+      throw new CertificateRenderError(
+        'binary',
+        'Chromium binary could not be found or extracted',
+        { cause: error },
+      );
+    }
   }
   try {
     try {
       browser = await puppeteer.launch({
-        args: await puppeteer.defaultArgs({ args: chromium.args, headless: 'shell' }),
+        args: await puppeteer.defaultArgs({
+          // The sparticuz flags target Lambda; a native binary gets
+          // the minimal set. --no-sandbox is required because the
+          // Oracle service runs as root.
+          args: nativeExecutablePath
+            ? ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu']
+            : chromium.args,
+          headless: 'shell',
+        }),
         defaultViewport: { width: 1122, height: 796 },
         executablePath,
         headless: 'shell',
