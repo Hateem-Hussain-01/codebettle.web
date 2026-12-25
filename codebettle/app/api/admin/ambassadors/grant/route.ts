@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { invalidBody, readJson, requireAdminArea } from '@/lib/api-helpers';
 import { createAmbassador } from '@/lib/db/ambassadors';
 import { ensureAmbassadorCoupon } from '@/lib/db/ambassador-credits';
+import { logAudit } from '@/lib/db/audit';
 
 /**
  * POST /api/admin/ambassadors/grant - grant ambassador status
@@ -34,6 +35,13 @@ export async function POST(request: NextRequest) {
       referralCode: parsed.data.referralCode,
     });
     await ensureAmbassadorCoupon(ambassador.referralCode);
+    await logAudit({
+      actorId: auth.session.id,
+      action: 'ambassador.code.assign',
+      entity: 'ambassador',
+      entityId: ambassador.id,
+      detail: ambassador.referralCode,
+    });
     return NextResponse.json({ ambassador }, { status: 201 });
   } catch (e) {
     if (e instanceof Error && e.message.includes('not set up yet')) {

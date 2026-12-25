@@ -19,6 +19,7 @@ import { hasTeamAccess } from '@/lib/db/team';
 import { getAmbassadorByUserId } from '@/lib/db/ambassadors';
 import { recordLoginEvent } from '@/lib/db/login-events';
 import { VIEW_AS_COOKIE } from '@/lib/view-as';
+import { REFERRAL_POPUP_COOKIE, referralPopupCookieOptions } from '@/lib/referral-popup';
 
 /**
  * GET /api/auth/callback/google - Google redirects back here with
@@ -153,6 +154,13 @@ export async function GET(request: NextRequest) {
 
   const response = NextResponse.redirect(new URL(target, origin));
   response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
+  // Post-signup referral popup (Hateem, 25 Dec 2026): a brand-new
+  // Google account that joined without a referral code gets the
+  // one-time popup on its first student-portal landing. Existing
+  // accounts and code-carrying signups never see it.
+  if (result.created && !result.referralApplied) {
+    response.cookies.set(REFERRAL_POPUP_COOKIE, '1', referralPopupCookieOptions());
+  }
   response.cookies.delete({ name: GOOGLE_OAUTH_COOKIE, path: '/api/auth' });
   // A fresh sign-in ends any stale view-as state (same as login).
   response.cookies.delete(VIEW_AS_COOKIE);

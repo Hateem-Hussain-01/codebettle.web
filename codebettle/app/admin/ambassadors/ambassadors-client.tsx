@@ -87,9 +87,9 @@ export default function AmbassadorsClient({
   const [grantEmail, setGrantEmail] = useState('');
   const [grantCode, setGrantCode] = useState('');
   const [granting, setGranting] = useState(false);
-  // Code typed at approve time (Eman, 20 Nov 2026): the admin
-  // chooses the ambassador's code when approving. Blank = a random
-  // code is generated (the backfill path).
+  // Code typed at approve time (Hateem, 25 Dec 2026): the admin
+  // assigns every ambassador's code - approving without one is
+  // refused, no random code is generated.
   const [approveCode, setApproveCode] = useState('');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [meetingLink, setMeetingLink] = useState(initialMeetingLink);
@@ -102,12 +102,19 @@ export default function AmbassadorsClient({
   const pendingCount = list.filter((a) => a.status === 'pending').length;
 
   const changeStatus = async (application: AmbassadorApplication, status: AmbassadorApplicationStatus) => {
+    const alreadyAmbassador = ambassadors.some(
+      (a) => a.email === application.email.trim().toLowerCase(),
+    );
+    if (status === 'approved' && !approveCode.trim() && !alreadyAmbassador) {
+      toast.error('Assign a referral code for this ambassador before approving.');
+      return;
+    }
     const res = await fetch(`/api/admin/ambassadors/${application.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         status,
-        // The admin-chosen code at approve time (blank = random).
+        // The admin-assigned code at approve time (required).
         referralCode: status === 'approved' && approveCode.trim() ? approveCode.trim().toUpperCase() : undefined,
       }),
     });
@@ -363,7 +370,7 @@ export default function AmbassadorsClient({
                             <Input
                               value={approveCode}
                               onChange={(e) => setApproveCode(e.target.value.toUpperCase())}
-                              placeholder="Code, e.g. FG2SZU (blank = random)"
+                              placeholder="Assign code, e.g. FG2SZU"
                               aria-label="Referral code to assign on approve"
                               className="w-56"
                               maxLength={6}

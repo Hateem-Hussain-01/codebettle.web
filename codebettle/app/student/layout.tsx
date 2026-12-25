@@ -5,7 +5,10 @@ import { parseSidebarCollapsed, SIDEBAR_COLLAPSED_COOKIE } from '@/lib/sidebar';
 import { hasTeacherCapability } from '@/lib/rbac';
 import { getAdminBasePath } from '@/lib/admin-url';
 import { countUnsubmittedVisibleAssignments } from '@/lib/db/assignments';
-import { getAmbassadorByUserId } from '@/lib/db/ambassadors';
+import { getAmbassadorByUserId, getReferralAttributionForUser } from '@/lib/db/ambassadors';
+import { getTeamReferralAttributionByUserId } from '@/lib/db/team-credits';
+import { REFERRAL_POPUP_COOKIE } from '@/lib/referral-popup';
+import ReferralCodePopup from '@/components/student/ReferralCodePopup';
 import { hasTeamAccess } from '@/lib/db/team';
 import PortalLayout from '@/components/layout/PortalLayout';
 import ViewAsBanner from '@/components/layout/ViewAsBanner';
@@ -135,6 +138,30 @@ export default async function StudentLayout({ children }: { children: React.Reac
     ? finalNavItems.filter((item) => item.href === '/student/ambassador')
     : finalNavItems;
 
+  // Post-signup referral popup (Hateem, 25 Dec 2026): armed by the
+  // signup response cookie when the new account joined WITHOUT a
+  // referral code. Shows once on the first student-portal landing -
+  // 5 seconds, cross (X) to close earlier - and never again (the
+  // apply/dismiss route clears the cookie). A student who already
+  // has a referrer never sees it, even with a stale cookie, and a
+  // view-as session never sees it either. Fail-safe: any lookup
+  // error hides the popup - it must never break the portal.
+  let showReferralPopup = false;
+  if (!session.viewAs && session.role === 'student') {
+    try {
+      const armed = (await cookies()).get(REFERRAL_POPUP_COOKIE)?.value;
+      if (armed) {
+        const [ambassadorAttribution, teamAttribution] = await Promise.all([
+          getReferralAttributionForUser(session.id),
+          getTeamReferralAttributionByUserId(session.id),
+        ]);
+        showReferralPopup = !ambassadorAttribution && !teamAttribution;
+      }
+    } catch {
+      showReferralPopup = false;
+    }
+  }
+
   return (
     <>
       {/* Ambassador view-as banner (same Exit as the teacher portal,
@@ -159,6 +186,8 @@ export default async function StudentLayout({ children }: { children: React.Reac
           (mounted in PortalLayout) does NOT show - see
           TeacherMessagePopup's header comment for the dedup rule. */}
       <TeacherMessagePopup />
+      {/* One-time post-signup referral code popup (see above). */}
+      {showReferralPopup && <ReferralCodePopup />}
     </>
   );
 }

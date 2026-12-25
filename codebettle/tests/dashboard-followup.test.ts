@@ -640,6 +640,35 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/lib/google-auth.ts',
   'codebettle/lib/services/google-auth-service.ts',
   'codebettle/tests/google-signin.test.ts',
+  // Ambassador code-only tracking + post-signup popup + reward
+  // prices (Hateem, 25 Dec 2026): typed-code attribution only,
+  // 5-second referral popup after code-less signup, goody prices
+  // 1200/800/400/300, admin-assigned codes enforced at approve.
+  // This branch touches allowlisted auth/student files, so every
+  // file it changes is listed here, same pattern as PR #123.
+  'codebettle/app/admin/ambassadors/ambassadors-client.tsx',
+  'codebettle/app/api/admin/ambassadors/[id]/route.ts',
+  'codebettle/app/api/admin/ambassadors/grant/route.ts',
+  'codebettle/app/api/admin/referral-codes/[id]/route.ts',
+  'codebettle/app/api/admin/referral-codes/route.ts',
+  'codebettle/app/api/auth/callback/google/route.ts',
+  'codebettle/app/api/auth/route.ts',
+  'codebettle/app/api/student/referral-code/route.ts',
+  'codebettle/app/student/layout.tsx',
+  'codebettle/components/student/ReferralCodePopup.tsx',
+  'codebettle/lib/db/ambassadors.ts',
+  'codebettle/lib/db/team-credits.ts',
+  'codebettle/lib/referral-popup.ts',
+  'codebettle/lib/services/auth-service.ts',
+  'codebettle/lib/services/google-auth-service.ts',
+  'codebettle/lib/services/settings-service.ts',
+  'codebettle/tests/ambassador-code-popup.test.ts',
+  'codebettle/tests/ambassador-redemption.test.ts',
+  'codebettle/tests/team-credits.test.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/dashboard-followup.test.ts',
+  'codebettle/tests/dashboard-v32.test.ts',
+  'codebettle/tests/website-intro.test.ts',
 ];
 
 
