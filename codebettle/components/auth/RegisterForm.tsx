@@ -122,7 +122,7 @@ export default function RegisterForm({
 
   return (
     <div>
-      <div className="relative mb-3 text-center">
+      <div className="relative mb-2 text-center">
         <Link
           href="/"
           aria-label="Back to home"
@@ -132,9 +132,9 @@ export default function RegisterForm({
           <span className="hidden sm:inline">Back to Home</span>
           <span className="sm:hidden">Home</span>
         </Link>
-        <Link href="/" className="gradient-text text-xl sm:text-2xl font-black">CodeBettle</Link>
-        <h1 className="mt-1 text-lg sm:text-xl font-bold text-foreground">Create Your Account</h1>
-        <p className="mt-0.5 text-sm text-muted">Start your coding journey today</p>
+        <Link href="/" className="gradient-text text-xl font-black">CodeBettle</Link>
+        <h1 className="mt-0.5 text-lg sm:text-xl font-bold text-foreground">Create Your Account</h1>
+        <p className="text-sm text-muted">Start your coding journey today</p>
       </div>
 
       {verificationSent ? (
@@ -207,7 +207,7 @@ export default function RegisterForm({
               </>
             )}
           </div>
-          <Button type="submit" fullWidth size="lg" loading={loading}>Create Account</Button>
+          <Button type="submit" fullWidth size="md" loading={loading}>Create Account</Button>
         </form>
       )}
 
@@ -219,7 +219,7 @@ export default function RegisterForm({
       )}
 
       {!verificationSent && (
-        <p className="mt-3 text-center text-sm text-muted">
+        <p className="mt-2 text-center text-sm text-muted">
           Already have an account?{' '}
           <Link href={signInHref} className="font-medium text-primary-text hover:underline">Sign in</Link>
         </p>

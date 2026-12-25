@@ -128,6 +128,8 @@ const BEETLE_ALLOWLIST = [
   'codebettle/app/instructor/loading.tsx',
   'codebettle/app/team/loading.tsx',
   'codebettle/app/admin/loading.tsx',
+  'codebettle/tests/auth-pages-fit.test.ts',
+  'codebettle/tests/auth-back-to-home.test.ts',
   'codebettle/tests/beetle-loading.test.ts',
   // Domain + favicon + em-dash sweep (25 Dec 2026): site URL moves
   // to https://codebettle.com, the bee favicon replaces the generic
@@ -311,9 +313,12 @@ const BEETLE_ALLOWLIST = [
   'codebettle/app/api/auth/google/route.ts',
   'codebettle/app/auth/login/page.tsx',
   'codebettle/app/auth/register/page.tsx',
+  'codebettle/components/auth/AuthShell.tsx',
+  'codebettle/components/auth/AuthSocialNav.tsx',
   'codebettle/components/auth/GoogleSignInButton.tsx',
   'codebettle/components/auth/LoginForm.tsx',
   'codebettle/components/auth/RegisterForm.tsx',
+  'codebettle/components/ui/Input.tsx',
   'codebettle/lib/google-auth.ts',
   'codebettle/lib/services/google-auth-service.ts',
   'codebettle/tests/ambassador-flow-register-switcher.test.ts',

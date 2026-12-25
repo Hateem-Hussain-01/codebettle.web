@@ -288,6 +288,7 @@ const V32_ALLOWLIST = [
   // This branch touches RegisterForm (an allowlisted file), so every
   // file it changes is listed here, same pattern as PR #79/#81.
   'codebettle/components/auth/AuthShell.tsx',
+  'codebettle/components/auth/AuthSocialNav.tsx',
   'codebettle/components/auth/LoginForm.tsx',
   'codebettle/components/ui/Input.tsx',
   'codebettle/lib/admin-access.ts',

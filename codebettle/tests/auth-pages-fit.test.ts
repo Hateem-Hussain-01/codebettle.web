@@ -47,11 +47,34 @@ test('auth fit: the shell and both forms use the tightened spacing', () => {
   assert.ok(shell.includes('relative z-10 mt-2'), 'the social nav must sit closer under the card');
   for (const file of ['components/auth/LoginForm.tsx', 'components/auth/RegisterForm.tsx']) {
     const src = read(file);
-    assert.ok(src.includes('relative mb-3 text-center'), `${file} header must use the tighter bottom margin`);
+    assert.ok(src.includes('relative mb-2 text-center'), `${file} header must use the tighter bottom margin`);
     assert.ok(src.includes('space-y-1.5'), `${file} form must use the tighter field gaps`);
   }
   // Compact inputs are auth-only: the shorter field keeps the
   // error state fitting too (the reserve lever from the plan).
   const input = read('components/ui/Input.tsx');
   assert.ok(input.includes("compact ? 'py-1.5'"), 'compact inputs must use the shorter field padding');
+});
+
+// Continue with Google fit (Hateem, 25 Dec 2026): the Google divider
+// and button added ~74px to both forms and the pages scrolled again
+// on real laptop viewports (~660px after browser chrome; content was
+// 676px). Spacing tightened around the header, submit button, footer
+// links, shell padding and social nav so the card fits one screen
+// with the Google button kept.
+test('auth fit: Google button spacing stays compact', () => {
+  const google = read('components/auth/GoogleSignInButton.tsx');
+  assert.ok(google.includes('my-1.5 flex items-center gap-3'), 'the or divider must use the tighter margin');
+  assert.ok(google.includes('px-4 py-1.5 text-sm'), 'the Google button must use the shorter padding');
+  assert.ok(google.includes('Continue with Google'), 'the Google button must stay');
+  const shell = read('components/auth/AuthShell.tsx');
+  assert.ok(shell.includes('px-4 py-1'), 'the page must use the tighter vertical padding');
+  assert.ok(shell.includes('justify-center px-4 py-3'), 'the form halves must use the tighter vertical padding');
+  for (const file of ['components/auth/LoginForm.tsx', 'components/auth/RegisterForm.tsx']) {
+    const src = read(file);
+    assert.ok(src.includes('size="md" loading={loading}'), `${file} submit must use the shorter button`);
+    assert.ok(!src.includes('mt-3 text-center'), `${file} footer links must use the tighter top margin`);
+  }
+  const input = read('components/ui/Input.tsx');
+  assert.ok(input.includes("compact ? 'gap-0.5'"), 'compact inputs must use the tighter label gap');
 });

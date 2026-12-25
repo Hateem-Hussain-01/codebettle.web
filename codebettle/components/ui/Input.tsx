@@ -23,7 +23,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, icon, labelStyle, compact = false, className, ...props }, ref) => {
     return (
-      <div className={`flex flex-col ${compact ? 'gap-1' : 'gap-1.5'}`}>
+      <div className={`flex flex-col ${compact ? 'gap-0.5' : 'gap-1.5'}`}>
         {label && <label className={`${compact ? 'text-xs' : 'text-sm'} font-medium text-foreground/80`} style={labelStyle}>{label}</label>}
         <div className="relative">
           {icon && (

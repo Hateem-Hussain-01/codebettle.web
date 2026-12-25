@@ -25,14 +25,14 @@ export default function GoogleSignInButton({
 
   return (
     <div>
-      <div className="my-2.5 flex items-center gap-3" aria-hidden="true">
+      <div className="my-1.5 flex items-center gap-3" aria-hidden="true">
         <span className="h-px flex-1 bg-dark-border" />
         <span className="text-xs font-medium text-muted">or</span>
         <span className="h-px flex-1 bg-dark-border" />
       </div>
       <a
         href={href}
-        className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-primary/40 bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary/10"
+        className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-primary/40 bg-background px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary/10"
       >
         <svg className="h-4.5 w-4.5 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
           <path
