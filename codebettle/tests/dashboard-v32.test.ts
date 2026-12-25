@@ -577,6 +577,18 @@ const V32_ALLOWLIST = [
   'codebettle/tests/dashboard-followup.test.ts',
   'codebettle/tests/dashboard-v32.test.ts',
   'codebettle/tests/website-intro.test.ts',
+  // Team member form PR (25 Dec 2026): shareable /team-form on the
+  // generic forms pipeline, honeypot on public forms, admin
+  // per-submission delete. This branch touches allowlisted admin
+  // forms files, so every file it changes is listed here.
+  'codebettle/app/admin/forms/[id]/submissions/submissions-client.tsx',
+  'codebettle/app/api/admin/forms/[id]/submissions/[submissionId]/route.ts',
+  'codebettle/app/forms/[slug]/form-client.tsx',
+  'codebettle/app/team-form/page.tsx',
+  'codebettle/lib/db/forms.ts',
+  'codebettle/lib/services/form-service.ts',
+  'codebettle/lib/team-form.ts',
+  'codebettle/tests/team-form.test.ts',
 ];
 
 

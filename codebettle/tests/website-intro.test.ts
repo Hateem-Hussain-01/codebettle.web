@@ -366,6 +366,18 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/tests/dashboard-followup.test.ts',
   'codebettle/tests/dashboard-v32.test.ts',
   'codebettle/tests/website-intro.test.ts',
+  // Team member form PR (25 Dec 2026): shareable /team-form on the
+  // generic forms pipeline, honeypot on public forms, admin
+  // per-submission delete.
+  'codebettle/app/admin/forms/[id]/submissions/submissions-client.tsx',
+  'codebettle/app/admin/forms/forms-client.tsx',
+  'codebettle/app/api/admin/forms/[id]/submissions/[submissionId]/route.ts',
+  'codebettle/app/forms/[slug]/form-client.tsx',
+  'codebettle/app/team-form/page.tsx',
+  'codebettle/lib/db/forms.ts',
+  'codebettle/lib/services/form-service.ts',
+  'codebettle/lib/team-form.ts',
+  'codebettle/tests/team-form.test.ts',
 ]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope

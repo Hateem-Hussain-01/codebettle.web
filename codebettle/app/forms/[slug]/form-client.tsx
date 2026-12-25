@@ -75,6 +75,9 @@ export default function PublicFormClient({ form, slug }: { form: PublicForm; slu
   const [banner, setBanner] = useState<Banner | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  // Honeypot: hidden from people, bots fill it. The server silently
+  // drops any submission where it is non-empty.
+  const [honeypot, setHoneypot] = useState('');
 
   const handleChange = (fieldId: string, value: unknown) => {
     setValues((v) => ({ ...v, [fieldId]: value }));
@@ -108,7 +111,10 @@ export default function PublicFormClient({ form, slug }: { form: PublicForm; slu
       let res: Response;
       if (hasFileFields(fields)) {
         const multipart = new FormData();
-        multipart.append('data', JSON.stringify(prepareSubmitData(fields, values)));
+        multipart.append(
+          'data',
+          JSON.stringify({ ...prepareSubmitData(fields, values), website: honeypot }),
+        );
         for (const [fieldId, file] of Object.entries(fileValues(fields, values))) {
           multipart.append(`file:${fieldId}`, file);
         }
@@ -120,7 +126,9 @@ export default function PublicFormClient({ form, slug }: { form: PublicForm; slu
         res = await fetch(`/api/forms/${encodeURIComponent(slug)}/submit`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: prepareSubmitData(fields, values) }),
+          body: JSON.stringify({
+            data: { ...prepareSubmitData(fields, values), website: honeypot },
+          }),
         });
       }
       const body = await res.json().catch(() => ({}));
@@ -204,6 +212,16 @@ export default function PublicFormClient({ form, slug }: { form: PublicForm; slu
             <span>{banner.kind === 'error' ? banner.message : BANNER_TEXT[banner.kind]}</span>
           </div>
         )}
+        <input
+          type="text"
+          name="website"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <PublicFormFields
           fields={fields}
           values={values}

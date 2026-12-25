@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { invalidBody, readJson, requireAdminArea, serviceError } from '@/lib/api-helpers';
 import {
+  deleteFormSubmissionService,
   getFormSubmissionService,
   markFormSubmissionReviewedService,
 } from '@/lib/services/form-service';
@@ -9,6 +10,7 @@ import {
 /**
  * GET /api/admin/forms/[id]/submissions/[submissionId] - one submission.
  * PATCH - mark it reviewed / unreviewed. Body: { reviewed: boolean }.
+ * DELETE - delete the submission (and its uploaded files).
  *
  * Guard: requireAdminArea('forms').
  */
@@ -52,4 +54,16 @@ export async function PATCH(
   );
   if ('error' in result) return serviceError(result);
   return NextResponse.json({ submission: result.submission });
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  { params }: { params: Promise<{ id: string; submissionId: string }> },
+) {
+  const auth = await requireAdminArea('forms');
+  if ('error' in auth) return auth.error;
+  const { id, submissionId } = await params;
+  const result = await deleteFormSubmissionService(auth.session, id, submissionId);
+  if ('error' in result) return serviceError(result);
+  return NextResponse.json({ deleted: true });
 }
