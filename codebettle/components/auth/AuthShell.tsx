@@ -140,7 +140,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
   );
 
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 py-2">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 py-1">
       {/* Page background: code-based grid texture (visible but subtle) + dark veil + gold glow.
           The texture never enters the cards. Lines raised from 4.5% to 12%
           and the layer from 40% to 70% opacity - the old values were so
@@ -161,7 +161,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
       <div aria-hidden="true" className="absolute top-1/4 left-1/2 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-primary/5 blur-[100px]" />
 
       {/* Mobile switch banner: the sliding overlay is desktop-only. */}
-      <div className="relative z-10 mb-2 flex w-full max-w-4xl items-center justify-between gap-3 rounded-xl border border-dark-border bg-dark-card px-4 py-2 md:hidden">
+      <div className="relative z-10 mb-1.5 flex w-full max-w-4xl items-center justify-between gap-3 rounded-xl border border-dark-border bg-dark-card px-4 py-1.5 md:hidden">
         <p className="text-sm text-muted">
           {mode === 'login' ? 'New to CodeBettle?' : 'Already have an account?'}
         </p>
@@ -189,7 +189,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             <div
               aria-hidden={mode === 'register' || undefined}
               inert={mode === 'register' || undefined}
-              className={`flex flex-col justify-center p-4 transition-opacity duration-150 ${mode === 'register' ? 'hidden md:flex' : ''} ${mode === 'login' ? 'opacity-100' : 'opacity-0'}`}
+              className={`flex flex-col justify-center px-4 py-3 transition-opacity duration-150 ${mode === 'register' ? 'hidden md:flex' : ''} ${mode === 'login' ? 'opacity-100' : 'opacity-0'}`}
             >
               <Suspense fallback={<div className="text-center text-muted">Loading...</div>}>
                 {loginForm}
@@ -205,7 +205,7 @@ export default function AuthShell({ initialMode, loginForm, registerForm }: Auth
             <div
               aria-hidden={mode === 'login' || undefined}
               inert={mode === 'login' || undefined}
-              className={`flex flex-col justify-center p-4 transition-opacity duration-150 ${mode === 'login' ? 'hidden md:flex' : ''} ${mode === 'register' ? 'opacity-100' : 'opacity-0'}`}
+              className={`flex flex-col justify-center px-4 py-3 transition-opacity duration-150 ${mode === 'login' ? 'hidden md:flex' : ''} ${mode === 'register' ? 'opacity-100' : 'opacity-0'}`}
             >
               <Suspense fallback={<div className="text-center text-muted">Loading...</div>}>
                 {registerForm}

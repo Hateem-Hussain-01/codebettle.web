@@ -94,7 +94,7 @@ export default function LoginForm({
 
   return (
     <div>
-      <div className="relative mb-3 text-center">
+      <div className="relative mb-2 text-center">
         <Link
           href="/"
           aria-label="Back to home"
@@ -104,9 +104,9 @@ export default function LoginForm({
           <span className="hidden sm:inline">Back to Home</span>
           <span className="sm:hidden">Home</span>
         </Link>
-        <Link href="/" className="gradient-text text-xl sm:text-2xl font-black">CodeBettle</Link>
-        <h1 className="mt-1 text-lg sm:text-xl font-bold text-foreground">Welcome Back</h1>
-        <p className="mt-0.5 text-sm text-muted">Sign in to continue your learning journey</p>
+        <Link href="/" className="gradient-text text-xl font-black">CodeBettle</Link>
+        <h1 className="mt-0.5 text-lg sm:text-xl font-bold text-foreground">Welcome Back</h1>
+        <p className="text-sm text-muted">Sign in to continue your learning journey</p>
       </div>
 
       {adminOnly && (
@@ -170,24 +170,24 @@ export default function LoginForm({
         <p className="text-right text-sm">
           <Link href="/auth/reset" className="text-primary-text hover:underline font-medium">Forgot password?</Link>
         </p>
-        <Button type="submit" fullWidth size="lg" loading={loading}>Sign In</Button>
+        <Button type="submit" fullWidth size="md" loading={loading}>Sign In</Button>
       </form>
 
       {googleEnabled && !adminOnly && (
         <GoogleSignInButton redirect={searchParams.get('redirect')} />
       )}
 
-      <p className="mt-3 text-center text-sm text-muted">
+      <p className="mt-2 text-center text-sm text-muted">
         Want to teach?{' '}
         <Link href="/become-instructor" className="font-medium text-primary-text hover:underline">Become an Instructor</Link>
       </p>
 
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted">
+      <p className="mt-2 flex items-center justify-center gap-1.5 text-center text-xs text-muted">
         <ShieldCheck className="h-3.5 w-3.5 text-primary-text" />
         Protected by secure sign-in
       </p>
 
-      <p className="mt-3 text-center text-sm text-muted">
+      <p className="mt-2 text-center text-sm text-muted">
         Don&apos;t have an account?{' '}
         <Link
           href={
