@@ -548,6 +548,20 @@ export async function attributeSignupToAmbassador(ambassadorId: string, userId: 
 }
 
 /**
+ * The ambassador attribution for one user, or null when the user
+ * joined without an ambassador code (or the table is missing). The
+ * post-signup referral popup (25 Dec 2026) uses this to decide
+ * whether a code can still be applied - one user, one referrer.
+ */
+export async function getReferralAttributionForUser(userId: string): Promise<ReferralAttribution | null> {
+  return withReferralTableFallback(async () => {
+    const row = await getDb().orm.public.ReferralAttribution.where({ userId }).first();
+    if (!row) return null;
+    return mapReferralAttributionRow(row as never);
+  }, null);
+}
+
+/**
  * Resolve a referral code for a signup. Returns the ambassador id to
  * attribute, or null when the code is invalid / unknown / inactive,
  * or when the registering email IS the ambassador's own email

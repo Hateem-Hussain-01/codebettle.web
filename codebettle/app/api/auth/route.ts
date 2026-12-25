@@ -34,6 +34,7 @@ import {
 } from '@/lib/services/email-verification-service';
 import { isEmailVerificationRequired } from '@/lib/services/settings-service';
 import { VIEW_AS_COOKIE } from '@/lib/view-as';
+import { REFERRAL_POPUP_COOKIE, referralPopupCookieOptions } from '@/lib/referral-popup';
 
 /** Login-event recording is best-effort: it must never block a sign-in. */
 async function safeRecordLoginEvent(input: Parameters<typeof recordLoginEvent>[0]): Promise<void> {
@@ -336,24 +337,38 @@ export async function POST(request: NextRequest) {
         request.nextUrl.origin,
       )
     ).sent;
+    // Post-signup referral popup (Hateem, 25 Dec 2026): a new
+    // account that joined WITHOUT a referral code gets the one-time
+    // popup on its first student-portal landing. The cookie arms it;
+    // a code applied above means no cookie and no popup, ever.
+    const armReferralPopup = (response: NextResponse): NextResponse => {
+      if (!referredByAmbassadorId && !referredByTeamAccessId) {
+        response.cookies.set(REFERRAL_POPUP_COOKIE, '1', referralPopupCookieOptions());
+      }
+      return response;
+    };
     const created = await login(email, password);
     if (!created) {
       // MEDIUM-A2: with enforcement on, a fresh (unverified) account
       // cannot auto-log-in - the user must verify first. Without
       // enforcement this stays the old "please sign in" fallback.
       if (await isEmailVerificationRequired()) {
-        return NextResponse.json(
-          {
-            success: true,
-            verificationEmailSent,
-            message: 'Account created. Please verify your email address, then sign in.',
-          },
-          { status: 201 },
+        return armReferralPopup(
+          NextResponse.json(
+            {
+              success: true,
+              verificationEmailSent,
+              message: 'Account created. Please verify your email address, then sign in.',
+            },
+            { status: 201 },
+          ),
         );
       }
-      return NextResponse.json(
-        { error: 'Account created. Please sign in.', verificationEmailSent },
-        { status: 201 },
+      return armReferralPopup(
+        NextResponse.json(
+          { error: 'Account created. Please sign in.', verificationEmailSent },
+          { status: 201 },
+        ),
       );
     }
     const token = await createSession(created.id, {
@@ -386,7 +401,7 @@ export async function POST(request: NextRequest) {
     response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
     // A fresh sign-in ends any stale view-as state (Phase 2, Module 21.4).
     response.cookies.delete(VIEW_AS_COOKIE);
-    return response;
+    return armReferralPopup(response);
   }
 
   if (action === 'logout') {

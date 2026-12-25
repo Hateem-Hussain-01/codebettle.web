@@ -6,8 +6,9 @@
  * Each team member has their OWN random 6-char referral code
  * (ambassador pattern, same alphabet) that is checked against
  * ambassador codes too, so one code belongs to exactly one referrer.
- * The shared `?ref=` capture + `cb_ref` cookie attributes a signup
- * to whichever owns the code.
+ * Tracking is by CODE only (Hateem, 25 Dec 2026 - no link
+ * tracking): the student types the code on the register form or
+ * in the post-signup popup, and it attributes to whoever owns it.
  *
  * LEDGER (append-only - there is NO balance column anywhere):
  * - earn: +N when a referred student enrolls (or pays, per the admin
@@ -228,8 +229,8 @@ export async function listTeamReferralAttributionsForMember(teamAccessId: string
 }
 
 /**
- * Resolve a referral code for a signup - the TEAM half of the shared
- * `?ref=` capture. Returns the teamAccessId to attribute, or null
+ * Resolve a referral code for a signup - the TEAM half of the
+ * shared code box. Returns the teamAccessId to attribute, or null
  * when the code is not a team code / the grant is not active / the
  * registering email IS the team member's own email (self-referral is
  * impossible by construction, and this guard makes it impossible
@@ -247,8 +248,9 @@ export async function resolveTeamReferralForSignup(code: string, email: string):
 
 /**
  * Store the referrer for a newly registered user - server-side only.
- * Called from registerUser with the team access id resolved from the
- * `cb_ref` cookie (never a client-sent field). Best-effort: a missing
+ * Called from registerUser / the referral popup route with the
+ * team access id resolved server-side from the typed code (never a
+ * client-sent id). Best-effort: a missing
  * table or a duplicate (the user already attributed) must never fail
  * signup - returns false in both cases. One user, one referrer: an
  * existing ambassador attribution wins over a team one.
@@ -259,8 +261,8 @@ export async function attributeSignupToTeamMember(teamAccessId: string, userId: 
     if (!access || access.status !== 'active') return false;
     const existing = await getTeamReferralAttributionByUserId(userId);
     if (existing) return false;
-    // An ambassador attribution for the same user wins - the cookie
-    // holds a single code, so this is a backstop, not a normal path.
+    // An ambassador attribution for the same user wins - one typed
+    // code, one referrer, so this is a backstop, not a normal path.
     // A missing ambassador table (their SQL not run yet) means there
     // is no ambassador attribution to defer to.
     try {

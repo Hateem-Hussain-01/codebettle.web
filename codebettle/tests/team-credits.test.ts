@@ -319,32 +319,34 @@ async function setupBalance(grantEmail = 'maryam@codebettle.com', amount = 100) 
 }
 
 test('redemption: a request holds the credits; a second request that exceeds the rest is refused', async () => {
-  const grant = await setupBalance('maryam@codebettle.com', 100);
+  const grant = await setupBalance('maryam@codebettle.com', 1500);
   const first = await requestTeamRedemption(grant.id, 'bottle');
   assert.ok('redemption' in first);
   assert.equal(first.redemption.status, 'pending');
-  assert.equal(first.redemption.creditsSpent, 80);
-  assert.equal(await getTeamCreditBalance(grant.id), 20);
+  // Bottle price is Hateem's number (25 Dec 2026): 1200 credits.
+  assert.equal(first.redemption.creditsSpent, 1200);
+  assert.equal(await getTeamCreditBalance(grant.id), 300);
   const summary = await getTeamCreditSummary(grant.id);
-  assert.equal(summary.balance, 20);
-  assert.equal(summary.held, 80);
-  assert.equal(summary.earned, 100);
-  // 80-credit bottle again: only 20 left - refused (no double-spend).
+  assert.equal(summary.balance, 300);
+  assert.equal(summary.held, 1200);
+  assert.equal(summary.earned, 1500);
+  // 1200-credit bottle again: only 300 left - refused (no double-spend).
   const second = await requestTeamRedemption(grant.id, 'bottle');
   assert.ok('error' in second);
   assert.match(second.error, /Not enough credits/);
-  // Even a 50-credit diary is refused with 20 left.
+  // Even an 800-credit diary is refused with 300 left.
   const third = await requestTeamRedemption(grant.id, 'diary');
   assert.ok('error' in third);
 });
 
 test('redemption: approve keeps the hold as the permanent deduction', async () => {
-  const grant = await setupBalance('maryam@codebettle.com', 100);
+  const grant = await setupBalance('maryam@codebettle.com', 1000);
   const { redemption } = (await requestTeamRedemption(grant.id, 'pen')) as { redemption: { id: string } };
   const before = await listTeamCreditLedgerForMember(grant.id);
   const decided = await decideTeamRedemption(redemption.id, 'approved', 'admin-1');
   assert.equal(decided?.status, 'approved');
-  assert.equal(await getTeamCreditBalance(grant.id), 70);
+  // Ball point price is 400 credits (Hateem, 25 Dec 2026).
+  assert.equal(await getTeamCreditBalance(grant.id), 600);
   // No new ledger entry on approve - the hold IS the deduction.
   assert.equal((await listTeamCreditLedgerForMember(grant.id)).length, before.length);
   // Deciding again is a no-op (null).
@@ -352,18 +354,19 @@ test('redemption: approve keeps the hold as the permanent deduction', async () =
 });
 
 test('redemption: reject releases the held credits', async () => {
-  const grant = await setupBalance('maryam@codebettle.com', 100);
+  const grant = await setupBalance('maryam@codebettle.com', 1000);
   const { redemption } = (await requestTeamRedemption(grant.id, 'keychain')) as { redemption: { id: string } };
-  assert.equal(await getTeamCreditBalance(grant.id), 80);
+  // Keychain price is 300 credits (Hateem, 25 Dec 2026).
+  assert.equal(await getTeamCreditBalance(grant.id), 700);
   const decided = await decideTeamRedemption(redemption.id, 'rejected', 'admin-1');
   assert.equal(decided?.status, 'rejected');
-  assert.equal(await getTeamCreditBalance(grant.id), 100);
+  assert.equal(await getTeamCreditBalance(grant.id), 1000);
   const entries = await listTeamCreditLedgerForMember(grant.id);
   assert.equal(entries.filter((e) => e.kind === 'release').length, 1);
-  assert.equal(entries.find((e) => e.kind === 'release')?.amount, 20);
+  assert.equal(entries.find((e) => e.kind === 'release')?.amount, 300);
   // Deciding the same rejection again does NOT release twice.
   await decideTeamRedemption(redemption.id, 'rejected', 'admin-1');
-  assert.equal(await getTeamCreditBalance(grant.id), 100);
+  assert.equal(await getTeamCreditBalance(grant.id), 1000);
 });
 
 test('redemption: an unpriced (0-credit) goody cannot be requested', async () => {
@@ -387,11 +390,13 @@ test('redemption: balances are derived from the ledger (admin view)', async () =
 // (e) Settings - defaults, stored overrides, validation
 // ---------------------------------------------------------------------------
 
-test('settings: defaults are the placeholders (10 / enrollment / 80-50-30-20)', async () => {
+test('settings: defaults carry Hateem goody prices (10 / enrollment / 1200-800-400-300)', async () => {
   const settings = await getTeamCreditSettings();
   assert.equal(settings.creditsPerEnrollment, 10);
   assert.equal(settings.earnOn, 'enrollment');
-  assert.deepEqual(settings.goodyPrices, { bottle: 80, diary: 50, pen: 30, keychain: 20 });
+  // Bottle 1200, Brand diary 800, Ball point 400, Keychain 300
+  // credits (Hateem, 25 Dec 2026).
+  assert.deepEqual(settings.goodyPrices, { bottle: 1200, diary: 800, pen: 400, keychain: 300 });
 });
 
 test('settings: stored rows override the defaults, and a corrupt row falls back', async () => {
@@ -405,7 +410,7 @@ test('settings: stored rows override the defaults, and a corrupt row falls back'
   assert.equal(settings.creditsPerEnrollment, 25);
   assert.equal(settings.earnOn, 'approved_payment');
   assert.equal(settings.goodyPrices.bottle, 90);
-  assert.equal(settings.goodyPrices.pen, 30);
+  assert.equal(settings.goodyPrices.pen, 400);
 });
 
 test('settings: update validates numbers and the earn-on mode', async () => {
@@ -430,7 +435,7 @@ test('settings: update validates numbers and the earn-on mode', async () => {
   assert.equal(saved.teamCreditsEarnOn, 'approved_payment');
   assert.equal(saved.teamCreditsGoodyPriceKeychain, 25);
   // Untouched fields keep their defaults.
-  assert.equal(saved.teamCreditsGoodyPriceBottle, 80);
+  assert.equal(saved.teamCreditsGoodyPriceBottle, 1200);
 });
 
 // ---------------------------------------------------------------------------
@@ -438,14 +443,14 @@ test('settings: update validates numbers and the earn-on mode', async () => {
 // ---------------------------------------------------------------------------
 
 test('route: a team member redeems; a non-member is refused; view-as is view-only', async () => {
-  const grant = await setupBalance('maryam@codebettle.com', 100);
+  const grant = await setupBalance('maryam@codebettle.com', 1000);
   __setTestSession(MEMBER);
   const ok = await redeem(jsonReq('http://localhost/api/team/credits/redeem', 'POST', { goody: 'pen' }));
   assert.equal(ok.status, 200);
   const body = (await ok.json()) as { redemption: { status: string; creditsSpent: number } };
   assert.equal(body.redemption.status, 'pending');
-  assert.equal(body.redemption.creditsSpent, 30);
-  assert.equal(await getTeamCreditBalance(grant.id), 70);
+  assert.equal(body.redemption.creditsSpent, 400);
+  assert.equal(await getTeamCreditBalance(grant.id), 600);
 
   __setTestSession(STUDENT);
   const denied = await redeem(jsonReq('http://localhost/api/team/credits/redeem', 'POST', { goody: 'pen' }));
@@ -494,7 +499,7 @@ test('route: admin saves credit settings; a restricted admin without the credits
 });
 
 test('route: admin decides a redemption; a second decision is a 409', async () => {
-  const grant = await setupBalance('maryam@codebettle.com', 100);
+  const grant = await setupBalance('maryam@codebettle.com', 1000);
   const { redemption } = (await requestTeamRedemption(grant.id, 'diary')) as { redemption: { id: string } };
   __setTestSession(ADMIN);
   const approved = await decideRedemptionRoute(

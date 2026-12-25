@@ -14,6 +14,7 @@ import {
   getAmbassadorCreditBalance,
 } from '@/lib/db/ambassador-credits';
 import type { Ambassador } from '@/lib/db/types';
+import { logAudit } from '@/lib/db/audit';
 import type { ReferralCodeRow } from '@/app/admin/referral-codes/referral-codes-client';
 
 /**
@@ -72,6 +73,16 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       if (!updated) return NextResponse.json({ error: 'Ambassador not found' }, { status: 404 });
       await deactivateAmbassadorCoupon(oldCode);
       await ensureAmbassadorCoupon(updated.referralCode);
+      // History stays with the ambassador, not the code string:
+      // attributions and credits key on the ambassador id, so only
+      // future signups use the new code.
+      await logAudit({
+        actorId: auth.session.id,
+        action: 'ambassador.code.change',
+        entity: 'ambassador',
+        entityId: updated.id,
+        detail: `${oldCode} -> ${updated.referralCode}`,
+      });
       return NextResponse.json({ row: await toRow(updated) });
     }
 
@@ -79,12 +90,26 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       const updated = await updateAmbassadorStatus(id, 'inactive');
       if (!updated) return NextResponse.json({ error: 'Ambassador not found' }, { status: 404 });
       await deactivateAmbassadorCoupon(ambassador.referralCode);
+      await logAudit({
+        actorId: auth.session.id,
+        action: 'ambassador.code.deactivate',
+        entity: 'ambassador',
+        entityId: updated.id,
+        detail: ambassador.referralCode,
+      });
       return NextResponse.json({ row: await toRow(updated) });
     }
 
     const updated = await updateAmbassadorStatus(id, 'active');
     if (!updated) return NextResponse.json({ error: 'Ambassador not found' }, { status: 404 });
     await ensureAmbassadorCoupon(ambassador.referralCode);
+    await logAudit({
+      actorId: auth.session.id,
+      action: 'ambassador.code.reactivate',
+      entity: 'ambassador',
+      entityId: updated.id,
+      detail: ambassador.referralCode,
+    });
     return NextResponse.json({ row: await toRow(updated) });
   } catch (e) {
     if (e instanceof Error && e.message.includes('not set up yet')) {

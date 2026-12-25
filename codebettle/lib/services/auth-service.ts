@@ -137,19 +137,18 @@ export interface RegisterInput {
   phone?: string;
   password: string;
   /**
-   * Ambassador referral (Eman, 16 Nov 2026): the ambassador id
-   * resolved SERVER-SIDE from the `cb_ref` cookie by the auth route
-   * - never a client-sent field. When set, the signup is attributed
-   * to that ambassador (stage 2). The route already guards
-   * self-referral (the ambassador's own email never attributes).
+   * Ambassador referral: the ambassador id resolved SERVER-SIDE
+   * from the code the student TYPED on the register form (code-only
+   * tracking, Hateem 25 Dec 2026 - never a link, never a
+   * client-sent id). When set, the signup is attributed to that
+   * ambassador. The route already guards self-referral.
    */
   referredByAmbassadorId?: string;
   /**
-   * Team referral (PR B, Eman 16 Nov 2026): the team access id
-   * resolved SERVER-SIDE from the same `cb_ref` cookie - the cookie
-   * may hold a team member's code instead of an ambassador's. When
-   * set, the signup is attributed to that team member (so their
-   * later enrollments can earn credits). Same guards as above.
+   * Team referral: the team access id resolved SERVER-SIDE from
+   * the same typed code - the code may belong to a team member
+   * instead of an ambassador. When set, the signup is attributed
+   * to that team member. Same guards as above.
    */
   referredByTeamAccessId?: string;
 }
@@ -195,8 +194,8 @@ export async function registerUser(
   } catch (e) {
     console.error('Failed to link pre-signup instructor applications', e);
   }
-  // Ambassador referral (Eman, 16 Nov 2026): attribute the signup to
-  // the ambassador from the `cb_ref` cookie (stage 2), and link the
+  // Ambassador referral: attribute the signup to the ambassador
+  // whose code was typed on the register form, and link the
   // new account to its ambassador row when the email matches one
   // (an ambassador who registers after being approved). Both are
   // best-effort - neither may ever fail signup.
@@ -219,8 +218,8 @@ export async function registerUser(
   } catch (e) {
     console.error('Failed to link team access on register', e);
   }
-  // Team referral (PR B, Eman 16 Nov 2026): attribute the signup to
-  // the team member from the `cb_ref` cookie, so their later
+  // Team referral: attribute the signup to the team member whose
+  // code was typed, so their later
   // enrollments can earn credits. Best-effort - never fails signup.
   try {
     if (input.referredByTeamAccessId) {

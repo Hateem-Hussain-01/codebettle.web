@@ -42,7 +42,7 @@ import type { GoogleProfile } from '../google-auth';
 import { toSessionUser, type SessionUser } from './auth-service';
 
 export type GoogleSignInResult =
-  | { user: SessionUser; created: boolean }
+  | { user: SessionUser; created: boolean; referralApplied: boolean }
   | { error: string };
 
 export async function signInWithGoogleProfile(
@@ -87,7 +87,7 @@ export async function signInWithGoogleProfile(
       entityId: existing.id,
     });
     // Role/capabilities come from the DB record only.
-    return { user: toSessionUser(existing), created: false };
+    return { user: toSessionUser(existing), created: false, referralApplied: false };
   }
 
   // New account: a plain student, email already verified by Google.
@@ -111,15 +111,16 @@ export async function signInWithGoogleProfile(
   // Invalid or self-referral codes resolve to null and are ignored -
   // they must never block the signup.
   const rawCode = options.referralCode?.trim() ? normalizeReferralCode(options.referralCode) : '';
+  let referralApplied = false;
   if (rawCode) {
     try {
       const ambassadorId = await resolveReferralForSignup(rawCode, email);
       if (ambassadorId) {
-        await attributeSignupToAmbassador(ambassadorId, user.id);
+        referralApplied = await attributeSignupToAmbassador(ambassadorId, user.id);
       } else {
         const teamAccessId = await resolveTeamReferralForSignup(rawCode, email);
         if (teamAccessId) {
-          await attributeSignupToTeamMember(teamAccessId, user.id);
+          referralApplied = await attributeSignupToTeamMember(teamAccessId, user.id);
         }
       }
     } catch (e) {
@@ -152,5 +153,5 @@ export async function signInWithGoogleProfile(
     entityId: user.id,
   });
   const created = await getUserByEmail(email);
-  return { user: toSessionUser(created ?? user), created: true };
+  return { user: toSessionUser(created ?? user), created: true, referralApplied };
 }

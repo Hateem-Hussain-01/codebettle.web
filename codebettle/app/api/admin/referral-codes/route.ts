@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { invalidBody, readJson, requireAdminArea } from '@/lib/api-helpers';
 import { createAmbassador } from '@/lib/db/ambassadors';
 import { ensureAmbassadorCoupon } from '@/lib/db/ambassador-credits';
+import { logAudit } from '@/lib/db/audit';
 import type { ReferralCodeRow } from '@/app/admin/referral-codes/referral-codes-client';
 
 /**
@@ -34,6 +35,13 @@ export async function POST(request: NextRequest) {
     // failed coupon sync is repaired by the page backfill on the next
     // admin visit).
     await ensureAmbassadorCoupon(ambassador.referralCode);
+    await logAudit({
+      actorId: auth.session.id,
+      action: 'ambassador.code.assign',
+      entity: 'ambassador',
+      entityId: ambassador.id,
+      detail: ambassador.referralCode,
+    });
     const row: ReferralCodeRow = {
       id: ambassador.id,
       code: ambassador.referralCode,

@@ -122,9 +122,10 @@ export type SiteSettings = {
    */
   ambassadorMeetingLink: string;
   /**
-   * Team Credit System (PR B, Eman 16 Nov 2026): the numbers are
-   * PLACEHOLDERS - Eman sets the real ones himself from Credits
-   * Management. `teamCreditsPerEnrollment` = credits earned per
+   * Team Credit System (PR B, Eman 16 Nov 2026): the earn rate is
+   * set from Credits Management; the goody prices are Hateem's
+   * numbers (25 Dec 2026, see DEFAULT_SETTINGS) and stay editable
+   * there too. `teamCreditsPerEnrollment` = credits earned per
    * referred student enrollment. `teamCreditsEarnOn` = when the
    * credit is earned: 'enrollment' (default) or 'approved_payment'.
    * The four goody prices are per-item credit prices. Stored as
@@ -183,14 +184,18 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   // Ambassador meeting link: empty until an admin sets it from
   // /admin/ambassadors.
   ambassadorMeetingLink: '',
-  // Team credits (PR B placeholders - Eman sets the real numbers
-  // himself from Credits Management).
+  // Team credits earn rate (PR B placeholder - set from Credits
+  // Management). Goody prices are Hateem's numbers, 25 Dec 2026:
+  // Bottle 1200, Brand diary 800, Ball point 400, Keychain 300
+  // credits. The same prices serve ambassador redemptions. Admin
+  // can still change them from Credits Management; the live
+  // SiteSetting rows were set to these values the same day.
   teamCreditsPerEnrollment: 10,
   teamCreditsEarnOn: 'enrollment',
-  teamCreditsGoodyPriceBottle: 80,
-  teamCreditsGoodyPriceDiary: 50,
-  teamCreditsGoodyPricePen: 30,
-  teamCreditsGoodyPriceKeychain: 20,
+  teamCreditsGoodyPriceBottle: 1200,
+  teamCreditsGoodyPriceDiary: 800,
+  teamCreditsGoodyPricePen: 400,
+  teamCreditsGoodyPriceKeychain: 300,
 };
 
 /** Storage key for each setting field. All values are strings. */
