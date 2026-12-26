@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { API_CSP, buildCspHeader, generateNonce, isHttpsRequest, isSameOriginRequest, shouldAllowFraming } from '@/lib/security';
+import { API_CSP, buildCspHeader, generateNonce, isHttpsRequest, isSameOriginRequest, shouldAllowFraming, supabaseStorageOrigin } from '@/lib/security';
 import { adminUrl, getAdminBasePath, isAdminPath, isAdminSigninPath, isLegacyAdminPath } from '@/lib/admin-url';
 
 /**
@@ -153,7 +153,10 @@ export async function proxy(request: NextRequest) {
   // x-forwarded-proto: https; Oracle nginx sends http; local dev
   // has no header and an http: URL.
   const isHttps = isHttpsRequest(request);
-  const csp = buildCspHeader(nonce, process.env.NODE_ENV === 'development', { allowFraming, upgradeInsecureRequests: isHttps });
+  // storageOrigin: success story signed uploads PUT from the browser
+  // straight to Supabase Storage; connect-src must name that origin
+  // or the browser blocks the upload (26 Dec 2026).
+  const csp = buildCspHeader(nonce, process.env.NODE_ENV === 'development', { allowFraming, upgradeInsecureRequests: isHttps, storageOrigin: supabaseStorageOrigin() });
 
   const session = request.cookies.get('cb_session');
   const adminBase = getAdminBasePath();

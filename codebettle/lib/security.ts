@@ -99,9 +99,15 @@ export function getSafeRedirect(raw: string | null | undefined, fallback = '/'):
  * img-src allows https: because course thumbnails (Unsplash) and
  * avatars (DiceBear) are hot-linked in the seed data (SEC-10, still
  * open as a dependency, documented in the runbook).
- * connect-src is 'self' only: no browser Supabase client exists in
- * this codebase (all Supabase access is server-side), so the browser
- * only ever talks to this origin.
+ * connect-src is 'self' plus, when configured, the exact Supabase
+ * storage origin: success story uploads PUT file bytes from the
+ * browser DIRECTLY to Supabase Storage through a signed upload URL
+ * (lib/services/success-story-storage.ts). Without that origin in
+ * connect-src the browser blocks the PUT before it leaves the page
+ * and the form reports a connection failure (26 Dec 2026). The
+ * origin comes from the server env (NEXT_PUBLIC_SUPABASE_URL /
+ * SUPABASE_URL) via supabaseStorageOrigin() in proxy.ts - never a
+ * wildcard, never client-supplied.
  *
  * `upgrade-insecure-requests` is sent ONLY when
  * `opts.upgradeInsecureRequests` is true: on a plain-HTTP deployment
@@ -115,7 +121,7 @@ export function getSafeRedirect(raw: string | null | undefined, fallback = '/'):
 export function buildCspHeader(
   nonce: string,
   isDev = false,
-  opts?: { allowFraming?: boolean; upgradeInsecureRequests?: boolean },
+  opts?: { allowFraming?: boolean; upgradeInsecureRequests?: boolean; storageOrigin?: string | null },
 ): string {
   // Embed exemption (Forms GHL upgrade): the standalone embed render
   // (?embed=1 on /forms/[slug]) is designed to be framed by other
@@ -127,13 +133,20 @@ export function buildCspHeader(
   // upgrade-insecure-requests is HTTPS-only (see the doc comment
   // above): gated on opts.upgradeInsecureRequests, default omitted.
   const upgrade = opts?.upgradeInsecureRequests ? 'upgrade-insecure-requests;' : '';
+  // Signed-upload PUTs go browser -> Supabase Storage directly, so
+  // connect-src needs that one exact origin. Only a clean https
+  // origin (scheme + host, nothing else) is ever emitted.
+  const storageOrigin =
+    opts?.storageOrigin && /^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(opts.storageOrigin)
+      ? ` ${opts.storageOrigin}`
+      : '';
   const csp = `
     default-src 'self';
     script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''};
     style-src 'self' 'unsafe-inline';
     img-src 'self' data: https:;
     font-src 'self' data:;
-    connect-src 'self';
+    connect-src 'self'${storageOrigin};
     object-src 'none';
     base-uri 'self';
     form-action 'self';
@@ -141,6 +154,25 @@ export function buildCspHeader(
     ${upgrade}
   `;
   return csp.replace(/\s{2,}/g, ' ').trim();
+}
+
+/**
+ * The Supabase storage origin the browser may PUT signed uploads to,
+ * derived from the server env URL. Returns null when unset or not a
+ * clean https URL, in which case connect-src stays 'self' only.
+ */
+export function supabaseStorageOrigin(
+  env: Record<string, string | undefined> = process.env,
+): string | null {
+  const raw = env.NEXT_PUBLIC_SUPABASE_URL ?? env.SUPABASE_URL;
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'https:') return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
 }
 
 /**

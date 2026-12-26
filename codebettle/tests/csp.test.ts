@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
-import { buildCspHeader, generateNonce, isHttpsRequest, isSameOriginRequest } from '../lib/security';
+import { buildCspHeader, generateNonce, isHttpsRequest, isSameOriginRequest, supabaseStorageOrigin } from '../lib/security';
 import { proxy } from '../proxy';
 
 /**
@@ -63,6 +63,33 @@ test('upgrade-insecure-requests is sent only when opted in (HTTPS requests)', ()
   const embed = buildCspHeader('n', false, { allowFraming: true, upgradeInsecureRequests: true });
   assert.ok(embed.includes('upgrade-insecure-requests'));
   assert.match(embed, /frame-ancestors \*/);
+});
+
+test('connect-src names the storage origin so signed uploads can PUT to Supabase', () => {
+  // Regression (26 Dec 2026): success story image upload failed in
+  // the browser with a connection error because connect-src was
+  // 'self' only while the signed-upload PUT goes to Supabase.
+  const csp = buildCspHeader('n', false, { storageOrigin: 'https://example.supabase.co' });
+  assert.ok(csp.includes("connect-src 'self' https://example.supabase.co;"), csp);
+  // No origin configured: stays self-only.
+  assert.ok(buildCspHeader('n').includes("connect-src 'self';"));
+  assert.ok(buildCspHeader('n', false, { storageOrigin: null }).includes("connect-src 'self';"));
+  // Anything that is not a clean https origin is never emitted.
+  for (const bad of ['http://example.supabase.co', 'https://example.supabase.co/path', "https://x.co'; script-src *", '*']) {
+    const badCsp = buildCspHeader('n', false, { storageOrigin: bad });
+    assert.ok(badCsp.includes("connect-src 'self';"), badCsp);
+  }
+});
+
+test('supabaseStorageOrigin derives the origin from env, fail-closed', () => {
+  assert.equal(
+    supabaseStorageOrigin({ NEXT_PUBLIC_SUPABASE_URL: 'https://abc.supabase.co' }),
+    'https://abc.supabase.co',
+  );
+  assert.equal(supabaseStorageOrigin({ SUPABASE_URL: 'https://abc.supabase.co/' }), 'https://abc.supabase.co');
+  assert.equal(supabaseStorageOrigin({}), null);
+  assert.equal(supabaseStorageOrigin({ NEXT_PUBLIC_SUPABASE_URL: 'http://abc.supabase.co' }), null);
+  assert.equal(supabaseStorageOrigin({ NEXT_PUBLIC_SUPABASE_URL: 'not a url' }), null);
 });
 
 test('generateNonce is unpredictable and unique per call', () => {
