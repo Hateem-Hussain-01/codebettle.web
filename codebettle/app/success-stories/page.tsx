@@ -136,7 +136,7 @@ export default async function SuccessStoriesPage() {
               <img
                 src={ceoPhotoUrl}
                 alt="Ahmad Hassan, CEO of CodeBettle"
-                className="w-36 h-44 sm:w-44 sm:h-56 object-cover rounded-xl border border-dark-border shrink-0 group-hover:scale-[1.02] transition-transform duration-500"
+                className="w-36 h-44 sm:w-44 sm:h-56 object-cover object-[center_12%] rounded-xl border border-dark-border shrink-0 group-hover:scale-[1.02] transition-transform duration-500"
               />
             ) : (
               <div className="w-36 h-44 sm:w-44 sm:h-56 rounded-xl border border-dashed border-dark-border bg-background shrink-0 flex flex-col items-center justify-center gap-2 text-center px-3">

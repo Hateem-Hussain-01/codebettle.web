@@ -366,6 +366,14 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/tests/dashboard-followup.test.ts',
   'codebettle/tests/dashboard-v32.test.ts',
   'codebettle/tests/website-intro.test.ts',
+  // Team photo crop fix + admin image adjust PR (26 Dec 2026).
+  'codebettle/app/admin/reviews/reviews-client.tsx',
+  'codebettle/app/admin/settings/page.tsx',
+  'codebettle/app/admin/success-stories-management/management-client.tsx',
+  'codebettle/components/admin/ImageAdjustDialog.tsx',
+  'codebettle/components/sections/ReviewsCarousel.tsx',
+  'codebettle/lib/image-crop.ts',
+  'codebettle/tests/image-crop.test.ts',
 ]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope

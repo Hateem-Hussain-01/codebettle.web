@@ -59,7 +59,7 @@ export default function TeamMemberDialog({
         </button>
         {member.photoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[16/10] object-cover" />
+          <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[16/10] object-cover object-[center_12%]" />
         ) : (
           <div className="w-full aspect-[16/10] bg-primary/10 flex items-center justify-center">
             <span className="text-7xl font-black text-primary-text">{member.fullName.charAt(0).toUpperCase()}</span>

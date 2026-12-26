@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Button from '@/components/ui/Button';
+import ImageAdjustDialog from '@/components/admin/ImageAdjustDialog';
 import Input from '@/components/ui/Input';
 import Textarea from '@/components/ui/Textarea';
 import RichTextEditor from '@/components/ui/RichTextEditor';
@@ -76,6 +77,7 @@ export default function AdminSettingsPage() {
   });
   const [saving, setSaving] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
+  const [pendingCeoPhoto, setPendingCeoPhoto] = useState<File | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
   // True once the saved settings have loaded. The RichTextEditors below
   // are uncontrolled (initialHtml is read once, like the email builder)
@@ -146,6 +148,12 @@ export default function AdminSettingsPage() {
       toast.error('Image must be 5 MB or smaller.');
       return;
     }
+    // Adjust step first (drag/zoom in the display frame); the
+    // cropped file then uploads through uploadCeoPhoto below.
+    setPendingCeoPhoto(file);
+  };
+
+  const uploadCeoPhoto = async (file: File) => {
     setPhotoUploading(true);
     try {
       const form = new FormData();
@@ -569,6 +577,18 @@ export default function AdminSettingsPage() {
                     <Upload className="w-4 h-4" />{photoUploading ? 'Uploading…' : 'Update Image'}
                   </Button>
                   <p className="text-xs text-muted mt-2">JPG, PNG or WebP, max 5 MB. Shown at the top of the public Success Stories page, next to the CEO message.</p>
+                  {pendingCeoPhoto && (
+                    <ImageAdjustDialog
+                      file={pendingCeoPhoto}
+                      aspect={11 / 14}
+                      title="Adjust CEO photo"
+                      onCancel={() => setPendingCeoPhoto(null)}
+                      onConfirm={(cropped) => {
+                        setPendingCeoPhoto(null);
+                        void uploadCeoPhoto(cropped);
+                      }}
+                    />
+                  )}
                 </div>
               </div>
             </div>

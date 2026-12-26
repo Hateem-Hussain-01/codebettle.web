@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAdminUrl } from '@/components/admin/AdminBasePathContext';
 import Button from '@/components/ui/Button';
+import ImageAdjustDialog from '@/components/admin/ImageAdjustDialog';
 import Input from '@/components/ui/Input';
 import type { TeamMember } from '@/lib/db/types';
 import type { SuccessStorySubmission } from '@/lib/db/types';
@@ -137,6 +138,7 @@ export default function ManagementClient() {
   const [editingTeamId, setEditingTeamId] = useState<string | null>(null);
   const [teamBusy, setTeamBusy] = useState(false);
   const [teamPhotoBusy, setTeamPhotoBusy] = useState(false);
+  const [pendingTeamPhoto, setPendingTeamPhoto] = useState<File | null>(null);
   const [showTeamForm, setShowTeamForm] = useState(false);
   // Story form
   const [storyForm, setStoryForm] = useState(EMPTY_STORY_FORM);
@@ -654,15 +656,34 @@ export default function ManagementClient() {
                   className="hidden"
                   onChange={(e) => {
                     const f = e.target.files?.[0];
-                    if (f) void uploadTeamPhoto(f);
+                    e.target.value = '';
+                    // Adjust step first (drag/zoom, 4/3 card frame),
+                    // then the cropped file uploads as before.
+                    if (f) setPendingTeamPhoto(f);
                   }}
                 />
               </label>
               {teamPhotoBusy && <span className="text-xs text-muted">Uploading…</span>}
+              {pendingTeamPhoto && (
+                <ImageAdjustDialog
+                  file={pendingTeamPhoto}
+                  aspect={4 / 3}
+                  title="Adjust team photo"
+                  onCancel={() => setPendingTeamPhoto(null)}
+                  onConfirm={(cropped) => {
+                    setPendingTeamPhoto(null);
+                    void uploadTeamPhoto(cropped);
+                  }}
+                />
+              )}
               {teamForm.photoUrl && (
-                <a href={teamForm.photoUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-primary-text underline break-all">
-                  View photo
-                </a>
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={teamForm.photoUrl} alt="Team photo preview" className="w-24 aspect-[4/3] object-cover object-[center_12%] rounded-lg border border-dark-border" />
+                  <a href={teamForm.photoUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-primary-text underline break-all">
+                    View photo
+                  </a>
+                </>
               )}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
