@@ -370,6 +370,11 @@ const BEETLE_ALLOWLIST = [
   'codebettle/lib/services/form-service.ts',
   'codebettle/lib/team-form.ts',
   'codebettle/tests/team-form.test.ts',
+  // Team card LinkedIn icon PR (26 Dec 2026): one top-right icon.
+  'codebettle/components/sections/TeamMemberDialog.tsx',
+  'codebettle/components/sections/TeamSection.tsx',
+  'codebettle/tests/cards-coming-soon.test.ts',
+  'codebettle/tests/team-visible-socials.test.ts',
 ];
 
 

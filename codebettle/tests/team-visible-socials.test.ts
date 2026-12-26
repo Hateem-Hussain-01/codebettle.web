@@ -181,13 +181,22 @@ test('the 42703 detector recognises a missing visibleSocials column', () => {
 
 // ------------------------------------------------------------- card wiring
 
-test('TeamSection: icons live at the bottom-right and render only when at least 1 exists', () => {
+test('TeamSection: non-LinkedIn icons bottom-right, one LinkedIn icon top-right', () => {
   const section = read('components/sections/TeamSection.tsx');
   assert.ok(section.includes('resolveTeamSocials'), 'card resolves the chosen/fallback links');
   assert.ok(section.includes('socials.length > 0'), 'icons row renders only when at least 1 link exists');
   assert.ok(
     section.includes('mt-auto flex items-center justify-end'),
     'icons row is pinned to the bottom-right of the card',
+  );
+  // Hateem, 26 Dec 2026: LinkedIn appears exactly once per card,
+  // top-right; it is filtered out of the bottom socials row.
+  assert.ok(section.includes("platform !== 'linkedin'"), 'LinkedIn filtered out of bottom row');
+  assert.ok(section.includes('absolute top-3 right-3'), 'LinkedIn icon pinned top-right');
+  assert.equal(
+    section.split('<LinkedInIcon').length - 1,
+    1,
+    'card renders LinkedInIcon exactly once',
   );
   assert.ok(!section.includes('flex items-start justify-between gap-3'), 'icons are no longer in the top-right name row');
   assert.ok(!section.includes('member.xUrl &&'), 'card never renders raw URL fields directly');

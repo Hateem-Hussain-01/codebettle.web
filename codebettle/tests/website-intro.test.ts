@@ -386,6 +386,11 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/lib/services/form-service.ts',
   'codebettle/lib/team-form.ts',
   'codebettle/tests/team-form.test.ts',
+  // Team card LinkedIn icon PR (26 Dec 2026): one top-right icon.
+  'codebettle/components/sections/TeamMemberDialog.tsx',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/cards-coming-soon.test.ts',
+  'codebettle/tests/team-visible-socials.test.ts',
 ]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope

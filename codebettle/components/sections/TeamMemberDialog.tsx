@@ -21,7 +21,11 @@ export default function TeamMemberDialog({
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const socials = resolveTeamSocials(member);
+  // LinkedIn renders once, beside the name; keep it out of the
+  // bottom socials row so the dialog never shows it twice.
+  const socials = resolveTeamSocials(member).filter(
+    ({ platform }) => platform !== 'linkedin',
+  );
   const linkedinUrl = teamLinkedInUrl(member);
 
   useEffect(() => {
@@ -109,11 +113,9 @@ function DialogSocialLink({
   const label =
     platform === 'x'
       ? `${fullName} on X`
-      : platform === 'linkedin'
-        ? `${fullName} on LinkedIn`
-        : platform === 'github'
-          ? `${fullName} on GitHub`
-          : `${fullName}'s website`;
+      : platform === 'github'
+        ? `${fullName} on GitHub`
+        : `${fullName}'s website`;
   if (platform === 'x') {
     return (
       <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-muted hover:text-foreground font-black text-base leading-none">X</a>
@@ -121,9 +123,7 @@ function DialogSocialLink({
   }
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-muted hover:text-foreground">
-      {platform === 'linkedin' ? (
-        <LinkedInIcon className="w-5 h-5" />
-      ) : platform === 'github' ? (
+      {platform === 'github' ? (
         <GithubIcon className="w-5 h-5" />
       ) : (
         <Globe className="w-5 h-5" />

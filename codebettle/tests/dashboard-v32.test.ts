@@ -500,6 +500,7 @@ const V32_ALLOWLIST = [
   'codebettle/migrations/snapshots/b07d9a993cab77f9b2e7463008ded74a22c63cba8cb4a021224312ae6c8f3544/contract.d.ts',
   'codebettle/migrations/snapshots/b07d9a993cab77f9b2e7463008ded74a22c63cba8cb4a021224312ae6c8f3544/contract.json',
   'codebettle/tests/cards-coming-soon.test.ts',
+  'codebettle/tests/team-visible-socials.test.ts',
   'codebettle/tests/course-outline.test.ts',
   'codebettle/tests/public-course-dto.test.ts',
   'codebettle/tests/recording-leak.test.ts',  // Success story form PR (25 Dec 2026): permanent /success-story-form
