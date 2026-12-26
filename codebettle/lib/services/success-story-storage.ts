@@ -100,6 +100,12 @@ export function getSuccessStoryStorageClient(): SupabaseClient {
   }
   return createClient(url, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    // Bound every storage request: a stalled connection must fail the
+    // submit fast instead of hanging the request (and the student).
+    global: {
+      fetch: (input, init) =>
+        fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(15_000) }),
+    },
   });
 }
 
@@ -251,7 +257,10 @@ export async function downloadSuccessStoryFileHead(
   }
   let res: Response;
   try {
-    res = await fetchImpl(signedUrl, { headers: { Range: 'bytes=0-15' } });
+    res = await fetchImpl(signedUrl, {
+      headers: { Range: 'bytes=0-15' },
+      signal: AbortSignal.timeout(10_000),
+    });
   } catch {
     return null;
   }
@@ -265,7 +274,11 @@ export async function downloadSuccessStoryFileHead(
     } finally {
       // Bound the transfer even if the server ignores Range: only the
       // first chunk is ever read.
-      await reader.cancel().catch(() => undefined);
+      // Cancel can stall on some runtimes; never let it hang the submit.
+      await Promise.race([
+        reader.cancel().catch(() => undefined),
+        new Promise((resolve) => setTimeout(resolve, 2_000)),
+      ]);
     }
   } catch {
     return null;
