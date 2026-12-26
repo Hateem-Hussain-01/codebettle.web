@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Button from '@/components/ui/Button';
+import ImageAdjustDialog from '@/components/admin/ImageAdjustDialog';
 import Input from '@/components/ui/Input';
 import StarRating from '@/components/ui/StarRating';
 import type { StudentReview } from '@/lib/db/types';
@@ -64,6 +65,7 @@ export default function ReviewsClient() {
   const [showForm, setShowForm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
+  const [pendingPhoto, setPendingPhoto] = useState<File | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -269,11 +271,24 @@ export default function ReviewsClient() {
                 className="hidden"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
-                  if (f) void uploadPhoto(f);
+                  e.target.value = '';
+                  if (f) setPendingPhoto(f);
                 }}
               />
             </label>
             {photoBusy && <span className="text-xs text-muted">Uploading…</span>}
+            {pendingPhoto && (
+              <ImageAdjustDialog
+                file={pendingPhoto}
+                aspect={4 / 3}
+                title="Adjust review photo"
+                onCancel={() => setPendingPhoto(null)}
+                onConfirm={(cropped) => {
+                  setPendingPhoto(null);
+                  void uploadPhoto(cropped);
+                }}
+              />
+            )}
             {form.photoUrl && (
               <a href={form.photoUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-primary-text underline break-all">
                 View photo

@@ -165,7 +165,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: StudentReview[] 
                   <div className="relative">
                     {review.photoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={review.photoUrl} alt={review.fullName} className="w-full aspect-[4/3] object-cover" />
+                      <img src={review.photoUrl} alt={review.fullName} className="w-full aspect-[4/3] object-cover object-[center_12%]" />
                     ) : (
                       <div className="w-full aspect-[4/3] bg-primary/10 flex items-center justify-center">
                         <span className="text-6xl font-black text-primary-text">{review.fullName.charAt(0).toUpperCase()}</span>

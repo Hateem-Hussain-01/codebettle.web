@@ -52,7 +52,7 @@ export default function TeamSection({ members }: { members: TeamMember[] }) {
           >
             {member.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+              <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[4/3] object-cover object-[center_12%] group-hover:scale-[1.02] transition-transform duration-500" />
             ) : (
               <div className="w-full aspect-[4/3] bg-primary/10 flex items-center justify-center">
                 <span className="text-6xl font-black text-primary-text">{member.fullName.charAt(0).toUpperCase()}</span>
