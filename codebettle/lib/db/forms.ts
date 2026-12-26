@@ -189,6 +189,22 @@ export async function updateFormSubmissionReviewed(
   return getFormSubmissionById(id);
 }
 
+/**
+ * Delete one submission, only when it belongs to this form.
+ * Returns true when a row was deleted.
+ */
+export async function deleteFormSubmission(
+  formId: string,
+  submissionId: string,
+): Promise<boolean> {
+  const existing = await getFormSubmissionForForm(formId, submissionId);
+  if (!existing) return false;
+  const row = await getDb()
+    .orm.public.FormSubmission.where({ id: submissionId, formId })
+    .delete();
+  return row !== null;
+}
+
 /** How many submissions a form has (used for admin list counts). */
 export async function countSubmissionsForForm(formId: string): Promise<number> {
   return (await getDb().orm.public.FormSubmission.where({ formId }).all()).length;

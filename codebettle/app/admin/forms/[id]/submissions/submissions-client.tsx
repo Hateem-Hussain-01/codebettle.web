@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useAdminUrl } from '@/components/admin/AdminBasePathContext';
 import { useRouter } from 'next/navigation';
 import {
-  ArrowLeft, ChevronLeft, ChevronRight, Download, Inbox, Eye, EyeOff, Pencil,
+  ArrowLeft, ChevronLeft, ChevronRight, Download, Inbox, Eye, EyeOff, Pencil, Trash2,
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
@@ -51,6 +51,7 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
   const [marking, setMarking] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [openingFile, setOpeningFile] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadForm = useCallback(async () => {
     try {
@@ -167,6 +168,30 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
       toast.error('Could not open the file - check your connection and try again');
     } finally {
       setOpeningFile(null);
+    }
+  };
+
+  const deleteSubmission = async (submission: AdminSubmission) => {
+    if (!window.confirm('Delete this submission? This cannot be undone.')) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/forms/${formId}/submissions/${submission.id}`, {
+        method: 'DELETE',
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(body.error ?? 'Could not delete the submission');
+        return;
+      }
+      setSubmissions((ss) => ss.filter((s) => s.id !== submission.id));
+      setTotal((t) => Math.max(0, t - 1));
+      setSelectedId(null);
+      setSelected(null);
+      toast.success('Submission deleted');
+    } catch {
+      toast.error('Could not delete the submission - check your connection and try again');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -431,6 +456,17 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
                 >
                   {selected.reviewed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   {selected.reviewed ? 'Mark unreviewed' : 'Mark reviewed'}
+                </Button>
+                <Button
+                  variant="outline"
+                  fullWidth
+                  onClick={() => void deleteSubmission(selected)}
+                  loading={deleting}
+                  disabled={deleting}
+                  className="text-red-400 border-red-500/40 hover:bg-red-500/10"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Delete submission
                 </Button>
               </div>
             ) : null}

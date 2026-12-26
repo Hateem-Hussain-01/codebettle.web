@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAdminUrl } from '@/components/admin/AdminBasePathContext';
 import {
-  Plus, Trash2, Eye, EyeOff, Pencil, ListChecks, Inbox, ExternalLink, Trophy,
+  Plus, Trash2, Eye, EyeOff, Pencil, ListChecks, Inbox, ExternalLink, Trophy, Users,
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -196,6 +196,29 @@ export default function FormsClient() {
             </Button>
             <Button size="sm" onClick={() => router.push(adminUrl('/success-stories'))}>
               <Inbox className="w-4 h-4" />View submissions
+            </Button>
+          </div>
+        </Card>
+      </FadeIn>
+
+      <FadeIn delay={0.04}>
+        <Card className="p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex items-start gap-3 flex-1">
+            <Users className="w-6 h-6 text-primary-text shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold text-foreground">Team Member Form</p>
+              <p className="text-sm text-muted mt-0.5">
+                Shareable public form at{' '}
+                <span className="text-primary-text font-medium">/team-form</span>.
+                Submissions appear in the Team Member Form entry below, where they
+                can be exported, deleted one by one, or the whole form can be
+                closed (move to drafts) or deleted after collecting the data.
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-2 shrink-0">
+            <Button variant="outline" size="sm" onClick={() => window.open('/team-form', '_blank')}>
+              <ExternalLink className="w-4 h-4" />Open public form
             </Button>
           </div>
         </Card>

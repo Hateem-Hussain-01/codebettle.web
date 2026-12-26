@@ -15,6 +15,7 @@ import {
   createFormDefinition,
   createFormSubmission,
   deleteFormDefinition,
+  deleteFormSubmission,
   getFormDefinitionById,
   getFormDefinitionBySlug,
   getFormSubmissionForForm,
@@ -292,6 +293,23 @@ export interface SubmitFormError {
  * stores the submission (submitterId from the session when signed
  * in, else null) and fires the admin notification hook best-effort.
  */
+/**
+ * Honeypot: the public form renders a hidden `website` input that
+ * people never see and bots fill in. A non-empty value means the
+ * submission is silently dropped (the caller still sees success, so
+ * the bot learns nothing). The key is always stripped before
+ * validation/storage, so it never lands in submission data.
+ * Returns the cleaned data, or null when the honeypot was filled.
+ */
+function stripHoneypot(data: unknown): Record<string, unknown> | null {
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+    return data as Record<string, unknown>;
+  }
+  const { website, ...rest } = data as Record<string, unknown>;
+  if (typeof website === 'string' && website.trim() !== '') return null;
+  return rest;
+}
+
 export async function submitFormService(
   slug: string,
   data: unknown,
@@ -301,11 +319,13 @@ export async function submitFormService(
   if (!form || form.status !== 'published') {
     return { ok: false, status: 404, error: 'Form not found' };
   }
-  const check = validateSubmissionAgainstSchema(form.schema, data);
+  const cleaned = stripHoneypot(data);
+  if (cleaned === null) return { ok: true, submissionId: 'received' };
+  const check = validateSubmissionAgainstSchema(form.schema, cleaned);
   if (!check.ok) {
     return { ok: false, status: 400, error: 'Invalid submission', fieldErrors: check.fieldErrors };
   }
-  return persistSubmission(form, data as Record<string, unknown>, submitterId);
+  return persistSubmission(form, cleaned, submitterId);
 }
 
 /** Shared tail of both submit paths: store + notify. */
@@ -357,7 +377,9 @@ export async function submitFormMultipartService(
   if (data === null || typeof data !== 'object' || Array.isArray(data)) {
     return { ok: false, status: 400, error: 'Invalid submission', fieldErrors: { _form: 'Submission data must be an object keyed by field id' } };
   }
-  const merged: Record<string, unknown> = { ...(data as Record<string, unknown>) };
+  const cleaned = stripHoneypot(data);
+  if (cleaned === null) return { ok: true, submissionId: 'received' };
+  const merged: Record<string, unknown> = { ...cleaned };
   const uploadedPaths: string[] = [];
   const cleanupUploads = async () => {
     for (const path of uploadedPaths) {
@@ -477,6 +499,39 @@ export async function markFormSubmissionReviewedService(
   const submission = await updateFormSubmissionReviewed(submissionId, reviewed);
   if (!submission || submission.formId !== formId) return notFound('Submission');
   return { submission };
+}
+
+/**
+ * Delete one submission (admin only). Uploaded files referenced by
+ * the submission are removed from the private bucket best-effort, so
+ * deleting a submission does not leave orphaned personal files.
+ */
+export async function deleteFormSubmissionService(
+  actor: Actor,
+  formId: string,
+  submissionId: string,
+  storageClient?: import('@supabase/supabase-js').SupabaseClient,
+): Promise<Result<{ deleted: true }>> {
+  const denied = adminOnly(actor);
+  if (denied) return denied;
+  const form = await getFormDefinitionById(formId);
+  if (!form) return notFound('Form');
+  const submission = await getFormSubmissionForForm(formId, submissionId);
+  if (!submission) return notFound('Submission');
+  const deleted = await deleteFormSubmission(formId, submissionId);
+  if (!deleted) return notFound('Submission');
+  for (const value of Object.values(submission.data)) {
+    if (isFileReference(value)) {
+      try {
+        await deleteFormUploadFile(value.url, storageClient);
+      } catch {
+        // Best-effort: a leftover file is inert (private bucket, only
+        // reachable via a signed URL for a submission that no longer
+        // exists).
+      }
+    }
+  }
+  return { deleted: true };
 }
 
 /** Format one submitted value as a CSV cell (arrays joined, file references as their filename, objects JSON). */
