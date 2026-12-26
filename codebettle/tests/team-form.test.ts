@@ -107,14 +107,13 @@ test('public submit stores the submission; honeypot submissions are silently dro
   assert.equal('website' in stored.items[0].data, false);
 
   // A team member (not trainer) submits without the trainer fields.
+  const { courseToTeach: _c, teachingExperience: _t, ...memberData } = VALID_DATA;
   const member = await submitFormService(TEAM_FORM_SLUG, {
-    ...VALID_DATA,
+    ...memberData,
     roleType: 'Team Member',
-    courseToTeach: undefined,
-    teachingExperience: undefined,
     website: '',
   });
-  assert.equal(member.ok, true);
+  assert.equal(member.ok, true, JSON.stringify(member));
   const afterMember = await listFormSubmissions(form.id, {});
   assert.equal(afterMember.total, 2);
 

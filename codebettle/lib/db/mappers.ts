@@ -904,6 +904,12 @@ export function toFormSchema(value: unknown): FormSchema {
     if (type === 'file') {
       field.uploadVariant = isUploadVariant(f.uploadVariant) ? f.uploadVariant : 'files';
     }
+    if (f.showWhen !== null && typeof f.showWhen === 'object' && !Array.isArray(f.showWhen)) {
+      const sw = f.showWhen as Record<string, unknown>;
+      if (typeof sw.fieldId === 'string' && sw.fieldId && typeof sw.equals === 'string') {
+        field.showWhen = { fieldId: sw.fieldId, equals: sw.equals };
+      }
+    }
     fields.push(field);
   }
   // Form-level settings travel inside the schema - preserve them so
