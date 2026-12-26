@@ -68,7 +68,7 @@ test('admin can toggle Coming Soon from the courses list', () => {
   assert.match(src, /isComingSoon: !course\.isComingSoon/);
 });
 
-test('team card opens full details, LinkedIn icon by the name, reduced hover', () => {
+test('team card opens full details, one LinkedIn icon top-right, reduced hover', () => {
   const src = readFileSync('components/sections/TeamSection.tsx', 'utf8');
   const shell = readFileSync('components/sections/TeamCardInteractive.tsx', 'utf8');
   const dialog = readFileSync('components/sections/TeamMemberDialog.tsx', 'utf8');
@@ -81,9 +81,17 @@ test('team card opens full details, LinkedIn icon by the name, reduced hover', (
   // Full bio in the dialog, truncated on the card.
   assert.match(src, /line-clamp-3/);
   assert.match(dialog, /whitespace-pre-line/);
-  // LinkedIn icon right of the name, only when a URL exists.
+  // Exactly one LinkedIn icon per card, pinned top-right, only
+  // when a URL exists (Hateem, 26 Dec 2026). LinkedIn is filtered
+  // out of the bottom socials row and the dialog socials row, so
+  // it can never render twice.
   assert.match(src, /teamLinkedInUrl\(member\)/);
   assert.match(src, /\{linkedinUrl && \(/);
+  assert.match(src, /absolute top-3 right-3 z-10/);
+  assert.match(src, /platform !== 'linkedin'/);
+  assert.match(dialog, /platform !== 'linkedin'/);
+  assert.equal(src.split('<LinkedInIcon').length - 1, 1, 'card renders LinkedInIcon once');
+  assert.equal(dialog.split('<LinkedInIcon').length - 1, 1, 'dialog renders LinkedInIcon once');
   // Reduced hover movement: tilt 2, lift 2px, photo zoom 1.02.
   assert.match(src, /max=\{2\}/);
   assert.match(src, /hover:-translate-y-0\.5/);
