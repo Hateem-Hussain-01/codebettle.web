@@ -391,6 +391,13 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/tests/beetle-loading.test.ts',
   'codebettle/tests/cards-coming-soon.test.ts',
   'codebettle/tests/team-visible-socials.test.ts',
+  // Team form trainer fields PR (26 Dec 2026): role type select with
+  // conditional trainer fields (showWhen) on the generic forms pipeline.
+  'codebettle/app/forms/[slug]/form-fields.tsx',
+  'codebettle/lib/db/types.ts',
+  'codebettle/lib/forms.ts',
+  'codebettle/lib/public-form.ts',
+  'codebettle/lib/services/form-schema.ts',
 ]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope

@@ -113,6 +113,12 @@ export function validateFormSchema(
     }
     // A file field's variant, when present, must be one of the four
     // upload variants (absent means 'files' - the server default).
+    if (f.showWhen !== undefined) {
+      const sw = f.showWhen as { fieldId?: unknown; equals?: unknown };
+      if (typeof sw?.fieldId !== 'string' || !sw.fieldId || typeof sw?.equals !== 'string') {
+        errors.push(`${where}: showWhen needs a fieldId and an equals value`);
+      }
+    }
     if (f.type === 'file' && f.uploadVariant !== undefined && !isUploadVariant(f.uploadVariant)) {
       errors.push(`${where}: uploadVariant must be one of picture, document, video, files`);
     }
@@ -322,6 +328,13 @@ export function validateSubmissionAgainstSchema(
     }
   }
   for (const field of schema.fields) {
+    // Conditionally hidden fields are not required and not validated.
+    if (
+      field.showWhen &&
+      String(submitted[field.showWhen.fieldId] ?? '') !== field.showWhen.equals
+    ) {
+      continue;
+    }
     const value = submitted[field.id];
     // A required single checkbox (no options) that is unchecked (false)
     // is empty - an "I agree" box must be checked to submit.

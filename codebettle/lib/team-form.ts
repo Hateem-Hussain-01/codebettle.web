@@ -29,7 +29,10 @@ export const TEAM_FORM_SCHEMA: FormSchema = {
     'Thank you! Your details have been submitted. The CodeBettle team will review them soon.',
   fields: [
     { id: 'fullName', type: 'text', label: 'Full Name', placeholder: 'Your full name', required: true, validation: { maxLength: 120 } },
+    { id: 'roleType', type: 'select', label: 'I am joining as', required: true, options: ['Team Member', 'Trainer'] },
     { id: 'roleTitle', type: 'text', label: 'Role / Title', placeholder: 'e.g. Python Instructor, Marketing Director', required: true, validation: { maxLength: 120 } },
+    { id: 'courseToTeach', type: 'text', label: 'Course You Will Teach', placeholder: 'e.g. Python Crash Course', required: true, validation: { maxLength: 200 }, showWhen: { fieldId: 'roleType', equals: 'Trainer' } },
+    { id: 'teachingExperience', type: 'textarea', label: 'Teaching Experience', placeholder: 'Where and how long have you taught? Students, institutes, online or in person.', required: true, validation: { maxLength: 1500 }, showWhen: { fieldId: 'roleType', equals: 'Trainer' } },
     { id: 'email', type: 'email', label: 'Email', placeholder: 'you@example.com', required: true, validation: { maxLength: 200 } },
     { id: 'phone', type: 'tel', label: 'Phone / WhatsApp', placeholder: '+92 3xx xxxxxxx', required: true, validation: { maxLength: 40 } },
     { id: 'linkedinUrl', type: 'text', label: 'LinkedIn Link', placeholder: 'https://www.linkedin.com/in/your-name', required: false, validation: { maxLength: 300 } },
