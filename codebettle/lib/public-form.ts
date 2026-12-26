@@ -63,6 +63,17 @@ export interface PublicFormField {
   styling?: { width?: 'full' | 'half' };
   /** File fields only: upload variant (default 'files'). */
   uploadVariant?: UploadVariant;
+  /** Conditional visibility: show only when another field has this value. */
+  showWhen?: { fieldId: string; equals: string };
+}
+
+/** True when the field should render for the current values. */
+export function isFieldVisible(
+  field: PublicFormField,
+  data: Record<string, unknown>,
+): boolean {
+  if (!field.showWhen) return true;
+  return String(data[field.showWhen.fieldId] ?? '') === field.showWhen.equals;
 }
 
 /**
@@ -235,6 +246,7 @@ export function validateFormData(
 ): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const field of fields) {
+    if (!isFieldVisible(field, data)) continue;
     const err = validateFieldValue(field, data[field.id]);
     if (err) errors[field.id] = err;
   }
@@ -272,6 +284,7 @@ export function prepareSubmitData(
   const out: Record<string, unknown> = {};
   for (const field of fields) {
     if (field.type === 'file') continue;
+    if (!isFieldVisible(field, data)) continue;
     const value = data[field.id];
     if (field.type === 'number' && typeof value === 'string' && value.trim() !== '') {
       const num = Number(value);

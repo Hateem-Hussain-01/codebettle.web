@@ -58,6 +58,8 @@ export interface FormField {
   styling?: { width?: 'full' | 'half' };
   /** File fields only: upload variant (default 'files'). */
   uploadVariant?: UploadVariant;
+  /** Conditional visibility: show only when another field has this value. */
+  showWhen?: { fieldId: string; equals: string };
 }
 
 export type { FormStyle, FormButtonShape, FormFont, FormWidth } from './form-style';

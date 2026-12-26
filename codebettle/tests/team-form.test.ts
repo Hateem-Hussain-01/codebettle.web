@@ -29,7 +29,10 @@ const STUDENT: SessionUser = { id: 'stu-1', name: 'Ali', email: 'ali@example.com
 
 const VALID_DATA = {
   fullName: 'Test Member',
+  roleType: 'Trainer',
   roleTitle: 'Python Instructor',
+  courseToTeach: 'Python Crash Course',
+  teachingExperience: '2 years teaching Python online',
   email: 'member@example.com',
   phone: '+92 300 1234567',
   linkedinUrl: 'https://www.linkedin.com/in/test-member',
@@ -73,7 +76,10 @@ test('team form schema asks for every field Hateem listed and validates', () => 
   const ids = TEAM_FORM_SCHEMA.fields.map((f) => f.id);
   assert.deepEqual(ids, [
     'fullName',
+    'roleType',
     'roleTitle',
+    'courseToTeach',
+    'teachingExperience',
     'email',
     'phone',
     'linkedinUrl',
@@ -100,13 +106,24 @@ test('public submit stores the submission; honeypot submissions are silently dro
   assert.equal(stored.items[0].data.fullName, 'Test Member');
   assert.equal('website' in stored.items[0].data, false);
 
+  // A team member (not trainer) submits without the trainer fields.
+  const { courseToTeach: _c, teachingExperience: _t, ...memberData } = VALID_DATA;
+  const member = await submitFormService(TEAM_FORM_SLUG, {
+    ...memberData,
+    roleType: 'Team Member',
+    website: '',
+  });
+  assert.equal(member.ok, true, JSON.stringify(member));
+  const afterMember = await listFormSubmissions(form.id, {});
+  assert.equal(afterMember.total, 2);
+
   const bot = await submitFormService(TEAM_FORM_SLUG, {
     ...VALID_DATA,
     website: 'https://spam.example',
   });
   assert.equal(bot.ok, true);
   const after = await listFormSubmissions(form.id, {});
-  assert.equal(after.total, 1);
+  assert.equal(after.total, 2);
 });
 
 test('admin can delete one submission; students cannot; wrong form 404s', async () => {

@@ -375,6 +375,13 @@ const BEETLE_ALLOWLIST = [
   'codebettle/components/sections/TeamSection.tsx',
   'codebettle/tests/cards-coming-soon.test.ts',
   'codebettle/tests/team-visible-socials.test.ts',
+  // Team form trainer fields PR (26 Dec 2026): role type select with
+  // conditional trainer fields (showWhen) on the generic forms pipeline.
+  'codebettle/app/forms/[slug]/form-fields.tsx',
+  'codebettle/lib/db/types.ts',
+  'codebettle/lib/forms.ts',
+  'codebettle/lib/public-form.ts',
+  'codebettle/lib/services/form-schema.ts',
 ];
 
 

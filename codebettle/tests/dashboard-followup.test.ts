@@ -690,6 +690,13 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/lib/services/form-service.ts',
   'codebettle/lib/team-form.ts',
   'codebettle/tests/team-form.test.ts',
+  // Team form trainer fields PR (26 Dec 2026): role type select with
+  // conditional trainer fields (showWhen) on the generic forms pipeline.
+  'codebettle/app/forms/[slug]/form-fields.tsx',
+  'codebettle/lib/db/types.ts',
+  'codebettle/lib/forms.ts',
+  'codebettle/lib/public-form.ts',
+  'codebettle/lib/services/form-schema.ts',
 ];
 
 

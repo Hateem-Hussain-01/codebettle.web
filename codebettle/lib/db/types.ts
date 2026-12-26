@@ -2323,6 +2323,8 @@ export interface FormField {
    * decides the server-enforced accept list (lib/form-uploads.ts).
    */
   uploadVariant?: import('../form-uploads').UploadVariant;
+  /** Conditional visibility: show only when another field has this value. */
+  showWhen?: { fieldId: string; equals: string };
 }
 
 /**

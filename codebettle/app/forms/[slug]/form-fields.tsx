@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { formatFileSize, uploadVariantConfig } from '@/lib/form-uploads';
 import {
   fileAcceptForField,
+  isFieldVisible,
   normalizeFieldOptions,
   type PublicFormField,
 } from '@/lib/public-form';
@@ -239,7 +240,8 @@ interface FieldsProps {
  * full row. A lone half-width field at the end of the list also takes
  * the full row rather than leaving a gap.
  */
-export function PublicFormFields({ fields, values, errors, disabled, onChange, textColor, accentColor }: FieldsProps) {
+export function PublicFormFields({ fields: allFields, values, errors, disabled, onChange, textColor, accentColor }: FieldsProps) {
+  const fields = allFields.filter((f) => isFieldVisible(f, values));
   const rows: PublicFormField[][] = [];
   for (let i = 0; i < fields.length; i++) {
     const field = fields[i];
