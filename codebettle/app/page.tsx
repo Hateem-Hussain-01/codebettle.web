@@ -49,10 +49,11 @@ export default async function Home() {
         */}
         <MacWindow>
           <HeroSection />
+          {/* Skills marquee (Hateem, 28 Dec 2026): right after hero, above stats. */}
+          <SkillsMarquee />
           <StatsSection />
           <FeaturedCourses />
         </MacWindow>
-        <SkillsMarquee />
         <ReviewsCarousel reviews={reviews} />
         <HowItWorks />
         <TestimonialsSection stories={testimonialStories} />

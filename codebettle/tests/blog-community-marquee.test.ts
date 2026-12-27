@@ -54,7 +54,14 @@ test('skills marquee: same-size pills, loop, pause on hover, no invented employe
   assert.ok(marquee.includes('group-hover:[animation-play-state:paused]'));
   assert.ok(marquee.includes('Skills our learners build'));
   assert.ok(read('app/globals.css').includes('@keyframes cb-marquee'));
-  assert.ok(read('app/page.tsx').includes('<SkillsMarquee />'));
+  const page = read('app/page.tsx');
+  assert.ok(page.includes('<SkillsMarquee />'));
+  // Hateem, 28 Dec 2026: marquee right after hero, above stats.
+  const heroAt = page.indexOf('<HeroSection');
+  const marqueeAt = page.indexOf('<SkillsMarquee');
+  const statsAt = page.indexOf('<StatsSection');
+  assert.ok(heroAt >= 0 && marqueeAt > heroAt, 'marquee must come after hero');
+  assert.ok(statsAt > marqueeAt, 'marquee must sit above stats');
 });
 
 test('home FAQ: common questions, truthful answers, WhatsApp for fees/timing', () => {
