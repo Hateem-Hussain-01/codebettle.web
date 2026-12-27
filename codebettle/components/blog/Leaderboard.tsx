@@ -5,9 +5,9 @@ import FadeIn from '@/components/ui/FadeIn';
 import { Trophy, Eye, Crown, Gift } from 'lucide-react';
 
 const MEDALS = [
-  'border-yellow-400/60 bg-yellow-400/10 text-yellow-300',
-  'border-zinc-300/50 bg-zinc-300/10 text-zinc-200',
-  'border-amber-700/60 bg-amber-700/10 text-amber-400',
+  'border-primary/70 bg-primary/10 text-primary-text',
+  'border-dark-border bg-background text-muted',
+  'border-primary/40 bg-primary/5 text-primary-text',
 ];
 
 /** Attractive 15-day article leaderboard on the blog page. */
