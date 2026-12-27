@@ -4,7 +4,7 @@ import { ArrowRight, Quote } from 'lucide-react';
 import Link from 'next/link';
 import TiltCard from '@/components/ui/TiltCard';
 import TeamPhoto from './TeamPhoto';
-import type { SuccessStorySubmission } from '@/lib/db/types';
+import type { PublicSuccessStory } from '@/lib/db/types';
 
 /**
  * Home testimonials (Hateem, 28 Dec 2026): these cards are REAL
@@ -15,12 +15,12 @@ import type { SuccessStorySubmission } from '@/lib/db/types';
  * name and course, and links to the full story page. No invented
  * star ratings.
  */
-function excerpt(story: SuccessStorySubmission): string {
+function excerpt(story: PublicSuccessStory): string {
   const text = (story.experience || story.story || '').replace(/\s+/g, ' ').trim();
   return text.length > 240 ? `${text.slice(0, 237).trimEnd()}...` : text;
 }
 
-export default function TestimonialsSection({ stories }: { stories: SuccessStorySubmission[] }) {
+export default function TestimonialsSection({ stories }: { stories: PublicSuccessStory[] }) {
   if (stories.length === 0) return null;
   return (
     <section className="py-24 bg-background">

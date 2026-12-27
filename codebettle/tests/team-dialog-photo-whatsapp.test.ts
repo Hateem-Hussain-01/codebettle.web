@@ -68,7 +68,7 @@ test('every wa.me link is 923217855411; phone display unchanged', () => {
 
 test('home testimonials come from real approved success stories', () => {
   const home = read('app/page.tsx');
-  assert.ok(home.includes('listApprovedSuccessStories'), 'home must read approved success stories');
+  assert.ok(home.includes('listPublicSuccessStories'), 'home must read approved success stories');
   assert.ok(!home.includes('listTestimonials'), 'home must not read the dummy Testimonial table');
   assert.ok(home.includes("!s.id.startsWith('seed-')"), 'seed stories must be excluded from home');
   assert.ok(home.includes('s.featured'), 'featured real stories come first on home');

@@ -7,7 +7,7 @@ import TiltCard from '@/components/ui/TiltCard';
 import Link from 'next/link';
 import { getPublishedPosts } from '@/lib/db/blog';
 import { getSession } from '@/lib/auth';
-import { Clock, ArrowRight, FileText, Newspaper } from 'lucide-react';
+import { Clock, ArrowRight, FileText, Newspaper, PenLine } from 'lucide-react';
 
 export default async function BlogPage() {
   const [session, posts] = await Promise.all([getSession(), getPublishedPosts()]);
@@ -41,6 +41,13 @@ export default async function BlogPage() {
             </span>
             <h1 className="text-4xl sm:text-5xl font-black text-foreground mt-3 mb-4">Tech <span className="gradient-text">Insights</span></h1>
             <p className="text-muted text-lg leading-relaxed">Articles, tutorials, and tips from our expert instructors.</p>
+            <Link
+              href="/blog/submit"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-ink transition-all hover:bg-primary-dark hover:-translate-y-0.5"
+            >
+              <PenLine className="h-4 w-4" /> Submit Your Blog
+            </Link>
+            <p className="mt-2 text-sm text-muted">Free to write. No word limit. Admin reviews before publishing.</p>
             {categories.length > 0 && (
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 {categories.map((category) => (

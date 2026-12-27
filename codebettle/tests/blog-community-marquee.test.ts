@@ -1,0 +1,79 @@
+// Community blog Option C + skills marquee (Hateem, 28 Dec 2026).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  blogExcerpt,
+  blogReadTime,
+  blogSubmissionSlug,
+  validateBlogSubmission,
+} from '../lib/blog-submission';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
+
+test('blog submission validation: no word limit, required fields only', () => {
+  const long = 'word '.repeat(5000);
+  assert.equal(
+    validateBlogSubmission({ name: 'Areeba', email: 'a@example.com', title: 'My story', content: long }),
+    null,
+  );
+  assert.ok(validateBlogSubmission({ name: '', email: 'a@example.com', title: 'T', content: 'x' }));
+  assert.ok(validateBlogSubmission({ name: 'A', email: 'bad', title: 'T', content: 'x' }));
+  assert.equal(blogSubmissionSlug('Hello World!', 'abcd1234'), 'hello-world-abcd1234');
+  assert.ok(blogExcerpt(long).length <= 180);
+  assert.equal(blogReadTime('one two three'), '1 min read');
+});
+
+test('submit flow: draft for admin approval, never auto-published', () => {
+  const route = read('app/api/blog/submit/route.ts');
+  assert.ok(route.includes('isPublished: false'));
+  assert.ok(route.includes('COMMUNITY_BLOG_TAG'));
+  assert.ok(route.includes('blogSubmitRateLimitKey'));
+  const form = read('app/blog/submit/submit-blog-client.tsx');
+  assert.ok(form.includes('30 percent AI'));
+  assert.ok(form.includes('no word limit'));
+  assert.ok(read('app/blog/page.tsx').includes('Submit Your Blog'));
+  assert.ok(read('app/admin/blog/blog-client.tsx').includes('Pending approval'));
+});
+
+test('article page: editorial split, progress bar, drafts hidden', () => {
+  const page = read('app/blog/[slug]/page.tsx');
+  assert.ok(page.includes('ReadingProgress'));
+  assert.ok(page.includes('lg:sticky'));
+  assert.ok(page.includes('lg:grid-cols-[280px_minmax(0,1fr)]'));
+  assert.ok(page.includes('!post.isPublished'), 'unpublished drafts must 404');
+});
+
+test('skills marquee: same-size pills, loop, pause on hover, no invented employers', () => {
+  const marquee = read('components/sections/SkillsMarquee.tsx');
+  assert.ok(marquee.includes('h-12 w-44'), 'every pill same height and card size');
+  assert.ok(marquee.includes('cb-marquee'));
+  assert.ok(marquee.includes('group-hover:[animation-play-state:paused]'));
+  assert.ok(marquee.includes('Skills our learners build'));
+  assert.ok(read('app/globals.css').includes('@keyframes cb-marquee'));
+  assert.ok(read('app/page.tsx').includes('<SkillsMarquee />'));
+});
+
+test('home FAQ: common questions, truthful answers, WhatsApp for fees/timing', () => {
+  const faq = read('components/sections/HomeFaq.tsx');
+  assert.ok(faq.includes('Common Questions'));
+  assert.ok(faq.includes('certificate'));
+  assert.ok(faq.includes('Campus Ambassador'));
+  assert.ok(faq.includes('Submit Your Blog'));
+  assert.ok(faq.includes('https://wa.me/923217855411'));
+  assert.ok(read('app/page.tsx').includes('<HomeFaq />'));
+});
+
+test('community section: compact, real links, placeholders not invented', () => {
+  const section = read('components/sections/CommunitySection.tsx');
+  assert.ok(section.includes('Be a Part of'));
+  assert.ok(section.includes('CodeBettle Community'));
+  for (const label of ['YouTube', 'LinkedIn', 'Instagram', 'Telegram', 'WhatsApp Group', 'WhatsApp Channel']) {
+    assert.ok(section.includes(label), label);
+  }
+  assert.ok(section.includes('WHATSAPP_COMMUNITY_URL'));
+  assert.ok(read('app/page.tsx').includes('<CommunitySection />'));
+});

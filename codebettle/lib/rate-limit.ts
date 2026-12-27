@@ -346,3 +346,8 @@ export function __clearRateLimits(): void {
   globalForRateLimitWarnings.__cbRateLimitWarnedMissingUpstash = false;
   globalForRateLimitWarnings.__cbRateLimitLastRedisErrorWarnAt = 0;
 }
+
+/** Community blog submissions (public): 5 per 15 minutes, keyed by IP (spam guard). */
+export function blogSubmitRateLimitKey(ip: string): string {
+  return `blog-submit:${ip}`;
+}

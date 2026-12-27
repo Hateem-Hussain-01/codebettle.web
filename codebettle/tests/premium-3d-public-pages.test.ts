@@ -252,6 +252,10 @@ test('dashboard files are untouched by this branch', () => {
       // Audit H2 (25 Dec 2026): layout area guards fail closed
     // without x-pathname; the proxy no longer exempts prefetch.
     'codebettle/app/admin/layout.tsx',
+    // Community blog (Hateem, 28 Dec 2026): admin blog list gains the
+    // Pending approval badge for community submissions - it IS the
+    // approval queue for the public submit form.
+    'codebettle/app/admin/blog/blog-client.tsx',
 ]);
   const dashOnly = dashOnlyFiles();
   const offending = changed.filter(

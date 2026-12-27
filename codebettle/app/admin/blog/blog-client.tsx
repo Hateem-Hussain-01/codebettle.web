@@ -353,7 +353,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
                   <td className="py-3 px-4 text-muted text-xs">{post.category}</td>
                   <td className="py-3 px-4 text-muted text-xs">{post.authorName}</td>
                   <td className="py-3 px-4 text-muted text-xs">{formatDateShort(post.publishedAt)}</td>
-                  <td className="py-3 px-4"><Badge variant={post.isPublished ? 'success' : 'muted'}>{post.isPublished ? 'Published' : 'Draft'}</Badge></td>
+                  <td className="py-3 px-4"><Badge variant={post.isPublished ? 'success' : 'muted'}>{post.isPublished ? 'Published' : post.tags?.includes('community-submission') ? 'Pending approval' : 'Draft'}</Badge></td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-1">
                       <button onClick={() => openEdit(post)} title="Edit article" className="text-muted hover:text-primary-text p-1 cursor-pointer disabled:opacity-50" disabled={busyId === post.id}>

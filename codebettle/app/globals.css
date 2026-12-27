@@ -322,3 +322,9 @@ body {
 .animate-float-slower {
   animation: float-y 8s ease-in-out infinite;
 }
+
+/* Home skills marquee loop (28 Dec 2026). */
+@keyframes cb-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
