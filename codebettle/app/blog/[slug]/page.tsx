@@ -10,6 +10,9 @@ import { sanitizeBlogHtml } from '@/lib/sanitize';
 import { Clock, Tag, FileText, Download, CalendarDays, PenLine } from 'lucide-react';
 import Link from 'next/link';
 import ReadingProgress from '@/components/blog/ReadingProgress';
+import ArticleViewBeacon from '@/components/blog/ArticleViewBeacon';
+import { articleStats } from '@/lib/db/writer';
+import { Eye } from 'lucide-react';
 
 /** A post's `content` is HTML when it was written in the admin rich-text
  * editor, and plain text for older posts. HTML is sanitized before it is
@@ -45,10 +48,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // never public, even by direct slug.
   if (!post || !post.isPublished) notFound();
   const session = await getSession();
+  const stats = await articleStats([post.id]).catch(() => new Map());
+  const views = stats.get(post.id)?.views ?? 0;
 
   return (
     <>
       <ReadingProgress />
+      <ArticleViewBeacon slug={post.slug} />
       <Navbar session={session} />
       <main className="min-h-screen bg-background pt-16">
         <div className="h-72 sm:h-96 relative overflow-hidden">
@@ -71,6 +77,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div className="mt-5 space-y-2 border-t border-dark-border pt-4 text-sm text-muted">
                   <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4" />{formatDate(post.publishedAt)}</p>
                   <p className="flex items-center gap-2"><Clock className="h-4 w-4" />{post.readTime}</p>
+                  <p className="flex items-center gap-2"><Eye className="h-4 w-4" />{views} impressions</p>
                 </div>
                 {post.tags.length > 0 && (
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-dark-border pt-4">
