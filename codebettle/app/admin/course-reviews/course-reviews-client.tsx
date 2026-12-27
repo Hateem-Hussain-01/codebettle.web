@@ -222,7 +222,7 @@ export default function CourseReviewsClient() {
             className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
               tab === t.key
                 ? 'border-primary bg-primary text-ink'
-                : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'
+                : 'border-dark-border bg-surface text-zinc-300 hover:border-primary'
             }`}
           >
             {t.label} ({counts[t.key]})
@@ -231,7 +231,7 @@ export default function CourseReviewsClient() {
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-sm text-zinc-400">
+        <div className="rounded-xl border border-dark-border bg-dark-card p-8 text-center text-sm text-zinc-400">
           {tab === 'pending'
             ? 'No reviews waiting for approval.'
             : tab === 'all'
@@ -241,7 +241,7 @@ export default function CourseReviewsClient() {
       ) : (
         <ul className="space-y-4">
           {visible.map((review) => (
-            <li key={review.id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
+            <li key={review.id} className="rounded-xl border border-dark-border bg-dark-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -288,7 +288,7 @@ export default function CourseReviewsClient() {
               </div>
 
               {editing?.id === review.id && (
-                <div className="mt-4 space-y-3 border-t border-zinc-800 pt-4">
+                <div className="mt-4 space-y-3 border-t border-dark-border pt-4">
                   <div>
                     <label className="mb-1 block text-xs font-medium text-zinc-400">Rating</label>
                     <StarRating rating={editRating} interactive onChange={setEditRating} />
@@ -303,7 +303,7 @@ export default function CourseReviewsClient() {
                   <label className="block">
                     <span className="mb-1 block text-xs font-medium text-zinc-400">Review</span>
                     <textarea
-                      className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-foreground outline-none focus:border-yellow-400"
+                      className="w-full rounded-lg border border-dark-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-yellow-400"
                       rows={4}
                       maxLength={2000}
                       value={editComment}
@@ -313,7 +313,7 @@ export default function CourseReviewsClient() {
                   <label className="block">
                     <span className="mb-1 block text-xs font-medium text-zinc-400">Status</span>
                     <select
-                      className="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-foreground outline-none focus:border-yellow-400"
+                      className="rounded-lg border border-dark-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-yellow-400"
                       value={editStatus}
                       onChange={(e) => setEditStatus(e.target.value as ReviewStatus)}
                     >

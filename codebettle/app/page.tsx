@@ -10,16 +10,25 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import BlogPreview from '@/components/sections/BlogPreview';
 import CTABanner from '@/components/sections/CTABanner';
 import { getSession } from '@/lib/auth';
-import { listTestimonials } from '@/lib/db/testimonials';
+import { listApprovedSuccessStories } from '@/lib/db/success-stories';
 import { listEnabledStudentReviews } from '@/lib/db/student-reviews';
 
 export default async function Home() {
-  const session = await getSession();
-  const testimonials = await listTestimonials();
+  const [session, approvedStories, reviews] = await Promise.all([
+    getSession(),
+    listApprovedSuccessStories(),
+    listEnabledStudentReviews(),
+  ]);
+  // Home testimonials (Hateem, 28 Dec 2026): REAL approved success
+  // stories only - featured first. The old dummy Testimonial table
+  // (seed names like Sana Javed) is no longer shown on home, and
+  // seed stories are excluded too.
+  const realStories = approvedStories.filter((s) => !s.id.startsWith('seed-'));
+  const featuredStories = realStories.filter((s) => s.featured);
+  const testimonialStories = (featuredStories.length > 0 ? featuredStories : realStories).slice(0, 6);
   // Home reviews carousel (PR #32): enabled admin-managed reviews
   // only. Empty (or the migration not run yet) = the section hides
   // itself; no fake reviews are ever seeded.
-  const reviews = await listEnabledStudentReviews();
 
   return (
     <>
@@ -42,7 +51,7 @@ export default async function Home() {
         </MacWindow>
         <ReviewsCarousel reviews={reviews} />
         <HowItWorks />
-        <TestimonialsSection testimonials={testimonials} />
+        <TestimonialsSection stories={testimonialStories} />
         <BlogPreview />
         <CTABanner />
       </main>

@@ -80,7 +80,7 @@ test('defaults: six verified platforms, no X/Twitter, no YouTube', () => {
   );
   assert.ok(defaults.every((d) => d.url && !d.url.includes('#')));
   assert.equal(defaults.find((d) => d.key === 'github')?.url, 'https://github.com/Hateem-Hussain-01');
-  assert.equal(defaults.find((d) => d.key === 'whatsapp')?.url, 'https://wa.me/923055261893');
+  assert.equal(defaults.find((d) => d.key === 'whatsapp')?.url, 'https://wa.me/923217855411');
   assert.equal(defaults.find((d) => d.key === 'email')?.url, 'mailto:info@codebettle.com');
 });
 
@@ -301,7 +301,7 @@ test('AuthSocialNav: same shared source, same four links + community pill, uncha
   assert.match(nav, /WHATSAPP_COMMUNITY_URL/);
   assert.match(nav, /Join our community/);
   assert.match(nav, /whatsapp[\s\S]*facebook[\s\S]*instagram[\s\S]*linkedin/);
-  assert.doesNotMatch(nav, /wa\.me\/923055261893/);
+  assert.doesNotMatch(nav, /wa\.me\/923217855411/);
   assert.doesNotMatch(nav, /61561458044925/);
   assert.doesNotMatch(nav, /codebettle\?igsh/);
   assert.doesNotMatch(nav, /linkedin\.com\/company\/codebettle/);

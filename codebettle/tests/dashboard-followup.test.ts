@@ -697,6 +697,36 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/lib/forms.ts',
   'codebettle/lib/public-form.ts',
   'codebettle/lib/services/form-schema.ts',
+  // Light-theme contrast + team dialog/photo + WhatsApp number +
+  // sidebar hover off + home real testimonials batch (Hateem,
+  // 28 Dec 2026): this branch touches allowlisted files, so every
+  // file it changes is listed here, same pattern as earlier PRs.
+  'codebettle/app/admin/course-reviews/course-reviews-client.tsx',
+  'codebettle/app/globals.css',
+  'codebettle/app/page.tsx',
+  'codebettle/components/layout/CollapsibleSidebar.tsx',
+  'codebettle/components/sections/HeroSection.tsx',
+  'codebettle/components/sections/TeamCardInteractive.tsx',
+  'codebettle/components/sections/TeamMemberDialog.tsx',
+  'codebettle/components/sections/TeamPhoto.tsx',
+  'codebettle/components/sections/TeamSection.tsx',
+  'codebettle/components/sections/TestimonialsSection.tsx',
+  'codebettle/lib/email/templates.ts',
+  'codebettle/lib/links.ts',
+  'codebettle/lib/social.ts',
+  'codebettle/tests/collapsible-sidebar.test.ts',
+  'codebettle/tests/email-enrollment-payment.test.ts',
+  'codebettle/tests/hero-code-typewriter.test.ts',
+  'codebettle/tests/light-theme-contrast.test.ts',
+  'codebettle/tests/links-page.test.ts',
+  'codebettle/tests/social-links.test.ts',
+  'codebettle/tests/team-dialog-photo-whatsapp.test.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/dashboard-followup.test.ts',
+  'codebettle/tests/dashboard-v32.test.ts',
+  'codebettle/tests/website-intro.test.ts',
+  'codebettle/app/loading.tsx',
+  'codebettle/app/courses/page.tsx',
 ];
 
 

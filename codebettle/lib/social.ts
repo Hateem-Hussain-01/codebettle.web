@@ -19,8 +19,9 @@
  *    including removing a default platform by deleting/disabling it.
  *
  * Decisions from the user (11 Nov 2026):
- * - Phone is +92 305 5261893 (the 305 number, already on the login
- *   page), NOT the 321 number. Email stays info@codebettle.com - the
+ * - Phone display/tel is +92 305 5261893 (the 305 number, already
+ *   on the login page). WhatsApp chat links use 03217855411
+ *   (Hateem, 28 Dec 2026): https://wa.me/923217855411. Email stays info@codebettle.com - the
  *   address already in the footer; no different email was invented.
  * - GitHub is https://github.com/Hateem-Hussain-01 (Eman's decision;
  *   no CodeBettle GitHub link existed on the site before - the only
@@ -57,7 +58,7 @@ export const SOCIAL_PLATFORMS: readonly SocialPlatform[] = [
   {
     key: 'whatsapp',
     label: 'WhatsApp',
-    defaultUrl: 'https://wa.me/923055261893',
+    defaultUrl: 'https://wa.me/923217855411',
   },
   {
     key: 'facebook',

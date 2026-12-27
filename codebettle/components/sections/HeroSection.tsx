@@ -58,7 +58,7 @@ const CODE_LINES: CodeSegment[][] = [
   [
     { text: '        ', className: 'text-muted' },
     { text: 'return ', className: 'text-primary-text' },
-    { text: '"Level up"', className: 'text-primary-light' },
+    { text: '"Level up"', className: 'text-code-string' },
   ],
   [{ text: ' ', className: '' }],
   [
@@ -66,13 +66,13 @@ const CODE_LINES: CodeSegment[][] = [
     { text: ' = ', className: 'text-muted' },
     { text: 'Developer', className: 'text-foreground font-semibold' },
     { text: '(', className: 'text-muted' },
-    { text: '"Future You"', className: 'text-primary-light' },
+    { text: '"Future You"', className: 'text-code-string' },
     { text: ')', className: 'text-muted' },
   ],
   [
     { text: 'you.learn', className: 'text-foreground' },
     { text: '(', className: 'text-muted' },
-    { text: '"Python"', className: 'text-primary-light' },
+    { text: '"Python"', className: 'text-code-string' },
     { text: ')', className: 'text-muted' },
   ],
   [{ text: '# start today', className: 'text-muted' }],

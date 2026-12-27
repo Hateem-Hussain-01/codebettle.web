@@ -40,7 +40,8 @@ test('code window keeps the exact student.py code, as data', () => {
     assert.ok(src.includes(token), `CODE_LINES must contain ${token}`);
   }
   assert.ok(src.includes('text-primary-text'), 'keywords must stay gold');
-  assert.ok(src.includes('text-primary-light'), 'string literals must stay light gold');
+  assert.ok(src.includes('text-code-string'), 'string literals must use the theme-safe code-string token');
+  assert.ok(!src.includes('text-primary-light'), 'primary-light is invisible on white in light theme');
   assert.ok(src.includes('student.py'), 'code window filename must stay student.py');
 });
 

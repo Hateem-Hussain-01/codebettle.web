@@ -10,8 +10,7 @@ import { getSession } from '@/lib/auth';
 import { Clock, ArrowRight, FileText, Newspaper } from 'lucide-react';
 
 export default async function BlogPage() {
-  const session = await getSession();
-  const posts = await getPublishedPosts();
+  const [session, posts] = await Promise.all([getSession(), getPublishedPosts()]);
   // The hero's 3D chips show the categories that actually have
   // posts - real data, decorative only (no filtering behaviour).
   const categories = [...new Set(posts.map((post) => post.category))].slice(0, 6);

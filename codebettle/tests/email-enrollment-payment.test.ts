@@ -38,7 +38,7 @@ test('enrollment received: badge, greeting spacing, summary card, next steps, no
   assert.ok(t.html.includes('confirmation email'));
   assert.ok(t.html.includes('Please Note') && t.html.includes('48 hours'));
   assert.ok(t.html.includes('Contact Us on WhatsApp'));
-  assert.ok(t.html.includes('https://wa.me/923055261893'), 'verified support WhatsApp');
+  assert.ok(t.html.includes('https://wa.me/923217855411'), 'verified support WhatsApp');
   assert.ok(t.html.includes('details mentioned above are incorrect'));
   assert.ok(t.html.includes('Kind regards,') && t.html.includes('Team CodeBettle'));
   assert.ok(t.html.includes('Stay Connected With CodeBettle'), 'navy footer');

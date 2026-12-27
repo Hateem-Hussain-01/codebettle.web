@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import type { TeamMember } from '@/lib/db/types';
 import TeamMemberDialog from './TeamMemberDialog';
 
@@ -19,6 +19,7 @@ export default function TeamCardInteractive({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
   return (
     <>
       <div
@@ -41,7 +42,7 @@ export default function TeamCardInteractive({
       >
         {children}
       </div>
-      {open && <TeamMemberDialog member={member} onClose={() => setOpen(false)} />}
+      {open && <TeamMemberDialog member={member} onClose={close} />}
     </>
   );
 }

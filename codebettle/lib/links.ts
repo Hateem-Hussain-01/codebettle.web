@@ -29,7 +29,7 @@ export const DEFAULT_LINKS: readonly DefaultLink[] = [
   { label: 'Book a Call', url: 'https://codebettle.com/book-a-call', icon: 'call', order: 1 },
   { label: 'Our Success Stories', url: 'https://codebettle.com/success-stories', icon: 'stories', order: 2 },
   { label: 'Become a Campus Ambassador', url: 'https://codebettle.com/become-ambassador', icon: 'ambassador', order: 3 },
-  { label: 'Chat on WhatsApp', url: 'https://wa.me/923055261893', icon: 'whatsapp', order: 4 },
+  { label: 'Chat on WhatsApp', url: 'https://wa.me/923217855411', icon: 'whatsapp', order: 4 },
   { label: 'Join Our WhatsApp Community', url: 'https://chat.whatsapp.com/GDclFx0AVxn2uxxAdwDVj2', icon: 'community', order: 5 },
 ];
 
