@@ -161,30 +161,22 @@ test('search: the collapsed search icon expands the rail and focuses the input',
 });
 
 // ---------------------------------------------------------------------------
-// 4. Effects - gliding highlight, tooltips, badges, reduced motion
+// 4. Effects - static highlight, tooltips, badges, reduced motion
 // ---------------------------------------------------------------------------
 
-test('highlight: a single layoutId pill rests on the active row and glides to the hovered row', () => {
-  assert.match(sidebar, /layoutId="sidebar-nav-highlight"/);
+test('highlight: static active-row highlight, no moving hover pill (Hateem, 28 Dec 2026)', () => {
+  // The gliding layoutId pill jumped back to the open section when
+  // the cursor sat between two rows - Hateem ordered it OFF.
+  assert.doesNotMatch(sidebar, /layoutId="sidebar-nav-highlight"/);
+  assert.doesNotMatch(sidebar, /hoveredHref/);
+  assert.doesNotMatch(sidebar, /HIGHLIGHT_SPRING/);
   assert.match(sidebar, /highlightedHref/);
-  // Active row when idle, hovered row on hover, keyboard-selected
-  // result while searching.
-  assert.match(sidebar, /hoveredHref \?\? \(isSearching/);
+  // Active row when idle, keyboard-selected result while searching.
+  assert.match(sidebar, /isSearching\s*\? \(hits\[activeResultIndex\]/);
   assert.match(sidebar, /activeItem\?\.href/);
-  // CodeBettle motion (Eman, 20 Nov 2026 - the pill lagged a full
-  // row behind the cursor while it moved down the list): the glide
-  // is a FAST critically damped spring (stiffness 800, damping 40,
-  // mass 0.5 - damping ratio ~1.0, settles in ~0.1s without
-  // overshoot), so the pill sits on the hovered row at every step.
-  // Still no bounce, no expo curve - fast, not snappy.
-  assert.match(sidebar, /stiffness: 800, damping: 40, mass: 0\.5/);
 });
 
-test('highlight: the hovered row lights up instantly, before the pill arrives', () => {
-  // The row under the cursor carries its own instant hover
-  // background (Eman, 20 Nov 2026 - the hover must read as
-  // responsive even while the pill is still gliding). The pill
-  // (absolute inset-0) covers it once it arrives.
+test('highlight: hover is only the row instant background, nothing moves', () => {
   assert.match(sidebar, /hover:bg-dark-border\/40/);
 });
 

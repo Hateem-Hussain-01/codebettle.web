@@ -75,13 +75,11 @@ interface CollapsibleSidebarProps {
  *   expand: the rail grows, then labels fade in with a stagger). The
  *   two states are sequenced with short timeouts so neither step
  *   jumps; under reduced motion both steps happen instantly.
- * - Gliding row highlight: a single framer-motion layoutId pill that
- *   rests on the active row and glides to the hovered row - on a fast
- *   critically damped spring (~0.1s settle, Eman 20 Nov 2026: the old
- *   slow spring lagged a full row behind the cursor) so the pill sits
- *   on the hovered row at every step, plus an instant hover background
- *   on the row itself that lights up on the same frame the cursor
- *   arrives.
+ * - Static row highlight (Hateem, 28 Dec 2026): the highlight stays
+ *   on the active row and never moves on hover - the old gliding
+ *   pill jumped back to the open section when the cursor sat
+ *   between two rows, so it was turned off. Hover is only the row's
+ *   own instant background.
  * - Collapsed tooltips: portaled to document.body (so the scrolling
  *   nav and the clipping aside can never cut them off), positioned
  *   from the hovered row's bounding rect.
@@ -104,17 +102,6 @@ interface CollapsibleSidebarProps {
 const EASE_OUT = 'easeOut' as const;
 /** House motion duration - matches FadeIn (0.45s ease-out). */
 const MOTION_DURATION = 0.45;
-/** Gliding highlight spring - the pill must TRACK the cursor: it
- *  rests on the active row and glides to the hovered row at every
- *  step as the pointer moves down the list (Eman, 20 Nov 2026 - the
- *  old spring, stiffness 200 / damping 22, settled in ~0.2s per hop,
- *  so the pill lagged a full row behind the cursor while it moved).
- *  stiffness 800 / damping 40 / mass 0.5 is still critically damped
- *  (damping ratio ~1.0) so it settles without overshoot, but it
- *  settles in ~0.1s - fast enough to sit on the hovered row at every
- *  step, slow enough to read as a glide rather than a snap. NOT the
- *  video's snappy bounce - no overshoot, no expo curve. */
-const HIGHLIGHT_SPRING = { type: 'spring', stiffness: 800, damping: 40, mass: 0.5 } as const;
 /** Labels fade out over 300ms before the rail starts shrinking. */
 const COLLAPSE_LABEL_DELAY_MS = 300;
 /** Labels start fading in shortly after the rail starts growing. */
@@ -248,7 +235,6 @@ export default function CollapsibleSidebar({
   const [logoUrl] = useState(serverConfig?.logoUrl ?? DEFAULT_LOGO_URL);
   const [logoFailed, setLogoFailed] = useState(false);
   const [query, setQuery] = useState('');
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [activeResultIndex, setActiveResultIndex] = useState(0);
   const [tooltip, setTooltip] = useState<{ top: number; left: number; text: string } | null>(null);
   const [focusSearchAfterExpand, setFocusSearchAfterExpand] = useState(false);
@@ -262,14 +248,18 @@ export default function CollapsibleSidebar({
   // hits; while idle it renders the tree below.
   const hits = searchNavItems(navItems, query);
   const activeItem = navItems.find((item) => isActiveItem(pathname, item.href));
-  // The gliding highlight rests on the DEEPEST active row: a child
+  // The static highlight rests on the DEEPEST active row: a child
   // when the user is on a sub-page, otherwise its parent.
   const activeHref =
     activeItem?.children?.find((child) => isActiveItem(pathname, child.href))?.href ?? activeItem?.href ?? null;
-  // The gliding highlight rests on the active row, follows the hovered
-  // row, and (while searching) the keyboard-selected result.
-  const highlightedHref =
-    hoveredHref ?? (isSearching ? (hits[activeResultIndex]?.item.href ?? null) : activeHref);
+  // Static highlight only (Hateem, 28 Dec 2026: the moving hover
+  // pill jumped back to the open section when the cursor sat
+  // between two rows - turned OFF). The highlight stays on the
+  // active row, or the keyboard-selected result while searching.
+  // Hover is just the row's own instant background, nothing moves.
+  const highlightedHref = isSearching
+    ? (hits[activeResultIndex]?.item.href ?? null)
+    : activeHref;
 
   // Expandable submenus: which parents are open. Parents of the
   // active page start open; navigating onto a sub-page opens its
@@ -450,27 +440,16 @@ export default function CollapsibleSidebar({
     const submenuOpen = openSubmenus.has(item.href);
     const rowId = isSearching ? `sidebar-result-${item.href}` : undefined;
 
-    // The gliding row-highlight pill (shared by every row shape).
+    // Static row highlight: active row (or keyboard-selected search
+    // result) only. No moving/gliding pill (Hateem, 28 Dec 2026).
     const highlight = isHighlighted ? (
-      reduceMotion ? (
-        <span
-          aria-hidden="true"
-          className={cn(
-            'absolute inset-0 rounded-lg',
-            isActive ? 'border border-primary/20 bg-primary/10' : 'bg-dark-border/60',
-          )}
-        />
-      ) : (
-        <motion.span
-          aria-hidden="true"
-          layoutId="sidebar-nav-highlight"
-          transition={HIGHLIGHT_SPRING}
-          className={cn(
-            'absolute inset-0 rounded-lg',
-            isActive ? 'border border-primary/20 bg-primary/10' : 'bg-dark-border/60',
-          )}
-        />
-      )
+      <span
+        aria-hidden="true"
+        className={cn(
+          'absolute inset-0 rounded-lg',
+          isActive ? 'border border-primary/20 bg-primary/10' : 'bg-dark-border/60',
+        )}
+      />
     ) : null;
 
     const icon = (
@@ -543,11 +522,9 @@ export default function CollapsibleSidebar({
             );
           }}
           onMouseEnter={(e) => {
-            setHoveredHref(item.href);
             showTooltipFor(e.currentTarget, item.label);
           }}
           onMouseLeave={() => {
-            setHoveredHref(null);
             hideTooltip();
           }}
           aria-label={item.label}
@@ -575,16 +552,11 @@ export default function CollapsibleSidebar({
       return (
         <div
           key={item.href}
-          onMouseEnter={() => setHoveredHref(item.href)}
           onMouseLeave={() => {
-            setHoveredHref(null);
             hideTooltip();
           }}
-          // Instant hover background (Eman, 20 Nov 2026): the row
-          // under the cursor lights up on the same frame, while the
-          // gliding pill catches up in ~0.1s - the hover never reads
-          // as lagging. The pill (absolute inset-0) covers this
-          // background once it arrives.
+          // Instant hover background only - no moving pill
+          // (Hateem, 28 Dec 2026).
           className="relative rounded-lg hover:bg-dark-border/40"
         >
           {highlight}
@@ -643,31 +615,25 @@ export default function CollapsibleSidebar({
           if (mobile) onClose();
         }}
         onMouseEnter={(e) => {
-          setHoveredHref(item.href);
           if (effectiveCollapsed) {
             showTooltipFor(e.currentTarget, showBadge ? `${item.label} · ${badgeText}` : item.label);
           }
         }}
         onMouseLeave={() => {
-          setHoveredHref(null);
           hideTooltip();
         }}
         aria-label={item.label}
         aria-current={isActive ? 'page' : undefined}
         className={cn(
-          // Instant hover background (Eman, 20 Nov 2026): the row
-          // under the cursor lights up on the same frame, while the
-          // gliding pill catches up in ~0.1s - the hover never reads
-          // as lagging. The pill (absolute inset-0) covers this
-          // background once it arrives.
+          // Instant hover background only - no moving pill
+          // (Hateem, 28 Dec 2026).
           'relative flex items-center gap-3 rounded-lg py-2.5 text-sm font-medium outline-none transition-colors hover:bg-dark-border/40 focus-visible:ring-2 focus-visible:ring-primary/60',
           effectiveCollapsed ? 'justify-center px-2' : 'px-3',
           isActive ? 'text-primary-text' : 'text-muted hover:text-foreground',
         )}
       >
-        {/* Gliding row-highlight pill: rests on the active row, glides
-            to the hovered row (or the keyboard-selected search
-            result). Plain span under reduced motion. */}
+        {/* Static row highlight: active row (or keyboard-selected
+            search result) only, never moves on hover. */}
         {highlight}
         {/* Icon: FLIP-glides to the centre when the rail collapses. */}
         {icon}

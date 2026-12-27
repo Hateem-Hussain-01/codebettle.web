@@ -11,14 +11,13 @@ import { listEnabledTeamMembers } from '@/lib/db/team-members';
 import { Target, Eye, Heart } from 'lucide-react';
 
 export default async function AboutPage() {
-  const session = await getSession();
+  const [session, teamMembers] = await Promise.all([getSession(), listEnabledTeamMembers()]);
   // Admin-managed team (PR #32, moved here from /success-stories by
   // Eman's 13 Nov 2026 change; flat by his 14 Nov 2026 change):
   // enabled members only, ONE flat list in the admin-set display
   // order (sortOrder) - no department/hierarchy grouping. Empty
   // until the migration has run / an admin adds members - the
   // section shows its honest empty state instead of breaking.
-  const teamMembers = await listEnabledTeamMembers();
 
   return (
     <>

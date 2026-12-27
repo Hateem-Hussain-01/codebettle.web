@@ -15,10 +15,12 @@ export default async function CoursesPage() {
   await connection();
   const allCourses = await getPublishedCourses();
   const instructorIds = [...new Set(allCourses.map((c) => c.instructorId))];
+  // Parallel instructor lookups (28 Dec 2026 speed fix): the old
+  // sequential loop paid one database round trip per instructor.
+  const instructors = await Promise.all(instructorIds.map((id) => getUserById(id)));
   const instructorNames: Record<string, string> = {};
-  for (const id of instructorIds) {
-    const instructor = await getUserById(id);
-    instructorNames[id] = instructor?.name ?? 'Instructor';
-  }
+  instructorIds.forEach((id, i) => {
+    instructorNames[id] = instructors[i]?.name ?? 'Instructor';
+  });
   return <CoursesClient courses={allCourses.map(toPublicCourse)} instructorNames={instructorNames} />;
 }

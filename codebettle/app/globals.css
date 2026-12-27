@@ -14,6 +14,9 @@
   --color-primary-light: #FDE68A;
   /* Module 6 - split tokens (see the light-mode block below). */
   --color-primary-text: #F5C518;
+  /* Hero code-window string literals: pale gold on near-black in dark,
+     dark gold on white in light (primary-light #FEF3C7 was invisible). */
+  --color-code-string: #FDE68A;
   --color-ink: #111111;
   --color-dark: #111111;
   --color-dark-card: #1C1C1C;
@@ -64,6 +67,7 @@
   --color-primary-dark: #C9A000;
   --color-primary-light: #FEF3C7;
   --color-primary-text: #8A6D00;
+  --color-code-string: #8A6D00; /* 4.92:1 on white */
   --color-ink: #111111;
   --color-dark: #FFFFFF;
   --color-dark-card: #FFFFFF;
@@ -92,6 +96,14 @@
   --color-orange-400: #C2410C; /* 5.18:1 */
   --color-cyan-400: #0E7490;   /* 5.36:1 */
   --color-gray-400: #4B5563;   /* 7.56:1 */
+  /* Paler shades used by admin banners/chips: same darker targets. */
+  --color-red-200: #B91C1C;    /* 6.47:1 */
+  --color-green-200: #15803D;  /* 5.02:1 */
+  --color-blue-300: #1D4ED8;   /* 6.70:1 */
+  --color-yellow-200: #A16207; /* 4.92:1 */
+  --color-yellow-300: #A16207; /* 4.92:1 */
+  --color-zinc-300: #3F3F46;   /* 10.44:1 */
+  --color-zinc-400: #52525B;   /* 7.73:1 */
 }
 
 /* Light-mode helpers that hardcode dark colours (see below). */

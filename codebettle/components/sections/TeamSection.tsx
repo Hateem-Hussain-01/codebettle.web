@@ -4,6 +4,7 @@ import { GithubIcon, LinkedInIcon } from '@/components/auth/BrandIcons';
 import type { TeamMember } from '@/lib/db/types';
 import { resolveTeamSocials, teamLinkedInUrl, type TeamSocialPlatform } from '@/lib/management';
 import TeamCardInteractive from './TeamCardInteractive';
+import TeamPhoto from './TeamPhoto';
 import { Globe } from 'lucide-react';
 
 /**
@@ -68,14 +69,13 @@ export default function TeamSection({ members }: { members: TeamMember[] }) {
                 <LinkedInIcon className="w-4 h-4" />
               </a>
             )}
-            {member.photoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[4/3] object-cover object-[center_12%] group-hover:scale-[1.02] transition-transform duration-500" />
-            ) : (
-              <div className="w-full aspect-[4/3] bg-primary/10 flex items-center justify-center">
-                <span className="text-6xl font-black text-primary-text">{member.fullName.charAt(0).toUpperCase()}</span>
-              </div>
-            )}
+            <TeamPhoto
+              photoUrl={member.photoUrl}
+              fullName={member.fullName}
+              className="w-full aspect-[4/3] object-cover object-[center_12%] group-hover:scale-[1.02] transition-transform duration-500"
+              initialClassName="text-6xl"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
             <div className="p-5 flex flex-col flex-1">
               <div className="min-w-0">
                 <h3 className="text-lg font-bold text-foreground leading-tight truncate">{member.fullName}</h3>

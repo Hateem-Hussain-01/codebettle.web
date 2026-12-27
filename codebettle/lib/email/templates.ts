@@ -120,7 +120,7 @@ export function emailLayout(input: LayoutInput): string {
     'https://www.instagram.com/codebettle';
   const whatsappUrl =
     SOCIAL_PLATFORMS.find((platform) => platform.key === 'whatsapp')?.defaultUrl ??
-    'https://wa.me/923055261893';
+    'https://wa.me/923217855411';
   const stayConnectedFooter = `<tr>
           <td style="padding: 28px 32px; background-color: #0B1F3A; text-align: center;">
             <p style="margin: 0 0 6px 0; font-size: 18px; font-weight: bold; color: #FFFFFF;">Stay Connected With CodeBettle</p>
@@ -457,7 +457,7 @@ function supportWhatsappUrl(override?: string): string {
   if (override) return override;
   return (
     SOCIAL_PLATFORMS.find((platform) => platform.key === 'whatsapp')?.defaultUrl ??
-    'https://wa.me/923055261893'
+    'https://wa.me/923217855411'
   );
 }
 

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import TeamPhoto from './TeamPhoto';
 import { Globe, X } from 'lucide-react';
 import { GithubIcon, LinkedInIcon } from '@/components/auth/BrandIcons';
 import type { TeamMember } from '@/lib/db/types';
@@ -31,6 +33,7 @@ export default function TeamMemberDialog({
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -38,12 +41,16 @@ export default function TeamMemberDialog({
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus?.();
     };
   }, [onClose]);
 
-  return (
+  // Portal to <body>: the card sits inside TiltCard, whose transform
+  // makes it the containing block for fixed descendants, so an
+  // in-place fixed dialog was trapped inside the card (overlapping
+  // the grid) while body scroll stayed locked (Hateem, 28 Dec 2026).
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Theme audit: dark scrim behind the dialog - stays dark in both themes. */}
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
@@ -61,14 +68,13 @@ export default function TeamMemberDialog({
         >
           <X className="w-5 h-5" />
         </button>
-        {member.photoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={member.photoUrl} alt={member.fullName} className="w-full aspect-[16/10] object-cover object-[center_12%]" />
-        ) : (
-          <div className="w-full aspect-[16/10] bg-primary/10 flex items-center justify-center">
-            <span className="text-7xl font-black text-primary-text">{member.fullName.charAt(0).toUpperCase()}</span>
-          </div>
-        )}
+        <TeamPhoto
+          photoUrl={member.photoUrl}
+          fullName={member.fullName}
+          className="w-full aspect-[16/10] object-cover object-[center_12%]"
+          initialClassName="text-7xl"
+          sizes="(max-width: 640px) 100vw, 512px"
+        />
         <div className="overflow-y-auto p-6">
           <h3 className="text-2xl font-bold text-foreground leading-tight flex items-center gap-2">
             <span className="min-w-0">{member.fullName}</span>
@@ -97,7 +103,8 @@ export default function TeamMemberDialog({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

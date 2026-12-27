@@ -67,7 +67,7 @@ test('DEFAULT_LINKS seeds the 6 verified links, in order, with valid icons', () 
       'https://codebettle.com/book-a-call',
       'https://codebettle.com/success-stories',
       'https://codebettle.com/become-ambassador',
-      'https://wa.me/923055261893',
+      'https://wa.me/923217855411',
       'https://chat.whatsapp.com/GDclFx0AVxn2uxxAdwDVj2',
     ],
   );
