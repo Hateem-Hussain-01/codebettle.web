@@ -6,6 +6,7 @@ import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { SiteSettingsProvider } from '@/components/layout/Footer';
 import { NavConfigProvider } from '@/components/layout/NavConfigProvider';
+import VisitorBeacon from '@/components/layout/VisitorBeacon';
 import { THEME_COOKIE, THEME_SCRIPT, parseThemeCookie } from '@/lib/theme';
 import { getSiteSettings } from '@/lib/services/settings-service';
 import { getPublicNavConfig } from '@/lib/nav-config';
@@ -93,6 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             CSS animations are handled by the media query in globals.css.
           */}
           <MotionConfig reducedMotion="user"><SiteSettingsProvider settings={settings}><NavConfigProvider value={navConfig}>
+            <VisitorBeacon />
             {children}</NavConfigProvider></SiteSettingsProvider></MotionConfig>
         </ThemeProvider>
         <Toaster

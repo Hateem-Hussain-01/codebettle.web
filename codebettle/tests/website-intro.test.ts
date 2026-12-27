@@ -442,6 +442,17 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/tests/blog-community-marquee.test.ts',
   'codebettle/app/loading.tsx',
   'codebettle/app/courses/page.tsx',
+  // Visitors analytics (28 Dec 2026): beacon mounted in the root
+  // layout (an intro source file), so this branch is in scope here.
+  'codebettle/app/admin/layout.tsx',
+  'codebettle/app/admin/visitors/page.tsx',
+  'codebettle/app/api/visitors/route.ts',
+  'codebettle/components/layout/VisitorBeacon.tsx',
+  'codebettle/lib/admin-access.ts',
+  'codebettle/lib/db/visitors.ts',
+  'codebettle/lib/visitors.ts',
+  'codebettle/tests/admin-access.test.ts',
+  'codebettle/tests/visitors.test.ts',
 ]);
   // Merged state: on main the diff vs merge-base is empty, so there
   // is nothing to guard. Same vacuous-pass pattern as the V32 scope
