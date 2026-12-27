@@ -34,6 +34,17 @@ export async function getBlogPostById(id: string): Promise<BlogPost | null> {
   return mapBlogPostRow(row);
 }
 
+/** Community submissions need a real authorId (FK to User). The
+ * submitter is a guest, so the post is owned by the first admin
+ * account; the public byline stays the submitter's name and their
+ * email rides in tags for admin contact. */
+export async function getBlogOwnerId(): Promise<string | null> {
+  const admin = await getDb().orm.public.User.where({ role: 'admin' }).first();
+  if (admin) return admin.id;
+  const any = await getDb().orm.public.User.first();
+  return any?.id ?? null;
+}
+
 export interface CreateBlogPostInput {
   slug: string;
   title: string;

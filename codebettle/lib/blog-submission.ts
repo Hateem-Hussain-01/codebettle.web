@@ -8,7 +8,7 @@
  * Community category, tagged community-submission, so the existing
  * admin blog panel is the approval queue: Publish approves it,
  * Delete rejects it. Nothing submitted is public before approval.
- * The submitter email is kept in authorId (admin-only field, never
+ * The submitter email is kept in a guest-email tag (admin-only, never
  * rendered on the public site) so admin can contact the author.
  */
 export const COMMUNITY_BLOG_CATEGORY = 'Community';
