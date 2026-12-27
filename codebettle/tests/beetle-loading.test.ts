@@ -426,6 +426,19 @@ const BEETLE_ALLOWLIST = [
   'codebettle/tests/blog-community-marquee.test.ts',
   'codebettle/app/loading.tsx',
   'codebettle/app/courses/page.tsx',
+  // Visitors analytics (28 Dec 2026): this branch touches
+  // allowlisted files, so every file it changes is listed here,
+  // same pattern as earlier PRs.
+  'codebettle/app/admin/layout.tsx',
+  'codebettle/app/admin/visitors/page.tsx',
+  'codebettle/app/api/visitors/route.ts',
+  'codebettle/app/layout.tsx',
+  'codebettle/components/layout/VisitorBeacon.tsx',
+  'codebettle/lib/admin-access.ts',
+  'codebettle/lib/db/visitors.ts',
+  'codebettle/lib/visitors.ts',
+  'codebettle/tests/admin-access.test.ts',
+  'codebettle/tests/visitors.test.ts',
 ];
 
 

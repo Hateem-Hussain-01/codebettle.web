@@ -49,6 +49,7 @@ export type AdminAreaKey =
   | 'blog'
   | 'content'
   | 'reports'
+  | 'visitors'
   | 'certificates'
   | 'applications'
   | 'forms'
@@ -104,6 +105,12 @@ export const ADMIN_AREAS: readonly AdminArea[] = [
   { key: 'blog', label: 'Blog', href: '/admin/blog', description: 'Blog posts, including PDF uploads' },
   { key: 'content', label: 'Content', href: '/admin/content', description: 'Site content pages' },
   { key: 'reports', label: 'Reports', href: '/admin/reports', description: 'Reports and exports' },
+  // Visitors analytics (28 Dec 2026): public-site page visits,
+  // sources, devices and locations. A NEW area (not folded into
+  // 'reports') because it is live traffic data with its own page.
+  // Restricted admins do NOT get it by default (secure default:
+  // missing keys are denied).
+  { key: 'visitors', label: 'Visitors', href: '/admin/visitors', description: 'Website visitors: page views, sources, devices, locations' },
   { key: 'certificates', label: 'Certificates', href: '/admin/certificates', description: 'Issued certificates' },
   { key: 'applications', label: 'Applications', href: '/admin/applications', description: 'Instructor applications' },
   // Phase 6: forms builder (forms for any purpose). A NEW area (not

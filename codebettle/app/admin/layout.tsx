@@ -9,7 +9,7 @@ import { hasAdminCapability } from '@/lib/rbac';
 import { isSuperAdmin } from '@/lib/super-admin';
 import { canSeeAuditLog } from '@/components/audit/audit-helpers';
 import PortalLayout from '@/components/layout/PortalLayout';
-import { LayoutDashboard, BookOpen, Users, GraduationCap, ClipboardList, Tag, Bell, FileText, Newspaper, BarChart2, Award, Settings, UserCheck, Mail, Megaphone, MessageSquare, ShieldCheck, ScrollText, ListChecks, Mails, User, Trophy, SlidersHorizontal, Star, PanelTop, CalendarCheck, UserPlus, MailPlus, Link2, LayoutTemplate, Coins, Ticket } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Users, GraduationCap, ClipboardList, Tag, Bell, FileText, Newspaper, BarChart2, Award, Settings, UserCheck, Mail, Megaphone, MessageSquare, ShieldCheck, ScrollText, ListChecks, Mails, User, Trophy, SlidersHorizontal, Star, PanelTop, CalendarCheck, UserPlus, MailPlus, Link2, LayoutTemplate, Coins, Ticket, Eye } from 'lucide-react';
 
 const NAV_ICONS = {
   dashboard: <LayoutDashboard className="w-5 h-5" />,
@@ -28,6 +28,8 @@ const NAV_ICONS = {
   blog: <Newspaper className="w-5 h-5" />,
   content: <FileText className="w-5 h-5" />,
   reports: <BarChart2 className="w-5 h-5" />,
+  // Visitors analytics sidebar icon.
+  visitors: <Eye className="w-5 h-5" />,
   certificates: <Award className="w-5 h-5" />,
   applications: <UserCheck className="w-5 h-5" />,
   // Phase 6 - Forms Builder sidebar icon.
