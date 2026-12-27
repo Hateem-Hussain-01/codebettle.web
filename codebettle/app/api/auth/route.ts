@@ -35,6 +35,7 @@ import {
 import { isEmailVerificationRequired } from '@/lib/services/settings-service';
 import { VIEW_AS_COOKIE } from '@/lib/view-as';
 import { REFERRAL_POPUP_COOKIE, referralPopupCookieOptions } from '@/lib/referral-popup';
+import { loginLandingUrl } from '@/lib/portals';
 
 /** Login-event recording is best-effort: it must never block a sign-in. */
 async function safeRecordLoginEvent(input: Parameters<typeof recordLoginEvent>[0]): Promise<void> {
@@ -240,12 +241,18 @@ export async function POST(request: NextRequest) {
         teamAccess = false;
       }
     }
-    const dashboardUrl = landingDashboardUrl({
+    const priorityUrl = landingDashboardUrl({
       role: user.role,
       isAdmin: user.isAdmin,
       isTeacher: user.isTeacher,
       hasTeamAccess: teamAccess,
     });
+    // Multi-role (Hateem, 28 Dec 2026): every login with 2+ portals
+    // asks "Kis portal mein jana hai?". The secret admin sign-in tab
+    // keeps landing straight in the admin panel.
+    const dashboardUrl = requestedRole === 'admin'
+      ? priorityUrl
+      : await loginLandingUrl(user, priorityUrl);
     const response = NextResponse.json({ user, success: true, dashboardUrl });
     response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
     // A fresh sign-in ends any stale view-as state (Phase 2, Module 21.4).

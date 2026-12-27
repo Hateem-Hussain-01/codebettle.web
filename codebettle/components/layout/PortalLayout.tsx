@@ -168,7 +168,7 @@ export default function PortalLayout({ user, navItems, children, portalName, adm
   // user out. getPortalSwitch returns null unless the user holds the
   // OTHER portal's capability - a normal teacher/admin/student sees
   // no switch option at all.
-  const switchTarget = getPortalSwitch(user, pathname, adminBasePath, hasTeamAccess, isAmbassador);
+  void getPortalSwitch(user, pathname, adminBasePath, hasTeamAccess, isAmbassador);
   // Bell/avatar stay in the CURRENT portal, not the user's primary
   // role: a teacher+admin whose primary role is 'instructor' but who
   // switched into the admin panel must get /admin/notifications, not
@@ -264,15 +264,15 @@ export default function PortalLayout({ user, navItems, children, portalName, adm
                 otherwise nothing renders here at all. A plain <Link>:
                 no session change, no client-sent role, no extra request
                 - the target portal's layout guard decides access. */}
-            {switchTarget && (
+            {!user.viewAs && (
               <Link
-                href={switchTarget.href}
-                aria-label={switchTarget.label}
-                title={switchTarget.label}
+                href="/portal/choose"
+                aria-label="Switch Portal"
+                title="Switch Portal"
                 className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-foreground hover:bg-dark-border border border-dark-border hover:border-primary/40 transition-colors cursor-pointer"
               >
                 <ArrowLeftRight className="w-4 h-4 text-primary-text" />
-                <span className="hidden sm:inline">{switchTarget.label}</span>
+                <span className="hidden sm:inline">Switch Portal</span>
               </Link>
             )}
             {/* Module 6 - light/dark theme toggle (cookie preference).

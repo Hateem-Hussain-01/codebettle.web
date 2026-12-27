@@ -307,15 +307,15 @@ test('wiring: PortalLayout renders the switch as a <Link> from getPortalSwitch, 
   // argument is the server-checked ambassador flag, so approved
   // ambassadors get a switch option to /student/ambassador.
   assert.match(src, /getPortalSwitch\(user, pathname, adminBasePath, hasTeamAccess, isAmbassador\)/);
-  assert.match(src, /href=\{switchTarget\.href\}/);
-  assert.match(src, /aria-label=\{switchTarget\.label\}/);
+  assert.match(src, /href="\/portal\/choose"/);
+  assert.match(src, /aria-label="Switch Portal"/);
   // The switch link sits in the topbar <header>, next to the bell -
   // not buried in the sidebar, so it is visible on every portal page.
   const headerAt = src.indexOf('<header');
-  const switchAt = src.indexOf('switchTarget.href');
+  const switchAt = src.indexOf('/portal/choose');
   assert.ok(headerAt >= 0 && switchAt > headerAt, 'switch link must be inside the topbar header');
   // Labels are the exact strings the task requires.
-  assert.match(src, /switchTarget\.label/);
+  assert.match(src, /Switch Portal/);
   const helper = read('lib/portal-switch.ts');
   assert.ok(helper.includes('Switch to Teacher Portal'));
   assert.ok(helper.includes('Switch to Admin Panel'));

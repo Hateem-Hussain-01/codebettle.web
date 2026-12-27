@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { getPublishedPosts } from '@/lib/db/blog';
 import { getSession } from '@/lib/auth';
 import { Clock, ArrowRight, FileText, Newspaper, PenLine } from 'lucide-react';
+import Leaderboard from '@/components/blog/Leaderboard';
 
 export default async function BlogPage() {
   const [session, posts] = await Promise.all([getSession(), getPublishedPosts()]);
@@ -97,6 +98,7 @@ export default async function BlogPage() {
             ))}
           </div>
         </div>
+        <Leaderboard />
       </main>
       <Footer />
     </>

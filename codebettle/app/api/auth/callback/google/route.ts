@@ -20,6 +20,7 @@ import { getAmbassadorByUserId } from '@/lib/db/ambassadors';
 import { recordLoginEvent } from '@/lib/db/login-events';
 import { VIEW_AS_COOKIE } from '@/lib/view-as';
 import { REFERRAL_POPUP_COOKIE, referralPopupCookieOptions } from '@/lib/referral-popup';
+import { loginLandingUrl } from '@/lib/portals';
 
 /**
  * GET /api/auth/callback/google - Google redirects back here with
@@ -150,6 +151,7 @@ export async function GET(request: NextRequest) {
       }
     }
   }
+  dashboardUrl = await loginLandingUrl(user, dashboardUrl);
   const target = getSafeRedirect(stored.redirect, dashboardUrl);
 
   const response = NextResponse.redirect(new URL(target, origin));
