@@ -72,14 +72,14 @@ test.afterEach(() => {
 // Shared source: resolution rules (lib/social.ts)
 // ---------------------------------------------------------------------------
 
-test('defaults: six verified platforms, no X/Twitter, no YouTube', () => {
+test('defaults: five verified platforms, no GitHub, no X/Twitter, no YouTube', () => {
   const defaults = defaultSocialLinks();
   assert.deepEqual(
     defaults.map((d) => d.key),
-    ['whatsapp', 'facebook', 'instagram', 'linkedin', 'github', 'email'],
+    ['whatsapp', 'facebook', 'instagram', 'linkedin', 'email'],
   );
   assert.ok(defaults.every((d) => d.url && !d.url.includes('#')));
-  assert.equal(defaults.find((d) => d.key === 'github')?.url, 'https://github.com/Hateem-Hussain-01');
+  assert.equal(defaults.find((d) => d.key === 'github'), undefined, 'no GitHub icon in footer (Hateem, 28 Dec 2026)');
   assert.equal(defaults.find((d) => d.key === 'whatsapp')?.url, 'https://wa.me/923217855411');
   assert.equal(defaults.find((d) => d.key === 'email')?.url, 'mailto:info@codebettle.com');
 });
@@ -289,7 +289,7 @@ test('Footer contact constants: 305 phone and info@ email in the shared source',
   const social = read('lib/social.ts');
   assert.match(social, /\+92 305 5261893/);
   assert.match(social, /info@codebettle\.com/);
-  assert.match(social, /github\.com\/Hateem-Hussain-01/);
+  assert.doesNotMatch(social, /github\.com\/Hateem-Hussain-01/);
   assert.doesNotMatch(social, /twitter\.com|youtube\.com/i);
   assert.doesNotMatch(social, /300 1234567/);
 });

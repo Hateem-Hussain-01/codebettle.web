@@ -8,15 +8,18 @@ import ReviewsCarousel from '@/components/sections/ReviewsCarousel';
 import HowItWorks from '@/components/sections/HowItWorks';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import BlogPreview from '@/components/sections/BlogPreview';
+import SkillsMarquee from '@/components/sections/SkillsMarquee';
+import HomeFaq from '@/components/sections/HomeFaq';
+import CommunitySection from '@/components/sections/CommunitySection';
 import CTABanner from '@/components/sections/CTABanner';
 import { getSession } from '@/lib/auth';
-import { listApprovedSuccessStories } from '@/lib/db/success-stories';
+import { listPublicSuccessStories } from '@/lib/services/success-story-service';
 import { listEnabledStudentReviews } from '@/lib/db/student-reviews';
 
 export default async function Home() {
   const [session, approvedStories, reviews] = await Promise.all([
     getSession(),
-    listApprovedSuccessStories(),
+    listPublicSuccessStories(),
     listEnabledStudentReviews(),
   ]);
   // Home testimonials (Hateem, 28 Dec 2026): REAL approved success
@@ -49,10 +52,13 @@ export default async function Home() {
           <StatsSection />
           <FeaturedCourses />
         </MacWindow>
+        <SkillsMarquee />
         <ReviewsCarousel reviews={reviews} />
         <HowItWorks />
         <TestimonialsSection stories={testimonialStories} />
         <BlogPreview />
+        <HomeFaq />
+        <CommunitySection />
         <CTABanner />
       </main>
       <Footer />

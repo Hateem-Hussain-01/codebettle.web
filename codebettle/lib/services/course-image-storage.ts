@@ -502,3 +502,32 @@ export async function deletePageImage(path: string, client?: SupabaseClient): Pr
     throw new Error(`Page image delete failed: ${error.message}`);
   }
 }
+
+/**
+ * Upload a community blog submission image to
+ * `course-images/blog-submissions/<uuid>.<ext>` (Hateem, 28 Dec 2026:
+ * free blog submissions with an article image). Same validation as
+ * every other public image upload.
+ */
+export async function uploadBlogSubmissionImage(
+  file: CourseImageFile,
+  client?: SupabaseClient,
+): Promise<{ url: string; path: string }> {
+  const body = await validateAndReadImage(
+    file,
+    ALLOWED_COURSE_IMAGE_TYPES,
+    MAX_COURSE_IMAGE_BYTES,
+    'Only JPG, PNG, WebP or GIF images are allowed',
+    'Image must be 5 MB or smaller',
+  );
+  const storage = client ?? getCourseImageStorageClient();
+  const path = `blog-submissions/${randomUUID()}.${EXTENSIONS[file.type]}`;
+  const { data, error } = await storage.storage
+    .from(COURSE_IMAGE_BUCKET)
+    .upload(path, body, { contentType: file.type, upsert: false });
+  if (error || !data) {
+    throw new Error(`Blog image upload failed: ${error?.message ?? 'unknown error'}`);
+  }
+  const { data: publicUrl } = storage.storage.from(COURSE_IMAGE_BUCKET).getPublicUrl(data.path);
+  return { url: publicUrl.publicUrl, path: data.path };
+}

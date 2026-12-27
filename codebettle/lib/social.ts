@@ -23,9 +23,9 @@
  *   on the login page). WhatsApp chat links use 03217855411
  *   (Hateem, 28 Dec 2026): https://wa.me/923217855411. Email stays info@codebettle.com - the
  *   address already in the footer; no different email was invented.
- * - GitHub is https://github.com/Hateem-Hussain-01 (Eman's decision;
- *   no CodeBettle GitHub link existed on the site before - the only
- *   GitHub links in code were instructor-profile links).
+ * - No GitHub icon in the footer (Hateem, 28 Dec 2026: remove it).
+ *   The github platform key stays so an admin-added GitHub row
+ *   still resolves its icon if he ever re-adds it.
  * - NO YouTube link (not theirs) and NO X/Twitter slot - neither is a
  *   known platform here and neither is in the defaults. If an admin
  *   types an unknown name (including X/Twitter), the row is stored
@@ -75,11 +75,6 @@ export const SOCIAL_PLATFORMS: readonly SocialPlatform[] = [
     key: 'linkedin',
     label: 'LinkedIn',
     defaultUrl: 'https://www.linkedin.com/company/codebettle/',
-  },
-  {
-    key: 'github',
-    label: 'GitHub',
-    defaultUrl: 'https://github.com/Hateem-Hussain-01',
   },
   { key: 'email', label: 'Email', defaultUrl: 'mailto:info@codebettle.com' },
 ] as const;
