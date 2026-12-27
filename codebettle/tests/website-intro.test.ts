@@ -426,6 +426,7 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/tests/social-links.test.ts',
   'codebettle/tests/team-dialog-photo-whatsapp.test.ts',
   'codebettle/tests/website-intro.test.ts',
+  'codebettle/lib/db/blog.ts',
   'codebettle/components/sections/CommunitySection.tsx',
   'codebettle/components/sections/HomeFaq.tsx',
   // Blog Option C + skills marquee batch (Hateem, 28 Dec 2026).

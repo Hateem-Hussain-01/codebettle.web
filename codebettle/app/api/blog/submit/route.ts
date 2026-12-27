@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { checkRateLimitAsync, getClientIp, blogSubmitRateLimitKey } from '@/lib/rate-limit';
-import { createBlogPost } from '@/lib/db/blog';
+import { createBlogPost, getBlogOwnerId } from '@/lib/db/blog';
 import { uploadBlogSubmissionImage } from '@/lib/services/course-image-storage';
 import { isUploadValidationError } from '@/lib/services/file-validation';
 import {
@@ -53,6 +53,8 @@ export async function POST(request: NextRequest) {
       size: image.size,
       arrayBuffer: await image.arrayBuffer(),
     });
+    const ownerId = await getBlogOwnerId();
+    if (!ownerId) throw new Error('No blog owner account');
     const post = await createBlogPost({
       slug: blogSubmissionSlug(input.title, randomUUID().slice(0, 8)),
       title: input.title.trim(),
@@ -60,12 +62,12 @@ export async function POST(request: NextRequest) {
       content: input.content.trim(),
       thumbnail: url,
       category: COMMUNITY_BLOG_CATEGORY,
-      authorId: `guest:${input.email.trim().toLowerCase()}`,
+      authorId: ownerId,
       authorName: input.name.trim(),
       publishedAt: null,
       isPublished: false,
       readTime: blogReadTime(input.content),
-      tags: [COMMUNITY_BLOG_TAG],
+      tags: [COMMUNITY_BLOG_TAG, `guest-email:${input.email.trim().toLowerCase()}`],
     });
     return NextResponse.json({ ok: true, id: post.id }, { status: 201 });
   } catch (e) {

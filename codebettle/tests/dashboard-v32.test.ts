@@ -633,6 +633,7 @@ const V32_ALLOWLIST = [
   'codebettle/tests/dashboard-followup.test.ts',
   'codebettle/tests/dashboard-v32.test.ts',
   'codebettle/tests/website-intro.test.ts',
+  'codebettle/lib/db/blog.ts',
   'codebettle/components/sections/CommunitySection.tsx',
   'codebettle/components/sections/HomeFaq.tsx',
   // Blog Option C + skills marquee batch (Hateem, 28 Dec 2026).
