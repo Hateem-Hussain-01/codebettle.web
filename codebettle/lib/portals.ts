@@ -5,6 +5,7 @@
  * One portal goes straight there.
  */
 import { hasAdminCapability, hasTeacherCapability } from './rbac';
+import type { UserRole } from './db/types';
 import { adminUrl } from './admin-url';
 import { hasTeamAccess } from './db/team';
 import { getAmbassadorByUserId } from './db/ambassadors';
@@ -13,7 +14,7 @@ import { isWriter } from './db/writer';
 export interface PortalOption { id: string; label: string; description: string; href: string; }
 
 export async function portalsForUser(user: {
-  id: string; email: string; role: string; isAdmin?: boolean; isTeacher?: boolean;
+  id: string; email: string; role: UserRole; isAdmin?: boolean; isTeacher?: boolean;
 }): Promise<PortalOption[]> {
   const portals: PortalOption[] = [];
   if (hasAdminCapability(user)) portals.push({ id: 'admin', label: 'Admin Panel', description: 'Manage CodeBettle', href: adminUrl('/dashboard') });
@@ -32,7 +33,7 @@ export async function portalsForUser(user: {
 
 /** Landing after login: chooser when 2+ portals, else the only portal. */
 export async function loginLandingUrl(user: {
-  id: string; email: string; role: string; isAdmin?: boolean; isTeacher?: boolean;
+  id: string; email: string; role: UserRole; isAdmin?: boolean; isTeacher?: boolean;
 }, fallback: string): Promise<string> {
   try {
     const portals = await portalsForUser(user);

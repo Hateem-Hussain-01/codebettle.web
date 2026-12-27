@@ -30,7 +30,7 @@ test('login chooser and switch button wiring', () => {
   const auth = readFileSync(new URL('../app/api/auth/route.ts', import.meta.url), 'utf8');
   assert.match(auth, /loginLandingUrl/);
   const portals = readFileSync(new URL('../lib/portals.ts', import.meta.url), 'utf8');
-  assert.match(portals, /portals\.length >= 2.*\/portal\/choose/s);
+  assert.match(portals, /portals\.length >= 2[\s\S]*\/portal\/choose/);
   const layout = readFileSync(new URL('../components/layout/PortalLayout.tsx', import.meta.url), 'utf8');
   assert.match(layout, /Switch Portal/);
   assert.match(layout, /\/portal\/choose/);
