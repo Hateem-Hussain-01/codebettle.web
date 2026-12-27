@@ -439,6 +439,24 @@ const BEETLE_ALLOWLIST = [
   'codebettle/lib/visitors.ts',
   'codebettle/tests/admin-access.test.ts',
   'codebettle/tests/visitors.test.ts',
+  // Writer portal + leaderboard + portal chooser (Hateem, 28 Dec 2026).
+  'codebettle/app/api/auth/callback/google/route.ts',
+  'codebettle/app/api/auth/route.ts',
+  'codebettle/app/api/blog/view/route.ts',
+  'codebettle/app/api/writer/articles/route.ts',
+  'codebettle/app/blog/page.tsx',
+  'codebettle/app/portal/choose/page.tsx',
+  'codebettle/app/writer/dashboard/page.tsx',
+  'codebettle/app/writer/layout.tsx',
+  'codebettle/app/writer/new/page.tsx',
+  'codebettle/components/blog/ArticleViewBeacon.tsx',
+  'codebettle/components/blog/Leaderboard.tsx',
+  'codebettle/components/layout/PortalLayout.tsx',
+  'codebettle/lib/db/writer.ts',
+  'codebettle/lib/portals.ts',
+  'codebettle/lib/writer.ts',
+  'codebettle/tests/portal-switch.test.ts',
+  'codebettle/tests/writer-leaderboard.test.ts',
 ];
 
 
