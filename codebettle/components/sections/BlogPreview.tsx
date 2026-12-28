@@ -35,7 +35,7 @@ export default async function BlogPreview() {
           {posts.map((post, i) => (
             <FadeIn key={post.id} delay={i * 0.1} y={24} className="h-full">
             <Link href={`/blog/${post.slug}`} className="block h-full">
-              <TiltCard max={5} className="h-full">
+              <TiltCard max={2.4} className="h-full">
               <div className="group bg-surface border border-dark-border rounded-xl overflow-hidden hover:border-primary/30 hover:-translate-y-1 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 h-full flex flex-col">
                 <div className="h-44 overflow-hidden">
                   <img src={post.thumbnail} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
