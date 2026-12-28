@@ -98,7 +98,7 @@ test('About: accent scene in the hero, depth on the team block', () => {
 test('Spotlight: accent scene in the hero, tilt on the stats, depth on stats + stories', () => {
   const page = read('app/success-stories/page.tsx');
   assert.ok(page.includes('<PageAccentScene layout="right"'), 'Spotlight hero must carry the right accent scene');
-  assert.ok(page.includes('<TiltCard key={stat.label} max={5}>'), 'Spotlight stat cells must tilt gently (max 5°)');
+  assert.ok(page.includes('<TiltCard key={stat.label} max={2.4}>'), 'Spotlight stat cells must tilt gently (max 2.4°)');
   assert.equal(page.match(/<SectionDepth>/g)?.length, 2, 'Spotlight must wrap exactly two blocks in depth (stats + stories)');
   // The stats themselves are untouched: same settings values, same labels.
   assert.ok(page.includes('stats.activeStudents'), '1500+ Active Students must stay');
