@@ -564,7 +564,7 @@ export interface UpdateCourseInput {
   level?: CourseLevel;
   pricePkr?: number;
   isFree?: boolean;
-  instructorId?: string;
+  instructorId?: string | null;
   zoomLink?: string | null;
   schedule?: CourseSchedule | null;
   status?: CourseStatus;
@@ -588,11 +588,14 @@ export async function updateCourse(id: string, input: UpdateCourseInput): Promis
   const row = await getDb()
     .orm.public.Course.where({ id })
     .where((c) => c.deletedAt.isNull())
+    // instructorId may be null (unassign, Hateem 28 Dec 2026); the
+    // generated contract still types it non-null, hence the cast.
+    // The live column is nullable (ALTER applied on deploy).
     .update(
       stripUndefined({
         ...rest,
         ...(category !== undefined ? { category: categoryToStorage(category) } : {}),
-      }),
+      }) as never,
     );
   if (!row) return null;
   return getCourseById(id);

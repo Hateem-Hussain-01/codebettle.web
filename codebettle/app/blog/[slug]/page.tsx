@@ -55,12 +55,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <ReadingProgress />
       <ArticleViewBeacon slug={post.slug} />
       <Navbar session={session} />
-      <main className="min-h-screen bg-background pt-16">
+      <main className="relative min-h-screen overflow-hidden bg-background pt-16">
+        {/* Login-page grid texture (Hateem, 28 Dec 2026): same layers
+            as components/auth/AuthShell.tsx so the black background
+            is not plain. Cards stay opaque, text stays readable in
+            light and dark theme. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-70"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, color-mix(in srgb, var(--color-foreground) 12%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-foreground) 12%, transparent) 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+          }}
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background/80" />
+        <div aria-hidden="true" className="absolute top-1/4 left-1/2 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-primary/5 blur-[100px]" />
         {/* Option C Editorial Split (Hateem, 28 Dec 2026): sticky
             writer details on the side, article title first, header
             image below the title, then the article body. Reading
             progress bar on top, fade/slide on scroll. */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 relative pb-20">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
           <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
             <FadeIn>
               <aside className="rounded-2xl border border-dark-border bg-dark-card p-6 lg:sticky lg:top-24">

@@ -88,7 +88,7 @@ export const courseUpdateSchema = z.object({
   level: z.enum(courseLevels).optional(),
   price: z.number().int().min(0).optional(),
   isFree: z.boolean().optional(),
-  instructorId: z.string().min(1).optional(),
+  instructorId: z.string().min(1).nullable().optional(),
   zoomLink: z.string().nullable().optional(),
   schedule: scheduleSchema.nullable().optional(),
   status: z.enum(courseStatuses).optional(),
