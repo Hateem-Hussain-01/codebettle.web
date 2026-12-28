@@ -102,7 +102,12 @@ export default function ReferralCodesClient({ initialRows, referralReady, credit
     }
   };
 
-  const patchRow = async (id: string, body: Record<string, unknown>, successMessage: string) => {
+  const patchRow = async (
+    id: string,
+    body: Record<string, unknown>,
+    successMessage: string,
+    savedCode?: string,
+  ): Promise<boolean> => {
     setSavingId(id);
     try {
       const res = await fetch(`/api/admin/referral-codes/${id}`, {
@@ -113,13 +118,27 @@ export default function ReferralCodesClient({ initialRows, referralReady, credit
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         toast.error(data.error ?? 'Could not update the code');
-        return;
+        return false;
       }
       const row = data.row as ReferralCodeRow | undefined;
-      if (row) setRows((r) => r.map((x) => (x.id === row.id ? row : x)));
+      // Refresh the visible row immediately from the code that was just
+      // saved. Do not depend only on the API row: if that row is missing
+      // or stale, the heading/copy button above would keep showing (and
+      // copying) the old code until a full page reload. Preserve the
+      // display name already on screen, which the PATCH row does not carry.
+      setRows((r) =>
+        r.map((x) =>
+          x.id === id
+            ? { ...x, ...(row ?? {}), id: x.id, name: x.name, code: savedCode ?? row?.code ?? x.code }
+            : x,
+        ),
+      );
+      if (savedCode) setCopiedCode(null);
       toast.success(successMessage);
+      return true;
     } catch {
       toast.error('Could not update the code');
+      return false;
     } finally {
       setSavingId(null);
     }
@@ -131,8 +150,13 @@ export default function ReferralCodesClient({ initialRows, referralReady, credit
       toast.error('Enter the new referral code');
       return;
     }
-    await patchRow(row.id, { action: 'change-code', referralCode: code }, `Code changed to ${code}`);
-    setEditingId(null);
+    const saved = await patchRow(
+      row.id,
+      { action: 'change-code', referralCode: code },
+      `Code changed to ${code}`,
+      code,
+    );
+    if (saved) setEditingId(null);
   };
 
   return (
