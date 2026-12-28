@@ -103,7 +103,10 @@ export default function HomeThread() {
         points.push({ x: railX + side * amplitude, y });
         side = -side;
       }
-      points.push({ x: railX, y: endY - 70 });
+      // Start the final bend well above the button so it sweeps
+      // in as one wide curve, never an L-shaped corner
+      // (Hateem, 28 Dec 2026).
+      points.push({ x: railX, y: endY - 170 });
       if (knot) points.push(knot);
       else points.push({ x: railX, y: endY });
       // Smooth S-curves between waypoints keep the wave flowing
@@ -112,8 +115,18 @@ export default function HomeThread() {
       for (let i = 1; i < points.length; i++) {
         const p0 = points[i - 1];
         const p1 = points[i];
-        const dy = Math.max(30, (p1.y - p0.y) / 2);
-        path += ` C ${p0.x} ${p0.y + dy}, ${p1.x} ${p1.y - dy}, ${p1.x} ${p1.y}`;
+        if (knot && i === points.length - 1) {
+          // Wide rounded sweep into the knot: leave the rail
+          // gradually and arrive almost level with the button.
+          const c1x = p0.x;
+          const c1y = p1.y - 45;
+          const c2x = p0.x + (p1.x - p0.x) * 0.45;
+          const c2y = p1.y - 8;
+          path += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p1.x} ${p1.y}`;
+        } else {
+          const dy = Math.max(30, (p1.y - p0.y) / 2);
+          path += ` C ${p0.x} ${p0.y + dy}, ${p1.x} ${p1.y - dy}, ${p1.x} ${p1.y}`;
+        }
       }
       const next: Geometry = { width: mainRect.width, height: mainRect.height, path, startY, endY, knot };
       geoRef.current = next;
