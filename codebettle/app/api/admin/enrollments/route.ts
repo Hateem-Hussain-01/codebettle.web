@@ -17,6 +17,7 @@ export async function GET(request: NextRequest) {
   const page = await listEnrollments({
     studentId: params.get('studentId') ?? undefined,
     courseId: params.get('courseId') ?? undefined,
+    batchId: params.get('batchId') ?? undefined,
     page: params.get('page') ?? undefined,
     limit: params.get('limit') ?? undefined,
   });

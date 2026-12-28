@@ -28,9 +28,9 @@ export default function CTABanner() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
-              <Link href="/auth/register">
+              <Link id="thread-knot" href="/courses/full-stack-python-development">
                 <Button size="lg" variant="primary" className="group">
-                  Get Started Free
+                  Register for Batch 10
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>

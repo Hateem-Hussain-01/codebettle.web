@@ -194,6 +194,37 @@ export default function InstructorsClient({ instructors: allInstructors, courseC
     }
   };
 
+  /**
+   * Unassign a course from this instructor (Hateem, 28 Dec 2026):
+   * red Unassign button next to Assigned, with confirm. PATCHes
+   * { instructorId: null }; the instructor's other courses stay.
+   */
+  const unassignCourse = async (course: { id: string; title: string; instructorId: string }) => {
+    if (!assignTarget) return;
+    const target = assignTarget;
+    if (!window.confirm(`Unassign "${course.title}" from ${target.name}?`)) return;
+    setAssigningId(course.id);
+    try {
+      const res = await fetch(`/api/admin/courses/${course.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ instructorId: null }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { toast.error(data.error || 'Could not unassign course'); return; }
+      setCourses(cs => cs.map(c => c.id === course.id ? { ...c, instructorId: '' } : c));
+      setCoursesByInstructor(prev => {
+        const next: Record<string, { id: string; title: string }[]> = {};
+        for (const [k, v] of Object.entries(prev)) next[k] = v.filter(c => c.id !== course.id);
+        return next;
+      });
+      setCourseCounts(prev => ({ ...prev, [target.id]: Math.max(0, (prev[target.id] ?? 0) - 1) }));
+      toast.success(`"${course.title}" unassigned from ${target.name}`);
+    } finally {
+      setAssigningId(null);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <FadeIn className="flex items-center justify-between">
@@ -312,7 +343,12 @@ export default function InstructorsClient({ instructors: allInstructors, courseC
                           : <p className="text-muted text-xs">No instructor yet</p>}
                     </div>
                     {alreadyAssigned
-                      ? <Badge variant="success">Assigned</Badge>
+                      ? (
+                        <div className="flex items-center gap-2">
+                          <Badge variant="success">Assigned</Badge>
+                          <Button size="sm" variant="danger" loading={assigningId === course.id} onClick={() => unassignCourse(course)}>Unassign</Button>
+                        </div>
+                      )
                       : <Button size="sm" loading={assigningId === course.id} onClick={() => assignCourse(course)}>Assign</Button>}
                   </div>
                 );

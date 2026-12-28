@@ -273,7 +273,8 @@ export async function listEnrollments(opts: ListEnrollmentsOptions = {}): Promis
   let query = getDb().orm.public.Enrollment.where((e) => e.deletedAt.isNull());
   if (opts.studentId) query = query.where({ studentId: opts.studentId });
   if (opts.courseId) query = query.where({ courseId: opts.courseId });
-  if (opts.batchId) query = query.where({ batchId: opts.batchId });
+  if (opts.batchId === 'none') query = query.where((e) => e.batchId.isNull());
+  else if (opts.batchId) query = query.where({ batchId: opts.batchId });
   const total = (await query.all()).length;
   const rows = await query.orderBy((e) => e.enrolledAt.desc()).limit(params.limit).offset(params.offset).all();
   const progress = await progressFor(rows.map((r) => r.id));

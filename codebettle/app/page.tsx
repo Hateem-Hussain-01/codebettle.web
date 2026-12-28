@@ -12,6 +12,7 @@ import SkillsMarquee from '@/components/sections/SkillsMarquee';
 import HomeFaq from '@/components/sections/HomeFaq';
 import CommunitySection from '@/components/sections/CommunitySection';
 import CTABanner from '@/components/sections/CTABanner';
+import HomeThread from '@/components/sections/HomeThread';
 import { getSession } from '@/lib/auth';
 import { listPublicSuccessStories } from '@/lib/services/success-story-service';
 import { listEnabledStudentReviews } from '@/lib/db/student-reviews';
@@ -36,7 +37,8 @@ export default async function Home() {
   return (
     <>
       <Navbar session={session} />
-      <main>
+      <main className="relative">
+        <HomeThread />
         {/*
           Mac-window design (Eman, 17 Nov 2026): the hero + stats +
           featured courses sit inside ONE browser-window frame -

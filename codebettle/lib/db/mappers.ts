@@ -392,7 +392,7 @@ export function mapCourseRow(
     level: row.level,
     price: row.pricePkr,
     isFree: row.isFree,
-    instructorId: row.instructorId,
+    instructorId: row.instructorId ?? '',
     zoomLink: row.zoomLink ?? '',
     schedule: toSchedule(row.schedule),
     status: row.status,

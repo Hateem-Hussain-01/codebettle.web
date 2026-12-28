@@ -59,6 +59,17 @@ export async function getBatchesByCourse(courseId: string): Promise<Batch[]> {
   }, []);
 }
 
+/** Every batch across all courses, newest batch number first (admin enrollments batch-wise view). */
+export async function getAllBatches(): Promise<Batch[]> {
+  return withBatchTableFallback(async () => {
+    const rows = await getDb()
+      .orm.public.Batch.orderBy((b) => b.batchNumber.desc())
+      .all();
+    const counts = await enrollmentCounts(rows.map((r) => r.id));
+    return rows.map((r) => mapBatchRow(r, counts.get(r.id) ?? 0));
+  }, []);
+}
+
 /** The batch students should enrol in: the latest (highest-numbered) batch that is upcoming or ongoing. Null when there is no open batch. */
 export async function getOpenBatchForCourse(courseId: string): Promise<Batch | null> {
   const batches = await getBatchesByCourse(courseId);

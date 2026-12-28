@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useAdminUrl } from '@/components/admin/AdminBasePathContext';
 import Button from '@/components/ui/Button';
@@ -11,11 +11,12 @@ import FadeIn from '@/components/ui/FadeIn';
 import { Search, Plus, Trash2, CheckCircle } from 'lucide-react';
 import { formatDateShort } from '@/lib/utils';
 import toast from 'react-hot-toast';
-import type { Course, Enrollment, EnrollmentPaymentStatus, SafeUser } from '@/lib/db/types';
+import type { Batch, Course, Enrollment, EnrollmentPaymentStatus, SafeUser } from '@/lib/db/types';
 
 interface EnrollmentsClientProps {
   students: SafeUser[];
   courses: Course[];
+  batches: Batch[];
 }
 
 type DeleteTarget = { id: string; label: string } | null;
@@ -41,7 +42,7 @@ const CREATE_PAYMENT_OPTIONS = [
  * 100-row dump is gone. Create / mark-complete / payment edits /
  * delete all go through the API and update the list from the response.
  */
-export default function EnrollmentsClient({ students, courses }: EnrollmentsClientProps) {
+export default function EnrollmentsClient({ students, courses, batches }: EnrollmentsClientProps) {
   const adminUrl = useAdminUrl();
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
   const [page, setPage] = useState(1);
@@ -51,6 +52,7 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [search, setSearch] = useState('');
+  const [batchFilter, setBatchFilter] = useState('all');
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<Enrollment | null>(null);
@@ -61,11 +63,12 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
   const studentMap = useMemo(() => Object.fromEntries(students.map(s => [s.id, s])), [students]);
   const courseMap = useMemo(() => Object.fromEntries(courses.map(c => [c.id, c])), [courses]);
 
-  const loadEnrollments = useCallback(async (p: number, l: number) => {
+  const loadEnrollments = useCallback(async (p: number, l: number, batch: string = 'all') => {
     setLoading(true);
     setLoadError('');
     try {
-      const res = await fetch(`/api/admin/enrollments?page=${p}&limit=${l}`);
+      const batchParam = batch === 'all' ? '' : `&batchId=${encodeURIComponent(batch)}`;
+      const res = await fetch(`/api/admin/enrollments?page=${p}&limit=${l}${batchParam}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to load enrollments');
       setEnrollments(data.enrollments);
@@ -83,13 +86,42 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
   // pattern: loading -> loaded is the intended transition, not a render
   // cascade). The React 19 use()+Suspense rewrite is a Phase 3 polish.
   /* eslint-disable react-hooks/set-state-in-effect */
-  useEffect(() => { loadEnrollments(page, limit); }, [page, limit, loadEnrollments]);
+  useEffect(() => { loadEnrollments(page, limit, batchFilter); }, [page, limit, batchFilter, loadEnrollments]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const filtered = enrollments.filter(e =>
     (studentMap[e.studentId]?.name.toLowerCase().includes(search.toLowerCase()) ||
       courseMap[e.courseId]?.title.toLowerCase().includes(search.toLowerCase()))
   );
+
+  // Batch-wise view (Hateem, 28 Dec 2026): group the visible rows
+  // under batch headings with counts. Counts come from the batch
+  // enrolment totals; rows with no batch sit under "No batch".
+  const batchMap = useMemo(() => Object.fromEntries(batches.map(b => [b.id, b])), [batches]);
+  const batchLabel = (batchId?: string) => {
+    if (!batchId) return 'No batch';
+    const batch = batchMap[batchId];
+    if (!batch) return 'Batch';
+    const courseTitle = courseMap[batch.courseId]?.title;
+    return courseTitle ? `Batch ${batch.batchNumber} - ${courseTitle}` : `Batch ${batch.batchNumber}`;
+  };
+  const groups = useMemo(() => {
+    const byKey = new Map<string, Enrollment[]>();
+    for (const e of filtered) {
+      const key = e.batchId ?? 'none';
+      byKey.set(key, [...(byKey.get(key) ?? []), e]);
+    }
+    return [...byKey.entries()]
+      .map(([key, rows]) => ({
+        key,
+        label: batchLabel(key === 'none' ? undefined : key),
+        count: key === 'none' ? rows.length : (batchMap[key]?.enrolledCount ?? rows.length),
+        batchNumber: key === 'none' ? -1 : (batchMap[key]?.batchNumber ?? 0),
+        rows,
+      }))
+      .sort((a, b) => b.batchNumber - a.batchNumber);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtered, batches, courses]);
 
   const createEnrollment = async () => {
     if (!newForm.studentId || !newForm.courseId) { toast.error('Choose a student and a course'); return; }
@@ -186,7 +218,21 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
         </div>
       </FadeIn>
 
-      <Input placeholder="Search by student or course..." value={search} onChange={e => setSearch(e.target.value)} icon={<Search className="w-4 h-4" />} className="max-w-sm" />
+      <div className="flex flex-wrap items-center gap-3">
+        <Input placeholder="Search by student or course..." value={search} onChange={e => setSearch(e.target.value)} icon={<Search className="w-4 h-4" />} className="max-w-sm" />
+        <Select
+          value={batchFilter}
+          onChange={e => { setBatchFilter(e.target.value); setPage(1); }}
+          options={[
+            { value: 'all', label: 'All Batches' },
+            ...batches.map(b => ({
+              value: b.id,
+              label: `Batch ${b.batchNumber}${courseMap[b.courseId] ? ` - ${courseMap[b.courseId].title}` : ''} (${b.enrolledCount ?? 0})`,
+            })),
+            { value: 'none', label: 'No batch' },
+          ]}
+        />
+      </div>
 
       {loading && <p className="text-muted text-sm">Loading enrollments…</p>}
       {loadError && (
@@ -211,7 +257,14 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
                   {filtered.length === 0 && (
                     <tr><td colSpan={7} className="py-8 px-4 text-center text-muted text-sm">No enrollments found.</td></tr>
                   )}
-                  {filtered.map(enrollment => {
+                  {groups.map(group => (
+                    <Fragment key={group.key}>
+                      <tr className="border-b border-dark-border bg-primary/5">
+                        <td colSpan={7} className="py-2.5 px-4 text-xs font-bold text-primary-text">
+                          {group.label} <span className="font-medium text-muted">({group.count} {group.count === 1 ? 'student' : 'students'})</span>
+                        </td>
+                      </tr>
+                      {group.rows.map(enrollment => {
                     const student = studentMap[enrollment.studentId];
                     const course = courseMap[enrollment.courseId];
                     return (
@@ -249,8 +302,10 @@ export default function EnrollmentsClient({ students, courses }: EnrollmentsClie
                           </div>
                         </td>
                       </tr>
-                    );
-                  })}
+                        );
+                      })}
+                    </Fragment>
+                  ))}
                 </tbody>
               </table>
             </div>

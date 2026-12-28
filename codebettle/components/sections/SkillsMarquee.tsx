@@ -29,6 +29,7 @@ export default function SkillsMarquee() {
   const row = [...SKILLS, ...SKILLS];
   return (
     <section
+      id="thread-start"
       aria-label="Our learners work with Python, React, Next.js and more"
       className="overflow-hidden border-y border-dark-border bg-dark-card py-6"
     >

@@ -224,7 +224,7 @@ export interface UpdateCourseServiceInput {
   level?: CourseLevel;
   price?: number;
   isFree?: boolean;
-  instructorId?: string;
+  instructorId?: string | null;
   zoomLink?: string | null;
   schedule?: CourseSchedule | null;
   status?: CourseStatus;
@@ -262,7 +262,7 @@ export async function updateCourseService(
   if (input.price !== undefined && (!Number.isInteger(input.price) || input.price < 0)) {
     return badRequest('Price must be a non-negative number');
   }
-  if (input.instructorId !== undefined) {
+  if (input.instructorId) {
     const err = await checkInstructorTarget(input.instructorId);
     if (err) return err;
   }
