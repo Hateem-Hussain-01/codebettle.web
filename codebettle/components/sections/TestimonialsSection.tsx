@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Quote } from 'lucide-react';
 import Link from 'next/link';
@@ -14,60 +15,189 @@ import type { PublicSuccessStory } from '@/lib/db/types';
  * excerpt from the student's own story, their photo (or initials),
  * name and course, and links to the full story page. No invented
  * star ratings.
+ *
+ * Carousel (Hateem, 28 Dec 2026): cards enter from the right and
+ * move continuously to the left in a seamless loop. The story set
+ * is duplicated so the wrap point is invisible. Auto-scroll pauses
+ * on hover, touch, keyboard focus and while the visitor swipes
+ * (native horizontal scroll on mobile), and never runs at all for
+ * reduced-motion visitors, who can still swipe/scroll manually.
+ *
+ * Card effect (Hateem, 28 Dec 2026): 3D tilt kept at only 20
+ * percent of the old strength (max 1 degree instead of 5), plus
+ * a light orange/gold glow spot that follows the mouse across
+ * the card. Testimonial cards only; tilt elsewhere unchanged.
  */
 function excerpt(story: PublicSuccessStory): string {
   const text = (story.experience || story.story || '').replace(/\s+/g, ' ').trim();
   return text.length > 240 ? `${text.slice(0, 237).trimEnd()}...` : text;
 }
 
-export default function TestimonialsSection({ stories }: { stories: PublicSuccessStory[] }) {
-  if (stories.length === 0) return null;
+function StoryCard({
+  story,
+  index,
+  duplicate,
+}: {
+  story: PublicSuccessStory;
+  index: number;
+  duplicate: boolean;
+}) {
   return (
-    <section className="py-24 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <span className="text-primary-text text-sm font-semibold uppercase tracking-wider">Testimonials</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-foreground mt-2">
+    <div
+      aria-hidden={duplicate || undefined}
+      className="w-[85vw] max-w-[400px] shrink-0 sm:w-[400px]"
+    >
+      <TiltCard max={1} className="h-full">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: (index % 3) * 0.1 }}
+          className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-dark-border bg-dark-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)]"
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--glow-x', `${e.clientX - rect.left}px`);
+            e.currentTarget.style.setProperty('--glow-y', `${e.clientY - rect.top}px`);
+          }}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            style={{
+              background:
+                'radial-gradient(240px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(249,115,22,0.28), rgba(250,204,21,0.16) 45%, transparent 70%)',
+            }}
+          />
+          <Quote className="relative mb-4 h-6 w-6 text-primary-text/40" />
+          <p className="mb-6 flex-1 text-sm leading-relaxed text-muted">
+            &ldquo;{excerpt(story)}&rdquo;
+          </p>
+          <div className="flex items-center gap-3">
+            <TeamPhoto
+              photoUrl={story.profilePictureUrl}
+              fullName={story.fullName}
+              className="h-10 w-10 rounded-full border-2 border-primary/30 object-cover"
+              initialClassName="text-base"
+              sizes="40px"
+            />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium text-foreground">{story.fullName}</p>
+              <p className="truncate text-xs text-muted">{story.courseTitle}</p>
+            </div>
+          </div>
+          <Link
+            href={`/success-stories/${story.id}`}
+            tabIndex={duplicate ? -1 : undefined}
+            className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-text hover:underline"
+          >
+            Read full story <ArrowRight className="h-4 w-4" />
+          </Link>
+        </motion.div>
+      </TiltCard>
+    </div>
+  );
+}
+
+export default function TestimonialsSection({ stories }: { stories: PublicSuccessStory[] }) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const resumeAtRef = useRef(0);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller || stories.length === 0) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let frame = 0;
+    let last = performance.now();
+    const SPEED_PX_PER_SECOND = 36;
+
+    const tick = (now: number) => {
+      const elapsed = Math.min(now - last, 100);
+      last = now;
+      const secondHalf = scroller.querySelector<HTMLElement>('[data-loop-half="second"]');
+      const half = secondHalf ? secondHalf.offsetLeft : scroller.scrollWidth / 2;
+      if (half > 0) {
+        if (!pausedRef.current && now >= resumeAtRef.current) {
+          scroller.scrollLeft += (SPEED_PX_PER_SECOND * elapsed) / 1000;
+        }
+        // Seamless wrap: the second half is an exact duplicate of
+        // the first, so jumping back by one half is invisible.
+        if (scroller.scrollLeft >= half) scroller.scrollLeft -= half;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [stories.length]);
+
+  if (stories.length === 0) return null;
+
+  // Two identical halves; each half repeats the set twice so even
+  // three stories fill a wide screen without a gap at the wrap.
+  const half = [...stories, ...stories];
+
+  const pause = () => {
+    pausedRef.current = true;
+  };
+  const resumeSoon = () => {
+    pausedRef.current = false;
+    resumeAtRef.current = performance.now() + 2000;
+  };
+
+  return (
+    <section className="bg-background py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-16 text-center">
+          <span className="text-sm font-semibold uppercase tracking-wider text-primary-text">
+            Testimonials
+          </span>
+          <h2 className="mt-2 text-3xl font-black text-foreground sm:text-4xl">
             What Our <span className="gradient-text">Students Say</span>
           </h2>
-          <p className="text-muted mt-3 max-w-xl mx-auto">Real stories from real students who transformed their careers with CodeBettle.</p>
+          <p className="mx-auto mt-3 max-w-xl text-muted">
+            Real stories from real students who transformed their careers with CodeBettle.
+          </p>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {stories.map((story, i) => (
-            <TiltCard key={story.id} max={5} className="h-full">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="bg-dark-card border border-dark-border rounded-xl p-6 hover:border-primary/30 hover:-translate-y-1 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 flex flex-col h-full"
-            >
-              <Quote className="w-6 h-6 text-primary-text/40 mb-4" />
-              <p className="text-muted text-sm leading-relaxed flex-1 mb-6">&ldquo;{excerpt(story)}&rdquo;</p>
-              <div className="flex items-center gap-3">
-                <TeamPhoto
-                  photoUrl={story.profilePictureUrl}
-                  fullName={story.fullName}
-                  className="w-10 h-10 rounded-full border-2 border-primary/30 object-cover"
-                  initialClassName="text-base"
-                  sizes="40px"
-                />
-                <div className="min-w-0">
-                  <p className="text-foreground text-sm font-medium truncate">{story.fullName}</p>
-                  <p className="text-muted text-xs truncate">{story.courseTitle}</p>
-                </div>
-              </div>
-              <Link
-                href={`/success-stories/${story.id}`}
-                className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-text hover:underline"
+      <div className="relative">
+        <div
+          ref={scrollerRef}
+          data-testid="testimonials-carousel"
+          aria-label="Student testimonials carousel"
+          className="overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onMouseEnter={pause}
+          onMouseLeave={resumeSoon}
+          onTouchStart={pause}
+          onTouchEnd={resumeSoon}
+          onPointerDown={pause}
+          onPointerUp={resumeSoon}
+          onFocus={pause}
+          onBlur={resumeSoon}
+        >
+          <div className="flex w-max">
+            {[0, 1].map((halfIndex) => (
+              <div
+                key={halfIndex}
+                data-loop-half={halfIndex === 1 ? 'second' : 'first'}
+                className="flex gap-6 pr-6"
               >
-                Read full story <ArrowRight className="w-4 h-4" />
-              </Link>
-            </motion.div>
-            </TiltCard>
-          ))}
+                {half.map((story, i) => (
+                  <StoryCard
+                    key={`${story.id}-${halfIndex}-${i}`}
+                    story={story}
+                    index={i}
+                    duplicate={halfIndex === 1 || i >= stories.length}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
+        {/* Edge fades so cards melt in from the right, out to the left. */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-background to-transparent sm:w-20" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-background to-transparent sm:w-20" />
       </div>
     </section>
   );
