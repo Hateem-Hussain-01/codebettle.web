@@ -15,6 +15,7 @@ import TopBarSearch from '@/components/layout/TopBarSearch';
 import UserMenu from '@/components/layout/UserMenu';
 import BackButton from '@/components/layout/BackButton';
 import LoginNotificationPopup from '@/components/notifications/LoginNotificationPopup';
+import PortalAnnouncementPopup from '@/components/notifications/PortalAnnouncementPopup';
 import NotificationBadge from '@/components/notifications/NotificationBadge';
 import ThemeToggle from '@/components/theme/ThemeToggle';
 import { AdminBasePathProvider } from '@/components/admin/AdminBasePathContext';
@@ -193,6 +194,9 @@ export default function PortalLayout({ user, navItems, children, portalName, adm
           admin) and never on public/auth pages. It fetches its own
           pending notifications and renders nothing on failure. */}
       <LoginNotificationPopup />
+      {/* Portal announcement popup (Hateem, 28 Dec 2026): once a day
+          per user in every portal. Admin controls it in Settings. */}
+      {!user.viewAs && <PortalAnnouncementPopup userId={user.id} />}
       {/* Desktop Sidebar - subtle glass (Eman, 18 Nov 2026): the
           dark-card surface at 85% + backdrop blur, so the content
           area's edge reads through faintly without hurting
