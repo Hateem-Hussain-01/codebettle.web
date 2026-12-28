@@ -13,6 +13,9 @@ test('home gold thread starts at marquee, no dashed line, knot at Batch 10', () 
   // "Our learners work with" label (Hateem, 28 Dec 2026).
   assert.ok(thread.includes('startRect.bottom - mainRect.top'));
   assert.ok(!thread.includes('startRect.height / 2'));
+  // Gentle Recapzo-style weave, not a straight rail.
+  assert.ok(thread.includes('curveX'));
+  assert.ok(thread.includes('apexY'));
   const marquee = read('../components/sections/SkillsMarquee.tsx');
   assert.ok(marquee.includes('id="thread-start"'));
   const cta = read('../components/sections/CTABanner.tsx');
