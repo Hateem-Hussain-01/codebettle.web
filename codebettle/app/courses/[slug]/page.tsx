@@ -8,6 +8,7 @@ import { getEnrollmentsByStudent, isEnrolled } from '@/lib/db/enrollments';
 import { toPublicCourse } from '@/lib/db/mappers';
 import { getUserById } from '@/lib/db/users';
 import { getApprovedPublicReviewsByCourse } from '@/lib/db/reviews';
+import { getOutlineModules } from '@/lib/course-outline-topics';
 import CourseDetailClient from './course-detail-client';
 
 /**
@@ -63,9 +64,12 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
   // students enrol in; older batches are shown as history. When the
   // batch table has not been created yet (SQL not run), both are empty
   // and the page enrols without a batch, exactly as before.
-  const [openBatch, batches] = await Promise.all([
+  const [openBatch, batches, outlineModules] = await Promise.all([
     getOpenBatchForCourse(course.id),
     getBatchesByCourse(course.id),
+    // Real curriculum topics parsed from the outline PDF (cached,
+    // fail-safe to [] - the client then shows the DB modules).
+    getOutlineModules(course.outlineUrl),
   ]);
-  return <CourseDetailClient course={toPublicCourse(course)} instructor={instructor} reviews={reviews} slug={slug} enrolled={enrolled} completedLessonIds={completedLessonIds} openBatch={openBatch} batches={batches} />;
+  return <CourseDetailClient course={toPublicCourse(course)} instructor={instructor} reviews={reviews} slug={slug} enrolled={enrolled} completedLessonIds={completedLessonIds} openBatch={openBatch} batches={batches} outlineModules={outlineModules} />;
 }
