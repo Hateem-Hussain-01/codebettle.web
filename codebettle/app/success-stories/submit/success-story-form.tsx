@@ -48,7 +48,7 @@ const STEPS = [
   { title: 'Success Story', description: 'Your story, in your words.' },
   { title: 'Achievements', description: 'What did you achieve?' },
   { title: 'Profiles', description: 'Where can people find you? (optional)' },
-  { title: 'Video Testimonial', description: 'Show your story on camera (optional).' },
+  { title: 'Video Testimonial', description: 'Show your story on camera. A video is required.' },
   { title: 'Permissions & Review', description: 'Check everything, then submit.' },
 ] as const;
 
@@ -174,7 +174,6 @@ export default function SuccessStoryForm() {
   // field in the DOM. Sent with uploads and the submission; the
   // server silently drops anything with a value here.
   const [honeypot, setHoneypot] = useState('');
-  const [videoChoice, setVideoChoice] = useState<'yes' | 'no'>('no');
 
   // Course + batch options for the step-2 dropdowns.
   useEffect(() => {
@@ -981,42 +980,15 @@ export default function SuccessStoryForm() {
           <div className="space-y-5">
             <h3 className="text-base font-bold text-foreground">Share Your Experience With CodeBettle</h3>
             <p className="text-sm font-medium text-foreground/80">
-              Would you like to add a video testimonial?
+              Add your video testimonial *
             </p>
-            <div className="flex gap-3" role="radiogroup" aria-label="Add a video testimonial?">
-              {(['yes', 'no'] as const).map((choice) => (
-                <button
-                  key={choice}
-                  type="button"
-                  role="radio"
-                  aria-checked={videoChoice === choice}
-                  onClick={() => {
-                    setVideoChoice(choice);
-                    if (choice === 'no') {
-                      setField('videoPath', null);
-                      setField('videoUrl', null);
-                      setField('videoDescription', null);
-                    }
-                  }}
-                  className={`px-6 py-2.5 rounded-lg border text-sm font-bold capitalize transition-colors ${
-                    videoChoice === choice
-                      ? 'bg-primary text-ink border-primary'
-                      : 'bg-background text-muted border-dark-border hover:border-primary/40'
-                  }`}
-                >
-                  {choice}
-                </button>
-              ))}
-            </div>
-            {videoChoice === 'yes' && (
-              <>
             <p className="text-sm text-muted">
               Upload a short video testimonial <strong className="text-foreground">or</strong> paste
               a YouTube link. Recommended length: <strong className="text-foreground">30-90 seconds</strong>.
               Supported formats: MP4, WebM, MOV - max 100 MB.
             </p>
             <div>
-              <label className="text-sm font-medium text-foreground/80 block mb-1.5">Upload a Video</label>
+              <label className="text-sm font-medium text-foreground/80 block mb-1.5">Upload a Video *</label>
               <div className="border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
                 {data.videoPath ? (
                   <p className="text-sm text-green-400 inline-flex items-center gap-1.5">
@@ -1065,7 +1037,7 @@ export default function SuccessStoryForm() {
               <div className="h-px bg-dark-border flex-1" />
             </div>
             <Input
-              label="YouTube Video Link"
+              label="YouTube Video Link *"
               value={data.videoUrl ?? ''}
               onChange={(e) => {
                 setField('videoUrl', e.target.value);
@@ -1080,8 +1052,6 @@ export default function SuccessStoryForm() {
               onChange={(e) => setField('videoDescription', e.target.value)}
               placeholder="A short description of what you talk about in the video. (optional)"
             />
-              </>
-            )}
           </div>
         )}
 
