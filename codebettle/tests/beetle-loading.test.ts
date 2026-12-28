@@ -168,6 +168,7 @@ const BEETLE_ALLOWLIST = [
   'codebettle/tests/security-phase3-auth.test.ts',
   'codebettle/tests/seo.test.ts',
   'codebettle/tests/website-intro.test.ts',
+  'codebettle/tests/cards-coming-soon.test.ts',
   // Security audit fixes C2 + H1-H4 (25 Dec 2026): view-as admin
   // targets refused + guards reject viewAs, restricted admins
   // cannot manage admin accounts, layout guards fail closed,
@@ -457,6 +458,28 @@ const BEETLE_ALLOWLIST = [
   'codebettle/lib/writer.ts',
   'codebettle/tests/portal-switch.test.ts',
   'codebettle/tests/writer-leaderboard.test.ts',
+  // Tilt 20 percent site-wide + testimonial glow (Hateem, 28 Dec 2026).
+  'codebettle/app/about/page.tsx',
+  'codebettle/app/blog/page.tsx',
+  'codebettle/app/contact/page.tsx',
+  'codebettle/app/courses/courses-client.tsx',
+  'codebettle/app/success-stories/page.tsx',
+  'codebettle/app/success-stories/stories-client.tsx',
+  'codebettle/components/sections/BlogPreview.tsx',
+  'codebettle/components/sections/HowItWorks.tsx',
+  'codebettle/components/sections/ReviewsCarousel.tsx',
+  'codebettle/components/sections/StatsSection.tsx',
+  'codebettle/components/sections/TeamSection.tsx',
+  'codebettle/components/sections/TestimonialsSection.tsx',
+  'codebettle/components/sections/featured-courses-client.tsx',
+  'codebettle/components/ui/TiltCard.tsx',
+  'codebettle/tests/3d-step3-pages.test.ts',
+  'codebettle/tests/scroll-3d-step2.test.ts',
+  'codebettle/tests/testimonials-carousel.test.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/dashboard-followup.test.ts',
+  'codebettle/tests/dashboard-v32.test.ts',
+  'codebettle/tests/website-intro.test.ts',
 ];
 
 
