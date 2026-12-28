@@ -93,6 +93,10 @@ export const CONTACT_ADDRESS = 'Lahore, Punjab, Pakistan';
 export const WHATSAPP_COMMUNITY_URL =
   'https://chat.whatsapp.com/GDclFx0AVxn2uxxAdwDVj2?mode=ac_t';
 
+/** The official CodeBettle WhatsApp Channel (Hateem, 28 Dec 2026). */
+export const WHATSAPP_CHANNEL_URL =
+  'https://whatsapp.com/channel/0029VbBXfZ5KgsNu8pVu5I1u';
+
 /** One resolved footer icon: what the footer actually renders. */
 export interface ResolvedSocialLink {
   key: SocialPlatformKey;
