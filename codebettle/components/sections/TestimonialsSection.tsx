@@ -65,7 +65,10 @@ function StoryCard({
             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{
               background:
-                'radial-gradient(240px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(249,115,22,0.28), rgba(250,204,21,0.16) 45%, transparent 70%)',
+                // Glow at 40 percent of the earlier opacity
+                // (0.28 -> 0.11, 0.16 -> 0.06): Hateem found the
+                // full-strength spot too much on 28 Dec 2026.
+                'radial-gradient(240px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(249,115,22,0.11), rgba(250,204,21,0.06) 45%, transparent 70%)',
             }}
           />
           <Quote className="relative mb-4 h-6 w-6 text-primary-text/40" />
