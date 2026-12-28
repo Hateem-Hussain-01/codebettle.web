@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Send } from 'lucide-react';
 import ArticleImageUpload from '@/components/ui/ArticleImageUpload';
+import BlogRichEditor from '@/components/blog/BlogRichEditor';
+import { blogPlainText } from '@/lib/blog-content';
 
 /**
  * Free community blog submission form (Hateem, 28 Dec 2026).
@@ -17,7 +19,7 @@ export default function SubmitBlogClient() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
-  const words = form.content.trim() ? form.content.trim().split(/\s+/).length : 0;
+  const words = blogPlainText(form.content) ? blogPlainText(form.content).split(/\s+/).length : 0;
 
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -27,6 +29,10 @@ export default function SubmitBlogClient() {
     setError('');
     if (!image) {
       setError('Please choose an article image.');
+      return;
+    }
+    if (!blogPlainText(form.content)) {
+      setError('Please write your article text.');
       return;
     }
     setBusy(true);
@@ -70,7 +76,7 @@ export default function SubmitBlogClient() {
   const labelClass = 'mb-1 block text-sm font-medium text-foreground';
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-2xl space-y-5 rounded-2xl border border-dark-border bg-dark-card p-6 sm:p-8">
+    <form onSubmit={submit} className="mx-auto max-w-3xl space-y-5 rounded-2xl border border-dark-border bg-dark-card p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className={labelClass}>Your Name *</span>
@@ -89,18 +95,15 @@ export default function SubmitBlogClient() {
         <span className={labelClass}>Article Image *</span>
         <ArticleImageUpload file={image} onChange={setImage} required />
       </div>
-      <label className="block">
+      <div>
         <span className={labelClass}>Article Text *</span>
-        <textarea
-          required
-          value={form.content}
-          onChange={set('content')}
-          rows={14}
-          className={`${inputClass} leading-relaxed`}
-          placeholder="Write your article here. There is no word limit. Separate paragraphs with a blank line."
+        <BlogRichEditor
+          initialHtml=""
+          onChange={(html) => setForm((f) => ({ ...f, content: html }))}
+          disabled={busy}
         />
         <span className="mt-1 block text-xs text-muted">{words} words - no word limit</span>
-      </label>
+      </div>
       {/* Honeypot, hidden from real visitors. */}
       <input value={form.website} onChange={set('website')} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p className="rounded-lg bg-primary/10 px-4 py-3 text-sm text-muted">

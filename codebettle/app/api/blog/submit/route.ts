@@ -12,6 +12,7 @@ import {
   blogSubmissionSlug,
   validateBlogSubmission,
 } from '@/lib/blog-submission';
+import { sanitizeBlogHtml } from '@/lib/sanitize';
 
 /**
  * POST /api/blog/submit - free community blog submission (Hateem,
@@ -59,7 +60,7 @@ export async function POST(request: NextRequest) {
       slug: blogSubmissionSlug(input.title, randomUUID().slice(0, 8)),
       title: input.title.trim(),
       excerpt: blogExcerpt(input.content),
-      content: input.content.trim(),
+      content: sanitizeBlogHtml(input.content.trim()),
       thumbnail: url,
       category: COMMUNITY_BLOG_CATEGORY,
       authorId: ownerId,

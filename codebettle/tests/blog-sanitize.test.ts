@@ -27,7 +27,7 @@ const EVIL =
   '<a href="javascript:alert(1)">click</a>' +
   '<span style="color:red">styled</span>';
 
-test('script, iframe and img tags are removed', () => {
+test('script, iframe and unsafe img tags are removed', () => {
   const out = sanitizeBlogHtml(EVIL);
   assert.equal(out.includes('<script'), false, out);
   assert.equal(out.includes('<iframe'), false, out);

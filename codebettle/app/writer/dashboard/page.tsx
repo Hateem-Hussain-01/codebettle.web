@@ -73,6 +73,7 @@ export default async function WriterDashboardPage() {
                   <div className="flex items-center gap-4 text-sm text-muted">
                     <span className="inline-flex items-center gap-1"><Eye className="h-4 w-4" /> {s.views}</span>
                     <span className="inline-flex items-center gap-1"><BookOpenCheck className="h-4 w-4" /> {s.fullReads}</span>
+                    <Link href={`/writer/edit/${post.id}`} className="font-semibold text-primary-text hover:underline">Edit</Link>
                     {post.isPublished && (
                       <Link href={`/blog/${post.slug}`} className="font-semibold text-primary-text hover:underline">View</Link>
                     )}

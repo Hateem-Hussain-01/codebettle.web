@@ -13,7 +13,7 @@ const page = readFileSync(join(root, 'app/blog/[slug]/page.tsx'), 'utf8');
 test('article order is title, header image, then body', () => {
   const title = page.indexOf('{post.title}</h1>');
   const image = page.indexOf('src={post.thumbnail}');
-  const body = page.indexOf('sanitizeBlogHtml(post.content)');
+  const body = page.indexOf('dangerouslySetInnerHTML={{ __html: rich.html }}');
   assert.ok(title > -1 && image > title && body > image);
 });
 
