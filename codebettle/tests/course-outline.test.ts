@@ -237,9 +237,9 @@ function renderCard(props: Record<string, unknown> = {}): string {
   );
 }
 
-test('CourseCard shows the price by default', () => {
+test('CourseCard hides the price by default (fee only on detail page, Hateem 28 Dec)', () => {
   const html = renderCard();
-  assert.match(html, /PKR 1,500/);
+  assert.doesNotMatch(html, /PKR 1,500/);
   assert.match(html, /Enroll Now/);
 });
 
@@ -254,7 +254,7 @@ test('home-page featured courses pass showPrice={false} (fee hidden on the home 
   assert.match(src, /showPrice=\{false\}/);
 });
 
-test('courses listing and wishlist keep the default (price shown)', () => {
+test('courses listing and wishlist keep the default (price hidden)', () => {
   const listing = read('app/courses/courses-client.tsx');
   const wishlist = read('app/student/wishlist/student-wishlist-client.tsx');
   assert.doesNotMatch(listing, /showPrice/);
