@@ -1,7 +1,7 @@
 /**
  * Multi-role portals (Hateem, 28 Dec 2026): one email, one account,
  * many roles. Every login with 2 or more portals asks
- * "Kis portal mein jana hai?" - the chooser at /portal/choose.
+ * "Which portal would you like to open?" - the chooser at /portal/choose.
  * One portal goes straight there.
  */
 import { hasAdminCapability, hasTeacherCapability } from './rbac';
