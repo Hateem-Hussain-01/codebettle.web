@@ -107,7 +107,7 @@ export default function CoursesClient({ courses: allCourses, openBatches = {} }:
               {CATEGORIES.slice(1).map((c) => {
                 const Icon = CATEGORY_ICONS[c] ?? Code;
                 return (
-                  <TiltCard key={c} max={6}>
+                  <TiltCard key={c} max={2.4}>
                     <div className="glass-card flex items-center gap-2 px-4 py-2 rounded-full border border-dark-border text-sm font-semibold text-foreground">
                       <Icon className="w-4 h-4 text-primary-text" />
                       {c}
