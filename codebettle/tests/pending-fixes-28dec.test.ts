@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
+
+test('blog submit button right, free line removed', () => {
+  const s = read('app/blog/page.tsx');
+  assert.ok(s.includes('sm:justify-end'));
+  assert.ok(!s.includes('Free to write. No word limit'));
+});
+test('gold accent opacity matches hero opacity-30', () => {
+  assert.ok(read('components/ui/PageAccentScene.tsx').includes('opacity-30'));
+  assert.ok(read('components/sections/HeroSection.tsx').includes('opacity-30'));
+});
+test('community section links and order', () => {
+  const s = read('components/sections/CommunitySection.tsx');
+  assert.ok(s.includes('https://whatsapp.com/channel/0029VbBXfZ5KgsNu8pVu5I1u'));
+  assert.ok(s.includes('WhatsApp Community'));
+  assert.ok(!s.includes("label: 'YouTube'"));
+  const home = read('app/page.tsx');
+  assert.ok(home.indexOf('<CTABanner />') < home.indexOf('<CommunitySection />'));
+});
+test('full stack roadmap and live batches', () => {
+  const r = read('components/courses/FullStackRoadmap.tsx');
+  for (const t of ['Module 1','Module 2','AI Engineering','LangGraph','FastAPI','React with TypeScript','Module 3','Docker and AWS','Rs 2,800 per month','Batch 10']) assert.ok(r.includes(t), t);
+  assert.ok(read('app/courses/courses-client.tsx').includes('Live Batches'));
+});
