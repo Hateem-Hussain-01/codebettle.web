@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, ImagePlus, Send } from 'lucide-react';
+import { CheckCircle2, Send } from 'lucide-react';
+import ArticleImageUpload from '@/components/ui/ArticleImageUpload';
 
 /**
  * Free community blog submission form (Hateem, 28 Dec 2026).
@@ -84,19 +85,10 @@ export default function SubmitBlogClient() {
         <span className={labelClass}>Article Title *</span>
         <input required value={form.title} onChange={set('title')} className={inputClass} placeholder="Give your article a clear title" />
       </label>
-      <label className="block">
+      <div>
         <span className={labelClass}>Article Image *</span>
-        <span className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-dark-border bg-background px-3 py-4 text-sm text-muted hover:border-primary">
-          <ImagePlus className="h-5 w-5 shrink-0 text-primary-text" />
-          {image ? image.name : 'Choose a JPG, PNG, WebP or GIF image (max 5 MB)'}
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            className="hidden"
-            onChange={(e) => setImage(e.target.files?.[0] ?? null)}
-          />
-        </span>
-      </label>
+        <ArticleImageUpload file={image} onChange={setImage} required />
+      </div>
       <label className="block">
         <span className={labelClass}>Article Text *</span>
         <textarea
