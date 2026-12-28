@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Quote } from 'lucide-react';
 import Link from 'next/link';
+import TiltCard from '@/components/ui/TiltCard';
 import TeamPhoto from './TeamPhoto';
 import type { PublicSuccessStory } from '@/lib/db/types';
 
@@ -22,9 +23,10 @@ import type { PublicSuccessStory } from '@/lib/db/types';
  * (native horizontal scroll on mobile), and never runs at all for
  * reduced-motion visitors, who can still swipe/scroll manually.
  *
- * No 3D tilt on these cards (Hateem, 28 Dec 2026): removed
- * entirely, no replacement effect until he chooses one. Tilt
- * elsewhere on the site is unchanged.
+ * Card effect (Hateem, 28 Dec 2026): 3D tilt kept at only 20
+ * percent of the old strength (max 1 degree instead of 5), plus
+ * a light orange/gold glow spot that follows the mouse across
+ * the card. Testimonial cards only; tilt elsewhere unchanged.
  */
 function excerpt(story: PublicSuccessStory): string {
   const text = (story.experience || story.story || '').replace(/\s+/g, ' ').trim();
@@ -45,15 +47,28 @@ function StoryCard({
       aria-hidden={duplicate || undefined}
       className="w-[85vw] max-w-[400px] shrink-0 sm:w-[400px]"
     >
-      <div className="h-full">
+      <TiltCard max={1} className="h-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: (index % 3) * 0.1 }}
-          className="flex h-full flex-col rounded-xl border border-dark-border bg-dark-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)]"
+          className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-dark-border bg-dark-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)]"
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--glow-x', `${e.clientX - rect.left}px`);
+            e.currentTarget.style.setProperty('--glow-y', `${e.clientY - rect.top}px`);
+          }}
         >
-          <Quote className="mb-4 h-6 w-6 text-primary-text/40" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            style={{
+              background:
+                'radial-gradient(240px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(249,115,22,0.28), rgba(250,204,21,0.16) 45%, transparent 70%)',
+            }}
+          />
+          <Quote className="relative mb-4 h-6 w-6 text-primary-text/40" />
           <p className="mb-6 flex-1 text-sm leading-relaxed text-muted">
             &ldquo;{excerpt(story)}&rdquo;
           </p>
@@ -78,7 +93,7 @@ function StoryCard({
             Read full story <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>
-      </div>
+      </TiltCard>
     </div>
   );
 }
