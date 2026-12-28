@@ -9,6 +9,10 @@ test('home gold thread starts at marquee, no dashed line, knot at Batch 10', () 
   assert.ok(thread.includes("getElementById('thread-start')"));
   assert.ok(thread.includes("getElementById('thread-knot')"));
   assert.ok(!thread.includes('strokeDasharray="6'));
+  // Thread starts below the marquee so it never cuts the
+  // "Our learners work with" label (Hateem, 28 Dec 2026).
+  assert.ok(thread.includes('startRect.bottom - mainRect.top'));
+  assert.ok(!thread.includes('startRect.height / 2'));
   const marquee = read('../components/sections/SkillsMarquee.tsx');
   assert.ok(marquee.includes('id="thread-start"'));
   const cta = read('../components/sections/CTABanner.tsx');
