@@ -22,6 +22,9 @@ test('home gold thread starts at marquee, no dashed line, knot at Batch 10', () 
   assert.ok(thread.includes('window.innerHeight / 2'));
   assert.ok(thread.includes('getPointAtLength'));
   assert.ok(thread.includes('thread-head'));
+  // Final bend is one wide curve into the knot, never an L corner.
+  assert.ok(thread.includes('endY - 170'), 'bend starts well above the button');
+  assert.ok(thread.includes('(p1.x - p0.x) * 0.45'), 'wide sweep into the knot');
   const marquee = read('../components/sections/SkillsMarquee.tsx');
   assert.ok(marquee.includes('id="thread-start"'));
   const cta = read('../components/sections/CTABanner.tsx');
