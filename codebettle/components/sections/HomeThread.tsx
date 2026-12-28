@@ -42,14 +42,48 @@ export default function HomeThread() {
         ? { x: knotRect.left - mainRect.left + knotRect.width / 2, y: knotRect.top - mainRect.top }
         : null;
       const endY = knot ? knot.y : mainRect.height - 80;
-      const path = knot
-        ? `M ${startX} ${startY} C ${railX + 28} ${startY + 8}, ${railX} ${startY + 36}, ${railX} ${startY + 90} L ${railX} ${endY - 70} C ${railX} ${endY - 20}, ${knot.x - 90} ${endY - 6}, ${knot.x} ${knot.y}`
-        : `M ${startX} ${startY} C ${railX + 28} ${startY + 8}, ${railX} ${startY + 36}, ${railX} ${startY + 90} L ${railX} ${endY}`;
-      const sections = Array.from(main.querySelectorAll('section'));
-      const dots = sections
+      // Recapzo-style gentle weave (Hateem, 28 Dec 2026): not a
+      // straight rail all the way down. The thread stays on the
+      // left rail, curves slightly right into the middle sections
+      // (courses / How It Works), then returns to the rail before
+      // the knot. Slight curve only, never across body text, and
+      // only a few dots instead of one per section.
+      const curveX = window.innerWidth < 640 ? 42 : 88;
+      const after = Array.from(main.querySelectorAll('section'))
         .map((s) => s.getBoundingClientRect())
-        .filter((r) => r.top - mainRect.top > startY + 60 && r.top - mainRect.top < endY - 40)
-        .map((r) => ({ x: railX, y: r.top - mainRect.top + 44 }));
+        .filter((r) => r.top - mainRect.top > startY + 40 && r.top - mainRect.top < endY - 40);
+      const courses = after[1];
+      const howItWorks = after[2];
+      const apexY = courses
+        ? courses.top - mainRect.top + courses.height * 0.45
+        : startY + (endY - startY) * 0.38;
+      const returnY = howItWorks
+        ? howItWorks.top - mainRect.top + Math.min(160, howItWorks.height * 0.3)
+        : startY + (endY - startY) * 0.55;
+      const points: Dot[] = [
+        { x: startX, y: startY },
+        { x: railX, y: startY + 110 },
+        { x: railX, y: Math.max(startY + 160, apexY - 340) },
+        { x: curveX, y: apexY },
+        { x: railX, y: returnY },
+        { x: railX, y: endY - 70 },
+      ];
+      if (knot) points.push(knot);
+      else points.push({ x: railX, y: endY });
+      // Smooth S-curves between waypoints: vertical control points
+      // keep the line flowing left-right without sharp corners.
+      let path = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+        const dy = Math.max(30, (p1.y - p0.y) / 2);
+        path += ` C ${p0.x} ${p0.y + dy}, ${p1.x} ${p1.y - dy}, ${p1.x} ${p1.y}`;
+      }
+      const dots: Dot[] = [
+        { x: curveX, y: apexY },
+        { x: railX, y: returnY },
+        { x: railX, y: endY - 70 },
+      ];
       setGeo({ width: mainRect.width, height: mainRect.height, path, dots, knot });
     };
 
