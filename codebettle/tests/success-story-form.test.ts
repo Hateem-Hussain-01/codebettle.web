@@ -8,6 +8,7 @@ import { __resetDbClient, __setDbClient } from '../lib/db/client';
 import { createFakeDb } from './fake-db';
 import {
   isSuccessStoryStoragePath,
+  validateSuccessStoryStep,
   validateSuccessStorySubmit,
   type SuccessStorySubmitInput,
 } from '../lib/success-story-validation';
@@ -54,6 +55,7 @@ function validPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
     biggestAchievement: 'First job.',
     advice: 'Stay consistent.',
     githubUrl: 'https://github.com/test-student',
+    videoUrl: 'https://www.youtube.com/watch?v=abcdefghijk',
     consentPublication: true,
     consentMedia: true,
     consentAccuracy: true,
@@ -189,7 +191,7 @@ test('form: all seven steps and spec fields are present, with no em dash in copy
     'LeetCode',
     'HackerRank',
     'Other Profile',
-    'Would you like to add a video testimonial?',
+    'Add your video testimonial *',
     'YouTube Video Link',
     'Video Description',
     'Publication Permission',
@@ -231,6 +233,17 @@ test('validation: a filled honeypot is rejected; an empty one passes', () => {
   assert.deepEqual(validateSuccessStorySubmit(validPayload()), []);
   const errors = validateSuccessStorySubmit(validPayload({ website: 'https://spam.example' }));
   assert.ok(errors.length > 0);
+});
+
+test('validation: video testimonial is compulsory (upload or YouTube link)', () => {
+  const missing = validateSuccessStorySubmit(validPayload({ videoPath: null, videoUrl: null }));
+  assert.ok(missing.some((e) => /Video testimonial is required/.test(e)));
+  assert.ok(validateSuccessStoryStep(6, validPayload({ videoPath: null, videoUrl: null })).some((e) => /Video testimonial is required/.test(e)));
+  assert.deepEqual(validateSuccessStorySubmit(validPayload({ videoPath: null, videoUrl: 'https://youtu.be/abcdefghijk' })), []);
+  assert.deepEqual(validateSuccessStorySubmit(validPayload({ videoPath: 'videos/33333333-3333-4333-8333-333333333333.mp4', videoUrl: null })), []);
+  const form = read('app/success-stories/submit/success-story-form.tsx');
+  assert.ok(!form.includes('Would you like to add a video testimonial?'));
+  assert.ok(!form.includes('Show your story on camera (optional)'));
 });
 
 test('validation: only minted UUID storage paths are accepted per kind', () => {

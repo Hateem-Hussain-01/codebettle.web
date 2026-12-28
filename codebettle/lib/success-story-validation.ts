@@ -393,7 +393,11 @@ export function validateSuccessStorySubmit(input: unknown): string[] {
     checkOptionalUrl(v[field], label, errors);
   }
 
-  // Step 6 - video testimonial (optional).
+  // Step 6 - video testimonial (required: an uploaded video OR a
+  // YouTube link; Hateem, 29 Dec 2026 - video is compulsory).
+  if (!isNonEmptyString(v.videoPath) && !isNonEmptyString(v.videoUrl)) {
+    errors.push('Video testimonial is required - please upload a video or add a YouTube link');
+  }
   if (isNonEmptyString(v.videoUrl) && !isHttpUrl(v.videoUrl)) {
     errors.push('YouTube video link must be a valid URL starting with http:// or https://');
   }
@@ -438,7 +442,7 @@ export function validateSuccessStoryStep(step: number, input: unknown): string[]
     3: [/Success story/, /Before joining/, /Challenges/, /How CodeBettle helped/, /Achievements after/, /Biggest achievement/, /Advice for other learners/],
     4: [/Achievement/],
     5: [/GitHub/, /Instagram/, /YouTube channel/, /Personal portfolio/, /LabLab/, /LeetCode/, /HackerRank/, /Other profile URL/],
-    6: [/YouTube video link/, /Video reference/, /Video description/],
+    6: [/Video testimonial is required/, /YouTube video link/, /Video reference/, /Video description/],
     7: [/Publication permission/, /Media usage permission/, /Information accuracy/, /Contact permission/, /Submission reference/],
   };
   const matchers = stepMatchers[step] ?? [];

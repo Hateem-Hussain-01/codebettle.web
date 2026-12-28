@@ -245,6 +245,7 @@ function storyPayload(overrides: Partial<SuccessStorySubmitInput> = {}): Success
     achievementsAfter: 'Got an internship, then a full-time offer.',
     biggestAchievement: 'Landing my first software job.',
     advice: 'Be consistent - one hour a day adds up.',
+    videoUrl: 'https://www.youtube.com/watch?v=abcdefghijk',
     consentPublication: true,
     consentMedia: true,
     consentAccuracy: true,
