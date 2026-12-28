@@ -9,6 +9,7 @@ import StarRating from '@/components/ui/StarRating';
 import CourseThumbnail from '@/components/ui/CourseThumbnail';
 import Input from '@/components/ui/Input';
 import type { Batch, PublicCourse, PublicReview, SafeUser } from '@/lib/db/types';
+import type { OutlineModule } from '@/lib/course-outline-topics';
 import { formatPrice, getLevelColor, getCategoryColor, formatDate, getTotalLessonsCount, getCourseDuration } from '@/lib/utils';
 import { summarizeCourseProgress } from '@/lib/services/progress-service';
 import { ChevronDown, ChevronUp, BookOpen, Clock, Users, Award, CheckCircle, Tag, Play, Heart, Download, CalendarDays } from 'lucide-react';
@@ -31,9 +32,11 @@ interface CourseDetailClientProps {
   openBatch: Batch | null;
   /** All batches, newest first (open batch + history). */
   batches: Batch[];
+  /** Curriculum topics parsed from the outline PDF. Empty = show DB modules. */
+  outlineModules: OutlineModule[];
 }
 
-export default function CourseDetailClient({ course, instructor, reviews, slug, enrolled, completedLessonIds, openBatch, batches }: CourseDetailClientProps) {
+export default function CourseDetailClient({ course, instructor, reviews, slug, enrolled, completedLessonIds, openBatch, batches, outlineModules }: CourseDetailClientProps) {
   const totalLessons = getTotalLessonsCount(course.modules);
   const duration = getCourseDuration(course.modules);
   // Student Progress Tracking: % complete + next lesson for an enrolled
@@ -160,10 +163,78 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                     {course.level.charAt(0).toUpperCase() + course.level.slice(1)}
                   </Badge>
                 </div>
+
+                {/* Course Curriculum topics - in the left column under the
+                    title so it balances the tall enrolment card instead of
+                    leaving a huge empty space. Topics come from the real
+                    course outline PDF when one is attached; otherwise the
+                    DB modules/lessons are shown. */}
+                <section className="mt-10">
+                  <h2 className="text-xl font-bold text-foreground mb-1">Course Curriculum</h2>
+                  <p className="text-sm text-muted mb-4">
+                    {outlineModules.length > 0
+                      ? `${outlineModules.length} modules, topic by topic, from the course outline.`
+                      : `${course.modules.length} modules, ${totalLessons} lessons.`}
+                  </p>
+                  {outlineModules.length > 0 ? (
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {outlineModules.map(mod => (
+                        <div key={mod.number} className="bg-surface border border-dark-border rounded-xl p-4">
+                          <div className="flex items-start gap-2.5 mb-2.5">
+                            <span className="w-6 h-6 rounded-full bg-primary/10 text-primary-text flex items-center justify-center text-xs font-bold flex-shrink-0">{mod.number}</span>
+                            <div>
+                              <h3 className="font-semibold text-foreground text-sm leading-snug">{mod.title}</h3>
+                              {mod.phase && <p className="text-[11px] text-muted mt-0.5">{mod.phase}</p>}
+                            </div>
+                          </div>
+                          <ul className="space-y-1.5">
+                            {mod.topics.map(topic => (
+                              <li key={topic} className="flex items-start gap-2 text-[13px] text-muted leading-snug">
+                                <CheckCircle className="w-3.5 h-3.5 text-primary-text flex-shrink-0 mt-0.5" />{topic}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {course.modules.map(mod => (
+                        <div key={mod.id} className="bg-surface border border-dark-border rounded-xl overflow-hidden">
+                          <button
+                            onClick={() => toggleModule(mod.id)}
+                            className="flex items-center justify-between w-full px-5 py-4 hover:bg-dark-border/30 transition-colors cursor-pointer"
+                          >
+                            <div className="flex items-center gap-3">
+                              <BookOpen className="w-4 h-4 text-primary-text" />
+                              <span className="font-semibold text-foreground text-sm">{mod.title}</span>
+                              <span className="text-xs text-muted">({mod.lessons.length} lessons)</span>
+                            </div>
+                            {openModules[mod.id] ? <ChevronUp className="w-4 h-4 text-muted" /> : <ChevronDown className="w-4 h-4 text-muted" />}
+                          </button>
+                          {openModules[mod.id] && (
+                            <div className="border-t border-dark-border">
+                              {mod.lessons.map((lesson, li) => (
+                                <div key={lesson.id} className="flex items-center gap-3 px-5 py-3 text-sm border-b border-dark-border/50 last:border-0">
+                                  <span className="w-6 h-6 rounded-full bg-primary/10 text-primary-text flex items-center justify-center text-xs flex-shrink-0">{li + 1}</span>
+                                  <div className="flex-1">
+                                    <p className="text-foreground">{lesson.title}</p>
+                                    <p className="text-xs text-muted">{lesson.description}</p>
+                                  </div>
+                                  <span className="text-xs text-muted">{lesson.duration}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
               </FadeIn>
 
               {/* Enrollment card */}
-              <div className="lg:col-span-1">
+              <div className="lg:col-span-1 self-start">
                 <div className="bg-surface border border-dark-border rounded-xl overflow-hidden sticky top-20">
                   <CourseThumbnail src={course.thumbnail} alt={course.title} className="w-full h-44 object-cover" />
                   <div className="p-5">
@@ -267,44 +338,6 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                     <p key={item} className="flex items-start gap-2 text-sm text-muted">
                       <CheckCircle className="w-4 h-4 text-primary-text flex-shrink-0 mt-0.5" />{item}
                     </p>
-                  ))}
-                </div>
-              </section>
-              </FadeIn>
-
-              {/* Curriculum */}
-              <FadeIn delay={0.05}>
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-4">Course Curriculum</h2>
-                <div className="space-y-3">
-                  {course.modules.map(mod => (
-                    <div key={mod.id} className="bg-dark-card border border-dark-border rounded-xl overflow-hidden">
-                      <button
-                        onClick={() => toggleModule(mod.id)}
-                        className="flex items-center justify-between w-full px-5 py-4 hover:bg-dark-border/30 transition-colors cursor-pointer"
-                      >
-                        <div className="flex items-center gap-3">
-                          <BookOpen className="w-4 h-4 text-primary-text" />
-                          <span className="font-semibold text-foreground text-sm">{mod.title}</span>
-                          <span className="text-xs text-muted">({mod.lessons.length} lessons)</span>
-                        </div>
-                        {openModules[mod.id] ? <ChevronUp className="w-4 h-4 text-muted" /> : <ChevronDown className="w-4 h-4 text-muted" />}
-                      </button>
-                      {openModules[mod.id] && (
-                        <div className="border-t border-dark-border">
-                          {mod.lessons.map((lesson, li) => (
-                            <div key={lesson.id} className="flex items-center gap-3 px-5 py-3 text-sm border-b border-dark-border/50 last:border-0">
-                              <span className="w-6 h-6 rounded-full bg-primary/10 text-primary-text flex items-center justify-center text-xs flex-shrink-0">{li + 1}</span>
-                              <div className="flex-1">
-                                <p className="text-foreground">{lesson.title}</p>
-                                <p className="text-xs text-muted">{lesson.description}</p>
-                              </div>
-                              <span className="text-xs text-muted">{lesson.duration}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
                   ))}
                 </div>
               </section>
