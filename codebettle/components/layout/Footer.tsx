@@ -138,7 +138,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-dark-card border-t border-dark-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -272,7 +272,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-dark-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 pt-4 border-t border-dark-border flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-muted text-sm">© {new Date().getFullYear()} {siteName}. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-muted text-sm hover:text-primary-text transition-colors">Privacy Policy</Link>
