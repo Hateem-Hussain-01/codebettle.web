@@ -33,7 +33,7 @@ interface CourseCardProps {
   liveBatch?: Batch | null;
 }
 
-export default function CourseCard({ course, isWishlisted, onWishlist, index = 0, showPrice = true, editorFileName, liveBatch }: CourseCardProps) {
+export default function CourseCard({ course, isWishlisted, onWishlist, index = 0, showPrice = false, editorFileName, liveBatch }: CourseCardProps) {
   const totalLessons = course.modules.reduce((acc, m) => acc + m.lessons.length, 0);
 
   return (

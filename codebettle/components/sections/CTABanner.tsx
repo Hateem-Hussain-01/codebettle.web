@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button';
 
 export default function CTABanner() {
   return (
-    <section className="py-24 bg-dark-card border-y border-dark-border relative overflow-hidden">
+    <section className="py-10 sm:py-12 bg-dark-card border-y border-dark-border relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5" />
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-[80px]" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[80px]" />
@@ -17,13 +17,13 @@ export default function CTABanner() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
         >
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 text-primary-text mb-6 shadow-[0_0_32px_-6px_rgba(245,197,24,0.45)] animate-float-slow">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/20 border border-primary/30 text-primary-text mb-4 shadow-[0_0_32px_-6px_rgba(245,197,24,0.45)] animate-float-slow">
             <GraduationCap className="w-8 h-8" />
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-foreground mb-6">
+          <h2 className="text-2xl sm:text-4xl font-black text-foreground mb-3">
             Ready to Start Your <span className="gradient-text">Coding Journey?</span>
           </h2>
-          <p className="text-muted text-lg mb-10 max-w-2xl mx-auto">
+          <p className="text-muted text-base mb-6 max-w-2xl mx-auto">
             Join over 1,500 students already learning at CodeBettle. Sign up today and access your first course for free.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -55,7 +55,7 @@ export default function PageAccentScene({ layout = 'split' }: { layout?: PageAcc
   });
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-30">
       {showScene && <PageAccentSceneCanvas layout={layout} />}
     </div>
   );
