@@ -54,7 +54,7 @@ export default async function AboutPage() {
               { icon: <Heart className="w-8 h-8" />, title: 'Our Values', desc: 'Excellence in education, accessibility for all, community-driven growth, and a commitment to real-world, practical learning.' },
             ].map((item, i) => (
               <FadeIn key={item.title} delay={i * 0.08} className="h-full">
-                <TiltCard max={6} className="h-full">
+                <TiltCard max={2.4} className="h-full">
                   <div className="bg-dark-card border border-dark-border rounded-xl p-6 text-center hover:border-primary/30 hover:-translate-y-1 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all h-full">
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary-text mb-4 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]">{item.icon}</div>
                     <h3 className="text-foreground font-bold text-lg mb-3">{item.title}</h3>
