@@ -25,3 +25,10 @@ describe('admin team member edit (Hateem, 29 Dec 2026)', () => {
     assert.match(editor, /Save changes/);
   });
 });
+
+describe('team form photo replaces existing card photo', () => {
+  it('submitted photo wins over the existing About photo', () => {
+    const src = read('lib/services/team-form-publish.ts');
+    assert.match(src, /const photoUrl = \(await publishPhoto\(data\)\) \?\? existing\?\.photoUrl;/);
+  });
+});

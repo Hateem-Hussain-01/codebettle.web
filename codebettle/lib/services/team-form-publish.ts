@@ -170,10 +170,10 @@ export async function publishTeamFormSubmission(
   const existing = members.find((m) =>
     samePerson(m, fields.fullName, fields.linkedinUrl),
   );
-  // Only copy the photo when the card has none yet, so re-reviewing
-  // does not upload a fresh copy every time.
-  const photoUrl =
-    existing?.photoUrl ?? (await publishPhoto(data));
+  // The submitted photo wins over whatever the card already shows
+  // (Hateem, 29 Dec 2026: Zohad's form photo must replace the suit
+  // image on About). No submitted photo keeps the existing one.
+  const photoUrl = (await publishPhoto(data)) ?? existing?.photoUrl;
   let member: TeamMember;
   if (existing) {
     const updated = await updateTeamMember(existing.id, {
