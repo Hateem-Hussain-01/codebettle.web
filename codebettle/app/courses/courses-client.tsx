@@ -12,7 +12,8 @@ import { BarChart3, Code, Globe, GraduationCap, Palette, Server, Smartphone, typ
 import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 import { useWishlist } from '@/hooks/use-wishlist';
-import type { PublicCourse } from '@/lib/db/types';
+import type { Batch, PublicCourse } from '@/lib/db/types';
+import { partitionLiveBatches } from '@/lib/live-batches';
 
 const CATEGORIES = ['All', 'Web Development', 'Mobile Development', 'Data Science', 'UI/UX Design', 'DevOps', 'Programming'];
 const LEVELS = ['All', 'beginner', 'intermediate', 'advanced'];
@@ -31,14 +32,16 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 interface CoursesClientProps {
   courses: PublicCourse[];
   instructorNames: Record<string, string>;
+  openBatches?: Record<string, Batch | null>;
 }
 
-export default function CoursesClient({ courses: allCourses }: CoursesClientProps) {
+export default function CoursesClient({ courses: allCourses, openBatches = {} }: CoursesClientProps) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [level, setLevel] = useState('All');
   const [priceFilter, setPriceFilter] = useState('All');
   const [sort, setSort] = useState('popular');
+  const [batchFilter, setBatchFilter] = useState('all');
   // Signed-in students get a working heart on every card; signed-out
   // visitors see no heart at all (Phase 0d).
   const { wishlistedIds, signedIn, loaded, toggle } = useWishlist();
@@ -58,6 +61,16 @@ export default function CoursesClient({ courses: allCourses }: CoursesClientProp
     if (sort === 'price-high') result.sort((a, b) => b.price - a.price);
     return result;
   }, [search, category, level, priceFilter, sort, allCourses]);
+
+  const { live: liveCourses, other: otherCourses } = partitionLiveBatches(filtered, openBatches);
+  const visibleSections = batchFilter === 'live'
+    ? [{ title: 'Live Batches', hint: 'Registration is open for these batches. Join now to book your seat.', courses: liveCourses }]
+    : batchFilter === 'other'
+      ? [{ title: 'All Other Courses', hint: 'Explore more courses from CodeBettle.', courses: otherCourses }]
+      : [
+          { title: 'Live Batches', hint: 'Registration is open for these batches. Join now to book your seat.', courses: liveCourses },
+          { title: 'All Other Courses', hint: 'Explore more courses from CodeBettle.', courses: otherCourses },
+        ];
 
   return (
     <>
@@ -137,6 +150,12 @@ export default function CoursesClient({ courses: allCourses }: CoursesClientProp
                 className="min-w-[130px]"
               />
               <Select
+                value={batchFilter}
+                onChange={e => setBatchFilter(e.target.value)}
+                options={[{ value: 'all', label: 'All Courses' }, { value: 'live', label: 'Live Batches' }, { value: 'other', label: 'Other Courses' }]}
+                className="min-w-[150px]"
+              />
+              <Select
                 value={sort}
                 onChange={e => setSort(e.target.value)}
                 options={[
@@ -155,16 +174,24 @@ export default function CoursesClient({ courses: allCourses }: CoursesClientProp
           <p className="text-muted text-sm mb-6">{filtered.length} course{filtered.length !== 1 ? 's' : ''} found</p>
 
           {filtered.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filtered.map((course, i) => (
-                <CourseCard
-                  key={course.id}
-                  course={course}
-                  index={i}
-                  isWishlisted={wishlistedIds.has(course.id)}
-                  onWishlist={signedIn && loaded ? toggle : undefined}
-                />
+            <div className="space-y-12">
+              {visibleSections.filter(s => s.courses.length > 0).map(section => (
+                <section key={section.title} aria-label={section.title}>
+                  <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <h2 className="text-2xl font-black text-foreground">{section.title}</h2>
+                      <p className="mt-1 text-sm text-muted">{section.hint}</p>
+                    </div>
+                    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary-text">{section.courses.length} course{section.courses.length !== 1 ? 's' : ''}</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {section.courses.map((course, i) => (
+                      <CourseCard key={course.id} course={course} index={i} liveBatch={section.title === 'Live Batches' ? openBatches[course.id] : null} isWishlisted={wishlistedIds.has(course.id)} onWishlist={signedIn && loaded ? toggle : undefined} />
+                    ))}
+                  </div>
+                </section>
               ))}
+              {batchFilter === 'live' && liveCourses.length === 0 && <p className="py-16 text-center text-muted">No live batches match your filters right now.</p>}
             </div>
           ) : (
             <div className="text-center py-24">

@@ -65,6 +65,12 @@ export async function getOpenBatchForCourse(courseId: string): Promise<Batch | n
   return batches.find((b) => b.status === 'ongoing' || b.status === 'upcoming') ?? null;
 }
 
+/** Open batch per course id, fetched in parallel for catalogue pages. */
+export async function getOpenBatchesForCourses(courseIds: string[]): Promise<Record<string, Batch | null>> {
+  const entries = await Promise.all(courseIds.map(async (id) => [id, await getOpenBatchForCourse(id)] as const));
+  return Object.fromEntries(entries);
+}
+
 /** Batches taught by one instructor (their own batches + students). */
 export async function getBatchesByInstructor(instructorId: string): Promise<Batch[]> {
   return withBatchTableFallback(async () => {
