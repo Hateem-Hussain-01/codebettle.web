@@ -111,6 +111,13 @@ export default function TestimonialsSection({ stories }: { stories: PublicSucces
 
     let frame = 0;
     let last = performance.now();
+    // Accumulate fractional pixels ourselves: reading scrollLeft
+    // back each frame loses sub-pixel movement, and the global
+    // `scroll-behavior: smooth` turned every tiny step into a
+    // smooth animation the next frame cancelled, so the carousel
+    // never visibly moved (Hateem, 28 Dec 2026). The container
+    // opts out with [scroll-behavior:auto] below.
+    let position = scroller.scrollLeft;
     const SPEED_PX_PER_SECOND = 36;
 
     const tick = (now: number) => {
@@ -120,11 +127,20 @@ export default function TestimonialsSection({ stories }: { stories: PublicSucces
       const half = secondHalf ? secondHalf.offsetLeft : scroller.scrollWidth / 2;
       if (half > 0) {
         if (!pausedRef.current && now >= resumeAtRef.current) {
-          scroller.scrollLeft += (SPEED_PX_PER_SECOND * elapsed) / 1000;
+          position += (SPEED_PX_PER_SECOND * elapsed) / 1000;
+          // Seamless wrap: the second half is an exact duplicate
+          // of the first, so jumping back by one half is invisible.
+          if (position >= half) position -= half;
+          scroller.scrollLeft = position;
+        } else {
+          // Paused or visitor swiping: follow their position so
+          // auto-scroll resumes from where they left it.
+          position = scroller.scrollLeft;
+          if (position >= half) {
+            position -= half;
+            scroller.scrollLeft = position;
+          }
         }
-        // Seamless wrap: the second half is an exact duplicate of
-        // the first, so jumping back by one half is invisible.
-        if (scroller.scrollLeft >= half) scroller.scrollLeft -= half;
       }
       frame = requestAnimationFrame(tick);
     };
@@ -142,8 +158,11 @@ export default function TestimonialsSection({ stories }: { stories: PublicSucces
     pausedRef.current = true;
   };
   const resumeSoon = () => {
+    // Pause only while the cursor is over the carousel; the
+    // moment it leaves, movement resumes with no delay
+    // (Hateem, 28 Dec 2026).
     pausedRef.current = false;
-    resumeAtRef.current = performance.now() + 2000;
+    resumeAtRef.current = 0;
   };
 
   return (
@@ -167,7 +186,7 @@ export default function TestimonialsSection({ stories }: { stories: PublicSucces
           ref={scrollerRef}
           data-testid="testimonials-carousel"
           aria-label="Student testimonials carousel"
-          className="overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="overflow-x-auto pb-2 [scroll-behavior:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onMouseEnter={pause}
           onMouseLeave={resumeSoon}
           onTouchStart={pause}
