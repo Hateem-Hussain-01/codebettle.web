@@ -12,7 +12,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-24 bg-dark-card border-y border-dark-border relative overflow-hidden">
+    <section className="mt-6 sm:mt-8 py-24 bg-dark-card border-y border-dark-border relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.015]" style={{ backgroundImage: 'radial-gradient(rgba(245,197,24,1) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
