@@ -12,8 +12,11 @@ import { validateFormSchema } from '../lib/services/form-schema';
 import {
   createFormService,
   deleteFormSubmissionService,
+  markFormSubmissionReviewedService,
   submitFormService,
 } from '../lib/services/form-service';
+import { listEnabledTeamMembers } from '../lib/db/team-members';
+import { getInstructors } from '../lib/db/users';
 import { getFormSubmissionById, listFormSubmissions } from '../lib/db/forms';
 import type { SessionUser } from '../lib/services/auth-service';
 
@@ -145,4 +148,54 @@ test('admin can delete one submission; students cannot; wrong form 404s', async 
 
   const again = await deleteFormSubmissionService(ADMIN, form.id, ok.submissionId);
   assert.ok('error' in again && again.status === 404);
+});
+
+test('marking a team submission reviewed publishes the About card and instructor', async () => {
+  const form = await createTeamForm();
+  const ok = await submitFormService(TEAM_FORM_SLUG, VALID_DATA);
+  assert.equal(ok.ok, true);
+  if (!ok.ok) return;
+
+  // Nothing public before review.
+  assert.equal((await listEnabledTeamMembers()).length, 0);
+
+  const reviewed = await markFormSubmissionReviewedService(
+    ADMIN,
+    form.id,
+    ok.submissionId,
+    true,
+  );
+  assert.ok(!('error' in reviewed), JSON.stringify(reviewed));
+  if ('error' in reviewed) return;
+  assert.equal(reviewed.submission.reviewed, true);
+  assert.equal(reviewed.published?.fullName, 'Test Member');
+  assert.ok(reviewed.published?.instructorId);
+
+  const cards = await listEnabledTeamMembers();
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].fullName, 'Test Member');
+  assert.equal(cards[0].designation, 'Python Instructor');
+  assert.equal(cards[0].level, 'trainer');
+  assert.equal(cards[0].bio, 'I teach Python at CodeBettle.');
+  assert.equal(cards[0].linkedinUrl, 'https://www.linkedin.com/in/test-member');
+  assert.equal(cards[0].githubUrl, 'https://github.com/test-member');
+
+  const instructors = await getInstructors();
+  const instructor = instructors.find((u) => u.email === 'member@example.com');
+  assert.ok(instructor);
+  assert.equal(instructor.id, reviewed.published?.instructorId);
+
+  // Re-reviewing is idempotent: no duplicate card or account.
+  const again = await markFormSubmissionReviewedService(
+    ADMIN,
+    form.id,
+    ok.submissionId,
+    true,
+  );
+  assert.ok(!('error' in again), JSON.stringify(again));
+  assert.equal((await listEnabledTeamMembers()).length, 1);
+  assert.equal(
+    (await getInstructors()).filter((u) => u.email === 'member@example.com').length,
+    1,
+  );
 });

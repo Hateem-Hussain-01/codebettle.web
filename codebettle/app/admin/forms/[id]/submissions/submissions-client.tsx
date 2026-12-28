@@ -136,7 +136,13 @@ export default function SubmissionsClient({ formId }: { formId: string }) {
       const saved = (body.submission ?? { ...submission, reviewed: !submission.reviewed }) as AdminSubmission;
       setSubmissions((ss) => ss.map((s) => (s.id === saved.id ? saved : s)));
       setSelected((s) => (s && s.id === saved.id ? saved : s));
-      toast.success(saved.reviewed ? 'Marked as reviewed' : 'Marked as unreviewed');
+      toast.success(
+        saved.reviewed
+          ? body.published
+            ? `Marked as reviewed and published ${body.published.fullName} to the About page`
+            : 'Marked as reviewed'
+          : 'Marked as unreviewed',
+      );
     } catch {
       toast.error('Could not update the submission - check your connection and try again');
     } finally {

@@ -35,6 +35,11 @@ import {
   type FormUploadFile,
 } from './form-upload';
 import { isFileReference } from '../form-uploads';
+import { TEAM_FORM_SLUG } from '../team-form';
+import {
+  publishTeamFormSubmission,
+  type PublishedTeamSubmission,
+} from './team-form-publish';
 import { onFormSubmissionCreated } from './notification-service';
 import { hasAdminCapability } from '../rbac';
 import type {
@@ -491,14 +496,37 @@ export async function markFormSubmissionReviewedService(
   formId: string,
   submissionId: string,
   reviewed: boolean,
-): Promise<Result<{ submission: FormSubmission }>> {
+): Promise<
+  Result<{ submission: FormSubmission; published?: PublishedTeamSubmission }>
+> {
   const denied = adminOnly(actor);
   if (denied) return denied;
   const form = await getFormDefinitionById(formId);
   if (!form) return notFound('Form');
+  const existing = await getFormSubmissionForForm(formId, submissionId);
+  if (!existing) return notFound('Submission');
+  // Team Member Form: "Mark reviewed" is the approval step (Hateem,
+  // 29 Dec 2026) - the person is published to the About page team
+  // section (and a Trainer becomes an instructor) BEFORE the flag
+  // flips, so a publish failure leaves the submission unreviewed
+  // and the admin can simply retry.
+  let published: PublishedTeamSubmission | undefined;
+  if (reviewed && form.slug === TEAM_FORM_SLUG) {
+    try {
+      published = await publishTeamFormSubmission(existing.data);
+    } catch (e) {
+      return {
+        error:
+          e instanceof Error
+            ? `Could not publish to the About page: ${e.message}`
+            : 'Could not publish to the About page',
+        status: 500,
+      };
+    }
+  }
   const submission = await updateFormSubmissionReviewed(submissionId, reviewed);
   if (!submission || submission.formId !== formId) return notFound('Submission');
-  return { submission };
+  return { submission, published };
 }
 
 /**
