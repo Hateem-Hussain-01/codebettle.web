@@ -34,3 +34,7 @@ test('CTA compact and home bottom order', () => {
   assert.ok(home.indexOf('<HomeFaq />') < home.indexOf('<CTABanner />'));
   assert.ok(home.indexOf('<CTABanner />') < home.indexOf('<CommunitySection />'));
 });
+test('fee not on course cards, only detail', () => {
+  assert.ok(read('components/ui/CourseCard.tsx').includes('showPrice = false'));
+  assert.ok(read('app/courses/[slug]/course-detail-client.tsx').includes('formatPrice(discountedPrice)'));
+});
