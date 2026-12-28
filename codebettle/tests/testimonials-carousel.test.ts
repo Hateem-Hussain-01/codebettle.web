@@ -35,7 +35,12 @@ test('testimonials: pause on hover/touch/focus, swipe, reduced motion', () => {
 
 test('testimonials: existing card effects kept', () => {
   const section = read('components/sections/TestimonialsSection.tsx');
-  assert.ok(!section.includes('TiltCard'), 'no 3D tilt on testimonial cards (Hateem, 28 Dec 2026)');
+  assert.ok(section.includes('<TiltCard max={1}'), 'tilt at 20 percent of old max 5');
+  assert.ok(!section.includes('max={5}'), 'full-strength tilt gone');
+  assert.ok(section.includes('--glow-x') && section.includes('--glow-y'), 'glow follows mouse');
+  assert.ok(section.includes('rgba(249,115,22'), 'light orange glow');
+  assert.ok(section.includes('rgba(250,204,21'), 'gold glow');
+  assert.ok(section.includes('group-hover:opacity-100'), 'glow shows on hover');
   assert.ok(section.includes('whileInView={{ opacity: 1, y: 0 }}'), 'fade-rise on scroll kept');
   assert.ok(section.includes('hover:-translate-y-1'), 'hover lift kept');
   assert.ok(section.includes('hover:border-primary/30'), 'hover gold border kept');
