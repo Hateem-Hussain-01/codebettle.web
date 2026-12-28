@@ -85,9 +85,21 @@ test('community section: compact, real links, placeholders not invented', () => 
   const section = read('components/sections/CommunitySection.tsx');
   assert.ok(section.includes('Be a Part of'));
   assert.ok(section.includes('CodeBettle Community'));
-  for (const label of ['YouTube', 'LinkedIn', 'Instagram', 'Telegram', 'WhatsApp Group', 'WhatsApp Channel']) {
+  for (const label of ['LinkedIn', 'Instagram', 'Telegram', 'WhatsApp Community', 'WhatsApp Channel']) {
     assert.ok(section.includes(label), label);
   }
+  assert.ok(!section.includes('YouTube'), 'YouTube icon removed (Hateem, 28 Dec 2026)');
+  assert.ok(!section.includes('WhatsApp Group'), 'renamed to WhatsApp Community');
   assert.ok(section.includes('WHATSAPP_COMMUNITY_URL'));
-  assert.ok(read('app/page.tsx').includes('<CommunitySection />'));
+  assert.ok(section.includes('WHATSAPP_CHANNEL_URL'));
+  assert.ok(
+    read('lib/social.ts').includes('https://whatsapp.com/channel/0029VbBXfZ5KgsNu8pVu5I1u'),
+    'real WhatsApp Channel link',
+  );
+  const page = read('app/page.tsx');
+  const ctaAt = page.indexOf('<CTABanner />');
+  const communityAt = page.indexOf('<CommunitySection />');
+  const footerAt = page.indexOf('<Footer />');
+  assert.ok(ctaAt >= 0 && communityAt > ctaAt, 'community after CTA banner');
+  assert.ok(footerAt > communityAt, 'community just above footer');
 });

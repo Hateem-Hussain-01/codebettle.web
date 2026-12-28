@@ -59,8 +59,9 @@ export default async function Home() {
         <TestimonialsSection stories={testimonialStories} />
         <BlogPreview />
         <HomeFaq />
-        <CommunitySection />
         <CTABanner />
+        {/* Community (Hateem, 28 Dec 2026): just above the footer. */}
+        <CommunitySection />
       </main>
       <Footer />
     </>

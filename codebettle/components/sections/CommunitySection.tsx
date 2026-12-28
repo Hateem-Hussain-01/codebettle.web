@@ -1,9 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Play, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from '@/components/auth/BrandIcons';
-import { SOCIAL_PLATFORMS, WHATSAPP_COMMUNITY_URL } from '@/lib/social';
+import { SOCIAL_PLATFORMS, WHATSAPP_CHANNEL_URL, WHATSAPP_COMMUNITY_URL } from '@/lib/social';
 import FadeIn from '@/components/ui/FadeIn';
 
 /**
@@ -11,21 +11,21 @@ import FadeIn from '@/components/ui/FadeIn';
  * College reference): compact dark+gold section with a wave top
  * and social icon links. Real links come from lib/social.ts
  * (Instagram, LinkedIn, WhatsApp number, WhatsApp community
- * group). YouTube, Telegram and WhatsApp Channel have no known
- * CodeBettle URL yet, so they point to # until Hateem shares the
- * real links - no URL is invented.
+ * group, WhatsApp Channel). Telegram has no known CodeBettle
+ * URL yet, so it points to # until Hateem shares the real link -
+ * no URL is invented. Sits just above the footer, after the CTA
+ * banner (Hateem, 28 Dec 2026).
  */
 function socialUrl(key: string): string {
   return SOCIAL_PLATFORMS.find((p) => p.key === key)?.defaultUrl ?? '#';
 }
 
 const LINKS = [
-  { label: 'YouTube', href: '#', icon: <Play className="h-6 w-6" /> },
   { label: 'LinkedIn', href: socialUrl('linkedin'), icon: <LinkedInIcon className="h-6 w-6" /> },
   { label: 'Instagram', href: socialUrl('instagram'), icon: <InstagramIcon className="h-6 w-6" /> },
   { label: 'Telegram', href: '#', icon: <Send className="h-6 w-6" /> },
-  { label: 'WhatsApp Group', href: WHATSAPP_COMMUNITY_URL, icon: <WhatsAppIcon className="h-6 w-6" /> },
-  { label: 'WhatsApp Channel', href: '#', icon: <WhatsAppIcon className="h-6 w-6" /> },
+  { label: 'WhatsApp Community', href: WHATSAPP_COMMUNITY_URL, icon: <WhatsAppIcon className="h-6 w-6" /> },
+  { label: 'WhatsApp Channel', href: WHATSAPP_CHANNEL_URL, icon: <WhatsAppIcon className="h-6 w-6" /> },
 ];
 
 export default function CommunitySection() {
@@ -36,7 +36,7 @@ export default function CommunitySection() {
         aria-hidden="true"
         viewBox="0 0 1440 70"
         preserveAspectRatio="none"
-        className="block h-10 w-full text-primary-text sm:h-14"
+        className="block h-6 w-full text-primary-text sm:h-8"
       >
         <path
           fill="currentColor"
@@ -49,17 +49,17 @@ export default function CommunitySection() {
           d="M0,55 C260,20 520,70 780,45 C1040,20 1240,60 1440,35 L1440,70 L0,70 Z"
         />
       </svg>
-      <div className="bg-dark-card pb-10 pt-2">
+      <div className="bg-dark-card pb-6 pt-1">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <FadeIn>
             <h2 className="text-2xl font-black text-foreground sm:text-3xl">
               Be a Part of <span className="gradient-text">CodeBettle Community</span>
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
-              Learn with students across Pakistan. Follow us, join the group, and never miss a new batch.
+              Learn with students across Pakistan. Follow us, join the community, and never miss a new batch.
             </p>
           </FadeIn>
-          <div className="mt-6 flex flex-wrap items-start justify-center gap-3 sm:gap-5">
+          <div className="mt-4 flex flex-wrap items-start justify-center gap-3 sm:gap-5">
             {LINKS.map((link, i) => (
               <motion.a
                 key={link.label}
