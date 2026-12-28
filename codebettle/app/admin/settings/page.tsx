@@ -9,7 +9,7 @@ import Select from '@/components/ui/Select';
 import Card from '@/components/ui/Card';
 import Modal from '@/components/ui/Modal';
 import FadeIn from '@/components/ui/FadeIn';
-import { Save, Globe, Mail, Phone, AlertTriangle, CreditCard, Plus, Pencil, Trash2, ChevronUp, ChevronDown, Share2, Trophy, Upload } from 'lucide-react';
+import { Save, Globe, Mail, Phone, AlertTriangle, CreditCard, Plus, Pencil, Trash2, ChevronUp, ChevronDown, Share2, Trophy, Upload, Megaphone } from 'lucide-react';
 import toast from 'react-hot-toast';
 import type { PaymentAccount, PaymentMethod } from '@/lib/db/types';
 import type { SocialLink } from '@/lib/db/types';
@@ -74,6 +74,12 @@ export default function AdminSettingsPage() {
     // CEO photo URL (public Storage URL). Default is Ahmad Hassan's
     // uploaded photo; changed via the "Update Image" button below.
     ceoPhotoUrl: '',
+    // Portal announcement popup (Hateem, 28 Dec 2026).
+    portalAnnouncementEnabled: true,
+    portalAnnouncementTitle: 'Registrations are now open for Batch 10',
+    portalAnnouncementBody: '',
+    portalAnnouncementButtonText: 'Register for Batch 10',
+    portalAnnouncementButtonUrl: '/courses/full-stack-python-development',
   });
   const [saving, setSaving] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
@@ -606,6 +612,29 @@ export default function AdminSettingsPage() {
             />
           </div>
         )}
+      </Card>
+      </FadeIn>
+
+
+      <FadeIn delay={0.13}>
+      <Card>
+        <h2 className="text-foreground font-bold mb-1 flex items-center gap-2"><Megaphone className="w-4 h-4 text-primary-text" />Portal Announcement Popup</h2>
+        <p className="text-muted text-sm mb-4">Shown once a day when any user opens a portal (student, ambassador, writer, team, teacher, admin). Turn it off here when the announcement is over.</p>
+        <div className="space-y-4">
+          <label className="flex items-center gap-3 cursor-pointer">
+            <div
+              onClick={() => setSettings(s => ({ ...s, portalAnnouncementEnabled: !s.portalAnnouncementEnabled }))}
+              className={`relative w-12 h-6 rounded-full transition-colors cursor-pointer ${settings.portalAnnouncementEnabled ? 'bg-yellow-400' : 'bg-dark-border'}`}
+            >
+              <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform ${settings.portalAnnouncementEnabled ? 'translate-x-6' : ''}`} />
+            </div>
+            <span className="text-sm text-foreground">{settings.portalAnnouncementEnabled ? 'Announcement ON' : 'Announcement OFF'}</span>
+          </label>
+          <Input label="Announcement Title" value={settings.portalAnnouncementTitle} onChange={e => setSettings(s => ({ ...s, portalAnnouncementTitle: e.target.value }))} />
+          <Textarea label="Announcement Text" rows={5} value={settings.portalAnnouncementBody} onChange={e => setSettings(s => ({ ...s, portalAnnouncementBody: e.target.value }))} />
+          <Input label="Button Text" value={settings.portalAnnouncementButtonText} onChange={e => setSettings(s => ({ ...s, portalAnnouncementButtonText: e.target.value }))} />
+          <Input label="Button Link" value={settings.portalAnnouncementButtonUrl} onChange={e => setSettings(s => ({ ...s, portalAnnouncementButtonUrl: e.target.value }))} />
+        </div>
       </Card>
       </FadeIn>
 

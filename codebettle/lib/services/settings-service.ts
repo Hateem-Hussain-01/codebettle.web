@@ -138,6 +138,17 @@ export type SiteSettings = {
   teamCreditsGoodyPriceDiary: number;
   teamCreditsGoodyPricePen: number;
   teamCreditsGoodyPriceKeychain: number;
+  /**
+   * Portal announcement popup (Hateem, 28 Dec 2026): shown once a day
+   * when any user opens a portal (student / ambassador / writer /
+   * team / teacher / admin). Admin edits text + on/off from
+   * Admin > Settings. Default announces Batch 10, no fee line.
+   */
+  portalAnnouncementEnabled: boolean;
+  portalAnnouncementTitle: string;
+  portalAnnouncementBody: string;
+  portalAnnouncementButtonText: string;
+  portalAnnouncementButtonUrl: string;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -196,6 +207,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   teamCreditsGoodyPriceDiary: 800,
   teamCreditsGoodyPricePen: 400,
   teamCreditsGoodyPriceKeychain: 300,
+  portalAnnouncementEnabled: true,
+  portalAnnouncementTitle: 'Registrations are now open for Batch 10',
+  portalAnnouncementBody:
+    'CodeBettle is launching Full Stack Python Development, a complete path that starts with Python basics and advanced Python, including OOP and asynchronous programming. After that, choose AI Engineering (detailed RAG systems, AI agents, LangChain and LangGraph) or Full Stack Development (FastAPI, Django, React and TypeScript). Both paths then cover Git, DevOps, Docker, GitHub and AWS, followed by real projects.',
+  portalAnnouncementButtonText: 'Register for Batch 10',
+  portalAnnouncementButtonUrl: '/courses/full-stack-python-development',
 };
 
 /** Storage key for each setting field. All values are strings. */
@@ -229,6 +246,11 @@ export const SETTING_KEYS: Record<keyof SiteSettings, string> = {
   teamCreditsGoodyPriceDiary: 'teamCredits.goodyPrice.diary',
   teamCreditsGoodyPricePen: 'teamCredits.goodyPrice.pen',
   teamCreditsGoodyPriceKeychain: 'teamCredits.goodyPrice.keychain',
+  portalAnnouncementEnabled: 'portalAnnouncement.enabled',
+  portalAnnouncementTitle: 'portalAnnouncement.title',
+  portalAnnouncementBody: 'portalAnnouncement.body',
+  portalAnnouncementButtonText: 'portalAnnouncement.buttonText',
+  portalAnnouncementButtonUrl: 'portalAnnouncement.buttonUrl',
 };
 
 const STRING_FIELDS: Array<keyof SiteSettings> = [
@@ -253,6 +275,10 @@ const STRING_FIELDS: Array<keyof SiteSettings> = [
   'linksEmail',
   'linksLocation',
   'ambassadorMeetingLink',
+  'portalAnnouncementTitle',
+  'portalAnnouncementBody',
+  'portalAnnouncementButtonText',
+  'portalAnnouncementButtonUrl',
 ];
 
 /** Thrown by updateSiteSettings() for invalid input (HTTP 400). */
@@ -301,7 +327,7 @@ function validatePatch(patch: Partial<SiteSettings>): Array<{ field: keyof SiteS
   }
   const cleaned: Array<{ field: keyof SiteSettings; stored: string }> = [];
   for (const [field, raw] of entries) {
-    if (field === 'maintenanceMode' || field === 'requireEmailVerification') {
+    if (field === 'maintenanceMode' || field === 'requireEmailVerification' || field === 'portalAnnouncementEnabled') {
       if (typeof raw !== 'boolean') {
         throw new SettingsValidationError(`${field} must be true or false`);
       }
@@ -420,6 +446,13 @@ function validatePatch(patch: Partial<SiteSettings>): Array<{ field: keyof SiteS
       cleaned.push({ field, stored: cleanRichText(value) });
       continue;
     }
+    if (field === 'portalAnnouncementButtonUrl') {
+      if (!value.startsWith('/') && !/^https:\/\/\S+$/.test(value)) {
+        throw new SettingsValidationError('Announcement button link must be a page path or https URL');
+      }
+      cleaned.push({ field, stored: value });
+      continue;
+    }
     if (!value) {
       throw new SettingsValidationError(`${field} must not be empty`);
     }
@@ -512,6 +545,13 @@ function rowsToSettings(rows: Array<{ key: string; value: string }>): SiteSettin
       byKey.get(SETTING_KEYS.teamCreditsGoodyPriceKeychain),
       DEFAULT_SETTINGS.teamCreditsGoodyPriceKeychain,
     ),
+    // Missing row = enabled (default announcement shows); only an
+    // explicit stored 'false' turns it off.
+    portalAnnouncementEnabled: byKey.get(SETTING_KEYS.portalAnnouncementEnabled) !== 'false',
+    portalAnnouncementTitle: pickString('portalAnnouncementTitle'),
+    portalAnnouncementBody: pickString('portalAnnouncementBody'),
+    portalAnnouncementButtonText: pickString('portalAnnouncementButtonText'),
+    portalAnnouncementButtonUrl: pickString('portalAnnouncementButtonUrl'),
   };
 }
 

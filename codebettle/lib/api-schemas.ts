@@ -558,4 +558,10 @@ export const settingsUpdateSchema = z.object({
   // Public image URL for the CEO photo; empty allowed (falls back to
   // the default photo). Validated as an http(s) URL by the service.
   ceoPhotoUrl: z.string().optional(),
+  // Portal announcement popup (Hateem, 28 Dec 2026).
+  portalAnnouncementEnabled: z.boolean().optional(),
+  portalAnnouncementTitle: z.string().min(1).max(200).optional(),
+  portalAnnouncementBody: z.string().min(1).max(2000).optional(),
+  portalAnnouncementButtonText: z.string().min(1).max(80).optional(),
+  portalAnnouncementButtonUrl: z.string().min(1).max(500).optional(),
 });
