@@ -17,6 +17,8 @@ import FadeIn from '@/components/ui/FadeIn';
 import ProgressBar from '@/components/ui/ProgressBar';
 import { useWishlist } from '@/hooks/use-wishlist';
 import toast from 'react-hot-toast';
+import FullStackRoadmap from '@/components/courses/FullStackRoadmap';
+import { FULL_STACK_PYTHON_SLUG } from '@/lib/full-stack-python-course';
 
 interface CourseDetailClientProps {
   course: PublicCourse;
@@ -37,6 +39,7 @@ interface CourseDetailClientProps {
 }
 
 export default function CourseDetailClient({ course, instructor, reviews, slug, enrolled, completedLessonIds, openBatch, batches, outlineModules }: CourseDetailClientProps) {
+  const isFullStackPython = course.slug === FULL_STACK_PYTHON_SLUG;
   const totalLessons = getTotalLessonsCount(course.modules);
   const duration = getCourseDuration(course.modules);
   // Student Progress Tracking: % complete + next lesson for an enrolled
@@ -240,7 +243,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                   <div className="p-5">
                     <div className="flex items-center gap-3 mb-4">
                       <span className={`text-3xl font-black ${course.isFree ? 'text-green-400' : 'text-primary-text'}`}>
-                        {formatPrice(discountedPrice)}
+                        {formatPrice(discountedPrice)}{isFullStackPython && <span className="text-sm font-semibold text-muted"> / month</span>}
                       </span>
                       {appliedCoupon && !course.isFree && (
                         <span className="text-lg text-muted line-through">{formatPrice(course.price)}</span>
@@ -264,7 +267,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                           </div>
                         )}
                         <Button fullWidth size="lg" neon onClick={handleEnroll} disabled={enrolling} className="mb-3">
-                          {enrolled ? 'Continue Learning' : enrolling ? 'Enrolling…' : course.isFree ? 'Enroll for Free' : 'Enroll Now'}
+                          {enrolled ? 'Continue Learning' : enrolling ? 'Enrolling…' : isFullStackPython && openBatch ? `Register for Batch ${openBatch.batchNumber}` : course.isFree ? 'Enroll for Free' : 'Enroll Now'}
                         </Button>
                       </>
                     )}
@@ -292,6 +295,13 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
                         Batch {openBatch.batchNumber}
                         {openBatch.status === 'ongoing' ? ' - in progress' : openBatch.startDate ? ` - starts ${formatDate(openBatch.startDate)}` : ' - enrolment open'}
                       </p>
+                    )}
+                    {isFullStackPython && (
+                      <div className="mb-3 space-y-2 rounded-xl border border-primary/30 bg-primary/10 p-3 text-left">
+                        <p className="text-sm font-black text-foreground">{openBatch ? `Batch ${openBatch.batchNumber} registration is open` : 'Registration opening soon'}</p>
+                        <p className="text-xs leading-relaxed text-muted">Join the current live batch from this page. Fee is PKR 2,800 per month.</p>
+                        <p className="text-xs font-semibold text-primary-text">Next batch: Coming Soon. Pay and book your seat when registration opens.</p>
+                      </div>
                     )}
                     {signedIn && loaded && (
                       <Button fullWidth variant="outline" onClick={() => toggle(course.id)} className="mb-3">
@@ -329,6 +339,7 @@ export default function CourseDetailClient({ course, instructor, reviews, slug, 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid lg:grid-cols-3 gap-10">
             <div className="lg:col-span-2 space-y-10">
+              {isFullStackPython && <FadeIn><FullStackRoadmap /></FadeIn>}
               {/* What you'll learn */}
               <FadeIn>
               <section>

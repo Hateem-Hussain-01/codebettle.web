@@ -71,6 +71,17 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
     toast.success(updated.isFeatured ? 'Course featured' : 'Course unfeatured');
   };
 
+  const editFee = async (course: Course) => {
+    const raw = window.prompt(`Monthly fee for ${course.title} (PKR)`, String(course.price));
+    if (raw === null) return;
+    const price = Number(raw);
+    if (!Number.isInteger(price) || price < 0) { toast.error('Fee must be a whole number'); return; }
+    const updated = await patchCourse(course.id, { price, isFree: price === 0 });
+    if (!updated) return;
+    setCourseList(cs => cs.map(c => c.id === course.id ? updated : c));
+    toast.success(`Fee saved: PKR ${price.toLocaleString()} per month`);
+  };
+
   const toggleComingSoon = async (id: string) => {
     const course = courseList.find(c => c.id === id);
     if (!course) return;
@@ -105,6 +116,7 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
         <Select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} options={[{ value: 'all', label: 'All Status' }, { value: 'published', label: 'Published' }, { value: 'draft', label: 'Draft' }, { value: 'archived', label: 'Archived' }]} />
       </FadeIn>
 
+      <p className="text-muted text-xs">Live Batches: click a fee to edit it, keep Coming Soon off, and add an upcoming or ongoing batch in course details. That course then appears under Live Batches on the public courses page.</p>
       <FadeIn delay={0.1} className="bg-dark-card border border-dark-border rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -131,7 +143,7 @@ export default function CoursesClient({ courses: allCourses, instructorNames }: 
                     </td>
                     <td className="py-3 px-4 text-muted text-xs">{instructorNames[course.instructorId]}</td>
                     <td className="py-3 px-4 text-muted text-xs">{course.category}</td>
-                    <td className="py-3 px-4"><span className={`text-xs font-medium ${course.isFree ? 'text-green-400' : 'text-primary-text'}`}>{formatPrice(course.price)}</span></td>
+                    <td className="py-3 px-4"><button onClick={() => editFee(course)} title="Edit monthly fee" className={`text-xs font-medium cursor-pointer hover:underline ${course.isFree ? 'text-green-400' : 'text-primary-text'}`}>{formatPrice(course.price)} / month</button></td>
                     <td className="py-3 px-4 text-muted text-xs">{course.enrolledCount}</td>
                     <td className="py-3 px-4">
                       <Badge variant={course.status === 'published' ? 'success' : course.status === 'draft' ? 'warning' : 'muted'}>

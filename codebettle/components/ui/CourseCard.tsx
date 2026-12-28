@@ -6,7 +6,8 @@ import { Star, Users, BookOpen, Heart } from 'lucide-react';
 import Badge from './Badge';
 import CourseThumbnail from './CourseThumbnail';
 import { formatPrice, getLevelColor, getCategoryColor } from '@/lib/utils';
-import type { PublicCourse } from '@/lib/db/types';
+import type { Batch, PublicCourse } from '@/lib/db/types';
+import { FULL_STACK_PYTHON_SLUG } from '@/lib/full-stack-python-course';
 
 interface CourseCardProps {
   course: PublicCourse;
@@ -29,9 +30,10 @@ interface CourseCardProps {
    * /courses page and the student wishlist keep the plain card.
    */
   editorFileName?: string;
+  liveBatch?: Batch | null;
 }
 
-export default function CourseCard({ course, isWishlisted, onWishlist, index = 0, showPrice = true, editorFileName }: CourseCardProps) {
+export default function CourseCard({ course, isWishlisted, onWishlist, index = 0, showPrice = true, editorFileName, liveBatch }: CourseCardProps) {
   const totalLessons = course.modules.reduce((acc, m) => acc + m.lessons.length, 0);
 
   return (
@@ -73,6 +75,9 @@ export default function CourseCard({ course, isWishlisted, onWishlist, index = 0
             {course.isComingSoon && (
               <span className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 bg-amber-400 text-ink rounded-full">Coming Soon</span>
             )}
+            {liveBatch && !course.isComingSoon && (
+              <span className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 bg-green-400 text-ink rounded-full">Live Batch {liveBatch.batchNumber} - Registration Open</span>
+            )}
             {onWishlist && (
               <button
                 onClick={(e) => { e.preventDefault(); onWishlist(course.id); }}
@@ -113,7 +118,7 @@ export default function CourseCard({ course, isWishlisted, onWishlist, index = 0
             <div className={`flex items-center ${showPrice ? 'justify-between' : 'justify-end'} mt-auto pt-3 border-t border-dark-border`}>
               {showPrice && (
                 <span className={`text-base font-bold ${course.isFree ? 'text-green-400' : 'text-primary-text'}`}>
-                  {formatPrice(course.price)}
+                  {formatPrice(course.price)}{course.slug === FULL_STACK_PYTHON_SLUG ? <span className="text-xs font-semibold text-muted"> / month</span> : null}
                 </span>
               )}
               {course.isComingSoon ? (

@@ -3,6 +3,7 @@ import { getPublishedCourses } from '@/lib/db/courses';
 import { toPublicCourse } from '@/lib/db/mappers';
 import { getUserById } from '@/lib/db/users';
 import CoursesClient from './courses-client';
+import { getOpenBatchesForCourses } from '@/lib/db/batches';
 
 /**
  * Courses catalogue - server wrapper (Phase 2).
@@ -22,5 +23,6 @@ export default async function CoursesPage() {
   instructorIds.forEach((id, i) => {
     instructorNames[id] = instructors[i]?.name ?? 'Instructor';
   });
-  return <CoursesClient courses={allCourses.map(toPublicCourse)} instructorNames={instructorNames} />;
+  const openBatches = await getOpenBatchesForCourses(allCourses.map((c) => c.id));
+  return <CoursesClient courses={allCourses.map(toPublicCourse)} instructorNames={instructorNames} openBatches={openBatches} />;
 }
