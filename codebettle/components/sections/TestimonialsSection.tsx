@@ -158,8 +158,11 @@ export default function TestimonialsSection({ stories }: { stories: PublicSucces
     pausedRef.current = true;
   };
   const resumeSoon = () => {
+    // Pause only while the cursor is over the carousel; the
+    // moment it leaves, movement resumes with no delay
+    // (Hateem, 28 Dec 2026).
     pausedRef.current = false;
-    resumeAtRef.current = performance.now() + 2000;
+    resumeAtRef.current = 0;
   };
 
   return (
