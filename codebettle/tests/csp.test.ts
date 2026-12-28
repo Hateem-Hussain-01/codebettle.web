@@ -71,8 +71,12 @@ test('connect-src names the storage origin so signed uploads can PUT to Supabase
   // 'self' only while the signed-upload PUT goes to Supabase.
   const csp = buildCspHeader('n', false, { storageOrigin: 'https://example.supabase.co' });
   assert.ok(csp.includes("connect-src 'self' https://example.supabase.co;"), csp);
+  // Testimonial videos play from Supabase Storage: media-src must
+  // name the same origin or default-src 'self' blocks playback.
+  assert.ok(csp.includes("media-src 'self' blob: https://example.supabase.co;"), csp);
   // No origin configured: stays self-only.
   assert.ok(buildCspHeader('n').includes("connect-src 'self';"));
+  assert.ok(buildCspHeader('n').includes("media-src 'self' blob:;"));
   assert.ok(buildCspHeader('n', false, { storageOrigin: null }).includes("connect-src 'self';"));
   // Anything that is not a clean https origin is never emitted.
   for (const bad of ['http://example.supabase.co', 'https://example.supabase.co/path', "https://x.co'; script-src *", '*']) {

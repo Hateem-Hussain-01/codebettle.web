@@ -105,7 +105,10 @@ export function getSafeRedirect(raw: string | null | undefined, fallback = '/'):
  * (lib/services/success-story-storage.ts). Without that origin in
  * connect-src the browser blocks the PUT before it leaves the page
  * and the form reports a connection failure (26 Dec 2026). The
- * origin comes from the server env (NEXT_PUBLIC_SUPABASE_URL /
+ * media-src likewise names that origin: testimonial videos play
+ * straight from Supabase Storage, and without media-src the
+ * default-src 'self' fallback blocks them (28 Dec 2026, Ayyan
+ * video would not load). The origin comes from the server env (NEXT_PUBLIC_SUPABASE_URL /
  * SUPABASE_URL) via supabaseStorageOrigin() in proxy.ts - never a
  * wildcard, never client-supplied.
  *
@@ -147,6 +150,7 @@ export function buildCspHeader(
     img-src 'self' data: https:;
     font-src 'self' data:;
     connect-src 'self'${storageOrigin};
+    media-src 'self' blob:${storageOrigin};
     object-src 'none';
     base-uri 'self';
     form-action 'self';
