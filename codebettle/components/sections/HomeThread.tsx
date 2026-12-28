@@ -31,16 +31,20 @@ export default function HomeThread() {
       if (!start) return;
       const railX = window.innerWidth < 640 ? 14 : 30;
       const startRect = start.getBoundingClientRect();
-      const startY = startRect.top - mainRect.top + startRect.height / 2;
-      const startX = Math.min(190, mainRect.width * 0.3);
+      // Start BELOW the marquee (Hateem, 28 Dec 2026): the thread
+      // must never cross or cut the "Our learners work with" label,
+      // so it emerges from under the marquee's bottom edge instead
+      // of sweeping across its vertical centre.
+      const startY = startRect.bottom - mainRect.top + 4;
+      const startX = railX + 64;
       const knotRect = knotEl?.getBoundingClientRect();
       const knot = knotRect
         ? { x: knotRect.left - mainRect.left + knotRect.width / 2, y: knotRect.top - mainRect.top }
         : null;
       const endY = knot ? knot.y : mainRect.height - 80;
       const path = knot
-        ? `M ${startX} ${startY} C ${railX + 60} ${startY}, ${railX} ${startY + 30}, ${railX} ${startY + 90} L ${railX} ${endY - 70} C ${railX} ${endY - 20}, ${knot.x - 90} ${endY - 6}, ${knot.x} ${knot.y}`
-        : `M ${startX} ${startY} C ${railX + 60} ${startY}, ${railX} ${startY + 30}, ${railX} ${startY + 90} L ${railX} ${endY}`;
+        ? `M ${startX} ${startY} C ${railX + 28} ${startY + 8}, ${railX} ${startY + 36}, ${railX} ${startY + 90} L ${railX} ${endY - 70} C ${railX} ${endY - 20}, ${knot.x - 90} ${endY - 6}, ${knot.x} ${knot.y}`
+        : `M ${startX} ${startY} C ${railX + 28} ${startY + 8}, ${railX} ${startY + 36}, ${railX} ${startY + 90} L ${railX} ${endY}`;
       const sections = Array.from(main.querySelectorAll('section'));
       const dots = sections
         .map((s) => s.getBoundingClientRect())
