@@ -13,9 +13,15 @@ test('home gold thread starts at marquee, no dashed line, knot at Batch 10', () 
   // "Our learners work with" label (Hateem, 28 Dec 2026).
   assert.ok(thread.includes('startRect.bottom - mainRect.top'));
   assert.ok(!thread.includes('startRect.height / 2'));
-  // Gentle Recapzo-style weave, not a straight rail.
-  assert.ok(thread.includes('curveX'));
-  assert.ok(thread.includes('apexY'));
+  // Whole-page gentle wave, only ~20% of the earlier curve:
+  // amplitude 6px desktop (12px total swing), alternating sides.
+  assert.ok(thread.includes('const amplitude = window.innerWidth < 640 ? 4 : 6'));
+  assert.ok(thread.includes('side = -side'));
+  // Glowing head pinned to the viewport centre while scrolling,
+  // so the line draws down and undraws back up.
+  assert.ok(thread.includes('window.innerHeight / 2'));
+  assert.ok(thread.includes('getPointAtLength'));
+  assert.ok(thread.includes('thread-head'));
   const marquee = read('../components/sections/SkillsMarquee.tsx');
   assert.ok(marquee.includes('id="thread-start"'));
   const cta = read('../components/sections/CTABanner.tsx');
