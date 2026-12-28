@@ -36,27 +36,32 @@ export async function grantWriterRole(userId: string): Promise<void> {
   });
 }
 
-async function recordDeduped(action: string, postId: string, slug: string, ip: string, userId: string | null): Promise<boolean> {
+async function recordDeduped(action: string, postId: string, slug: string, ip: string, userId: string | null, visitorKey?: string): Promise<boolean> {
   const day = pktDayKey(new Date());
   const ipHash = hashVisitorIp(ip);
   const rows = await getDb().orm.public.AuditLog.where({ action, entityId: postId }).all();
   const seen = rows.some((r) => {
-    if (r.ip !== ipHash) return false;
-    try { return JSON.parse(r.detail ?? '{}').day === day; } catch { return false; }
+    try {
+      const d = JSON.parse(r.detail ?? '{}');
+      if (d.day !== day) return false;
+      if (userId && r.actorId === userId) return true;
+      if (visitorKey && d.visitor === visitorKey) return true;
+      return r.ip === ipHash;
+    } catch { return false; }
   });
   if (seen) return false;
   await getDb().orm.public.AuditLog.create({
     actorId: userId, action, entity: 'BlogPost', entityId: postId,
-    detail: JSON.stringify({ day, slug }), ip: ipHash,
+    detail: JSON.stringify({ day, slug, visitor: visitorKey ?? null }), ip: ipHash,
   });
   return true;
 }
 
-export function recordArticleView(postId: string, slug: string, ip: string, userId: string | null) {
-  return recordDeduped('article_view', postId, slug, ip, userId);
+export function recordArticleView(postId: string, slug: string, ip: string, userId: string | null, visitorKey?: string) {
+  return recordDeduped('article_view', postId, slug, ip, userId, visitorKey);
 }
-export function recordArticleFullRead(postId: string, slug: string, ip: string, userId: string | null) {
-  return recordDeduped('article_full_read', postId, slug, ip, userId);
+export function recordArticleFullRead(postId: string, slug: string, ip: string, userId: string | null, visitorKey?: string) {
+  return recordDeduped('article_full_read', postId, slug, ip, userId, visitorKey);
 }
 
 async function countsSince(action: string, since: Date): Promise<Map<string, number>> {
