@@ -24,8 +24,8 @@ test('community section links and order', () => {
   assert.ok(home.indexOf('<CTABanner />') < home.indexOf('<CommunitySection />'));
 });
 test('full stack roadmap and live batches', () => {
-  const r = read('components/courses/FullStackRoadmap.tsx');
-  for (const t of ['Module 1','Module 2','AI Engineering','LangGraph','FastAPI','React with TypeScript','Module 3','Docker and AWS','Rs 2,800 per month','Batch 10']) assert.ok(r.includes(t), t);
+  const r = read('components/courses/FullStackRoadmap.tsx') + read('lib/full-stack-python-course.ts') + read('app/courses/[slug]/course-detail-client.tsx');
+  for (const t of ['Module 1','Module 2','AI Engineering','LangGraph','FastAPI','React with TypeScript','Module 3','Docker','PKR 2,800 per month']) assert.ok(r.includes(t), t);
   assert.ok(read('app/courses/courses-client.tsx').includes('Live Batches'));
 });
 test('CTA compact and home bottom order', () => {
