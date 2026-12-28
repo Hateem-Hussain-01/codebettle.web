@@ -35,14 +35,39 @@ test('testimonials: pause on hover/touch/focus, swipe, reduced motion', () => {
 
 test('testimonials: existing card effects kept', () => {
   const section = read('components/sections/TestimonialsSection.tsx');
-  assert.ok(section.includes('<TiltCard max={1}'), 'tilt at 20 percent of old max 5');
+  assert.ok(section.includes('<TiltCard max={2.4}'), 'tilt at 20 percent, max 2.4 degrees');
   assert.ok(!section.includes('max={5}'), 'full-strength tilt gone');
   assert.ok(section.includes('--glow-x') && section.includes('--glow-y'), 'glow follows mouse');
-  assert.ok(section.includes('rgba(249,115,22'), 'light orange glow');
-  assert.ok(section.includes('rgba(250,204,21'), 'gold glow');
+  assert.ok(section.includes('rgba(249,115,22,0.14)'), 'soft orange glow at preview opacity');
+  assert.ok(section.includes('rgba(250,204,21,0.08)'), 'soft gold glow at preview opacity');
   assert.ok(section.includes('group-hover:opacity-100'), 'glow shows on hover');
   assert.ok(section.includes('whileInView={{ opacity: 1, y: 0 }}'), 'fade-rise on scroll kept');
   assert.ok(section.includes('hover:-translate-y-1'), 'hover lift kept');
   assert.ok(section.includes('hover:border-primary/30'), 'hover gold border kept');
   assert.ok(section.includes('hover:shadow-'), 'hover shadow kept');
+});
+
+test('tilt: every card site-wide at max 2.4, glow only on testimonials', () => {
+  const tilt = read('components/ui/TiltCard.tsx');
+  assert.ok(tilt.includes('max = 2.4'), 'TiltCard default is 2.4 degrees');
+  const files = [
+    'app/about/page.tsx',
+    'app/blog/page.tsx',
+    'app/contact/page.tsx',
+    'app/courses/courses-client.tsx',
+    'app/success-stories/page.tsx',
+    'app/success-stories/stories-client.tsx',
+    'components/sections/BlogPreview.tsx',
+    'components/sections/HowItWorks.tsx',
+    'components/sections/ReviewsCarousel.tsx',
+    'components/sections/StatsSection.tsx',
+    'components/sections/TeamSection.tsx',
+    'components/sections/featured-courses-client.tsx',
+  ];
+  for (const file of files) {
+    const src = read(file);
+    assert.ok(src.includes('max={2.4}'), `${file} tilts at 2.4`);
+    assert.ok(!/max=\{[0-9.]+\}/.test(src.replaceAll('max={2.4}', '')), `${file} has no stronger tilt`);
+    assert.ok(!src.includes('249,115,22'), `${file} has no orange glow`);
+  }
 });
