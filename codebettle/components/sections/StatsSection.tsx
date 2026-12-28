@@ -43,7 +43,7 @@ export default function StatsSection() {
             // spring-smoothed, reduced-motion + touch safe via
             // TiltCard) - the numbers, labels and Counter below are
             // untouched; the numbers are confirmed real by Eman.
-            <TiltCard key={stat.label} max={5} className="h-full">
+            <TiltCard key={stat.label} max={2.4} className="h-full">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
