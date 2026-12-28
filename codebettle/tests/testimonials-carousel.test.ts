@@ -14,8 +14,9 @@ test('testimonials: continuous right-to-left seamless carousel', () => {
   assert.ok(section.includes('data-testid="testimonials-carousel"'));
   assert.ok(section.includes('const half = [...stories, ...stories]'), 'set duplicated');
   assert.ok(section.includes('data-loop-half'), 'two identical halves for the wrap');
-  assert.ok(section.includes('scroller.scrollLeft += '), 'auto-scroll moves cards left');
-  assert.ok(section.includes('scroller.scrollLeft -= half'), 'invisible seamless wrap');
+  assert.ok(section.includes('position += (SPEED_PX_PER_SECOND'), 'auto-scroll moves cards left');
+  assert.ok(section.includes('position -= half'), 'invisible seamless wrap');
+  assert.ok(section.includes('[scroll-behavior:auto]'), 'opts out of global smooth scrolling');
   assert.ok(section.includes('requestAnimationFrame'), 'smooth continuous motion');
 });
 
