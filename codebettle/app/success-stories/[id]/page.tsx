@@ -221,7 +221,7 @@ export default async function SuccessStoryDetailPage({ params }: { params: Promi
                           allowFullScreen
                         />
                       ) : (
-                        <video src={story.videoPlaybackUrl ?? undefined} controls className="w-full h-full" preload="metadata" />
+                        <video src={story.videoPlaybackUrl ?? undefined} poster={story.videoPlaybackUrl?.replace(/\.mp4$/i, '-poster.jpg')} controls playsInline className="w-full h-full object-contain" preload="metadata" />
                       )}
                     </div>
                     {story.videoDescription && <p className="text-sm text-muted mt-3">{story.videoDescription}</p>}
