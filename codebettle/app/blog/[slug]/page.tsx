@@ -7,8 +7,7 @@ import { getPostBySlug } from '@/lib/db/blog';
 import { getSession } from '@/lib/auth';
 import { formatDate } from '@/lib/utils';
 import { sanitizeBlogHtml } from '@/lib/sanitize';
-import { Clock, Tag, FileText, Download, CalendarDays, PenLine } from 'lucide-react';
-import Link from 'next/link';
+import { Clock, Tag, FileText, Download, CalendarDays } from 'lucide-react';
 import ReadingProgress from '@/components/blog/ReadingProgress';
 import ArticleViewBeacon from '@/components/blog/ArticleViewBeacon';
 import { articleStats } from '@/lib/db/writer';
@@ -57,15 +56,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <ArticleViewBeacon slug={post.slug} />
       <Navbar session={session} />
       <main className="min-h-screen bg-background pt-16">
-        <div className="h-72 sm:h-96 relative overflow-hidden">
-          <img src={post.thumbnail} alt={post.title} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-        </div>
-
         {/* Option C Editorial Split (Hateem, 28 Dec 2026): sticky
-            author sidebar on the left, article on the right,
-            reading progress bar on top, fade/slide on scroll. */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative pb-20">
+            writer details on the side, article title first, header
+            image below the title, then the article body. Reading
+            progress bar on top, fade/slide on scroll. */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 relative pb-20">
           <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
             <FadeIn>
               <aside className="rounded-2xl border border-dark-border bg-dark-card p-6 lg:sticky lg:top-24">
@@ -86,13 +81,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     ))}
                   </div>
                 )}
-                <Link
-                  href="/blog/submit"
-                  className="mt-6 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-primary-dark"
-                >
-                  <PenLine className="h-4 w-4" /> Submit Your Blog
-                </Link>
-                <p className="mt-2 text-center text-xs text-muted">Free to write, reviewed by admin</p>
               </aside>
             </FadeIn>
 
@@ -100,7 +88,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <article className="rounded-2xl border border-dark-border bg-dark-card p-6 sm:p-10">
                 <span className="text-xs font-semibold uppercase tracking-wider text-primary-text">{post.category}</span>
                 <h1 className="mt-2 text-3xl sm:text-4xl font-black leading-tight text-foreground">{post.title}</h1>
-                <p className="mt-4 border-b border-dark-border pb-6 text-base leading-relaxed text-muted">{post.excerpt}</p>
+                {post.thumbnail && (
+                  <div className="mt-6 overflow-hidden rounded-xl border border-dark-border">
+                    <img src={post.thumbnail} alt={post.title} className="h-64 w-full object-cover sm:h-80" />
+                  </div>
+                )}
+                <p className="mt-6 border-b border-dark-border pb-6 text-base leading-relaxed text-muted">{post.excerpt}</p>
                 <div className="pt-6">
                   {isHtml(post.content) ? (
                     <div
