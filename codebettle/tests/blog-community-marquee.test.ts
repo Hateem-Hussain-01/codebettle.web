@@ -52,7 +52,14 @@ test('skills marquee: same-size pills, loop, pause on hover, no invented employe
   assert.ok(marquee.includes('h-12 w-44'), 'every pill same height and card size');
   assert.ok(marquee.includes('cb-marquee'));
   assert.ok(marquee.includes('group-hover:[animation-play-state:paused]'));
-  assert.ok(marquee.includes('Skills our learners build'));
+  // Hateem, 28 Dec 2026: fixed side labels, pills slide under them.
+  assert.ok(marquee.includes('Our learners'));
+  assert.ok(marquee.includes('work with'));
+  assert.ok(marquee.includes('and more'));
+  assert.ok(marquee.includes('z-20'), 'label panels must sit above the pills');
+  assert.ok(marquee.includes('bg-dark-card'), 'label panels mask pills with section background');
+  assert.ok(marquee.includes('bg-gradient-to-r from-dark-card to-transparent'));
+  assert.ok(marquee.includes('bg-gradient-to-l from-dark-card to-transparent'));
   assert.ok(read('app/globals.css').includes('@keyframes cb-marquee'));
   const page = read('app/page.tsx');
   assert.ok(page.includes('<SkillsMarquee />'));
