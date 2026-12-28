@@ -8,7 +8,7 @@ import FadeIn from '@/components/ui/FadeIn';
 
 /**
  * Be a Part of CodeBettle Community (Hateem, 28 Dec 2026, Apna
- * College reference): compact dark+gold section with a wave top
+ * College reference): compact dark+gold section
  * and social icon links. Real links come from lib/social.ts
  * (Instagram, LinkedIn, WhatsApp number, WhatsApp community
  * group, WhatsApp Channel). Telegram has no known CodeBettle
@@ -31,25 +31,8 @@ const LINKS = [
 export default function CommunitySection() {
   return (
     <section aria-label="CodeBettle community" className="relative overflow-hidden bg-background">
-      {/* Gold wave top */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 70"
-        preserveAspectRatio="none"
-        className="block h-6 w-full text-primary-text sm:h-8"
-      >
-        <path
-          fill="currentColor"
-          opacity="0.18"
-          d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z"
-        />
-        <path
-          fill="currentColor"
-          opacity="0.35"
-          d="M0,55 C260,20 520,70 780,45 C1040,20 1240,60 1440,35 L1440,70 L0,70 Z"
-        />
-      </svg>
-      <div className="bg-dark-card pb-6 pt-1">
+      {/* Gold wave top removed (Hateem, 28 Dec 2026). */}
+      <div className="bg-dark-card pb-6 pt-6">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <FadeIn>
             <h2 className="text-2xl font-black text-foreground sm:text-3xl">
