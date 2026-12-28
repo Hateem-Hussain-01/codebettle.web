@@ -11,6 +11,8 @@
  * The submitter email is kept in a guest-email tag (admin-only, never
  * rendered on the public site) so admin can contact the author.
  */
+import { blogPlainText } from './blog-content';
+
 export const COMMUNITY_BLOG_CATEGORY = 'Community';
 export const COMMUNITY_BLOG_TAG = 'community-submission';
 
@@ -27,7 +29,7 @@ export function validateBlogSubmission(input: BlogSubmissionInput): string | nul
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) return 'Enter a valid email address';
   if (!input.title.trim()) return 'Article title is required';
   if (input.title.trim().length > 160) return 'Title must be 160 characters or fewer';
-  if (!input.content.trim()) return 'Article text is required';
+  if (!blogPlainText(input.content)) return 'Article text is required';
   return null;
 }
 
@@ -42,11 +44,11 @@ export function blogSubmissionSlug(title: string, suffix: string): string {
 }
 
 export function blogExcerpt(content: string): string {
-  const text = content.replace(/\s+/g, ' ').trim();
+  const text = blogPlainText(content);
   return text.length > 180 ? `${text.slice(0, 177).trimEnd()}...` : text;
 }
 
 export function blogReadTime(content: string): string {
-  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  const words = blogPlainText(content).split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.round(words / 200))} min read`;
 }

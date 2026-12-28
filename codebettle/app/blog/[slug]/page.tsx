@@ -7,6 +7,7 @@ import { getPostBySlug } from '@/lib/db/blog';
 import { getSession } from '@/lib/auth';
 import { formatDate } from '@/lib/utils';
 import { sanitizeBlogHtml } from '@/lib/sanitize';
+import { addHeadingIds } from '@/lib/blog-content';
 import { Clock, Tag, FileText, Download, CalendarDays } from 'lucide-react';
 import ReadingProgress from '@/components/blog/ReadingProgress';
 import ArticleViewBeacon from '@/components/blog/ArticleViewBeacon';
@@ -49,6 +50,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const session = await getSession();
   const stats = await articleStats([post.id]).catch(() => new Map());
   const views = stats.get(post.id)?.views ?? 0;
+  const rich = isHtml(post.content) ? addHeadingIds(sanitizeBlogHtml(post.content)) : null;
 
   return (
     <>
@@ -96,6 +98,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     ))}
                   </div>
                 )}
+                {rich && rich.toc.length > 0 && (
+                  <nav className="mt-5 border-t border-dark-border pt-4" aria-label="On this page">
+                    <p className="text-sm font-bold text-foreground">On this page</p>
+                    <ul className="mt-2 space-y-1.5">
+                      {rich.toc.map((item) => (
+                        <li key={item.id} className={item.level === 3 ? 'pl-4' : ''}>
+                          <a href={`#${item.id}`} className="text-sm text-muted transition-colors hover:text-primary-text">{item.text}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
               </aside>
             </FadeIn>
 
@@ -110,10 +124,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 )}
                 <p className="mt-6 border-b border-dark-border pb-6 text-base leading-relaxed text-muted">{post.excerpt}</p>
                 <div className="pt-6">
-                  {isHtml(post.content) ? (
+                  {rich ? (
                     <div
-                      className="prose max-w-none leading-relaxed text-muted [&_h2]:text-foreground [&_h3]:text-foreground [&_a]:text-primary-text [&_a]:underline"
-                      dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.content) }}
+                      className="max-w-none leading-[1.85] text-muted [&_a]:text-primary-text [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-primary/60 [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:mt-8 [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-black [&_h2]:text-foreground [&_h3]:mt-6 [&_h3]:scroll-mt-24 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_img]:my-4 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-4 [&_pre]:my-4 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [[&_pre]:bg-black_pre]:bg-ink [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:leading-relaxed [&_pre]:text-green-300 [&_table]:my-4 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_td]:border [&_td]:border-dark-border [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-dark-border [&_th]:bg-dark-border/20 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-foreground [&_ul]:list-disc [&_ul]:pl-6"
+                      dangerouslySetInnerHTML={{ __html: rich.html }}
                     />
                   ) : (
                     <div className="max-w-none">

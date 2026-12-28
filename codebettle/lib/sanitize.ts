@@ -11,9 +11,9 @@
  * posts stored before this fix.
  *
  * Allowlist is deliberately narrow: the formatting the editor can
- * produce, plus plain paragraphs/quotes/code. No img (post images come
- * from the thumbnail field), no style attributes, no event handlers,
- * links only to http/https/mailto.
+ * produce (headings, bold/italic/underline, links, inline images,
+ * lists, code, quote, table), no style attributes, no event
+ * handlers, links only to http/https/mailto, images only https.
  */
 import sanitizeHtml from 'sanitize-html';
 
@@ -21,11 +21,15 @@ const ALLOWED_TAGS = [
   'p', 'h2', 'h3', 'h4',
   'strong', 'b', 'em', 'i', 'u', 's',
   'ul', 'ol', 'li',
-  'a', 'blockquote', 'code', 'pre', 'br', 'hr', 'span',
+  'a', 'blockquote', 'code', 'pre', 'br', 'hr', 'span', 'img',
+  'table', 'thead', 'tbody', 'tr', 'th', 'td',
 ];
 
 const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
   a: ['href', 'target', 'rel'],
+  img: ['src', 'alt'],
+  h2: ['id'],
+  h3: ['id'],
 };
 
 const ALLOWED_SCHEMES = ['http', 'https', 'mailto'];
@@ -37,6 +41,9 @@ export function sanitizeBlogHtml(html: string): string {
     allowedTags: ALLOWED_TAGS,
     allowedAttributes: ALLOWED_ATTRIBUTES,
     allowedSchemes: ALLOWED_SCHEMES,
+    allowedSchemesByTag: { img: ['https'] },
+    exclusiveFilter: (frame) =>
+      frame.tag === 'img' && !String(frame.attribs.src || '').startsWith('https://'),
     // Links that open in a new tab must not expose window.opener.
     transformTags: {
       a: (tagName, attribs) => ({

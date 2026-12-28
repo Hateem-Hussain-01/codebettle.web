@@ -5,6 +5,8 @@ import { createBlogPost } from '@/lib/db/blog';
 import { grantWriterRole } from '@/lib/db/writer';
 import { uploadBlogSubmissionImage } from '@/lib/services/course-image-storage';
 import { blogExcerpt, blogReadTime, blogSubmissionSlug } from '@/lib/blog-submission';
+import { blogPlainText } from '@/lib/blog-content';
+import { sanitizeBlogHtml } from '@/lib/sanitize';
 
 /** POST /api/writer/articles - writer portal article, draft or submit for admin approval. */
 export async function POST(request: NextRequest) {
@@ -13,10 +15,10 @@ export async function POST(request: NextRequest) {
   const form = await request.formData().catch(() => null);
   if (!form) return NextResponse.json({ error: 'Invalid form data' }, { status: 400 });
   const title = String(form.get('title') ?? '').trim();
-  const content = String(form.get('content') ?? '').trim();
+  const content = sanitizeBlogHtml(String(form.get('content') ?? '').trim());
   const mode = String(form.get('mode') ?? 'submit');
   if (!title || title.length > 160) return NextResponse.json({ error: 'Article title is required (160 characters or fewer)' }, { status: 400 });
-  if (!content) return NextResponse.json({ error: 'Article text is required' }, { status: 400 });
+  if (!blogPlainText(content)) return NextResponse.json({ error: 'Article text is required' }, { status: 400 });
   let thumbnail = '';
   const image = form.get('image');
   try {

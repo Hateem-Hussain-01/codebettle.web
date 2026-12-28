@@ -20,7 +20,7 @@ test('styled gold upload button with preview, change and remove', () => {
 });
 
 test('writer new and blog submit forms use the styled upload', () => {
-  for (const rel of ['app/writer/new/page.tsx', 'app/blog/submit/submit-blog-client.tsx']) {
+  for (const rel of ['components/blog/WriterArticleForm.tsx', 'app/blog/submit/submit-blog-client.tsx']) {
     const form = read(rel);
     assert.ok(form.includes('ArticleImageUpload'), rel);
     assert.ok(!form.includes('type="file"'), rel);
