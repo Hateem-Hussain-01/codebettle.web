@@ -23,7 +23,7 @@ export default function FeaturedCoursesClient({ courses }: FeaturedCoursesClient
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {courses.map((course, i) => (
-        <TiltCard key={course.id} max={5} className="h-full">
+        <TiltCard key={course.id} max={2.4} className="h-full">
           <CourseCard
             course={course}
             index={i}

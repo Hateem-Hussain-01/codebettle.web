@@ -343,6 +343,7 @@ const FOLLOWUP_ALLOWLIST = [
   // guard fired on any later branch, so it gets the same V32-style
   // scoping (only fires when the branch touches intro files).
   'codebettle/tests/website-intro.test.ts',
+  'codebettle/tests/cards-coming-soon.test.ts',
   // Sidebar hover-polish (Eman, 20 Nov 2026): the same PR that fixes
   // the sidebar pill tracking also polishes the V32 dashboard cards
   // - the shared primitives + the student dashboard page are in
@@ -741,6 +742,28 @@ const FOLLOWUP_ALLOWLIST = [
   'codebettle/tests/blog-community-marquee.test.ts',
   'codebettle/app/loading.tsx',
   'codebettle/app/courses/page.tsx',
+  // Tilt 20 percent site-wide + testimonial glow (Hateem, 28 Dec 2026).
+  'codebettle/app/about/page.tsx',
+  'codebettle/app/blog/page.tsx',
+  'codebettle/app/contact/page.tsx',
+  'codebettle/app/courses/courses-client.tsx',
+  'codebettle/app/success-stories/page.tsx',
+  'codebettle/app/success-stories/stories-client.tsx',
+  'codebettle/components/sections/BlogPreview.tsx',
+  'codebettle/components/sections/HowItWorks.tsx',
+  'codebettle/components/sections/ReviewsCarousel.tsx',
+  'codebettle/components/sections/StatsSection.tsx',
+  'codebettle/components/sections/TeamSection.tsx',
+  'codebettle/components/sections/TestimonialsSection.tsx',
+  'codebettle/components/sections/featured-courses-client.tsx',
+  'codebettle/components/ui/TiltCard.tsx',
+  'codebettle/tests/3d-step3-pages.test.ts',
+  'codebettle/tests/scroll-3d-step2.test.ts',
+  'codebettle/tests/testimonials-carousel.test.ts',
+  'codebettle/tests/beetle-loading.test.ts',
+  'codebettle/tests/dashboard-followup.test.ts',
+  'codebettle/tests/dashboard-v32.test.ts',
+  'codebettle/tests/website-intro.test.ts',
 ];
 
 

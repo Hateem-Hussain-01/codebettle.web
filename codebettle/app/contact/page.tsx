@@ -93,7 +93,7 @@ export default function ContactPage() {
                 { icon: <MapPin className="w-5 h-5" />, label: 'Address', value: contactAddress },
               ].map((item, i) => (
                 <FadeIn key={item.label} delay={i * 0.08}>
-                  <TiltCard max={5}>
+                  <TiltCard max={2.4}>
                     <div className="flex items-start gap-4 rounded-xl border border-dark-border bg-dark-card p-4 hover:border-primary/30 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.6)] transition-all duration-300">
                       <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary-text flex items-center justify-center flex-shrink-0 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.6)]">{item.icon}</div>
                       <div>

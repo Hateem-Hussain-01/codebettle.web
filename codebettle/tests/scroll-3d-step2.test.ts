@@ -111,7 +111,7 @@ test('tilt is on all four card types: courses, team, testimonials, stats', () =>
   assert.ok(reviews.includes('TiltCard'), 'review cards must tilt');
   const stats = read('components/sections/StatsSection.tsx');
   assert.ok(stats.includes('TiltCard'), 'stat cards must tilt');
-  assert.ok(stats.includes('max={5}'), 'stat tilt must stay subtle (max 5°)');
+  assert.ok(stats.includes('max={2.4}'), 'stat tilt must stay subtle (max 2.4°)');
   // The stats themselves are untouched: numbers, labels, Counter.
   assert.ok(stats.includes('value: 1500'), '1500+ Active Students must stay');
   assert.ok(stats.includes('value: 8'), '8+ Expert Courses must stay');

@@ -156,7 +156,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: StudentReview[] 
                 className="shrink-0 px-3"
                 style={{ width: `${100 / visible}%` }}
               >
-                <TiltCard max={4} className="h-full">
+                <TiltCard max={2.4} className="h-full">
                 <button
                   onClick={() => setSelected(i)}
                   className="w-full text-left bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-primary/40 hover:-translate-y-1 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 group"

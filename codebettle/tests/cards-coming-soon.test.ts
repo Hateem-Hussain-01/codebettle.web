@@ -92,8 +92,8 @@ test('team card opens full details, one LinkedIn icon top-right, reduced hover',
   assert.match(dialog, /platform !== 'linkedin'/);
   assert.equal(src.split('<LinkedInIcon').length - 1, 1, 'card renders LinkedInIcon once');
   assert.equal(dialog.split('<LinkedInIcon').length - 1, 1, 'dialog renders LinkedInIcon once');
-  // Reduced hover movement: tilt 2, lift 2px, photo zoom 1.02.
-  assert.match(src, /max=\{2\}/);
+  // Reduced hover movement: tilt 2.4 (20 percent, Hateem 28 Dec 2026), lift 2px, photo zoom 1.02.
+  assert.match(src, /max=\{2\.4\}/);
   assert.match(src, /hover:-translate-y-0\.5/);
   assert.match(src, /group-hover:scale-\[1\.02\]/);
   assert.doesNotMatch(src, /hover:-translate-y-1\b/);

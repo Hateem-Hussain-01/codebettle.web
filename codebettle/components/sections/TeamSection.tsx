@@ -53,7 +53,7 @@ export default function TeamSection({ members }: { members: TeamMember[] }) {
           );
           const linkedinUrl = teamLinkedInUrl(member);
           return (
-          <TiltCard key={member.id} max={2} className="h-full">
+          <TiltCard key={member.id} max={2.4} className="h-full">
           <TeamCardInteractive member={member}>
           <article
             className="group relative bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 h-full flex flex-col"

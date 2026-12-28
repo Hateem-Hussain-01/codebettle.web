@@ -30,7 +30,7 @@ function StoryCard({ story, featured }: { story: PublicSuccessStory; featured?: 
   return (
     <Link href={`/success-stories/${story.id}`}>
       <FadeIn className="h-full">
-        <TiltCard max={5} className="h-full">
+        <TiltCard max={2.4} className="h-full">
         <article
           className={`group bg-dark-card border rounded-2xl overflow-hidden hover:border-primary/40 hover:-translate-y-1 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 h-full flex flex-col ${
             featured ? 'border-primary/50 shadow-[0_0_40px_-12px_rgba(250,204,21,0.35)]' : 'border-dark-border'

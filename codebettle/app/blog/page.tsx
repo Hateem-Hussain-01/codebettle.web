@@ -53,7 +53,7 @@ export default async function BlogPage() {
             {categories.length > 0 && (
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 {categories.map((category) => (
-                  <TiltCard key={category} max={6}>
+                  <TiltCard key={category} max={2.4}>
                     <div className="glass-card flex items-center gap-2 px-4 py-2 rounded-full border border-dark-border text-sm font-semibold text-foreground">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                       {category}

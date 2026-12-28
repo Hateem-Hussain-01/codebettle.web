@@ -8,7 +8,7 @@ interface TiltCardProps {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
-  /** Maximum tilt in degrees. Defaults to 6 - subtle, premium, never seasick. */
+  /** Maximum tilt in degrees. Defaults to 2.4 - 20 percent strength (Hateem, 28 Dec 2026), subtle, never seasick. */
   max?: number;
 }
 
@@ -30,7 +30,7 @@ interface TiltCardProps {
  *   so a tilted card keeps the same full height it had as a bare
  *   grid item (equal-height card rows stay equal).
  */
-export default function TiltCard({ children, className, style, max = 6 }: TiltCardProps) {
+export default function TiltCard({ children, className, style, max = 2.4 }: TiltCardProps) {
   const reduceMotion = useReducedMotion();
   const [finePointer, setFinePointer] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
