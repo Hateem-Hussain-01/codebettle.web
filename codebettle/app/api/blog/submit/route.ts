@@ -56,18 +56,19 @@ export async function POST(request: NextRequest) {
     });
     const ownerId = await getBlogOwnerId();
     if (!ownerId) throw new Error('No blog owner account');
+    const cleanContent = sanitizeBlogHtml(input.content.trim());
     const post = await createBlogPost({
       slug: blogSubmissionSlug(input.title, randomUUID().slice(0, 8)),
       title: input.title.trim(),
-      excerpt: blogExcerpt(input.content),
-      content: sanitizeBlogHtml(input.content.trim()),
+      excerpt: blogExcerpt(cleanContent),
+      content: cleanContent,
       thumbnail: url,
       category: COMMUNITY_BLOG_CATEGORY,
       authorId: ownerId,
       authorName: input.name.trim(),
       publishedAt: null,
       isPublished: false,
-      readTime: blogReadTime(input.content),
+      readTime: blogReadTime(cleanContent),
       tags: [COMMUNITY_BLOG_TAG, `guest-email:${input.email.trim().toLowerCase()}`],
     });
     return NextResponse.json({ ok: true, id: post.id }, { status: 201 });
