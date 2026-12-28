@@ -10,7 +10,9 @@ import {
 } from '@/lib/db/team';
 import { getUsersByIds } from '@/lib/db/users';
 import Card from '@/components/ui/Card';
+import { listTeamMembers } from '@/lib/db/team-members';
 import TeamAdminClient from './team-client';
+import TeamMembersEditor from './team-members-editor';
 
 /**
  * Admin Team - the Team Portal's admin surface (Eman, 16 Nov 2026).
@@ -42,12 +44,13 @@ export default async function AdminTeamPage() {
     );
   }
 
-  const [grants, tasks, announcements, meetings, files] = await Promise.all([
+  const [grants, tasks, announcements, meetings, files, teamMembers] = await Promise.all([
     listTeamAccess(),
     listTeamTasks(),
     listTeamAnnouncements(),
     listTeamMeetings(),
     listTeamFiles(),
+    listTeamMembers(),
   ]);
   const linkedUserIds = grants.map((g) => g.userId).filter((id): id is string => Boolean(id));
   const usersById = await getUsersByIds(linkedUserIds);
@@ -68,6 +71,7 @@ export default async function AdminTeamPage() {
           (Credits Management) - not here.
         </p>
       </div>
+      <TeamMembersEditor members={teamMembers} />
       <TeamAdminClient
         grants={grants}
         memberNames={memberNames}
