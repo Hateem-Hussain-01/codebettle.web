@@ -130,7 +130,7 @@ export default async function SuccessStoriesPage() {
 
         {/* 1. CEO's Message - photo + message (message from Settings, placeholder fallback) */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-          <TiltCard max={4}>
+          <TiltCard max={2.4}>
           <div className="group rounded-2xl border border-dark-border bg-dark-card p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start hover:border-primary/30 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-300">
             {ceoPhotoUrl ? (
               <img
@@ -229,7 +229,7 @@ export default async function SuccessStoriesPage() {
               { icon: <Award className="w-7 h-7 text-primary-text" />, value: stats.certificatesIssued, label: PAGE_STAT_LABELS.certificatesIssued },
               { icon: <Star className="w-7 h-7 text-primary-text" />, value: stats.averageRating, label: PAGE_STAT_LABELS.averageRating },
             ] as const).map((stat, i) => (
-              <TiltCard key={stat.label} max={5}>
+              <TiltCard key={stat.label} max={2.4}>
               <div className="flex flex-col items-center gap-2 px-6 py-8 text-center hover:-translate-y-1 transition-transform duration-300">
                 <span className="shrink-0 animate-float-slow" style={{ animationDelay: `${i * 0.9}s` }}>{stat.icon}</span>
                 <span className="block text-4xl sm:text-5xl font-black text-primary-text leading-none">{stat.value}</span>
