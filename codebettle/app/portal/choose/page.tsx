@@ -18,7 +18,7 @@ export default async function ChoosePortalPage() {
       <div className="w-full max-w-2xl">
         <FadeIn>
           <h1 className="text-3xl sm:text-4xl font-black text-foreground text-center">
-            Kis portal mein <span className="gradient-text">jana hai?</span>
+            Which portal would you like to <span className="gradient-text">open?</span>
           </h1>
           <p className="mt-3 text-center text-muted">
             Hi {session.name.split(' ')[0]}, your account has {portals.length} portals. Pick one, you can switch any time without logging out.

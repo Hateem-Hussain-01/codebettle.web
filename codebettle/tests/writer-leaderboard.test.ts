@@ -35,5 +35,5 @@ test('login chooser and switch button wiring', () => {
   assert.match(layout, /Switch Portal/);
   assert.match(layout, /\/portal\/choose/);
   const choose = readFileSync(new URL('../app/portal/choose/page.tsx', import.meta.url), 'utf8');
-  assert.match(choose, /Kis portal mein/);
+  assert.match(choose, /Which portal would you like to/);
 });

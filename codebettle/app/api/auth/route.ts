@@ -248,7 +248,7 @@ export async function POST(request: NextRequest) {
       hasTeamAccess: teamAccess,
     });
     // Multi-role (Hateem, 28 Dec 2026): every login with 2+ portals
-    // asks "Kis portal mein jana hai?". The secret admin sign-in tab
+    // asks "Which portal would you like to open?". The secret admin sign-in tab
     // keeps landing straight in the admin panel.
     const dashboardUrl = requestedRole === 'admin'
       ? priorityUrl
