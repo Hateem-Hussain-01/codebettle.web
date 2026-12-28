@@ -11,9 +11,13 @@
  * This module is the canonical schema: the live FormDefinition row is
  * seeded from it once, and tests pin the field list so the public
  * form always asks for everything Hateem listed. Email and phone are
- * admin-only - submissions are never rendered publicly, and the photo
- * uploads to the private bucket through the generic form upload path
- * (picture variant: JPG/PNG/WebP/GIF, max 5 MB, server re-checked).
+ * admin-only and never published. Marking a submission reviewed is
+ * the approval step (29 Dec 2026): name, title, bio, links and photo
+ * publish to the About page team section, and a Trainer also gets an
+ * instructor account - see lib/services/team-form-publish.ts. The
+ * photo uploads to the private bucket through the generic form
+ * upload path (picture variant: JPG/PNG/WebP/GIF, max 5 MB, server
+ * re-checked) and is copied to the public team bucket on publish.
  */
 import type { FormSchema } from './forms';
 

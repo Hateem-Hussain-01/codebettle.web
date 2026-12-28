@@ -10,6 +10,8 @@ import {
 /**
  * GET /api/admin/forms/[id]/submissions/[submissionId] - one submission.
  * PATCH - mark it reviewed / unreviewed. Body: { reviewed: boolean }.
+ * For the Team Member Form, reviewed also publishes the person to
+ * the About page (see lib/services/team-form-publish.ts).
  * DELETE - delete the submission (and its uploaded files).
  *
  * Guard: requireAdminArea('forms').
@@ -53,7 +55,10 @@ export async function PATCH(
     parsed.data.reviewed,
   );
   if ('error' in result) return serviceError(result);
-  return NextResponse.json({ submission: result.submission });
+  return NextResponse.json({
+    submission: result.submission,
+    published: result.published ?? null,
+  });
 }
 
 export async function DELETE(
