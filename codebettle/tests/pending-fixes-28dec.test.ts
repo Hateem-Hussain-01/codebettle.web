@@ -17,7 +17,7 @@ test('gold accent opacity matches hero opacity-30', () => {
 });
 test('community section links and order', () => {
   const s = read('components/sections/CommunitySection.tsx');
-  assert.ok(s.includes('https://whatsapp.com/channel/0029VbBXfZ5KgsNu8pVu5I1u'));
+  assert.ok(read('lib/social.ts').includes('https://whatsapp.com/channel/0029VbBXfZ5KgsNu8pVu5I1u'));
   assert.ok(s.includes('WhatsApp Community'));
   assert.ok(!s.includes("label: 'YouTube'"));
   const home = read('app/page.tsx');
@@ -27,4 +27,10 @@ test('full stack roadmap and live batches', () => {
   const r = read('components/courses/FullStackRoadmap.tsx');
   for (const t of ['Module 1','Module 2','AI Engineering','LangGraph','FastAPI','React with TypeScript','Module 3','Docker and AWS','Rs 2,800 per month','Batch 10']) assert.ok(r.includes(t), t);
   assert.ok(read('app/courses/courses-client.tsx').includes('Live Batches'));
+});
+test('CTA compact and home bottom order', () => {
+  assert.ok(read('components/sections/CTABanner.tsx').includes('py-10'));
+  const home = read('app/page.tsx');
+  assert.ok(home.indexOf('<HomeFaq />') < home.indexOf('<CTABanner />'));
+  assert.ok(home.indexOf('<CTABanner />') < home.indexOf('<CommunitySection />'));
 });
