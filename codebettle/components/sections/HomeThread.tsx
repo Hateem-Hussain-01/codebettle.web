@@ -10,7 +10,10 @@ import { useEffect, useRef, useState } from 'react';
  * total swing of roughly 12px on desktop. The glowing head of
  * the thread stays at the centre of the viewport while
  * scrolling, so the line visibly draws as you scroll down and
- * undraws as you scroll back up. No dashed guide line, no text
+ * undraws as you scroll back up. At the testimonials carousel
+ * the thread passes under the cards (that wrapper is z-40, this
+ * svg z-30) and emerges below them, never crossing over a card
+ * (Hateem, 29 Dec 2026). No dashed guide line, no text
  * on the line. Purely decorative: aria-hidden,
  * pointer-events-none, and prefers-reduced-motion shows the
  * full thread with no moving head.

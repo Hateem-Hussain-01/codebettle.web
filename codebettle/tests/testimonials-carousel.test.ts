@@ -9,27 +9,38 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
 
-test('testimonials: continuous right-to-left seamless carousel', () => {
+test('testimonials: slow continuous right-to-left seamless CSS carousel', () => {
   const section = read('components/sections/TestimonialsSection.tsx');
+  const globals = read('app/globals.css');
   assert.ok(section.includes('data-testid="testimonials-carousel"'));
   assert.ok(section.includes('const half = [...stories, ...stories]'), 'set duplicated');
   assert.ok(section.includes('data-loop-half'), 'two identical halves for the wrap');
-  assert.ok(section.includes('position += (SPEED_PX_PER_SECOND'), 'auto-scroll moves cards left');
-  assert.ok(section.includes('position -= half'), 'invisible seamless wrap');
-  assert.ok(section.includes('[scroll-behavior:auto]'), 'opts out of global smooth scrolling');
-  assert.ok(section.includes('requestAnimationFrame'), 'smooth continuous motion');
+  // CSS transform loop, not JS scrollLeft (which kept stalling).
+  assert.ok(section.includes('testimonials-track'), 'track uses the CSS loop');
+  assert.ok(!section.includes('.scrollLeft'), 'no JS scrollLeft movement');
+  assert.ok(!section.includes('requestAnimationFrame'), 'no rAF scroll loop');
+  assert.ok(globals.includes('@keyframes cb-testimonials'), 'keyframes defined');
+  assert.ok(globals.includes('to { transform: translateX(-50%); }'), 'seamless -50% wrap');
+  assert.ok(
+    globals.includes('.testimonials-track:has(.testimonial-card:hover)'),
+    'pause only while cursor is over a card',
+  );
+  assert.ok(globals.includes('animation-play-state: paused'), 'hover pauses the track');
+  assert.ok(section.includes('testimonial-card'), 'cards carry the hover class');
+  assert.ok(!section.includes('onMouseEnter={pause}'), 'no pause over the whole carousel');
+  // Slow speed: duration scales with story count, near 24px/s.
+  assert.ok(section.includes('stories.length * 36'), 'slow duration per story');
+  assert.ok(section.includes('animationDuration'), 'duration applied inline');
 });
 
-test('testimonials: pause on hover/touch/focus, swipe, reduced motion', () => {
+test('testimonials: thread passes under cards, duplicates hidden', () => {
   const section = read('components/sections/TestimonialsSection.tsx');
-  assert.ok(section.includes('onMouseEnter={pause}'), 'pause on hover');
-  assert.ok(section.includes('onTouchStart={pause}'), 'pause on touch');
-  assert.ok(section.includes('onFocus={pause}'), 'pause on keyboard focus');
-  assert.ok(section.includes('overflow-x-auto'), 'native swipe/scroll on mobile');
-  assert.ok(
-    section.includes("matchMedia('(prefers-reduced-motion: reduce)')"),
-    'no auto-scroll for reduced-motion visitors',
-  );
+  const thread = read('components/sections/HomeThread.tsx');
+  // Carousel wrapper above the gold thread, so the line goes
+  // under the cards and emerges below, never crossing a card.
+  assert.ok(section.includes('relative z-40'), 'carousel layer above thread');
+  assert.ok(thread.includes('z-30'), 'thread layer below carousel');
+  assert.ok(section.includes('overflow-hidden'), 'track clipped to the section');
   assert.ok(section.includes('aria-hidden={duplicate'), 'duplicates hidden from screen readers');
   assert.ok(section.includes('tabIndex={duplicate ? -1'), 'duplicate links not tabbable');
 });
