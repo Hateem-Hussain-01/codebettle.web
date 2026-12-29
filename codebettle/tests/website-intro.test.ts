@@ -471,6 +471,8 @@ test('intro removal touches only its own files (no dashboard/sidebar overlap)', 
   'codebettle/tests/3d-step3-pages.test.ts',
   'codebettle/tests/scroll-3d-step2.test.ts',
   'codebettle/tests/testimonials-carousel.test.ts',
+  // Thread under carousel cards + slow CSS loop (Hateem, 29 Dec 2026).
+  'codebettle/components/sections/HomeThread.tsx',
   'codebettle/tests/beetle-loading.test.ts',
   'codebettle/tests/dashboard-followup.test.ts',
   'codebettle/tests/dashboard-v32.test.ts',
