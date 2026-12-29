@@ -328,3 +328,25 @@ body {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* Home testimonials carousel (Hateem, 29 Dec 2026): a CSS transform
+   loop like the skills marquee, not JS scrollLeft. The scrollLeft
+   version kept stalling (global smooth scrolling, sub-pixel steps),
+   so cards now move right to left on the compositor and wrap
+   seamlessly at -50% (the track holds two identical halves).
+   Duration is set inline from the story count for a slow speed.
+   Pause ONLY while the cursor is over a card itself, never over
+   the gaps or the rest of the section. */
+@keyframes cb-testimonials {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.testimonials-track {
+  animation: cb-testimonials linear infinite;
+  will-change: transform;
+}
+
+.testimonials-track:has(.testimonial-card:hover) {
+  animation-play-state: paused;
+}

@@ -1,5 +1,4 @@
 'use client';
-import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Quote } from 'lucide-react';
 import Link from 'next/link';
@@ -16,12 +15,14 @@ import type { PublicSuccessStory } from '@/lib/db/types';
  * name and course, and links to the full story page. No invented
  * star ratings.
  *
- * Carousel (Hateem, 28 Dec 2026): cards enter from the right and
- * move continuously to the left in a seamless loop. The story set
- * is duplicated so the wrap point is invisible. Auto-scroll pauses
- * on hover, touch, keyboard focus and while the visitor swipes
- * (native horizontal scroll on mobile), and never runs at all for
- * reduced-motion visitors, who can still swipe/scroll manually.
+ * Carousel (Hateem, 28-29 Dec 2026): cards enter from the right
+ * and move slowly and continuously to the left in a seamless
+ * loop. The story set is duplicated so the wrap point is
+ * invisible. Movement is a CSS transform animation
+ * (.testimonials-track in globals.css), NOT JS scrollLeft: the
+ * scrollLeft version kept stalling against the global smooth
+ * scrolling. It pauses only while the cursor is over a card
+ * itself, and the global reduced-motion rules still collapse it.
  *
  * Card effect (Hateem, 28 Dec 2026, preview approved): tilt at
  * 20 percent strength, max 2.4 degrees, plus a soft orange/gold
@@ -46,7 +47,7 @@ function StoryCard({
   return (
     <div
       aria-hidden={duplicate || undefined}
-      className="w-[85vw] max-w-[400px] shrink-0 sm:w-[400px]"
+      className="testimonial-card w-[85vw] max-w-[400px] shrink-0 sm:w-[400px]"
     >
       <TiltCard max={2.4} className="h-full">
         <motion.div
@@ -100,70 +101,15 @@ function StoryCard({
 }
 
 export default function TestimonialsSection({ stories }: { stories: PublicSuccessStory[] }) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(false);
-  const resumeAtRef = useRef(0);
-
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller || stories.length === 0) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let frame = 0;
-    let last = performance.now();
-    // Accumulate fractional pixels ourselves: reading scrollLeft
-    // back each frame loses sub-pixel movement, and the global
-    // `scroll-behavior: smooth` turned every tiny step into a
-    // smooth animation the next frame cancelled, so the carousel
-    // never visibly moved (Hateem, 28 Dec 2026). The container
-    // opts out with [scroll-behavior:auto] below.
-    let position = scroller.scrollLeft;
-    const SPEED_PX_PER_SECOND = 36;
-
-    const tick = (now: number) => {
-      const elapsed = Math.min(now - last, 100);
-      last = now;
-      const secondHalf = scroller.querySelector<HTMLElement>('[data-loop-half="second"]');
-      const half = secondHalf ? secondHalf.offsetLeft : scroller.scrollWidth / 2;
-      if (half > 0) {
-        if (!pausedRef.current && now >= resumeAtRef.current) {
-          position += (SPEED_PX_PER_SECOND * elapsed) / 1000;
-          // Seamless wrap: the second half is an exact duplicate
-          // of the first, so jumping back by one half is invisible.
-          if (position >= half) position -= half;
-          scroller.scrollLeft = position;
-        } else {
-          // Paused or visitor swiping: follow their position so
-          // auto-scroll resumes from where they left it.
-          position = scroller.scrollLeft;
-          if (position >= half) {
-            position -= half;
-            scroller.scrollLeft = position;
-          }
-        }
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [stories.length]);
-
   if (stories.length === 0) return null;
 
   // Two identical halves; each half repeats the set twice so even
   // three stories fill a wide screen without a gap at the wrap.
   const half = [...stories, ...stories];
-
-  const pause = () => {
-    pausedRef.current = true;
-  };
-  const resumeSoon = () => {
-    // Pause only while the cursor is over the carousel; the
-    // moment it leaves, movement resumes with no delay
-    // (Hateem, 28 Dec 2026).
-    pausedRef.current = false;
-    resumeAtRef.current = 0;
-  };
+  // Slow right-to-left speed (Hateem, 29 Dec 2026): one half is
+  // stories x 2 cards of 424px incl. gap, so 36s per story keeps
+  // the track near 24px per second whatever the story count.
+  const durationSeconds = Math.max(72, stories.length * 36);
 
   return (
     <section className="bg-background py-24">
@@ -181,22 +127,19 @@ export default function TestimonialsSection({ stories }: { stories: PublicSucces
         </div>
       </div>
 
-      <div className="relative">
+      {/* relative z-40: the gold HomeThread (z-30) passes UNDER
+          these cards and emerges below them, never crossing over
+          a card (Hateem, 29 Dec 2026). */}
+      <div className="relative z-40">
         <div
-          ref={scrollerRef}
           data-testid="testimonials-carousel"
           aria-label="Student testimonials carousel"
-          className="overflow-x-auto pb-2 [scroll-behavior:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          onMouseEnter={pause}
-          onMouseLeave={resumeSoon}
-          onTouchStart={pause}
-          onTouchEnd={resumeSoon}
-          onPointerDown={pause}
-          onPointerUp={resumeSoon}
-          onFocus={pause}
-          onBlur={resumeSoon}
+          className="overflow-hidden pb-2"
         >
-          <div className="flex w-max">
+          <div
+            className="testimonials-track flex w-max"
+            style={{ animationDuration: `${durationSeconds}s` }}
+          >
             {[0, 1].map((halfIndex) => (
               <div
                 key={halfIndex}
